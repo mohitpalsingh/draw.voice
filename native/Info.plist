@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.drawvoice.speech</string>
+<key>CFBundleExecutable</key><string>DrawVoiceSpeech</string>
+<key>CFBundleName</key><string>draw.voice Speech</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSUIElement</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Listen only when explicitly activated to transcribe drawing commands.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Transcribe drawing commands using on-device English speech recognition.</string>
+</dict></plist>

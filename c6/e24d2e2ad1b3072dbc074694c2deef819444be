@@ -1,0 +1,26 @@
+.gitignore
+  h_a07c6bb38d84ef 1-12
+drawvoice/__init__.py
+  h_a07c6bb38d84ef 1-2
+drawvoice/baseline.py
+  h_a07c6bb38d84ef 1-35
+drawvoice/board.py
+  h_a07c6bb38d84ef 1-161
+drawvoice/render.py
+  h_a07c6bb38d84ef 1-82
+tests/test_baseline.py
+  h_a07c6bb38d84ef 1-18
+tests/test_board.py
+  h_a07c6bb38d84ef 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "c6e24d2e2ad1b3072dbc074694c2deef819444be",
+  "prompts": {},
+  "humans": {
+    "h_a07c6bb38d84ef": {
+      "author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

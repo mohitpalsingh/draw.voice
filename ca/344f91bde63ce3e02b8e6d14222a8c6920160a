@@ -1,0 +1,20 @@
+LICENSE
+  h_a07c6bb38d84ef 1-21
+README.md
+  h_a07c6bb38d84ef 1-81
+docs/BUILD-LOG.md
+  h_a07c6bb38d84ef 1-53
+docs/ROADMAP.md
+  h_a07c6bb38d84ef 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "ca344f91bde63ce3e02b8e6d14222a8c6920160a",
+  "prompts": {},
+  "humans": {
+    "h_a07c6bb38d84ef": {
+      "author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+.cache/
+*.litertlm
+*.gguf
+*.pyc
+.DS_Store
+.local/
+
+/posts/

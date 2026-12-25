@@ -1,0 +1,44 @@
+docs/example.svg
+  h_a07c6bb38d84ef 1-22
+drawvoice/app.py
+  h_a07c6bb38d84ef 1-170
+drawvoice/export.py
+  h_a07c6bb38d84ef 1-32
+drawvoice/npu_worker.py
+  h_a07c6bb38d84ef 1-31
+drawvoice/planner.py
+  h_a07c6bb38d84ef 1-77
+drawvoice/voice.py
+  h_a07c6bb38d84ef 1-55
+native/Info.plist
+  h_a07c6bb38d84ef 1-12
+native/VAD.swift
+  h_a07c6bb38d84ef 1-61
+native/main.swift
+  h_a07c6bb38d84ef 1-392
+requirements-renderer-macos-arm64.lock
+  h_a07c6bb38d84ef 1-1344
+scripts/build-voice.sh
+  h_a07c6bb38d84ef 1-10
+scripts/draw-cli.py
+  h_a07c6bb38d84ef 1-28
+scripts/probe_model.py
+  h_a07c6bb38d84ef 1-22
+scripts/setup-npu.sh
+  h_a07c6bb38d84ef 1-21
+scripts/setup.sh
+  h_a07c6bb38d84ef 1-9
+tests/test_export.py
+  h_a07c6bb38d84ef 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "a3d95de3faa8167ffb1d47c6e5dc2630555234c2",
+  "prompts": {},
+  "humans": {
+    "h_a07c6bb38d84ef": {
+      "author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

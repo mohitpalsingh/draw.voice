@@ -1,0 +1,5017 @@
+{
+  "schema": "drawvoice-m1-native-evidence-v1",
+  "observed_at": "2026-12-26T12:39:40+05:30",
+  "environment": {
+    "darwin": "27.3",
+    "arch": "arm64",
+    "renderer_lock_sha256": "516aeb5908fd39c9f1f8e3398ef36e8d3379d105825d268bf690ad861fe734a0",
+    "code_base": "ca344f91bde63ce3e02b8e6d14222a8c6920160a",
+    "state": "dirty M1 implementation, no commit/push"
+  },
+  "test_kind": "Synthetic in-process input through the production native window and deterministic interpreter, not human speech.",
+  "limits": [
+    "Injected text goes through the native Canvas text and Return handlers. The fake voice helper supplies synthetic recognized final transcripts with turn IDs.",
+    "Native frame PNG uses the ManimGL scene FBO. Visible runs also read GL_FRONT only from their own window at backing resolution.",
+    "Durations are synthetic submission to observation after a draw return, not physical microphone-end-to-screen latency.",
+    "No verification of physical speech accuracy/latency, human signoff or unprompted meeting speech. No model or microphone was used."
+  ],
+  "scores": [
+    {
+      "run": "final-injected-1280x720-pair",
+      "size": [
+        1280,
+        720
+      ],
+      "input": "injected",
+      "scenario": "pair",
+      "visible": false,
+      "physical_microphone": false,
+      "physical_input": false,
+      "latency_source": "synthetic submission to first observed acknowledged frame, not acoustic/optical",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "revision": 1,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 1,
+          "rgb_sha256": "3a3479bf1f82b8715eab396b1d4357d3a3af75a831bcf3028bf806b1d371f699",
+          "label_ink": [
+            {
+              "label": "API",
+              "native_ink": [
+                4,
+                8,
+                46,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                42,
+                20
+              ],
+              "roi": [
+                613,
+                317,
+                667,
+                353
+              ]
+            },
+            {
+              "label": "Gateway",
+              "native_ink": [
+                4,
+                5,
+                104,
+                26
+              ],
+              "svg_ink": [
+                5,
+                6,
+                105,
+                25
+              ],
+              "roi": [
+                824,
+                317,
+                936,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 198.82
+        },
+        {
+          "turn": 2,
+          "revision": 2,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 2,
+          "rgb_sha256": "7c810b3e52cb54ee1b290a712f23826483287973355a0fe7b1ad7989a765600c",
+          "label_ink": [
+            {
+              "label": "API",
+              "native_ink": [
+                4,
+                8,
+                46,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                42,
+                20
+              ],
+              "roi": [
+                613,
+                317,
+                667,
+                353
+              ]
+            },
+            {
+              "label": "Gateway",
+              "native_ink": [
+                4,
+                5,
+                104,
+                26
+              ],
+              "svg_ink": [
+                5,
+                6,
+                105,
+                25
+              ],
+              "roi": [
+                824,
+                317,
+                936,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 112.85
+        },
+        {
+          "turn": 3,
+          "revision": 3,
+          "result": "Undone.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 1,
+          "rgb_sha256": "6fd1464e228d088f56b493b3d9a01fb3719ad2ee25e75a48d0e05d99801b16eb",
+          "label_ink": [
+            {
+              "label": "API",
+              "native_ink": [
+                4,
+                8,
+                46,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                42,
+                20
+              ],
+              "roi": [
+                613,
+                317,
+                667,
+                353
+              ]
+            },
+            {
+              "label": "Gateway",
+              "native_ink": [
+                4,
+                5,
+                104,
+                26
+              ],
+              "svg_ink": [
+                5,
+                6,
+                105,
+                25
+              ],
+              "roi": [
+                824,
+                317,
+                936,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 73.57
+        }
+      ],
+      "last_state": {
+        "turn": 3,
+        "revision": 3,
+        "phase": "listening",
+        "status": "Undone.",
+        "draft": "",
+        "focused": true
+      },
+      "observed_frames": 8,
+      "completed": 3
+    },
+    {
+      "run": "final-injected-1280x720-ten",
+      "size": [
+        1280,
+        720
+      ],
+      "input": "injected",
+      "scenario": "ten",
+      "visible": true,
+      "physical_microphone": false,
+      "physical_input": false,
+      "latency_source": "synthetic submission to first observed acknowledged frame, not acoustic/optical",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "revision": 1,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 1,
+          "edges": 0,
+          "rgb_sha256": "a7388a1956c3c8e4eb9fb5545bb921179b143ba7a48bcbfe3aa7ea28f0baadc6",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 124.11
+        },
+        {
+          "turn": 2,
+          "revision": 2,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 1,
+          "rgb_sha256": "ae707ecee696373342362df8d865e5d78777ae2c92526ada7245721c9d7e88e7",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 97.24
+        },
+        {
+          "turn": 3,
+          "revision": 3,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 3,
+          "edges": 1,
+          "rgb_sha256": "91d474f5df6420211bafeff05fed93c277ccf63ceb9ed25ac09ff04b753489ce",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                5,
+                7,
+                25,
+                21
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 123.48
+        },
+        {
+          "turn": 4,
+          "revision": 4,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 3,
+          "edges": 2,
+          "rgb_sha256": "e90890ba49d012bd5bcbd0602a7e62e49da1eae033cbf8801ad229276740cd23",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                5,
+                7,
+                25,
+                21
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 134.62
+        },
+        {
+          "turn": 5,
+          "revision": 5,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 2,
+          "rgb_sha256": "73f05b46a05b623065175664d67c492c8acdc55e4f97b603f8b40e2cacbafc24",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                5,
+                7,
+                25,
+                21
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Cache",
+              "native_ink": [
+                4,
+                9,
+                71,
+                19
+              ],
+              "svg_ink": [
+                6,
+                9,
+                71,
+                19
+              ],
+              "roi": [
+                840,
+                317,
+                920,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 145.38
+        },
+        {
+          "turn": 6,
+          "revision": 6,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "38cc5628004e28ed609fcc3383e876a21b11add681b873744e6bd81f34f157ff",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                5,
+                7,
+                25,
+                21
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Cache",
+              "native_ink": [
+                4,
+                9,
+                71,
+                19
+              ],
+              "svg_ink": [
+                6,
+                9,
+                71,
+                19
+              ],
+              "roi": [
+                840,
+                317,
+                920,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 126.23
+        },
+        {
+          "turn": 7,
+          "revision": 7,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "c3cdceb6b692719a5a68ad2558457aed685b046693331b64b561cf672962da7d",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                5,
+                7,
+                25,
+                21
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                4,
+                8,
+                64,
+                20
+              ],
+              "svg_ink": [
+                7,
+                9,
+                61,
+                19
+              ],
+              "roi": [
+                844,
+                317,
+                916,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 97.23
+        },
+        {
+          "turn": 8,
+          "revision": 8,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 5,
+          "edges": 3,
+          "rgb_sha256": "c1a9cd8671f511e863fcb1c53b827fca139e2aaf3af0301ffceb7af2cc8ee1f3",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                5,
+                7,
+                25,
+                21
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                4,
+                8,
+                64,
+                20
+              ],
+              "svg_ink": [
+                7,
+                9,
+                61,
+                19
+              ],
+              "roi": [
+                844,
+                317,
+                916,
+                353
+              ]
+            },
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                1088,
+                317,
+                1152,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 63.83
+        },
+        {
+          "turn": 9,
+          "revision": 8,
+          "result": "Which RAM? Say ID n1 (older) or ID n5 (newer). Say \u201cresume listening\u201d to retry.",
+          "semantic_check": "passed",
+          "nodes": 5,
+          "edges": 3,
+          "rgb_sha256": "979f86d5cb5502cb8e1fd8d9f8d4914fcd39b74325d38051d3ddf1375cc0d4cc",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                5,
+                7,
+                25,
+                21
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                4,
+                8,
+                64,
+                20
+              ],
+              "svg_ink": [
+                7,
+                9,
+                61,
+                19
+              ],
+              "roi": [
+                844,
+                317,
+                916,
+                353
+              ]
+            },
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                1088,
+                317,
+                1152,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 122.88
+        },
+        {
+          "turn": 10,
+          "revision": 9,
+          "result": "Undone.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "3acc346502183c136866f16baea7615d478a95c47549de28807437ad464470ba",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                5,
+                8,
+                48,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                5,
+                7,
+                25,
+                21
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                4,
+                8,
+                64,
+                20
+              ],
+              "svg_ink": [
+                7,
+                9,
+                61,
+                19
+              ],
+              "roi": [
+                844,
+                317,
+                916,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 78.58
+        }
+      ],
+      "last_state": {
+        "turn": 10,
+        "revision": 9,
+        "phase": "listening",
+        "status": "Undone.",
+        "draft": "",
+        "focused": true
+      },
+      "observed_frames": 22,
+      "completed": 10
+    },
+    {
+      "run": "final-injected-800x450-ten",
+      "size": [
+        800,
+        450
+      ],
+      "input": "injected",
+      "scenario": "ten",
+      "visible": false,
+      "physical_microphone": false,
+      "physical_input": false,
+      "latency_source": "synthetic submission to first observed acknowledged frame, not acoustic/optical",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "revision": 1,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 1,
+          "edges": 0,
+          "rgb_sha256": "4f74cf2c579a68c3b2c494efb40659b639bfd4c1cedb2d3baae9419c0bf5499e",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 130.14
+        },
+        {
+          "turn": 2,
+          "revision": 2,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 1,
+          "rgb_sha256": "5e942ee23086888266b30d5264b4052c07bbb63c279e524ffd6e34feafa14499",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 100.95
+        },
+        {
+          "turn": 3,
+          "revision": 3,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 3,
+          "edges": 1,
+          "rgb_sha256": "0e1428c85e900d7e2bd647939c50ae5642be32a426c98f5d6124e3cae5bf0f73",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                3,
+                4,
+                14,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 126.69
+        },
+        {
+          "turn": 4,
+          "revision": 4,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 3,
+          "edges": 2,
+          "rgb_sha256": "1f41e0cb339871d65a85d5cbb6da4cc8c37ae59cc0291cd0c59c355b2020cb99",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                3,
+                4,
+                14,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 140.42
+        },
+        {
+          "turn": 5,
+          "revision": 5,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 2,
+          "rgb_sha256": "d811670693bff64056584003ff4850e61f13f894a25209da98e125e305f8b1df",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                3,
+                4,
+                14,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Cache",
+              "native_ink": [
+                3,
+                5,
+                44,
+                12
+              ],
+              "svg_ink": [
+                4,
+                7,
+                44,
+                11
+              ],
+              "roi": [
+                525,
+                198,
+                575,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 149.87
+        },
+        {
+          "turn": 6,
+          "revision": 6,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "4164c58f1a272de9d97502077e23f4ed0b1064bcf87f52097ba780a0bb6e7d47",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                3,
+                4,
+                14,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Cache",
+              "native_ink": [
+                3,
+                5,
+                44,
+                12
+              ],
+              "svg_ink": [
+                4,
+                7,
+                44,
+                11
+              ],
+              "roi": [
+                525,
+                198,
+                575,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 130.61
+        },
+        {
+          "turn": 7,
+          "revision": 7,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "dba683f8cd3827fd3878682497bae4b1422a5ccd2786384275f1f2be6fe8c0c8",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                3,
+                4,
+                14,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                3,
+                5,
+                40,
+                13
+              ],
+              "svg_ink": [
+                5,
+                6,
+                38,
+                12
+              ],
+              "roi": [
+                527,
+                198,
+                573,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 100.05
+        },
+        {
+          "turn": 8,
+          "revision": 8,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 5,
+          "edges": 3,
+          "rgb_sha256": "606ba389451ed6bcf0d9892c7c6ce891b8688a05774e55f6ea4e5710c96acf3d",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                3,
+                4,
+                14,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                3,
+                5,
+                40,
+                13
+              ],
+              "svg_ink": [
+                5,
+                6,
+                38,
+                12
+              ],
+              "roi": [
+                527,
+                198,
+                573,
+                220
+              ]
+            },
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                680,
+                198,
+                720,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 65.14
+        },
+        {
+          "turn": 9,
+          "revision": 8,
+          "result": "Which RAM? Say ID n1 (older) or ID n5 (newer). Say \u201cresume listening\u201d to retry.",
+          "semantic_check": "passed",
+          "nodes": 5,
+          "edges": 3,
+          "rgb_sha256": "68bbd60f28dc20e3b3af3699c103769ae732abff0671272e8a0d5b3f3e19f648",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                3,
+                4,
+                14,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                3,
+                5,
+                40,
+                13
+              ],
+              "svg_ink": [
+                5,
+                6,
+                38,
+                12
+              ],
+              "roi": [
+                527,
+                198,
+                573,
+                220
+              ]
+            },
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                680,
+                198,
+                720,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 128.52
+        },
+        {
+          "turn": 10,
+          "revision": 9,
+          "result": "Undone.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "d97a28ea520dbf02a9fbe2471e94306ce7c02513a873443b69d35fc5935db312",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                35,
+                13
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                4,
+                30,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                3,
+                4,
+                14,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                3,
+                5,
+                40,
+                13
+              ],
+              "svg_ink": [
+                5,
+                6,
+                38,
+                12
+              ],
+              "roi": [
+                527,
+                198,
+                573,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 81.97
+        }
+      ],
+      "last_state": {
+        "turn": 10,
+        "revision": 9,
+        "phase": "listening",
+        "status": "Undone.",
+        "draft": "",
+        "focused": true
+      },
+      "observed_frames": 22,
+      "completed": 10
+    },
+    {
+      "run": "final-typed-1280x720-ten",
+      "size": [
+        1280,
+        720
+      ],
+      "input": "typed",
+      "scenario": "ten",
+      "visible": false,
+      "physical_microphone": false,
+      "physical_input": false,
+      "latency_source": "synthetic submission to first observed acknowledged frame, not acoustic/optical",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "revision": 1,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 1,
+          "edges": 0,
+          "rgb_sha256": "0d3329bbfd1cc8741efe9fb0ebe48625c8fb0f90dd8d2ef8b3d0d1b060790213",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 114.02
+        },
+        {
+          "turn": 2,
+          "revision": 2,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 1,
+          "rgb_sha256": "56910090858e9e8c5e1f2e5147aed07038ecc24f10feca8f606668243c8d6fe7",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 68.3
+        },
+        {
+          "turn": 3,
+          "revision": 3,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 3,
+          "edges": 1,
+          "rgb_sha256": "512485e47dcbebc58d08d4a6f42e7f743b033be4b11a972575a52b9f3994cfc9",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                6,
+                26,
+                22
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 91.96
+        },
+        {
+          "turn": 4,
+          "revision": 4,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 3,
+          "edges": 2,
+          "rgb_sha256": "6dfb276dcf939406a27feafd39d5f89292405e975234870550398006b27ee23c",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                6,
+                26,
+                22
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 75.51
+        },
+        {
+          "turn": 5,
+          "revision": 5,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 2,
+          "rgb_sha256": "fcd087d4a42bebfe7a26bf0ad3be6437ed935b1158841714418362031cda087d",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                6,
+                26,
+                22
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Cache",
+              "native_ink": [
+                4,
+                8,
+                72,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                71,
+                19
+              ],
+              "roi": [
+                840,
+                317,
+                920,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 75.78
+        },
+        {
+          "turn": 6,
+          "revision": 6,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "ff08a443a97589cc9f89906d4b10193917b32e2e2133feafa262510b8b04101b",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                6,
+                26,
+                22
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Cache",
+              "native_ink": [
+                4,
+                8,
+                72,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                71,
+                19
+              ],
+              "roi": [
+                840,
+                317,
+                920,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 75.22
+        },
+        {
+          "turn": 7,
+          "revision": 7,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "957966f76cdca7373aa71d3e7ba6318dd1fea5cea4bb55bd895a6bd739b26e83",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                6,
+                26,
+                22
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                4,
+                8,
+                64,
+                20
+              ],
+              "svg_ink": [
+                7,
+                9,
+                61,
+                19
+              ],
+              "roi": [
+                844,
+                317,
+                916,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 79.33
+        },
+        {
+          "turn": 8,
+          "revision": 8,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 5,
+          "edges": 3,
+          "rgb_sha256": "83a403f0178ec4fc42a9e8c57327631fe914223a3ae72aa5d660c021c07f098b",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                6,
+                26,
+                22
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                4,
+                8,
+                64,
+                20
+              ],
+              "svg_ink": [
+                7,
+                9,
+                61,
+                19
+              ],
+              "roi": [
+                844,
+                317,
+                916,
+                353
+              ]
+            },
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                1088,
+                317,
+                1152,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 67.18
+        },
+        {
+          "turn": 9,
+          "revision": 8,
+          "result": "Which RAM? Say ID n1 (older) or ID n5 (newer).",
+          "semantic_check": "passed",
+          "nodes": 5,
+          "edges": 3,
+          "rgb_sha256": "d7bfb38faacb11b21b0a28ddd16899147044d4bc6d3ce4a9457d687e82431d6f",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                6,
+                26,
+                22
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                4,
+                8,
+                64,
+                20
+              ],
+              "svg_ink": [
+                7,
+                9,
+                61,
+                19
+              ],
+              "roi": [
+                844,
+                317,
+                916,
+                353
+              ]
+            },
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                1088,
+                317,
+                1152,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 85.52
+        },
+        {
+          "turn": 10,
+          "revision": 9,
+          "result": "Undone.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "a5d92f43ecbbc9c3f51611ac966e2bb8ed04538bed9e4206750ff9abe40080ba",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                4,
+                8,
+                56,
+                20
+              ],
+              "svg_ink": [
+                6,
+                9,
+                55,
+                19
+              ],
+              "roi": [
+                608,
+                317,
+                672,
+                353
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                4,
+                8,
+                50,
+                20
+              ],
+              "svg_ink": [
+                7,
+                8,
+                46,
+                20
+              ],
+              "roi": [
+                611,
+                172,
+                669,
+                208
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                4,
+                8,
+                102,
+                20
+              ],
+              "svg_ink": [
+                4,
+                9,
+                102,
+                20
+              ],
+              "roi": [
+                825,
+                162,
+                935,
+                198
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                6,
+                26,
+                22
+              ],
+              "svg_ink": [
+                6,
+                8,
+                24,
+                20
+              ],
+              "roi": [
+                865,
+                203,
+                895,
+                231
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                4,
+                8,
+                64,
+                20
+              ],
+              "svg_ink": [
+                7,
+                9,
+                61,
+                19
+              ],
+              "roi": [
+                844,
+                317,
+                916,
+                353
+              ]
+            }
+          ],
+          "logical_viewport": [
+            1280,
+            720
+          ],
+          "window_framebuffer": [
+            2560,
+            1440
+          ],
+          "milliseconds": 74.65
+        }
+      ],
+      "last_state": {
+        "turn": 10,
+        "revision": 9,
+        "phase": "ready",
+        "status": "Undone.",
+        "draft": "",
+        "focused": true
+      },
+      "observed_frames": 21,
+      "completed": 10
+    },
+    {
+      "run": "final-typed-800x450-pair",
+      "size": [
+        800,
+        450
+      ],
+      "input": "typed",
+      "scenario": "pair",
+      "visible": true,
+      "physical_microphone": false,
+      "physical_input": false,
+      "latency_source": "synthetic submission to first observed acknowledged frame, not acoustic/optical",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "revision": 1,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 1,
+          "rgb_sha256": "51af7bc411c245848328bbeced3c2e285cef7c1ff62ca80df053d4ab79e534bb",
+          "label_ink": [
+            {
+              "label": "API",
+              "native_ink": [
+                3,
+                5,
+                28,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                27,
+                12
+              ],
+              "roi": [
+                383,
+                198,
+                417,
+                220
+              ]
+            },
+            {
+              "label": "Gateway",
+              "native_ink": [
+                3,
+                4,
+                64,
+                15
+              ],
+              "svg_ink": [
+                3,
+                4,
+                66,
+                16
+              ],
+              "roi": [
+                515,
+                198,
+                585,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 130.93
+        },
+        {
+          "turn": 2,
+          "revision": 2,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 2,
+          "rgb_sha256": "f341f3904eb25a8ee5548abe9697b4ac7a1700aa5241112aeb6a79fcf5c51139",
+          "label_ink": [
+            {
+              "label": "API",
+              "native_ink": [
+                3,
+                5,
+                28,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                27,
+                12
+              ],
+              "roi": [
+                383,
+                198,
+                417,
+                220
+              ]
+            },
+            {
+              "label": "Gateway",
+              "native_ink": [
+                3,
+                4,
+                64,
+                15
+              ],
+              "svg_ink": [
+                3,
+                4,
+                66,
+                16
+              ],
+              "roi": [
+                515,
+                198,
+                585,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 58.33
+        },
+        {
+          "turn": 3,
+          "revision": 3,
+          "result": "Undone.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 1,
+          "rgb_sha256": "899cae89789b871455a41377fbbb3363ed6c32533840686a7123a34de01371d6",
+          "label_ink": [
+            {
+              "label": "API",
+              "native_ink": [
+                3,
+                5,
+                28,
+                13
+              ],
+              "svg_ink": [
+                4,
+                5,
+                27,
+                12
+              ],
+              "roi": [
+                383,
+                198,
+                417,
+                220
+              ]
+            },
+            {
+              "label": "Gateway",
+              "native_ink": [
+                3,
+                4,
+                64,
+                15
+              ],
+              "svg_ink": [
+                3,
+                4,
+                66,
+                16
+              ],
+              "roi": [
+                515,
+                198,
+                585,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 64.57
+        }
+      ],
+      "last_state": {
+        "turn": 3,
+        "revision": 3,
+        "phase": "ready",
+        "status": "Undone.",
+        "draft": "",
+        "focused": true
+      },
+      "observed_frames": 7,
+      "completed": 3
+    },
+    {
+      "run": "final-typed-800x450-ten",
+      "size": [
+        800,
+        450
+      ],
+      "input": "typed",
+      "scenario": "ten",
+      "visible": true,
+      "physical_microphone": false,
+      "physical_input": false,
+      "latency_source": "synthetic submission to first observed acknowledged frame, not acoustic/optical",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 1,
+          "revision": 1,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 1,
+          "edges": 0,
+          "rgb_sha256": "64fa7c3e96b235d960ff3dbd14d64f86543a57c0752274ae4522959904a92a36",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 116.88
+        },
+        {
+          "turn": 2,
+          "revision": 2,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 2,
+          "edges": 1,
+          "rgb_sha256": "a6295e00ff8135cfa7fef6c7079d463058f47d9771cdc547ee1dabb0d4dca0b8",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 64.72
+        },
+        {
+          "turn": 3,
+          "revision": 3,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 3,
+          "edges": 1,
+          "rgb_sha256": "d7d3a629e9544edbe9488276a77fdb6a90b1d3c609e663b36ac5ecd3c907a18e",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                4,
+                13,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 88.25
+        },
+        {
+          "turn": 4,
+          "revision": 4,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 3,
+          "edges": 2,
+          "rgb_sha256": "dfcb56949da4f0c3706e5a8bea612e14fa157b19c6da759283cb2a955494070b",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                4,
+                13,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 73.57
+        },
+        {
+          "turn": 5,
+          "revision": 5,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 2,
+          "rgb_sha256": "63accf498f6d11a26910a4979863a0b38a1781a031f50f2aeb46a66d9c7363dd",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                4,
+                13,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Cache",
+              "native_ink": [
+                3,
+                6,
+                44,
+                11
+              ],
+              "svg_ink": [
+                4,
+                7,
+                44,
+                11
+              ],
+              "roi": [
+                525,
+                198,
+                575,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 72.7
+        },
+        {
+          "turn": 6,
+          "revision": 6,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "03f71cc63bad53b792ad90e6b26611e801eac66b586b21eefa05f3e1c14fbc7d",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                4,
+                13,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Cache",
+              "native_ink": [
+                3,
+                6,
+                44,
+                11
+              ],
+              "svg_ink": [
+                4,
+                7,
+                44,
+                11
+              ],
+              "roi": [
+                525,
+                198,
+                575,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 74.15
+        },
+        {
+          "turn": 7,
+          "revision": 7,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "3598c344864c470ee96398a4a37f11a997037cc3472a6b3f8235a8aeb0a7f24a",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                4,
+                13,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                3,
+                5,
+                40,
+                12
+              ],
+              "svg_ink": [
+                5,
+                6,
+                38,
+                12
+              ],
+              "roi": [
+                527,
+                198,
+                573,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 75.53
+        },
+        {
+          "turn": 8,
+          "revision": 8,
+          "result": "Applied.",
+          "semantic_check": "passed",
+          "nodes": 5,
+          "edges": 3,
+          "rgb_sha256": "672e536a967d7d6b8cf5b7af01848d35cabed7a7a6b4d91c179b3d40fe82fa12",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                4,
+                13,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                3,
+                5,
+                40,
+                12
+              ],
+              "svg_ink": [
+                5,
+                6,
+                38,
+                12
+              ],
+              "roi": [
+                527,
+                198,
+                573,
+                220
+              ]
+            },
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                680,
+                198,
+                720,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 66.56
+        },
+        {
+          "turn": 9,
+          "revision": 8,
+          "result": "Which RAM? Say ID n1 (older) or ID n5 (newer).",
+          "semantic_check": "passed",
+          "nodes": 5,
+          "edges": 3,
+          "rgb_sha256": "e30e91058fbe710f78fefd122701dc82f3acb7217461750a640bb6be35270468",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                4,
+                13,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                3,
+                5,
+                40,
+                12
+              ],
+              "svg_ink": [
+                5,
+                6,
+                38,
+                12
+              ],
+              "roi": [
+                527,
+                198,
+                573,
+                220
+              ]
+            },
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                680,
+                198,
+                720,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 126.28
+        },
+        {
+          "turn": 10,
+          "revision": 9,
+          "result": "Undone.",
+          "semantic_check": "passed",
+          "nodes": 4,
+          "edges": 3,
+          "rgb_sha256": "6bf0e6aa76ec741bbb41a05efacc506d17f9a1a4b01e13fcafefea1bfbcc087c",
+          "label_ink": [
+            {
+              "label": "RAM",
+              "native_ink": [
+                3,
+                5,
+                34,
+                12
+              ],
+              "svg_ink": [
+                4,
+                6,
+                34,
+                12
+              ],
+              "roi": [
+                380,
+                198,
+                420,
+                220
+              ]
+            },
+            {
+              "label": "CPU",
+              "native_ink": [
+                3,
+                5,
+                30,
+                12
+              ],
+              "svg_ink": [
+                4,
+                5,
+                29,
+                12
+              ],
+              "roi": [
+                382,
+                108,
+                418,
+                130
+              ]
+            },
+            {
+              "label": "Workers",
+              "native_ink": [
+                3,
+                5,
+                64,
+                13
+              ],
+              "svg_ink": [
+                3,
+                6,
+                64,
+                12
+              ],
+              "roi": [
+                515,
+                101,
+                585,
+                124
+              ]
+            },
+            {
+              "label": "\u00d73",
+              "native_ink": [
+                4,
+                4,
+                13,
+                9
+              ],
+              "svg_ink": [
+                5,
+                5,
+                12,
+                8
+              ],
+              "roi": [
+                540,
+                127,
+                560,
+                144
+              ]
+            },
+            {
+              "label": "Redis",
+              "native_ink": [
+                3,
+                5,
+                40,
+                12
+              ],
+              "svg_ink": [
+                5,
+                6,
+                38,
+                12
+              ],
+              "roi": [
+                527,
+                198,
+                573,
+                220
+              ]
+            }
+          ],
+          "logical_viewport": [
+            800,
+            450
+          ],
+          "window_framebuffer": [
+            1600,
+            900
+          ],
+          "milliseconds": 70.12
+        }
+      ],
+      "last_state": {
+        "turn": 10,
+        "revision": 9,
+        "phase": "ready",
+        "status": "Undone.",
+        "draft": "",
+        "focused": true
+      },
+      "observed_frames": 21,
+      "completed": 10
+    }
+  ],
+  "passed_semantic_turns": 46,
+  "evidence": [
+    {
+      "file": "narrow-duplicate-ram.png",
+      "source": "final-typed-800x450-ten/turn-08.png",
+      "sha256": "c6aa6b46cb94e14e12211f736334cdca6c8b1c0fef06dbbb40385ae5934ce0e9",
+      "bytes": 24517
+    },
+    {
+      "file": "narrow-duplicate-ram.svg",
+      "source": "final-typed-800x450-ten/turn-08.svg",
+      "sha256": "a3ea313c9c45adc187b388397fd1254b7d0f2000a9fdadf08c4b400f6b615a75",
+      "bytes": 9286
+    },
+    {
+      "file": "narrow-duplicate-ram-front.png",
+      "source": "final-typed-800x450-ten/turn-08-window.png",
+      "sha256": "ae7e3733206d03f3b2687068b2c001ba3ecceb8a9d43aedf6d9b2770a776a6f9",
+      "bytes": 54095
+    },
+    {
+      "file": "narrow-reciprocal.png",
+      "source": "final-typed-800x450-pair/turn-02.png",
+      "sha256": "fd829bcadb659ea05e7a98cce48357740442366218ba2fabf601b3439ea17a2e",
+      "bytes": 17258
+    },
+    {
+      "file": "narrow-reciprocal.svg",
+      "source": "final-typed-800x450-pair/turn-02.svg",
+      "sha256": "4198f0ee6375e36f2f3ad0c14cf0e6cc2b0074f5b1a6060041df4be8853fed65",
+      "bytes": 3527
+    },
+    {
+      "file": "narrow-reciprocal-front.png",
+      "source": "final-typed-800x450-pair/turn-02-window.png",
+      "sha256": "d356170901eaa09e1a18d177b5e974a5ba826b42d29727f021d0000d0ccbcd19",
+      "bytes": 39309
+    },
+    {
+      "file": "desktop-undo.png",
+      "source": "final-injected-1280x720-ten/turn-10.png",
+      "sha256": "5655c3cca674a3f627bef9a648bc4941d6fa1a90b6da0d5bcec6064876e6471e",
+      "bytes": 31837
+    },
+    {
+      "file": "desktop-undo.svg",
+      "source": "final-injected-1280x720-ten/turn-10.svg",
+      "sha256": "c0e6e07d385fdc76f67169c996825669a874c465815ecb43c3f89d3181fe8ca2",
+      "bytes": 8708
+    },
+    {
+      "file": "desktop-undo-front.png",
+      "source": "final-injected-1280x720-ten/turn-10-window.png",
+      "sha256": "2a5576c5769dadee9b81acb51407da35fdaf94c27ff60bf264c8b14500e58331",
+      "bytes": 90498
+    }
+  ]
+}

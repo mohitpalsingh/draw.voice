@@ -1,81 +1,64 @@
 # draw.voice
 
-Draw system diagrams with your voice.
+A local whiteboard for explaining systems on a Mac. Say “Draw a box labeled RAM,” then “Draw an upward arrow to a box labeled CPU.” The drawing stays on one canvas. You can keep speaking, type a command, undo a mistake, or export the board as SVG.
 
-A small, local-first drawing-command interpreter for Apple silicon. Say what you want on a blank canvas: create a RAM box, place CPU above it, connect them with a double-headed arrow, label it Memory bus, rename a node or undo. The goal is fast, accurate spoken diagram editing without cloud inference.
+**M1 is direct drawing, not an AI tutor.** It uses a bounded command language, not a model, by default. No lesson catalog, architecture advice or inference download is needed. The public command suite and synthetic transcript checks do not establish how well a real microphone recognizes your voice. Physical latency and meeting readiness require two consecutive ten-turn speech trials and real-user signoff. See the [build log](docs/BUILD-LOG.md) for measured results, including historical failures.
 
-**Status: v0.1 development prototype (26 December 2026).** The deterministic command engine, SVG export and on-device speech helper build have passed software checks. The native canvas and local Gemma NPU path are implemented but end-to-end execution is unverified: the first NPU attempt failed during Core AI initialization, and the hidden ManimGL window aborted in the current execution environment. See [development log](docs/BUILD-LOG.md) for exact evidence.
+## Try it
 
-![Drawing generated from the explicit deterministic baseline](docs/example.svg)
+From this checkout on an Apple silicon Mac:
 
-The diagram above is a generated SVG export from five typed drawing commands. It is not a recording of working model inference or a voice demonstration.
+```sh
+# If the pinned renderer environment and Swift helper are not already installed:
+./scripts/setup.sh
 
-## Scope
-
-- Create boxes, circles and text, with labels and relative positions.
-- Connect named existing objects using single-headed arrows, double-headed arrows or lines.
-- Rename, recolor, move, delete, clear and undo.
-- Resolve stable object identities against the current board. Reject ambiguous or invalid commands atomically.
-- Local English speech recognition with optional transcript review and an explicit typed fallback.
-- Native ManimGL presentation experiment; portable SVG export.
-
-No autonomous tutorials, generated Python, desktop automation, cloud planner or lesson templates.
-
-## How it works
-
-```mermaid
-flowchart TD
-    A["Speech or typed command"] --> B["On-device transcript"]
-    B --> C["Small local model"]
-    C --> D["Checked JSON operations"]
-    D --> E["Board state and layout"]
-    E --> F["ManimGL or SVG export"]
-    E --> C
+# Normal launch; muted until you choose to listen.
+.venv/bin/python -m drawvoice.app
 ```
 
-The model proposes compact operations. Python owns layout, validation, references, transactional state and rendering. A clearly selectable rule baseline allows apples-to-apples comparison with a learned model; the model path never silently falls back to rules. The first target is Gemma 4 E2B with LiteRT-LM and Apple Core AI. Gemma 4 E4B is a future evaluated candidate, not the NPU artifact tested here.
+The setup script installs renderer dependencies and builds the local speech helper. It expects `uv`, Python 3.13 and the Xcode command-line tools. The initial target is macOS 27 or newer; a fresh installation on another machine has not been certified. If you have configured experimental model environment variables and want rules explicitly, add `--baseline`.
 
-## Try the portable baseline now
+1. Type **Draw a box labeled RAM.** and press Return. Or click **Mic** or press **Control‑V**, grant Microphone and Speech Recognition access if prompted, and speak the command. Listening starts only when you enable it.
+2. Say **Draw an upward arrow to a box labeled CPU.** Wait for the new object and connection. The session stays enabled for the next turn. Live partial text does not change the drawing.
+3. Say **Draw a stack of three boxes labeled Workers.** Then **Connect CPU to Workers with a double-headed arrow labeled Jobs.**
+4. Say **Undo that.** to remove just the Jobs connection. To end capture, say **Stop listening**, press Escape, or use the Stop button. A loss of window focus also ends capture. To resume, enable the mic again.
 
-From this repository with Python 3.10+ (no model, network or graphics dependencies):
+Command‑V **pastes text**; Control‑V **toggles the mic**. Command‑Z undoes a drawing command. Command‑E or “export” opens SVG export. Optional `--reveal` adds a short visual cue and respects Reduce Motion. Use `--review-voice` to edit each finalized transcript before Return. After an ambiguity, type a correction or say “resume listening” and repeat. If on-device US English recognition or permission is unavailable, use typing; there is no cloud fallback. The app does not record raw audio or keep a transcript history.
+
+## Command reference and evidence
+
+- [Direct commands and examples](docs/COMMANDS.md): shapes, relative positions, stacks, connectors, names, edits and safe ambiguity.
+- [M1 acceptance script](docs/MILESTONES.md#m14--acceptance-script-and-exit-gate) and [blank physical trial score sheet](tests/fixtures/M1-PHYSICAL-TRIAL.md).
+- [Build log](docs/BUILD-LOG.md): measured gates, boundaries and evidence. [Research roadmap](docs/ROADMAP.md): later model experiments, separate from the rules pilot.
+
+Both typing and finalized local speech feed the same command interpreter. Python resolves names and checks a whole transaction before publishing it. The acknowledged board changes only after successful presentation. A duplicate name asks for clarification; a failed compound creates no partial object or undo entry. ManimGL draws the native board, while SVG export uses the same layout. These are two presentation paths, not interchangeable evidence.
+
+## Portable typed check
+
+The rule/SVG CLI does not need a model, microphone or graphics window. From the repository root:
 
 ```sh
 python3 -B -m unittest discover -s tests -v
 printf '%s\n' \
-  'Create a box titled RAM' \
-  'Create a box titled CPU above RAM' \
-  'Connect RAM to CPU with a double-headed arrow labeled Memory bus' \
-  | python3 scripts/draw-cli.py --baseline --output diagram.svg
+  'Draw a box labeled RAM.' \
+  'Draw an upward arrow to a box labeled CPU.' \
+  'Rename CPU to Processor.' \
+  | python3 scripts/draw-cli.py --output /tmp/draw-voice-example.svg
 ```
 
-Open diagram.svg in a browser. The rule interpreter deliberately handles a narrow grammar. It provides a measurable baseline for model experiments.
+`--baseline` remains a supported spelling. For synthetic debugging, `python3 scripts/draw-cli.py --trace-synthetic` prints the built-in sample commands, resolved IDs, outcome and revision. It does not read your transcript. An [earlier sample SVG](docs/example.svg) is kept for comparison; it is not evidence of speech recognition.
 
-## Native Mac prototype
+## Experimental model mode
 
-Prerequisites: Apple silicon, macOS 27+, Python 3.13 through uv, the installed Xcode command-line tools, required ManimGL system libraries and an available local graphics session. These setup instructions were prepared from a previously pinned runtime. Fresh-machine reproduction is pending.
-
-```sh
-./scripts/setup.sh
-.venv/bin/python -m drawvoice.app --baseline
-```
-
-- Type a command or press Control-V to start local speech. Grant macOS microphone and speech permissions if you choose to use voice.
-- The recognizer requires installed on-device US English recognition. No network fallback. A final transcript submits one command automatically. Use --review-voice to inspect it before applying with Return. There is no listening at startup.
-- Command-Z undoes the previous drawing command; Escape invalidates a pending command and retains the board.
-
-For the experimental local model route:
+Rules do not silently replace a failed model. To try the separate local E2B experiment after explicitly installing its model and runtime:
 
 ```sh
 ./scripts/setup-npu.sh
-DRAWVOICE_MODEL="$HOME/Library/Caches/draw.voice/models/gemma-4-E2B-it_coreai_4k_32k.litertlm" \
-DRAWVOICE_NPU_PYTHON="$HOME/Library/Caches/draw.voice/npu-venv/bin/python" \
-.venv/bin/python -m drawvoice.app
+.venv/bin/python -m drawvoice.app \
+  --model "$HOME/Library/Caches/draw.voice/models/gemma-4-E2B-it_coreai_4k_32k.litertlm" \
+  --npu-python "$HOME/Library/Caches/draw.voice/npu-venv/bin/python"
 ```
 
-Setup downloads the pinned model and runtime only when run explicitly. The model is verified by SHA-256. No model weights, audio, personal transcript history or generated caches are shipped. Core AI may need to specialize graphs on the first run. The project has a conservative memory-admission estimate and no claim of measured ANE memory use yet.
+Model setup downloads weights separately and verifies their SHA-256. Model accuracy and NPU availability are not M1 acceptance claims.
 
-## Engineering roadmap
-
-See [research roadmap](docs/ROADMAP.md) for planned datasets, baseline comparisons, fine-tuning, ANE export and reproducibility. See [development log](docs/BUILD-LOG.md) for failures and measured results. This is a build-in-public project. Future updates will keep tests and failure cases visible.
-
-License: MIT for project-authored source. Dependencies and model weights have their own terms. The model is downloaded from its upstream distribution separately.
+License: MIT for project-authored code. Third-party dependencies and optional model weights retain their respective terms.

@@ -232,6 +232,10 @@ func session(_ stream: Int, _ headphones: Bool) throws {
           (8000...192000).contains(format.sampleRate), (1...8).contains(format.channelCount) else {
         throw Fault("input_unavailable", "The input device cannot provide the local recognition format; check Sound > Input or type.")
     }
+    let inputDevice = scalar(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDefaultInputDevice)
+    guard let inputDevice, inputDevice != 0 else {
+        throw Fault("input_unavailable", "No local input device is available; type or start again.")
+    }
     let inbox = Box(Inbox())
     node.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
         if let copy = AudioBlock.copy(buffer) {
@@ -256,6 +260,8 @@ func session(_ stream: Int, _ headphones: Bool) throws {
     var ready = false
     var turn = 0
     var previous: [AudioBlock] = []
+    var finalization = FinalizationBuffer<AudioBlock>()
+    var retained: [AudioBlock] = []
     var detector = Detector()
     var consecutiveRecognitionFailures = 0
     var blockedUntilQuiet = false
@@ -271,6 +277,9 @@ func session(_ stream: Int, _ headphones: Bool) throws {
         }
         if currentTime >= nextProbe {
             if headphones && outputRoute() != route { throw Fault("output_changed", "Output changed; microphone closed. Reconfirm private headphones and restart.") }
+            if scalar(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDefaultInputDevice) != inputDevice {
+                throw Fault("input_changed", "Input device changed. Check the board, then start a new session.")
+            }
             if !engine.isRunning { throw Fault("input_lost", "The input device stopped. Start again or type.") }
             nextProbe = currentTime + 0.075
         }
@@ -282,7 +291,9 @@ func session(_ stream: Int, _ headphones: Bool) throws {
         } else if (!ready && currentTime >= firstBuffer) || (ready && currentTime - lastBuffer >= 3) {
             throw Fault("input_timeout", "No microphone samples arrived. Check Sound > Input or type.")
         }
-        for block in received.blocks {
+        let blocks = retained + received.blocks
+        retained.removeAll()
+        for block in blocks {
             guard command.get() == "start" else { break }
             if blockedUntilQuiet {
                 quietAfterLimit = block.rms < 0.007 ? quietAfterLimit + block.seconds : 0
@@ -291,8 +302,10 @@ func session(_ stream: Int, _ headphones: Bool) throws {
             }
             if let job = active {
                 if job.endedAt != nil {
-                    previous.append(block)
-                    while previous.reduce(0.0, { $0 + $1.seconds }) > 0.25 { previous.removeFirst() }
+                    let size = Int(block.pcm.frameLength) * Int(block.pcm.format.channelCount) * MemoryLayout<Float>.stride
+                    guard finalization.append(block, size: size, duration: block.seconds) else {
+                        throw Fault("pending_overrun", "Speech arrived faster than recognition. Listening stopped; check the board and repeat unshown commands.")
+                    }
                     continue
                 }
                 if job.box.get().final != nil {
@@ -345,11 +358,13 @@ func session(_ stream: Int, _ headphones: Bool) throws {
                     publish("utterance", ["turn":job.id,"text":final])
                     job.cancel(); active = nil; detector.reset()
                     consecutiveRecognitionFailures = 0
+                    retained = finalization.drain()
                 } else if result.failed || result.final != nil || now() - ended > 3.2 {
                     consecutiveRecognitionFailures += 1
                     publish("turn_error", ["turn":job.id,"code":"no_final",
                             "message":"This turn had no final local transcript; speak again or type."])
                     job.cancel(); active = nil; detector.reset()
+                    retained = finalization.drain()
                 }
             } else if result.failed {
                 consecutiveRecognitionFailures += 1

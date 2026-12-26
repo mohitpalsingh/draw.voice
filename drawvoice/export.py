@@ -1,32 +1,49 @@
-"""Portable SVG export from checked board state. No script or remote assets."""
+"""Standalone accessible SVG. No scripts, remote fonts or external assets."""
 from html import escape
-from .render import geometry,W,H
-from .board import COLORS
+from .geometry import build_geometry, PAPER, FILL, STROKE, HEAD_LENGTH, HEAD_HALF, arrow_tip, visible_outlines
+from .metrics import SVG_FONTS, ink_baseline
 
-def svg(board):
-    positions,routes,s=geometry(board)
-    def pt(p):return (600+p[0]*84,300-p[1]*84)
-    def text(value,x,y,size=16):
-        safe=escape(value,quote=True)
-        return f'<text x="{x:.2f}" y="{y:.2f}" text-anchor="middle" dominant-baseline="middle" fill="#edeff4" font-family="Arial,sans-serif" font-size="{size:.1f}">{safe}</text>'
-    parts=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="draw.voice diagram">','<rect width="1200" height="600" fill="#10141c"/>','<defs>']
-    for name,c in COLORS.items():
-        parts.append(f'<marker id="tip-{name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="{c}"/></marker>')
-    parts.append('</defs>')
-    for k,e in board.edges.items():
-        coords=[pt(p) for p in routes[k]]
-        points=" ".join(f"{x:.2f},{y:.2f}" for x,y in coords)
-        end=f' marker-end="url(#tip-{e["color"]})"' if e["heads"] in ("end","both") else ""
-        start=f' marker-start="url(#tip-{e["color"]})"' if e["heads"]=="both" else ""
-        parts.append(f'<polyline points="{points}" fill="none" stroke="{COLORS[e["color"]]}" stroke-width="2" stroke-linejoin="round"{start}{end}/>')
-        if e["label"]:
-            a,b=max(zip(coords,coords[1:]),key=lambda ab:(ab[0][0]-ab[1][0])**2+(ab[0][1]-ab[1][1])**2)
-            parts.append(text(e["label"],(a[0]+b[0])/2,(a[1]+b[1])/2-12, max(8,14*s)))
-    for k,n in board.nodes.items():
-        x,y=pt(positions[k]);w,h=W*s*84,H*s*84;c=COLORS[n["color"]]
-        if n["kind"]=="box":parts.append(f'<rect x="{x-w/2:.2f}" y="{y-h/2:.2f}" width="{w:.2f}" height="{h:.2f}" rx="8" fill="#171e29" stroke="{c}" stroke-width="2"/>')
-        elif n["kind"]=="circle":parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{.4*s*84:.2f}" fill="#171e29" stroke="{c}" stroke-width="2"/>')
-        maxw=(.7 if n["kind"]=="circle" else 1.8)*s*84
-        parts.append(text(n["label"],x,y,min(20*s,maxw/max(1,len(n["label"]))*1.6)))
-    parts.append('</svg>')
+
+def svg(board, width=1280, height=720):
+    if type(width) is not int or type(height) is not int or not (0<width<=8192 and 0<height<=8192):
+        raise ValueError("Invalid SVG viewport size.")
+    drawing=build_geometry(board)
+    def points(pts):
+        return " ".join(f"{x:.2f},{y:.2f}" for x,y in pts)
+    def text(t):
+        return (f'<text x="{t.x:.2f}" y="{t.y+ink_baseline(t.value,t.size):.2f}" data-center-y="{t.y:.2f}" text-anchor="middle" '
+                f'font-family="{SVG_FONTS}" font-size="{t.size}" '
+                f'fill="{t.color}" xml:space="preserve">{escape(t.value,quote=True)}</text>')
+    parts=[f'<svg width="{width}" height="{height}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="draw.voice diagram">',
+           f'<rect width="1280" height="720" fill="{PAPER}"/>','<defs>']
+    l,h=HEAD_LENGTH,HEAD_HALF
+    for name,stroke in STROKE.items():
+        parts.append(f'<marker id="tip-{name}" viewBox="0 0 {l} {h*2}" refX="{l}" refY="{h}" '
+                     f'markerWidth="{l}" markerHeight="{h*2}" markerUnits="userSpaceOnUse" '
+                     f'orient="auto-start-reverse"><path d="M0 0 L{l} {h} L0 {h*2} Z" fill="{stroke}"/></marker>')
+    parts.extend(['</defs>',f'<g transform="translate({drawing.tx:.6f} {drawing.ty:.6f}) scale({drawing.scale:.8f})">'])
+    for k,e in drawing.edges.items():
+        start=f' marker-start="url(#tip-{e.color})"' if e.heads=="both" else ""
+        end=f' marker-end="url(#tip-{e.color})"' if e.heads in ("both","end") else ""
+        parts.append(f'<polyline data-edge="{escape(k,quote=True)}" points="{points(e.path)}" '
+                     f'fill="none" stroke="{STROKE[e.color]}" stroke-width="2.6" stroke-linecap="round" '
+                     f'stroke-linejoin="round"{start}{end}/>')
+        # Apple CoreSVG (including macOS Quick Look) can omit SVG markers.
+        # Identical explicit geometry keeps direction visible there, in browsers
+        # with markers, and in the ManimGL scene without a duplicate offset.
+        tips=[]
+        if e.heads=="both":tips.append(arrow_tip(e.path[0],e.path[1]))
+        if e.heads in ("end","both"):tips.append(arrow_tip(e.path[-1],e.path[-2]))
+        for tip in tips:
+            parts.append(f'<polygon data-tip="{escape(k,quote=True)}" points="{points(tip)}" fill="{STROKE[e.color]}"/>')
+    for k,n in drawing.nodes.items():
+        parts.append(f'<g data-node="{escape(k,quote=True)}">')
+        for outline,front in visible_outlines(n):
+            tag,fill=("polygon",FILL[n.color]) if front else ("polyline","none")
+            parts.append(f'<{tag} points="{points(outline)}" fill="{fill}" '
+                         f'stroke="{STROKE[n.color]}" stroke-width="2.6" stroke-linejoin="round"/>')
+        parts.extend(text(t) for t in n.labels)
+        parts.append('</g>')
+    parts.extend(text(e.label) for e in drawing.edges.values() if e.label)
+    parts+=['</g>','</svg>']
     return "\n".join(parts)

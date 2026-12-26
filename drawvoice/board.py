@@ -2,7 +2,6 @@
 from dataclasses import dataclass, field
 from copy import deepcopy
 import json
-import math
 import re
 
 ID = re.compile(r"[a-z][a-z0-9_-]{0,31}\Z")
@@ -55,12 +54,42 @@ class Board:
     last: str | None = None
     history: list = field(default_factory=list,repr=False)
 
+    # Only the allocator is monotonic across Undo. Restoring the old content
+    # must not make an ID in a previous recording refer to a different object.
+    next_ids: dict = field(default_factory=lambda: {"n":1, "e":1}, repr=False)
+
+    def stage(self, doc):
+        """Validate an edit on an isolated candidate; no publication or undo side effect."""
+        require(isinstance(doc, dict) and doc.get("status") != "clarify",
+                "A clarification is not a board edit.")
+        candidate = deepcopy(self)
+        candidate.apply(doc)
+        candidate._staged_by = (self, self.revision)
+        return candidate
+
+    def stage_undo(self):
+        if not self.history:
+            return None
+        candidate = deepcopy(self)
+        candidate.undo()
+        candidate._staged_by = (self, self.revision)
+        return candidate
+
+    def ack(self, candidate):
+        """Publish only the candidate which just became visible, once."""
+        origin, revision = getattr(candidate, "_staged_by", (None,None))
+        require(origin is self and revision == self.revision and
+                candidate.revision == self.revision+1, "Stale board presentation.")
+        self.nodes,self.edges,self.last = candidate.nodes,candidate.edges,candidate.last
+        self.revision,self.history,self.next_ids = candidate.revision,candidate.history,candidate.next_ids
+        del candidate._staged_by
+
     def snapshot(self):
         return {"revision":self.revision,"last":self.last,"nodes":deepcopy(self.nodes),"edges":deepcopy(self.edges)}
 
     def context(self):
-        return {"revision":self.revision,"last":self.last,
-                "nodes":[{"id":k,"label":v["label"],"kind":v["kind"]} for k,v in self.nodes.items()],
+        return {"revision":self.revision,"last":self.last,"next_ids":dict(self.next_ids),
+                "nodes":[{"id":k,"label":v["label"],"kind":v["kind"],"instances":v.get("instances",1)} for k,v in self.nodes.items()],
                 "edges":[{"id":k,"from":v["from"],"to":v["to"],"label":v["label"],"heads":v["heads"],"direction":v["direction"]} for k,v in self.edges.items()]}
 
     def undo(self):
@@ -102,7 +131,7 @@ class Board:
             require(type(op) is dict,"Invalid drawing operation.")
             action=op.get("op")
             if action=="add":
-                fields(op,["op","id","kind","label"],["anchor","direction","color"])
+                fields(op,["op","id","kind","label"],["anchor","direction","color","instances"])
                 i=unique(op["id"]); k=op["kind"]
                 require(type(k) is str and k in ("box","circle","text"),"Unknown shape.")
                 require(("anchor" in op)==("direction" in op),"Anchor and direction must be paired.")
@@ -111,7 +140,10 @@ class Board:
                     x,y=location(anchor,op.get("direction","right"))
                 else:
                     x,y=0,0
-                nodes[i]={"kind":k,"label":label(op["label"]),"x":x,"y":y,"color":color(op.get("color","blue"))}
+                instances=op.get("instances",1)
+                require(type(instances) is int and 1<=instances<=12 and (k=="box" or instances==1),
+                        "Only boxes may be stacked, with one to twelve instances.")
+                nodes[i]={"instances":instances,"kind":k,"label":label(op["label"]),"x":x,"y":y,"color":color(op.get("color","blue"))}
                 last=i
             elif action=="connect":
                 fields(op,["op","id","from","to"],["label","heads","color","direction"])
@@ -151,10 +183,24 @@ class Board:
             else:
                 raise Rejected("Unsupported drawing operation.")
             require(len(nodes)<=LIMIT and len(edges)<=48,"Canvas limit reached.")
+        # Moving one endpoint must not leave an earlier explicit compass
+        # constraint pointing the other way. Check the final transaction,
+        # not intermediate positions while both endpoints are being moved.
+        for edge in edges.values():
+            if edge["direction"] != "auto":
+                src,dst=nodes[edge["from"]],nodes[edge["to"]]
+                dx,dy=DIRECTIONS[edge["direction"]]
+                require((dst["x"]-src["x"])*dx+(dst["y"]-src["y"])*dy>0,
+                        "Move conflicts with an existing arrow direction. Remove or reposition the arrow first.")
         # Bound the total scene so text stays legible. All changes are atomic.
         if nodes:
             xs=[v["x"] for v in nodes.values()]; ys=[v["y"] for v in nodes.values()]
             require(max(xs)-min(xs)<=6 and max(ys)-min(ys)<=5,"Canvas is full in that direction.")
+        for op in ops:
+            if op["op"] not in ("add","connect"): continue
+            match=re.fullmatch(r"([ne])([0-9]{1,9})",op["id"])
+            if match:
+                prefix=match[1]; self.next_ids[prefix]=max(self.next_ids.get(prefix,1),int(match[2])+1)
         self.history.append(before); self.history=self.history[-40:]
         self.nodes,self.edges,self.last=nodes,edges,last
         self.revision+=1

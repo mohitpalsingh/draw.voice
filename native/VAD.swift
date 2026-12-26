@@ -40,6 +40,25 @@ struct Detector {
     }
 }
 
+// Preserve complete input arriving while Apple finalizes the preceding turn.
+// This is a short in-memory handoff, never a recording. Fail visibly on overflow.
+struct FinalizationBuffer<Block> {
+    private var blocks: [Block] = []
+    private var bytes = 0
+    private var seconds = 0.0
+    mutating func append(_ block: Block, size: Int, duration: Double) -> Bool {
+        guard size > 0, duration > 0, blocks.count < 700,
+              bytes + size <= 8 * 1024 * 1024, seconds + duration <= 3.6 else { return false }
+        blocks.append(block); bytes += size; seconds += duration
+        return true
+    }
+    mutating func drain() -> [Block] {
+        let result = blocks
+        blocks.removeAll(); bytes = 0; seconds = 0
+        return result
+    }
+}
+
 func vadSelfTest() -> [String: Any] {
     var d = Detector()
     var edges: [String] = []
@@ -57,5 +76,9 @@ func vadSelfTest() -> [String: Any] {
     inject(0.001, 34)
     inject(0.065, 920)        // runaway voiced input is bounded
     let expected = ["onset","silence","onset","noise","onset","silence","onset","limit","onset"]
-    return ["event":"vad_self_test","passed":edges == expected,"edges":edges,"physical_mic":false]
+    var handoff = FinalizationBuffer<Int>()
+    let shortGap = (0..<70).allSatisfy { handoff.append($0, size: 1920, duration: 0.02) }
+    let intact = handoff.drain() == Array(0..<70) && handoff.drain().isEmpty
+    let bounded = !handoff.append(0, size: 9*1024*1024, duration: 0.02)
+    return ["finalization_handoff":shortGap && intact && bounded, "event":"vad_self_test","passed":edges == expected && shortGap && intact && bounded,"edges":edges,"physical_mic":false]
 }

@@ -1,0 +1,82 @@
+README.md
+  h_a07c6bb38d84ef 5,28-41,46
+docs/BUILD-LOG.md
+  h_a07c6bb38d84ef 127-150
+docs/COMMANDS.md
+  h_a07c6bb38d84ef 23,25,27
+docs/M2-ACCEPTANCE.md
+  h_a07c6bb38d84ef 1-68
+docs/M2-CHANGELOG.md
+  h_a07c6bb38d84ef 1-18
+docs/evidence/m2-native/paced-rehearsals.json
+  h_a07c6bb38d84ef 1-112
+docs/evidence/m2-native/quick-rehearsals.json
+  h_a07c6bb38d84ef 1-112
+docs/evidence/m2-native/save-reopen.json
+  h_a07c6bb38d84ef 1-32
+docs/evidence/m2-native/viewport-review.json
+  h_a07c6bb38d84ef 1-56
+docs/evidence/m2-native/window-and-m1-regressions.json
+  h_a07c6bb38d84ef 1-194
+drawvoice/app.py
+  h_a07c6bb38d84ef 25,61,67-69,85-94,98-99,129-132,138,142,152-155,176-181,214-225,227-248,250-314,327-333,341-355,374-396,398-433,435-454,456-489,522,524-525,530-538,541-542,556,564-570,572,579-582,588-590,599-601,605-608,610,622-641,643-653
+drawvoice/baseline.py
+  h_a07c6bb38d84ef 76-82,84-86,136-155,160,174,187-188,194-206,357-358,368,371,374-376,378-383
+drawvoice/board.py
+  h_a07c6bb38d84ef 11-14,53-68,81-86,93,100-143,150-154,165-179,182-187,275,282
+drawvoice/controller.py
+  h_a07c6bb38d84ef 3-6,11-24,39-58,60-66,94,101,122-233,237-244,271,283-299,311,344-354,358,373,375-376,378,380,383-388,390-393,397,399-417,428-451,464-473,496-498,508-509,514
+drawvoice/persistence.py
+  h_a07c6bb38d84ef 1-170
+drawvoice/render.py
+  h_a07c6bb38d84ef 2,4,10,60-114
+drawvoice/viewport.py
+  h_a07c6bb38d84ef 1-203
+drawvoice/voice.py
+  h_a07c6bb38d84ef 29-30,33-39,45-47,50-109,113,116,148,160,165,176,180-202,210-212
+native/main.swift
+  h_a07c6bb38d84ef 196-276,280,289,307-313,327,336-340,342,346-358,383,456,494-495,497
+scripts/check-m2-rehearsals.py
+  h_a07c6bb38d84ef 1-450
+scripts/check-m2-viewport-frames.py
+  h_a07c6bb38d84ef 1-107
+scripts/score-m2-physical.py
+  h_a07c6bb38d84ef 1-107
+scripts/summarize-m2-rehearsals.py
+  h_a07c6bb38d84ef 1-65
+tests/native_m2_corrections.py
+  h_a07c6bb38d84ef 1-86
+tests/native_m2_files.py
+  h_a07c6bb38d84ef 1-169
+tests/native_m2_gestures.py
+  h_a07c6bb38d84ef 1-112
+tests/native_m2_ptt.py
+  h_a07c6bb38d84ef 1-129
+tests/native_m2_window.py
+  h_a07c6bb38d84ef 1-79
+tests/test_m2_board.py
+  h_a07c6bb38d84ef 1-167
+tests/test_m2_corrections.py
+  h_a07c6bb38d84ef 1-171
+tests/test_m2_persistence.py
+  h_a07c6bb38d84ef 1-213
+tests/test_m2_ptt.py
+  h_a07c6bb38d84ef 1-140
+tests/test_m2_qa_score.py
+  h_a07c6bb38d84ef 1-49
+tests/test_m2_safeguards.py
+  h_a07c6bb38d84ef 1-114
+tests/test_m2_viewport.py
+  h_a07c6bb38d84ef 1-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "874dabd864d336c1e07d24e9573e6804d0a6f335",
+  "prompts": {},
+  "humans": {
+    "h_a07c6bb38d84ef": {
+      "author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+docs/evidence/m3/archive/legacy-mode-native/native_m3_continuous.py
+  s_e73bbabf1c4a7a::t_f4d1c15a010cfb 1-174
+docs/evidence/m3/archive/legacy-mode-tests/test_m3_stack_contract.py
+  s_e73bbabf1c4a7a::t_bf8f5126c8b47c 1-188
+docs/evidence/m3/archive/legacy-mode-tests/test_m3_stack_controller.py
+  s_e73bbabf1c4a7a::t_9e89909ac3b319 1-170
+docs/evidence/m3/runtime/README.md
+  s_e73bbabf1c4a7a::t_9b2029b0265f24 1-62
+docs/evidence/m3/runtime/stack-compact-native-v3-sources.json
+  s_e73bbabf1c4a7a::t_b989e6636088b2 1-22
+docs/evidence/m3/runtime/stack-compact-native-v3.json
+  s_e73bbabf1c4a7a::t_8ed9e2e8fbe8b6 1-288
+docs/evidence/m3/runtime/stack-fixed-three-native-v4-sources.json
+  s_e73bbabf1c4a7a::t_dfb18f806ab5fc 1-23
+docs/evidence/m3/runtime/stack-fixed-three-native-v4.json
+  s_e73bbabf1c4a7a::t_6b3804367cef6b 1-178
+drawvoice/voice.py
+  s_7f6a008c6beefe::t_6219476c59cd03 11-14,207-212,214,216-220
+native/main.swift
+  s_e73bbabf1c4a7a::t_d3d0faf4493f2e 149-159,164-165,197,382,466-468,474,477-482,488-489,491-492,508-517
+tests/test_m1_transcripts.py
+  s_e73bbabf1c4a7a::t_d9f5d194ab5c90 223-238,240-243
+tests/test_m3_continuous_wire.py
+  s_e73bbabf1c4a7a::t_fd8c35d12d8baf 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "e647d3c17c8881550d7ff027fb36fdcf6feb649a",
+  "prompts": {},
+  "sessions": {
+    "s_7f6a008c6beefe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b374-2508-7eb0-97c9-7199e03b727d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_e73bbabf1c4a7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b313-9322-7f23-a3fb-3991464d099d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

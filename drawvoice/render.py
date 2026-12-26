@@ -1,14 +1,13 @@
 """ManimGL adapter. All geometry, lettering and connector ports come from one layout."""
-from .geometry import build_geometry, H, W as DESIGN_W, arrow_tip, visible_outlines, FILL, STROKE
+from .geometry import build_geometry, arrow_tip, visible_outlines, FILL, STROKE
 from .metrics import FONT
+from .viewport import WORLD, to_scene
 
-WORLD = 90.0  # 1280 x 720 occupies 14.222... x 8 scene units
 W = 142/WORLD  # kept for consumers of the original geometry adapter
 
 
 def _world(d,p):
-    x,y=d.pt(p)
-    return ((x-DESIGN_W/2)/WORLD,(H/2-y)/WORLD)
+    return to_scene(d.pt(p))[:2]
 
 
 def geometry(board):
@@ -57,4 +56,59 @@ def scene_group(board):
             group.add(letter(label))
     for e in d.edges.values():
         if e.label:group.add(letter(e.label))
+    return group
+
+
+def apply_view(group,d,view):
+    """Transform an unmodified canonical scene group; never transform the HUD."""
+    import numpy as np
+    s,x,y=view.transform(d)
+    if (s,x,y)==(d.scale,d.tx,d.ty):
+        return group
+    rel=s/d.scale
+    # Scale about scene-space origin, then map the canonical world (0,0) to its new position.
+    group.scale(rel,about_point=np.zeros(3))
+    group.shift(np.array(to_scene((x,y)))-rel*np.array(to_scene((d.tx,d.ty))))
+    return group
+
+
+def selection_group(d, view, selected=None, choices=()):
+    """UI only: corner brackets, wire indication and numbered disambiguation.
+
+    Markers are in screen space, never board edges or SVG content. Badge numbers
+    retain the interpreter's order even if a candidate is outside the viewport.
+    """
+    import numpy as np
+    from manimlib import VGroup,VMobject,Circle,Text
+    from .viewport import ACCENT, BADGE_TEXT, BADGE_RADIUS
+    group=VGroup()
+    def P(p): return np.array(to_scene(p))
+    def line(points,width=3):
+        path=VMobject().set_points_as_corners([P(p) for p in points])
+        return path.set_stroke(ACCENT,width=width,opacity=1).set_fill(opacity=0)
+    if selected in d.nodes:
+        b=d.nodes[selected].outer
+        x0,y0=view.to_design(d,(b.x0,b.y0)); x1,y1=view.to_design(d,(b.x1,b.y1))
+        for x,dx in ((x0-5,1),(x1+5,-1)):
+            for y,dy in ((y0-5,1),(y1+5,-1)):
+                group.add(line(((x+12*dx,y),(x,y),(x,y+12*dy))))
+    elif selected in d.edges:
+        edge=d.edges[selected]
+        for a,b in zip(edge.path,edge.path[1:]):
+            x,y=view.to_design(d,a); u,v=view.to_design(d,b)
+            length=((u-x)**2+(v-y)**2)**.5
+            if length<12: continue
+            dx,dy=(u-x)/length,(v-y)/length
+            # Short, parallel indicator rather than a second apparent connection.
+            mx,my=(x+u)/2-dy*6,(y+v)/2+dx*6
+            half=min(14.,length/4)
+            group.add(line(((mx-half*dx,my-half*dy),(mx+half*dx,my+half*dy)),3.5))
+    numbers={ident:i for i,ident in enumerate(choices,1)}
+    for ident,pos in view.badges(d,choices):
+        badge=Circle(radius=BADGE_RADIUS/WORLD).set_fill(ACCENT,opacity=1).set_stroke("#FAF8F2",width=2)
+        badge.move_to(P(pos))
+        digit=Text(str(numbers[ident]),font=FONT,font_size=32,disable_ligatures=True).set_color(BADGE_TEXT)
+        digit.set_height(19/WORLD)
+        if digit.get_width()>25/WORLD: digit.set_width(25/WORLD)
+        group.add(badge,digit.move_to(P(pos)))
     return group

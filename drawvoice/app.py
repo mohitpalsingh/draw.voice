@@ -22,6 +22,7 @@ def options(argv=None):
     p.add_argument("--npu-python", default=os.environ.get("DRAWVOICE_NPU_PYTHON"))
     p.add_argument("--cache", default=str(Path.home() / "Library/Caches/draw.voice"))
     p.add_argument("--review-voice", action="store_true", help="Edit each final transcript before applying.")
+    p.add_argument("--ptt", action="store_true", help="Enable hold-F8 push-to-talk. Starts muted; release to finish.")
     p.add_argument("--fixture-png", type=Path, help="Synthetic hidden native check; no model or microphone.")
     p.add_argument("--reveal", action="store_true", help="Briefly highlight new nodes unless Reduce Motion is on.")
     p.add_argument("--size", choices=("1280x720", "800x450"), default="1280x720")
@@ -57,13 +58,15 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                     raise RuntimeError("Test window is not hidden.")
         backend.PygletWrapper = Hidden
     import numpy as np
-    from manimlib import Scene, VGroup, Text, Line, RoundedRectangle
+    from manimlib import Scene, VGroup, Text, Line, RoundedRectangle, Rectangle
     from manimlib.window import Window
     from pyglet.window import key, mouse
     from .render import scene_group
 
     # Shared with the native/SVG diagram; no OS fonts or settings changed.
-    from .geometry import PAPER, INK
+    from .geometry import PAPER, INK, build_geometry, FRAME
+    from .viewport import Viewport, from_scene
+    from .render import apply_view, selection_group
     from .reveal import Reveal
 
     class Canvas(Scene):
@@ -79,10 +82,21 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
             self.draft, self.focused, self.quit_interaction = "", True, False
             self.capture = self.input_rejected = False
             self.buttons = {}
+            self.view = Viewport()
+            self.layout = build_geometry(ctl.board)
+            self.base_group = VGroup()  # immutable automatic-view drawing for inexpensive camera transforms
+            self.selection, self.selection_key = VGroup(), None
+            self.gesture = self.open_pending = self.drag_point = None
+            self.drag_candidate = None
+            self.saved_revision = ctl.board.revision
+            self.presenting = self.ptt_held = self.ptt_finishing = False
+            self.mic_badge = "MIC OFF"
+            self.ptt_deadline = None
             self.reveal = Reveal(enabled=a.reveal)
             self.reveal_group = VGroup()
             self.window._window.push_handlers(on_text=self.on_text, on_deactivate=self.on_deactivate,
-                                              on_activate=self.on_activate, on_key_press=self.consume_key)
+                                              on_activate=self.on_activate, on_key_press=self.consume_key,
+                                              on_key_release=self.consume_release, on_close=self.request_close)
             self.add(self.drawn)
 
         def construct(self):
@@ -112,17 +126,20 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                     after_frame(self)
                 time.sleep(1/60)
 
-        def toggle_mic(self):
+        def toggle_mic(self, *, ptt=False):
+            if self.ptt_finishing:
+                self.stop("Push-to-talk cancelled.")
+                return
             if self.capture:
                 self.stop("Listening stopped.")
                 return
             if not self.focused:
                 return
-            if ctl.active or ctl.pending:
+            if ctl.active or ctl.pending or ctl.staged or ctl.review or ctl.choice_ids or self.draft:
                 ctl.status = "Finish or cancel the current edit before enabling the mic."
                 return
             try:
-                ctl.begin(voice.start())
+                ctl.begin(voice.start_ptt() if ptt else voice.start())
                 self.capture = True
                 self.draft = ""
             except (RuntimeError, OSError) as exc:
@@ -132,6 +149,10 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
             voice.stop()
             ctl.cancel(reason, error=error)
             self.capture = self.input_rejected = False
+            self.ptt_held = self.ptt_finishing = False
+            self.ptt_deadline = self.drag_candidate = None
+            self.gesture = self.open_pending = self.drag_point = None
+            self.selection_key = None
             self.draft = ""
 
         def paste_text(self, value):
@@ -152,6 +173,12 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
 
         def on_text(self, value):
             if self.focused and not self.input_rejected and isinstance(value, str) and value.isprintable():
+                if not self.draft and 0 < len(ctl.choice_ids) < 10 and len(value)==1 and value in "123456789":
+                    ctl.choose(int(value))
+                    return
+                if self.presenting:
+                    ctl.status = "Switch to Edit to type. Voice and Stop are still available."
+                    return
                 # Don't submit a silently truncated prefix of an oversized paste.
                 if len(self.draft) + len(value) > MAX_CHARS:
                     self.draft = ""
@@ -184,20 +211,107 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
             ctl.submit("undo")
             self.pump()
 
-        def export(self):
-            # Native app export goes only to a location explicitly selected by the
-            # user. Never give the interpreter paths, AppKit, or filesystem access.
+        def busy_for_host(self):
+            if ctl.active or ctl.staged or ctl.pending or ctl.review:
+                ctl.status = "Finish or cancel the active command first."
+                return True
+            return False
+
+        def file_action(self, action):
+            """Never send filenames to a planner; selection/cancel is exclusively native."""
+            if self.busy_for_host() or self.gesture or self.draft:
+                ctl.status = "Finish or cancel the active edit before choosing a file."
+                return
+            self.stop("Microphone off. Choose a local file.")
             try:
-                from AppKit import NSSavePanel, NSModalResponseOK
-                from .export import svg
-                panel = NSSavePanel.savePanel()
-                panel.setNameFieldStringValue_("diagram.svg")
-                if panel.runModal() == NSModalResponseOK:
-                    path = Path(str(panel.URL().path()))
-                    path.write_text(svg(ctl.board), encoding="utf-8")
-                    ctl.status = "Exported the current board."
+                from AppKit import NSSavePanel, NSOpenPanel, NSModalResponseOK, NSAlert, NSAlertSecondButtonReturn
+                panel = NSOpenPanel.openPanel() if action == "open" else NSSavePanel.savePanel()
+                if action == "open":
+                    panel.setAllowsMultipleSelection_(False)
+                    panel.setCanChooseDirectories_(False)
+                    panel.setAllowedFileTypes_(["json"])
+                else:
+                    panel.setNameFieldStringValue_("diagram.svg" if action == "export" else "diagram.drawvoice.json")
+                if panel.runModal() != NSModalResponseOK:
+                    ctl.status = "File selection cancelled; board unchanged."
+                    return
+                path = Path(str(panel.URL().path()))
+                if action == "open" and self.saved_revision != ctl.board.revision:
+                    alert = NSAlert.alloc().init()
+                    alert.setMessageText_("Replace the current unsaved diagram?")
+                    alert.setInformativeText_("Opening a diagram replaces this board and its undo history. Cancel to save it first.")
+                    alert.addButtonWithTitle_("Cancel")
+                    alert.addButtonWithTitle_("Replace")
+                    if alert.runModal() != NSAlertSecondButtonReturn:
+                        ctl.status = "Open cancelled; your edits are still here."
+                        return
+                self.file_chosen(action, path)
             except Exception:
-                ctl.status = "SVG export unavailable; the board is unchanged."
+                ctl.status = "The local file dialog was unavailable. Board unchanged."
+
+        def file_chosen(self, action, path):
+            from .persistence import save_board, load_board, export_svg
+            try:
+                if action == "save":
+                    save_board(path, ctl.board)
+                    self.saved_revision = ctl.board.revision
+                    ctl.status = "Saved this diagram locally."
+                elif action == "export":
+                    export_svg(path, ctl.board)
+                    ctl.status = "Exported the diagram as SVG."
+                elif action == "open":
+                    candidate = ctl.board.stage_open(load_board(path))
+                    if ctl.stage_host(candidate, "Opened the local diagram.", replacing=True):
+                        self.open_pending = candidate
+                else:
+                    raise ValueError("Unknown file action.")
+            except (ValueError, OSError) as exc:
+                ctl.status = f"File operation failed; board unchanged. {exc}"[:180]
+
+        def request_close(self):
+            # Never let the native window close handler discard an edited board
+            # on an ambiguous dialog response or a failed/cancelled save.
+            if self.quit_interaction:
+                return True
+            if self.busy_for_host() or self.gesture or self.draft:
+                ctl.status = "Finish or cancel the active edit before closing."
+                return True
+            self.stop("Microphone off.")
+            if self.saved_revision != ctl.board.revision:
+                try:
+                    from AppKit import NSAlert, NSAlertSecondButtonReturn, NSAlertThirdButtonReturn
+                    alert = NSAlert.alloc().init()
+                    alert.setMessageText_("Save this diagram before closing?")
+                    alert.setInformativeText_("This window has unsaved edits.")
+                    for title in ("Cancel","Save…","Discard"):
+                        alert.addButtonWithTitle_(title)
+                    choice = alert.runModal()
+                    if choice == NSAlertSecondButtonReturn:
+                        self.file_action("save")
+                        if self.saved_revision != ctl.board.revision:
+                            return True
+                    elif choice != NSAlertThirdButtonReturn:
+                        ctl.status = "Close cancelled; diagram retained."
+                        return True
+                except Exception:
+                    ctl.status = "Could not confirm close. Save the diagram with ⌘S."
+                    return True
+            self.quit_interaction = True
+            return True
+
+        def export(self):
+            self.file_action("export")
+
+        def consume_release(self, symbol, modifiers):
+            if symbol == key.F8 and a.ptt:
+                if self.ptt_held:
+                    self.ptt_held = False
+                    if self.capture:
+                        self.ptt_finishing = True
+                        self.ptt_deadline = time.monotonic() + 5
+                        voice.release_ptt(ctl.session)
+                        ctl.status = "Released. Finishing local recognition."
+                return True
 
         def consume_key(self, symbol, modifiers):
             # Pyglet's default Escape closes a window even when MGL's exit_key is None.
@@ -210,9 +324,13 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 return
             if not self.focused:
                 return
-            if symbol == key.Q and modifiers & key.MOD_COMMAND:
-                self.stop()
-                self.quit_interaction = True
+            cmd = bool(modifiers & key.MOD_COMMAND)
+            if symbol == key.Q and cmd:
+                self.request_close()
+            elif symbol == key.F8 and a.ptt:
+                if not self.ptt_held and not self.capture and not self.ptt_finishing and self.focused:
+                    self.toggle_mic(ptt=True)
+                    self.ptt_held = self.capture
             elif symbol == key.V and modifiers & key.MOD_CTRL:
                 self.toggle_mic()
             elif symbol in (key.ENTER, key.NUM_ENTER):
@@ -220,10 +338,21 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
             elif symbol == key.BACKSPACE:
                 self.input_rejected = False
                 self.draft = self.draft[:-1]
-            elif symbol == key.Z and modifiers & key.MOD_COMMAND:
-                self.undo()
-            elif symbol == key.E and modifiers & key.MOD_COMMAND:
-                self.export()
+            elif symbol == key.Z and cmd:
+                if modifiers & key.MOD_SHIFT:
+                    if ctl.submit("redo"):
+                        self.pump()
+                else:
+                    self.undo()
+            elif cmd and symbol in (key.S, key.O, key.E):
+                self.file_action({key.S: "save", key.O: "open", key.E: "export"}[symbol])
+            elif cmd and symbol == key._0:
+                self.change_view(self.view.fit())
+            elif cmd and symbol in (key.EQUAL, key.MINUS):
+                self.change_view(self.view.zoom_at(self.layout, 1.25 if symbol == key.EQUAL else .8, (640,335)))
+            elif cmd and symbol == key.P and modifiers & key.MOD_SHIFT:
+                self.presenting = not self.presenting
+                ctl.status = "Presentation view." if self.presenting else "Editing view."
             elif symbol == key.V and modifiers & key.MOD_COMMAND:
                 try:
                     from AppKit import NSPasteboard, NSPasteboardTypeString
@@ -242,14 +371,122 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 except Exception:
                     ctl.status = "Clipboard unavailable."
 
-        def on_mouse_press(self, point, button, modifiers):
-            if button != mouse.LEFT or not self.focused:
+        @staticmethod
+        def in_drawing(p):
+            return FRAME[0] <= p[0] <= FRAME[2] and FRAME[1] <= p[1] <= FRAME[3]
+
+        def change_view(self, view):
+            if self.gesture and self.gesture[0] == "drag":
+                self.gesture = self.drag_point = None
+                self.selection_key = None
+            if view == self.view:
                 return
-            x, y, _ = point
-            for name, (left, right, bottom, top) in self.buttons.items():
-                if left <= x <= right and bottom <= y <= top:
-                    {"mic": self.toggle_mic, "undo": self.undo, "stop": self.stop}[name]()
+            group = apply_view(self.base_group.copy(), self.layout, view)
+            self.remove(self.drawn,self.reveal_group)
+            self.reveal.shown = ()
+            self.drawn, self.view = group, view
+            self.add(self.drawn)
+            self.selection_key = None
+            self.refresh_selection()
+            self.bring_to_front(self.chrome)
+
+        def on_mouse_motion(self, point, d_point):
+            # Do not let the engine's own camera shortcuts move fixed hit targets.
+            pass
+
+        def on_mouse_press(self, point, button, modifiers):
+            if not self.focused:
+                return
+            x, y = point[:2]
+            if button == mouse.LEFT:
+                for name, (left, right, bottom, top) in self.buttons.items():
+                    if left <= x <= right and bottom <= y <= top:
+                        {"mic": self.toggle_mic, "undo": self.undo, "stop": self.stop,
+                         "fit": lambda: self.change_view(self.view.fit()),
+                         "present": self.toggle_present}[name]()
+                        return
+            p = from_scene(point)
+            if not self.in_drawing(p):
+                return
+            if button in (mouse.RIGHT, mouse.MIDDLE) or (button == mouse.LEFT and modifiers & key.MOD_ALT):
+                self.gesture = ("pan", p, self.view)
+                return
+            if button != mouse.LEFT or self.busy_for_host():
+                return
+            target = self.view.hit(self.layout,p,ctl.choice_ids)
+            choosing = bool(ctl.choice_ids)
+            ctl.select(target)
+            if not choosing and target in ctl.board.nodes:
+                n = ctl.board.nodes[target]
+                self.gesture = ("drag", p, target, ctl.board.revision, n["x"], n["y"])
+
+        def toggle_present(self):
+            self.presenting = not self.presenting
+
+        def moved_target(self,p):
+            _, origin, target, rev, x, y = self.gesture
+            ox, oy = self.view.to_logical(self.layout,origin)
+            ex, ey = self.view.to_logical(self.layout,p)
+            return target, x + ex - ox, y + ey - oy
+
+        def on_mouse_drag(self, point, d_point, buttons, modifiers):
+            if not self.focused or not self.gesture:
+                return
+            p = from_scene(point)
+            kind, origin = self.gesture[:2]
+            if kind == "pan":
+                self.change_view(self.gesture[2].pan(self.layout,p[0]-origin[0],p[1]-origin[1]))
+                return
+            if ctl.board.revision != self.gesture[3] or ctl.active:
+                self.gesture = None
+                self.selection_key = None
+                return
+            # Move the highlight only. No intermediate board revisions or undo entries.
+            self.drag_point = p
+            self.refresh_selection()
+
+        def on_mouse_release(self, point, button, modifiers):
+            if not self.gesture:
+                return
+            try:
+                p = from_scene(point)
+                kind, origin = self.gesture[:2]
+                if kind != "drag" or button != mouse.LEFT:
                     return
+                if not self.in_drawing(p) or not self.focused or ctl.board.revision != self.gesture[3]:
+                    ctl.status = "Move cancelled; board unchanged."
+                    return
+                if max(abs(p[i]-origin[i]) for i in (0,1)) < 4:
+                    return
+                target, x, y = self.moved_target(p)
+                candidate = ctl.board.stage_drag(target,x,y)
+                if candidate is not None:
+                    if ctl.stage_host(candidate, "Moved. Connections retained."):
+                        self.drag_candidate = candidate
+            except ValueError as exc:
+                ctl.status = f"Move not applied. {exc}"
+            finally:
+                self.gesture = self.drag_point = None
+                self.selection_key = None
+
+        def on_mouse_scroll(self, point, offset, x_offset, y_offset):
+            p = from_scene(point)
+            if self.focused and not self.gesture and self.in_drawing(p) and y_offset:
+                factor = 1.12 ** max(-5, min(5, y_offset))
+                self.change_view(self.view.zoom_at(self.layout,factor,p))
+
+        def refresh_selection(self):
+            sig = (ctl.board.revision, self.view, ctl.selected, tuple(ctl.choice_ids), self.drag_point)
+            if self.selection_key != sig:
+                self.remove(self.selection)
+                self.selection = selection_group(self.layout,self.view,ctl.selected,ctl.choice_ids)
+                if self.drag_point and self.gesture and self.gesture[0] == "drag":
+                    p, origin = self.drag_point, self.gesture[1]
+                    self.selection.shift(np.array([(p[0]-origin[0])/90, -(p[1]-origin[1])/90, 0.]))
+                self.selection_key = sig
+                self.selection.set_z_index(5)
+                self.add(self.selection)
+                self.bring_to_front(self.chrome)
 
         def dispatch(self, job):
             if job is None:
@@ -282,16 +519,27 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                     self.draft = ctl.review.text
 
         def sync_mic(self):
-            if self.capture and ctl.session is None:
+            if (self.capture or self.ptt_finishing) and ctl.session is None:
                 voice.stop()
-                self.capture = False
+                self.capture = self.ptt_held = self.ptt_finishing = False
+                self.ptt_deadline = None
                 self.draft = ""
 
         def tick(self):
             for e in voice.poll():
-                ctl.receive(e)
+                if e.kind == "capture_stopped" and self.ptt_finishing and e.session == ctl.session:
+                    self.capture = False
+                    ctl.status = "Microphone off. Finishing local recognition."
+                elif e.kind == "ptt_done" and self.ptt_finishing and e.session == ctl.session:
+                    ctl.end_capture(e.session)
+                    self.capture = self.ptt_finishing = False
+                    self.ptt_deadline = None
+                else:
+                    ctl.receive(e)
                 self.pump()
                 self.sync_mic()
+            if self.ptt_deadline is not None and time.monotonic() > self.ptt_deadline:
+                self.stop("Release timed out. Microphone stopped; check the board and retry.", error=True)
             while True:
                 try:
                     token, doc, error = result.get_nowait()
@@ -305,6 +553,7 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 self.export()
             self.refresh_strip()
             if not ctl.staged:
+                self.refresh_selection()
                 self.refresh_reveal()
                 self.update_frame(0, force_draw=True)
                 return
@@ -312,21 +561,33 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
             previous, group = self.drawn, None
             old_ids = tuple(ctl.board.nodes)
             try:
-                group = scene_group(candidate)
-                self.remove(previous)
+                base = scene_group(candidate)
+                layout = build_geometry(candidate)
+                view = Viewport() if self.open_pending is candidate else self.view
+                if self.drag_candidate is candidate:
+                    view = Viewport(manual=self.view.transform(self.layout))
+                group = apply_view(base.copy(),layout,view)
+                self.remove(previous, self.selection, self.reveal_group)
                 self.add(group)
+                self.bring_to_front(self.chrome)
                 self.update_frame(0, force_draw=True)  # real GL draw + swap
                 committed = ctl.ack(token)
             except Exception as exc:
                 ctl.ack(token, error=str(exc)[:210] or "Could not present this diagram.")
                 committed = False
             if committed:
-                self.drawn = group
+                self.drawn, self.base_group = group, base
+                self.view, self.layout = view, layout
+                if self.open_pending is candidate:
+                    self.saved_revision = ctl.board.revision
                 self.reveal.arm(old_ids, ctl.board)
             else:
                 if group is not None:
                     self.remove(group)
                 self.add(previous)
+                self.bring_to_front(self.chrome)
+            self.drag_candidate = self.open_pending = self.gesture = self.drag_point = self.selection_key = None
+            self.refresh_selection()
             self.refresh_reveal()
             self.refresh_strip()
             self.update_frame(0, force_draw=True)
@@ -335,15 +596,18 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
             overlay = self.reveal.group_if_changed(ctl.board)
             if overlay is not None:
                 self.remove(self.reveal_group)
-                self.reveal_group = overlay
-                self.add(overlay)
+                self.reveal_group = apply_view(overlay,self.layout,self.view).set_z_index(4)
+                self.add(self.reveal_group)
+                self.bring_to_front(self.chrome)
 
         def refresh_strip(self):
             kind = "Local model" if planner else "Direct commands"
-            badge = {"preparing": "Starting mic", "listening": "Listening", "applying": "Applying",
-                     "review": "Review", "error": "Error", "ready": "Mic off"}[ctl.phase]
+            # Microphone state is independent of the editing/clarification status.
+            badge = ("MIC OFF" if self.ptt_finishing and not self.capture else "MIC CLOSING" if self.ptt_finishing else "MIC STARTING" if self.capture and ctl.phase=="preparing"
+                     else "MIC ON · HELD" if self.ptt_held else "MIC ON" if self.capture else "MIC OFF")
+            self.mic_badge = badge
             transcript = self.draft or ctl.partial or ctl.last_transcript or "Type a command, or turn on the mic"
-            sig = (transcript, ctl.status, ctl.phase, self.capture)
+            sig = (transcript if not self.presenting else None, ctl.status, ctl.phase, badge, self.presenting)
             if sig == self.chrome_key:
                 return
             self.remove(self.chrome)
@@ -355,26 +619,38 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 t.move_to(np.array([x + (t.get_width() / 2 if align_left else 0), y, 0.]))
                 return t
 
-            g = VGroup(Line(np.array([-6.8,-2.70,0]), np.array([6.8,-2.70,0]),
-                            stroke_color="#CDC8BE", stroke_width=1.5))
-            g.add(label(f"draw.voice   /   {kind}", -6.70, 3.64, 19, 5., "#625E58", True))
-            g.add(label(badge, 6.06, 3.64, 19, 2.0,
-                        "#175949" if self.capture else "#625E58"))
-            g.add(label(transcript, -6.70, -3.04, 26, 8.65, INK, True))
-            # Keep material status readable instead of shrinking an error to dust.
+            # Opaque margins keep text and actions readable when a manual pan crosses chrome.
+            g = VGroup()
+            def mask(w,h,x,y):
+                return Rectangle(width=w,height=h,fill_color=PAPER,fill_opacity=1,
+                                 stroke_width=0).move_to(np.array([x,y,0.]))
+            g.add(mask(14.25, 80/90, 0, 4-40/90), mask(14.25,130/90,0,-4+65/90),
+                  mask(26/90,5.69,-(640-13)/90,.28), mask(26/90,5.69,(640-13)/90,.28))
+            g.add(Line(np.array([-6.8,-2.70,0]),np.array([6.8,-2.70,0]),stroke_color="#CDC8BE",stroke_width=1.5))
+            g.add(label(f"draw.voice   /   {'Presenting' if self.presenting else kind}", -6.70,3.6,21,5.5,"#51564E",True))
+            self.buttons.clear()
+            def button(name,x,y,title,w,fill="#FFFDF9",ink=INK):
+                g.add(RoundedRectangle(width=w,height=.52,corner_radius=.10,stroke_width=1.4,
+                                       stroke_color="#898981",fill_color=fill,fill_opacity=1).move_to(np.array([x,y,0.])))
+                g.add(label(title,x,y,21,w-.13,ink))
+                self.buttons[name] = (x-w/2, x+w/2, y-.26, y+.26)
+            active = self.capture
+            button("mic",5.85,3.61,badge,2.08,"#245A49" if active else "#EFEEE8","#FFFFFF" if active else INK)
+            button("present",3.66,3.61,"Edit" if self.presenting else "Present",1.50)
+            if not self.presenting:
+                g.add(label(transcript,-6.70,-3.04,26,8.3,INK,True))
             import textwrap
-            lines = textwrap.wrap(ctl.status or "Ready.", width=78)
-            for i, line in enumerate(lines[:3]):
-                g.add(label(line, -6.70, -3.40-i*.22, 16, 8.75, "#4B4943", True))
-            for name, x, title in (("mic", 2.98, "Mic on" if self.capture else "Mic off"),
-                                   ("undo", 4.57, "Undo"), ("stop", 6.10, "Stop")):
-                halfw, y = .68, -3.23
-                g.add(RoundedRectangle(width=halfw*2, height=.57, corner_radius=.09, stroke_width=1.6,
-                                       stroke_color="#827F78",
-                                       fill_color="#CEF0DE" if name=="mic" and self.capture else "#FFFDF9",
-                                       fill_opacity=1).move_to(np.array([x,y,0.])))
-                g.add(label(title, x, y, 19, halfw*1.7))
-                self.buttons[name] = (x-halfw, x+halfw, y-.29, y+.29)
+            lines = textwrap.wrap(ctl.status or "Ready.",width=74)
+            for i,line in enumerate(lines[:3]):
+                y = (-3.40 if not self.presenting else -3.05)-i*.22
+                g.add(label(line,-6.70,y,18,8.75,"#464943",True))
+            button("fit",2.78,-3.25,"Fit",1.10)
+            if not self.presenting:
+                button("undo",4.22,-3.25,"Undo",1.32)
+            button("stop",6.05,-3.25,"Stop",1.44)
+            # A separate render batch is essential: ManimGL otherwise paints all
+            # VGroup fills together, then diagram strokes over the toolbar mask.
+            g.set_z_index(20)
             self.chrome, self.chrome_key = g, sig
             self.add(g)
 

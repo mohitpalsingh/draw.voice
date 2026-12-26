@@ -73,8 +73,17 @@ def mask_quotes(text):
     return "".join(out), literals
 
 
+class NeedsChoice(Rejected):
+    """Host-only metadata; never trust candidate IDs supplied by a model."""
+    def __init__(self, message, ids):
+        super().__init__(message)
+        self.ids = tuple(ids)
+
+
 class Parser:
-    def __init__(self, context, literals):
+    def __init__(self, context, literals, answers=()):
+        self.selected = context.get("selected")
+        self.answers = iter(answers)
         self.revision = context["revision"]
         self.last = context["last"]
         self.nodes = {n["id"]: dict(n) for n in context["nodes"]}
@@ -124,18 +133,31 @@ class Parser:
                     and (hint!="edge" or key in self.edges)):
                 return key
             fail("No such ID. Name an existing object.")
-        # Explicit names win over pronouns. Use a qualified ID if a label is itself an ID.
+        if not quoted:
+            # Only explicit selection changes pronoun semantics; quoted names stay literal.
+            if name in ("it","that","this","selected","selection","the selection","this object",
+                        "selected object","the selected object","selected node","the selected node",
+                        "selected box","the selected box","this box","that box","that object",
+                        "this node","that node","this edge","that edge","this arrow","that arrow",
+                        "selected edge","the selected edge","selected arrow","the selected arrow"):
+                if self.selected is not None:
+                    target = objects.get(self.selected)
+                    edge_ref = "edge" in name or "arrow" in name
+                    if (target is None or ("box" in name and target.get("kind") != "box")
+                            or ("node" in name and self.selected not in self.nodes)
+                            or (edge_ref and self.selected not in self.edges)):
+                        fail("Selection is not the requested kind. Select or name the intended object.")
+                    return self.selected
+                if "select" in name or name in ("this edge","that edge","this arrow","that arrow",
+                                                 "that box","that node","this node","that object"):
+                    fail("Click the object first or name its ID.")
+        # Outside explicit selection, literal names win over implied last-object references.
+        # A qualified ID remains unambiguous even when a label looks like an ID.
         matches = [i for i,v in objects.items() if v.get("label") and norm(v["label"]) == name]
         if len(matches) == 1:
             return matches[0]
         if len(matches) > 1:
-            # IDs make duplicate spoken labels distinguishable in one short question.
-            name = target[:20]
-            if len(matches)==2 and all(i in self.nodes for i in matches):
-                a,b=matches
-                fail(f"Which {name}? Say ID {a} (older) or ID {b} (newer).")
-            candidates = ", ".join("ID "+i for i in matches[:3])
-            fail(f"Which {name}? Use a specific ID: {candidates[:40]}.")
+            return self.ask_which(target[:20], matches)
         if not quoted and name in objects:
             return name
         if not quoted and allow_edges:
@@ -149,7 +171,7 @@ class Parser:
                 if len(ids) == 1:
                     return ids[0]
                 if ids:
-                    fail("Which arrow? Use an ID: " + ", ".join(ids[:4]) + ".")
+                    return self.ask_which("arrow", ids)
                 fail("No such arrow. Name an existing connection.")
         if not quoted:
             if name in ("this box","last box","current box","the last box","the current box",
@@ -162,10 +184,25 @@ class Parser:
             if name in ("it","that","this"):
                 if len(self.nodes)==1:
                     return next(iter(self.nodes))
+                if objects:
+                    return self.ask_which("object", list(objects))
                 fail("Which object? Name the source or target.")
             if name in ("last","last object","this object","current object") and self.last:
                 return self.last
         fail(f'No object named "{target[:33]}". Name an existing object.')
+
+    def ask_which(self, name, ids):
+        ids = tuple(ids)
+        answer = next(self.answers, None)
+        if answer is not None:
+            expected, choice = answer
+            if expected == ids and choice in ids:
+                return choice
+            fail("The candidates changed. Repeat your original command.")
+        choices = ", ".join(f"{n}: {i}" for n,i in enumerate(ids[:3],1))
+        if len(ids)>3:
+            choices += f", … ({len(ids)} total)"
+        raise NeedsChoice(f"Which {name}? {choices}. Choose a number or click.", ids)
 
     def uid(self, prefix):
         i = self.next_ids.get(prefix,1)
@@ -317,8 +354,8 @@ class Parser:
         fail("Try: draw a box labeled RAM, or connect RAM to CPU.")
 
 
-def propose(command, context):
-    """Return one atomic proposal or a non-mutating, actionable clarification."""
+def interpret(command, context, answers=()):
+    """Parse one atomic command; optional choice evidence stays private to the host."""
     try:
         if (not isinstance(command,str) or not 0<len(command)<=500
             or not all(c.isprintable() or c in "\t\n\r" for c in command)):
@@ -328,12 +365,19 @@ def propose(command, context):
         masked=re.sub(r"[\r\n]+",";",masked)
         text=masked.strip().rstrip(".!?").strip()
         if norm(text) in ("clear","clear board","clear canvas","clear the board","clear the canvas"):
-            return {"revision":context["revision"],"ops":[{"op":"clear"}]}
+            return {"revision":context["revision"],"ops":[{"op":"clear"}]}, ()
         # 'and' between endpoints of an edge reference is not a clause boundary.
         pieces=re.split(r";|,?\s*\b(?:and\s+then|then)\b",text,flags=re.I)
-        p=Parser(context,literals)
+        p=Parser(context,literals,answers)
         for i,piece in enumerate(pieces):
             p.clause(piece.strip(),i>0)
-        return {"revision":p.revision,"ops":p.ops}
+        return {"revision":p.revision,"ops":p.ops}, ()
+    except NeedsChoice as exc:
+        return {"status":"clarify","message":str(exc)[:80]}, exc.ids
     except Rejected as exc:
-        return {"status":"clarify","message":str(exc)[:80]}
+        return {"status":"clarify","message":str(exc)[:80]}, ()
+
+
+def propose(command, context):
+    """Return only the stable wire contract used by Board, native and SVG runners."""
+    return interpret(command, context)[0]

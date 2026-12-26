@@ -124,3 +124,27 @@ The two exact, consecutive ten-command trials from the [physical score sheet](..
 ### 13:03 IST | M1 documentation handoff
 
 The [M1 changelog](M1-CHANGELOG.md) summarizes what shipped, the key design decisions, the evidence and the remaining physical benchmark. This build log remains the chronological source of record.
+
+## 26 December 2026 | M2: meeting reliability and correction
+
+**Kickoff and gates.** M1 checkpoint `3bf13de` was present at local and origin/main before M2 changes. Work follows [the M2 sequence and original thresholds](MILESTONES.md#m2--meeting-reliability-and-correction); M3/model inference is out of scope. The independent [acceptance record](M2-ACCEPTANCE.md) freezes three fictitious scenarios, correction accounting, graph/export fidelity, and the separate physical measurements. M1's qualitative microphone pilot is not timed evidence. No microphone or speaker session is authorized by this automated work.
+
+**Independent native rehearsal and visual regression.** A first accelerated silent run rendered the request path, worker fan-out and fresh-process handoff in the actual ManimGL app. Corrected graphs, graph IDs and SVG fidelity passed. Inspection of the real front buffer then found diagram ink leaking into the right screen margin after zoom. A pixel regression rejects both old captures (142 narrow and 368 wide exact drawing-color pixels in the right margin). This invalidates a visual release verdict on that first run; the corrected renderer must pass the right-margin and deliberately panned lower-HUD checks before a timed soak. These events do not count as physical meetings.
+
+### 18:28 IST | Short native regression passed; physical gate remains open
+
+Corrected right and lower margins passed in the native Mac window, including a deliberate pan across the bottom HUD. The independent visual reviewer passed the updated narrow and wide captures. [Three synthetic paths plus the additional wide-window run](evidence/m2-native/quick-rehearsals.json) passed. Each of four seeded mistakes was fixed in one action; fresh-process reopening preserved ordered graph structure and bytes of the final SVG. Three primary app-process RSS changes were approximately +119, +142 and +93 MiB in these brief runs (different frame-capture workloads). These are **not** meeting-length memory observations. Independent software run: 182 tests passed. Full write-up, physical worksheets and repeatable runner commands are in [M2 acceptance](M2-ACCEPTANCE.md).
+
+### 18:28:57 IST | Bounded, silent meeting-duration soak launched
+
+Three sequential, offscreen 1,200-second native sessions started from the same product-and-driver fingerprint as the quick run (`db3414b7…cbcb8b`). One additional unpaced anti-regression run uses the wider viewport. The supervisor writes local progress under `build/m2-20261226-soak01`, with no retry on failure; there is no system audio or microphone. The release gate that involves a physical route, realistic speaker audio and actual capture-stop timing remains open, independently of the soak.
+
+### 18:32 IST | Timed run supervisor recovery
+
+The first detached launch (`soak01`) stopped publishing at 60.04 seconds. Both recorded Mac PIDs were absent when checked, and there was no completed case report. Retained as **interrupted, 0/3**; the cause of process exit is unknown. The next attempt uses a supervised foreground session and a fresh ignored directory, `build/m2-20261226-soak02`. It started at 18:31:56 IST with the same fingerprint. No durations from the first attempt carry forward.
+
+### 19:32 IST | Supervised 60-minute synthetic run passed; meeting beta awaits physical evidence
+
+The supervised repeat exited 0 at 19:32:05 IST. Three full native sessions elapsed **1,200.006, 1,200.016 and 1,200.004 seconds**, plus a separate 1.757 s wide-window retest. Graph outcomes were checked in the actual application, including fresh-process reopen with identical graph identity/order and byte-identical SVG (1/1). Four seeded corrective actions across the primary sessions took **one interaction each**; zero observed lost accepted edits, unintended destructive edits and duplicate commands. Window RSS grew **124.2 / 152.3 / 91.9 MiB** respectively (peak **420.7 / 449.2 / 387.5 MiB**, 40 samples per primary session). These include rendering/capture allocations and are not an isolated leak measurement. Image hashes verified; both size-specific checks passed for numbered targets, four selection corners, live simulated indicator and uncluttered margins. [Full audited result](evidence/m2-native/paced-rehearsals.json).
+
+**Verdict:** remaining gates require a consenting human at the Mac: M1’s two independent consecutive scored ten-command runs, and M2’s three real meeting rehearsals with ordinary speaker audio, physical route-change/restart, acoustic-to-visible and Escape-to-actual-capture-stop measurements. No live mic or speaker was used in the automated suite. The software is ready for those trials; neither meeting beta nor hardware targets are claimed passed.

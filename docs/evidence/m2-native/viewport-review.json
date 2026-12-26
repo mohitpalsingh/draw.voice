@@ -1,0 +1,56 @@
+{
+  "scope": "Native synthetic M2 view and presentation gate only. No physical speech or meeting trial.",
+  "procedure": "Run scripts/check-m2-rehearsals.py into a new local directory, then scripts/check-m2-viewport-frames.py against that directory and its large/ subdirectory.",
+  "negative_control": "Prior merged rendering batches leaked 125 and 134 dark diagram pixels in the normalized right gutter of the narrow and desktop zoomed scenes, respectively. Both pre-fix frames failed this checker. Separate HUD batches removed the leak.",
+  "observed": "Numbered Ingress badges mark separate cards, not their labels. Zoomed Workers keeps its count and selection corners. A green MIC ON indicator stays in presentation while the transcript is hidden; after stop the edit frame has no listening color. Independent visual review also inspected PTT MIC ON \u00b7 HELD/MIC OFF and the lower clip. Manual zoom crops at the drawing boundary; Fit restores all nodes.",
+  "results": [
+    {
+      "window_buffer": [
+        1600,
+        900
+      ],
+      "badge_count": 2,
+      "digit_widths_design_px": [
+        6,
+        12
+      ],
+      "selection_corners": 4,
+      "opaque_side_margins": true,
+      "synthetic_listening_badge": true,
+      "logical_window": [
+        800,
+        450
+      ],
+      "frame_sha256": {
+        "B-choices.png": "03fb7a249a5b1d637ecc87b6594b8a24f20127694a37a543c12ea560e315bd12",
+        "B-zoom-selected.png": "307f2ec207f779ded848b192865a68ffc01171a364ac9f26f5d5490b49b6701c",
+        "B-presentation-listening.png": "a3034149ae6fc1e026cc54590b9f16e31c849de4e6e078cbb5604e0412589181",
+        "B-stack-fit.png": "28d2a7af508789b7fba6766042f8d0752c1aff3c9457da7ccf28425e5c55a09c"
+      }
+    },
+    {
+      "window_buffer": [
+        2560,
+        1440
+      ],
+      "badge_count": 2,
+      "digit_widths_design_px": [
+        6,
+        12
+      ],
+      "selection_corners": 4,
+      "opaque_side_margins": true,
+      "synthetic_listening_badge": true,
+      "logical_window": [
+        1280,
+        720
+      ],
+      "frame_sha256": {
+        "B-choices.png": "03199c0e9265feb594c44411736461df66630cd084e85d59447217ade7993649",
+        "B-zoom-selected.png": "04ef2865e04fbcf9f417484e28f1a695712de94f69de1db7be5749dc1c67d52f",
+        "B-presentation-listening.png": "b34ef834a0dd25391bd9e2cdc226614bfbc4e09cb6f3e013ab506037b3446517",
+        "B-stack-fit.png": "7115bcb8b3139b902005569f1a6948d1add2a5ed6197f7efe7aa87f7cee5b0cc"
+      }
+    }
+  ]
+}

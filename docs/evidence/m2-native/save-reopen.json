@@ -1,0 +1,32 @@
+{
+  "scope": "M2.4 explicit local document and canonical SVG",
+  "run_date_local": "2026-12-26",
+  "native_command": ".venv/bin/python -B tests/native_m2_files.py",
+  "native_exit_code": 0,
+  "process_count": 2,
+  "viewport": [800, 450],
+  "renderer": "ManimGL, real hidden Mac window",
+  "picker_and_alert": "synthetic accept/cancel/abort responses, no user files",
+  "input": "typed test commands, synthetic pointer and native shortcuts; no microphone",
+  "phases": [
+    "pending typed edit blocks Save and Export before presentation",
+    "nodes created by normal typed commands",
+    "typed connector accepted",
+    "Save/Export cannot cancel or serialize an unacknowledged drag",
+    "explicit save/export only; fractional drag retains live connector identity",
+    "new unsaved edit",
+    "dirty board protected on Cancel/abort/bad file; Replace staged for frame",
+    "failed native frame left old scene dirty; explicit replacement retried",
+    "successful frame publishes replacement, then resets edit scope",
+    "new process stages a saved diagram without prepublishing",
+    "fresh process displays identical pixels/ordered graph/anchors and exports identical SVG"
+  ],
+  "reopen_pixel_crop_equal": true,
+  "canvas_crop_sha256": "8cd8dee0b45afbb2d9236f969f87be2ba14d49b35513b2de257446d762d013c8",
+  "svg_bytes_equal": true,
+  "svg_sha256": "238101bfe315afc8cb228704fe510c967abd96fd6e693014f8ad7b1e7e0b4aa3",
+  "saved_document_sha256": "1fed340b55d1db2db1cc02e6c1ec7d154b24fb99c2c0ee5e9887cf35c0136f40",
+  "persistence_suite_command": "python3 -B -m unittest discover -s tests -p 'test_m2_persistence.py'",
+  "persistence_suite": {"pass": 10, "fail": 0},
+  "not_measured": ["physical speech", "wall-clock 20-minute rehearsal", "real system picker", "power-loss recovery on actual hardware"]
+}

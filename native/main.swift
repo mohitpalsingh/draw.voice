@@ -193,11 +193,91 @@ final class Utterance {
     func cancel() { end(); task.cancel() }
 }
 
-func session(_ stream: Int, _ headphones: Bool) throws {
+// PTT deliberately bypasses silence-based segmentation: a short pause inside
+// one hold must never turn a single correction into two board edits.
+func heldTurn(_ recognizer: SFSpeechRecognizer, _ engine: AVAudioEngine,
+              _ inbox: Box<Inbox>, _ command: Box<String>, _ closeCapture: () -> Void,
+              _ checkRoute: () throws -> Void, _ publish: (String, [String:Any]) -> Void) throws {
+    let started = now()
+    var lastAudio = started, nextCheck = started, sentReady = false
+    var voiced = 0.0, sentPartial = 0, lastPartial = 0.0
+    var job: Utterance?
+    defer { job?.cancel() }
+
+    func drain() throws {
+        let received = inbox.with { x in let old = x; x = Inbox(); return old }
+        if received.overrun { throw Fault("input_overrun", "Input buffer overrun; repeat the command.") }
+        for block in received.blocks {
+            if job == nil { job = try Utterance(1, recognizer) }
+            if block.rms >= 0.013 { voiced += block.seconds }
+            if let job {
+                if job.box.get().final == nil { job.request.append(block.pcm) }
+                else if block.rms >= 0.016 {
+                    throw Fault("early_endpoint", "Recognition ended before you finished. Nothing submitted.")
+                }
+            }
+            lastAudio = now()
+        }
+    }
+
+    while command.get() == "start" {
+        if now() - started > 18 { throw Fault("turn_too_long", "Hold exceeded 18 seconds; nothing submitted.") }
+        if now() >= nextCheck {
+            try checkRoute()
+            guard engine.isRunning, speechState() == "authorized", micState() == "authorized" else {
+                throw Fault("capture_lost", "Input or its permission changed; nothing submitted.")
+            }
+            nextCheck = now() + 0.075
+        }
+        try drain()
+        if let job {
+            if !sentReady { publish("ready", [:]); sentReady = true }
+            let result = job.box.get()
+            if result.failed { throw Fault("recognition_failed", "Local recognition failed; release and retry.") }
+            if result.revision > sentPartial && now() - lastPartial >= 0.075 {
+                publish("partial", ["turn":1, "text":result.partial])
+                sentPartial = result.revision
+                lastPartial = now()
+            }
+        }
+        if now() - lastAudio > 3 { throw Fault("input_timeout", "No microphone samples arrived. Check Sound > Input.") }
+        waitLoop()
+    }
+    guard command.get() == "finish" else { return } // Escape/EOF: discard.
+    closeCapture()
+    publish("capture_stopped", [:]) // actual engine and tap have both been stopped.
+    try checkRoute()
+    try drain() // consume bounded samples queued BEFORE key-up only
+    guard let job, voiced >= 0.07 else {
+        publish("ptt_done", [:]); return // quiet press is not a drawing instruction
+    }
+    job.end()
+    let deadline = now() + 3.2
+    while command.get() == "finish" && now() < deadline {
+        let result = job.box.get()
+        if let final = result.final, !final.isEmpty {
+            try checkRoute()
+            guard speechState() == "authorized", micState() == "authorized" else {
+                throw Fault("permission_changed", "Local voice permission changed. Nothing submitted.")
+            }
+            publish("utterance", ["turn":1, "text":final])
+            publish("ptt_done", [:])
+            return
+        }
+        if result.failed || result.final != nil { break }
+        waitLoop()
+    }
+    if command.get() != "end" {
+        throw Fault("no_final", "No final local transcript; microphone is off. Try again or type.")
+    }
+}
+
+func session(_ stream: Int, _ mode: String) throws {
+    let ptt = mode == "ptt", headphones = mode == "headphones"
     guard let recognizer = localRecognizer(), recognizer.supportsOnDeviceRecognition else { throw Fault("local_unavailable", modelHint) }
     guard speechState() == "authorized" && micState() == "authorized" else { throw Fault("permission_required", settingsHint) }
     guard recognizer.isAvailable else { throw Fault("local_unavailable", modelHint) }
-    let route = headphones ? outputRoute() : nil
+    let route = outputRoute()
     if headphones && route?.privatePossible != true {
         throw Fault("headphone_route_required", "Choose a private headphone output in Sound settings before starting this mode.")
     }
@@ -206,6 +286,7 @@ func session(_ stream: Int, _ headphones: Bool) throws {
     DispatchQueue.global(qos: .userInteractive).async {
         while let line = readLine() {
             if line == "start" { command.with { if $0.isEmpty { $0 = "start" } } }
+            else if line == "finish" && ptt { command.with { if $0 == "start" { $0 = "finish" } } }
             else if line == "end" { command.with { $0 = "end" }; return }
         }
         command.with { $0 = "end" }
@@ -223,8 +304,13 @@ func session(_ stream: Int, _ headphones: Bool) throws {
     publish("armed")
     let armDeadline = now() + 4
     while command.get().isEmpty && now() < armDeadline { waitLoop() }
-    guard command.get() == "start" else { return }
-    if headphones && outputRoute() != route { throw Fault("output_changed", "Output changed; start a fresh session after checking your headphones.") }
+    func beginAllowed() -> Bool {
+        if command.get() == "start" { return true }
+        if ptt && command.get() == "finish" { publish("capture_stopped"); publish("ptt_done") }
+        return false
+    }
+    guard beginAllowed() else { return }
+    if outputRoute() != route { throw Fault("output_changed", "Output changed; start a fresh session after checking your headphones.") }
     let engine = AVAudioEngine()
     let node = engine.inputNode
     let format = node.outputFormat(forBus: 0)
@@ -238,6 +324,7 @@ func session(_ stream: Int, _ headphones: Bool) throws {
     }
     let inbox = Box(Inbox())
     node.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+        guard command.get() == "start" else { return }
         if let copy = AudioBlock.copy(buffer) {
             inbox.with { x in
                 if x.blocks.count >= 20 { x.blocks.removeAll(); x.overrun = true }
@@ -246,11 +333,28 @@ func session(_ stream: Int, _ headphones: Bool) throws {
         }
     }
     var active: Utterance?
-    defer { engine.stop(); node.removeTap(onBus: 0); active?.cancel() }
+    var tapInstalled = true
+    func closeCapture() {
+        if tapInstalled { engine.stop(); node.removeTap(onBus: 0); tapInstalled = false }
+    }
+    defer { closeCapture(); active?.cancel() }
     engine.prepare()
-    guard command.get() == "start" else { return }
+    guard beginAllowed() else { return }
     do { try engine.start() }
     catch { throw Fault("input_unavailable", "The local microphone could not start. Check the input device and permissions.") }
+
+    func checkRoute() throws {
+        if outputRoute() != route {
+            throw Fault("output_changed", "Output device changed. Microphone closed; check the route and start again.")
+        }
+        if scalar(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDefaultInputDevice) != inputDevice {
+            throw Fault("input_changed", "Input device changed. Microphone closed; check the route and start again.")
+        }
+    }
+    if ptt {
+        try heldTurn(recognizer, engine, inbox, command, closeCapture, checkRoute, publish)
+        return
+    }
 
     let deadline = now() + 1200   // finite opt-in session, no background hotword mode
     let firstBuffer = now() + 3
@@ -276,10 +380,7 @@ func session(_ stream: Int, _ headphones: Bool) throws {
             nextPermissionCheck = currentTime + 1
         }
         if currentTime >= nextProbe {
-            if headphones && outputRoute() != route { throw Fault("output_changed", "Output changed; microphone closed. Reconfirm private headphones and restart.") }
-            if scalar(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDefaultInputDevice) != inputDevice {
-                throw Fault("input_changed", "Input device changed. Check the board, then start a new session.")
-            }
+            try checkRoute()
             if !engine.isRunning { throw Fault("input_lost", "The input device stopped. Start again or type.") }
             nextProbe = currentTime + 0.075
         }
@@ -352,9 +453,7 @@ func session(_ stream: Int, _ headphones: Bool) throws {
             let result = job.box.get()
             if let ended = job.endedAt {
                 if let final = result.final, !final.isEmpty {
-                    if headphones && outputRoute() != route {
-                        throw Fault("output_changed", "Output changed; microphone closed before submitting the turn.")
-                    }
+                    try checkRoute()
                     publish("utterance", ["turn":job.id,"text":final])
                     job.cancel(); active = nil; detector.reset()
                     consecutiveRecognitionFailures = 0
@@ -392,10 +491,10 @@ do {
     case "status" where args.count == 1: emit(status())
     case "authorize" where args.count == 1: try authorize()
     case "session":
-        guard let stream, stream >= 0, stream <= 9_007_199_254_740_991, ["headphones","speakers"].contains(args[2]) else {
-            throw Fault("usage", "Expected session STREAM headphones|speakers.")
+        guard let stream, stream >= 0, stream <= 9_007_199_254_740_991, ["headphones","speakers","ptt"].contains(args[2]) else {
+            throw Fault("usage", "Expected session STREAM headphones|speakers|ptt.")
         }
-        try session(stream, args[2] == "headphones")
+        try session(stream, args[2])
     default: throw Fault("usage", "Expected status, authorize, vad-self-test or session.")
     }
 } catch {

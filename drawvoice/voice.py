@@ -26,27 +26,94 @@ class Voice:
         self._events = deque()
         self._proc = None
         self._generation = 0
+        self._ptt = None
+        self._armed = self._released = self._capture_stopped = False
 
     def start(self):
+        return self._start(False)
+
+    def start_ptt(self):
+        """Explicit press; a PTT generation accepts at most one release/final."""
+        return self._start(True)
+
+    def _start(self, ptt):
         self.stop()
         if not self.helper.is_file():
             raise RuntimeError("Voice helper missing. Run scripts/build-voice.sh, or type.")
         with self._lock:
             session = self._generation
-        threading.Thread(target=self._run, args=(session,), daemon=True).start()
+            self._ptt = session if ptt else None
+            self._armed = self._released = self._capture_stopped = False
+        threading.Thread(target=self._run, args=(session, ptt), daemon=True).start()
         return session
+
+    def release_ptt(self, session):
+        """Stop capture, not the already captured turn. Never submits a partial."""
+        with self._lock:
+            if session != self._ptt or session != self._generation or self._released:
+                return False
+            self._released = True
+            proc = self._proc
+            if not self._armed:
+                # Permission or helper startup still pending. Fence that worker
+                # before releasing the lock so it cannot subsequently open the mic.
+                self._generation += 1
+                self._ptt = None
+                self._events.clear()
+                self._events.extend((VoiceEvent(session,"capture_stopped"), VoiceEvent(session,"ptt_done")))
+                self._terminate(proc)
+                return True
+            try:
+                proc.stdin.write("finish\n")
+                proc.stdin.flush()
+            except (OSError, ValueError):
+                # The worker owns actual termination/reaping and reports failure.
+                pass
+        # Fail closed if either device shutdown or final recognition stalls.
+        for delay, capture_only in ((.20, True), (4.0, False)):
+            timer = threading.Timer(delay, self._ptt_watchdog, args=(session, proc, capture_only))
+            timer.daemon = True
+            timer.start()
+        return True
+
+    def _ptt_watchdog(self, session, proc, capture_only):
+        with self._lock:
+            if (session != self._generation or self._ptt != session or proc is not self._proc
+                    or (capture_only and self._capture_stopped) or proc.poll() is not None):
+                return
+            try:
+                proc.kill()  # fallback for an unresponsive helper; no partial delivery
+            except ProcessLookupError:
+                pass
+
+    @staticmethod
+    def _terminate(proc):
+        if proc is None or proc.poll() is not None:
+            return
+        try:
+            proc.terminate()
+        except ProcessLookupError:
+            return
+
+        def finish():
+            try:
+                proc.wait(timeout=.15)
+            except subprocess.TimeoutExpired:
+                try:
+                    proc.kill()
+                except ProcessLookupError:
+                    pass
+        # Do not block the UI thread if Apple is slow during authorization or
+        # shutdown. Hard Escape never waits for an utterance or promotes a draft.
+        threading.Thread(target=finish, daemon=True).start()
 
     def stop(self):
         with self._lock:
             self._generation += 1
+            self._ptt = None
             proc, self._proc = self._proc, None
             self._events.clear()
-        # Do not block the UI on TCC or a helper waiting for an Apple callback.
-        if proc is not None and proc.poll() is None:
-            try:
-                proc.terminate()
-            except ProcessLookupError:
-                pass
+        self._terminate(proc)
 
     def poll(self):
         with self._lock:
@@ -78,7 +145,7 @@ class Voice:
                                      text=True, bufsize=1)
             return self._proc
 
-    def _run(self, session):
+    def _run(self, session, ptt=False):
         proc = None
         try:
             proc = self._spawn(session, "authorize")
@@ -90,11 +157,12 @@ class Voice:
                 self._emit(VoiceEvent(session, "error", text=auth.get("message") or
                                       "Local microphone or speech permission unavailable. Type instead."))
                 return
-            proc = self._spawn(session, "session", str(session), "speakers")
+            proc = self._spawn(session, "session", str(session), "ptt" if ptt else "speakers")
             if proc is None:
                 return
             # The native helper already segments speech and assigns monotonically
             # increasing turn IDs. Do NOT stop the process on the first final.
+            finalized = False
             for line in proc.stdout:
                 row = json.loads(line)
                 if row.get("stream") != session:
@@ -105,9 +173,33 @@ class Voice:
                     with self._lock:
                         if session != self._generation:
                             return
+                        self._armed = True
                         proc.stdin.write("start\n")
                         proc.stdin.flush()
                     continue
+                if ptt and kind == "capture_stopped":
+                    with self._lock:
+                        if session != self._generation:
+                            return
+                        if not self._released:
+                            raise ValueError("Capture stopped before key release")
+                        if self._capture_stopped:
+                            continue
+                        self._capture_stopped = True
+                    if not self._emit(VoiceEvent(session, "capture_stopped")):
+                        return
+                    continue
+                if ptt and kind == "utterance":
+                    if not self._capture_stopped or type(turn) is not int or turn != 1:
+                        raise ValueError("Premature PTT final")
+                    if finalized:
+                        continue
+                    finalized = True
+                if ptt and kind == "ptt_done":
+                    if not self._capture_stopped:
+                        raise ValueError("Unacknowledged capture shutdown")
+                    self._emit(VoiceEvent(session, "ptt_done"))
+                    return
                 if kind in {"ready", "utterance", "partial", "error", "turn_error"}:
                     if kind in {"utterance", "partial"} and (type(turn) is not int or turn < 1):
                         raise ValueError("Invalid turn")
@@ -115,8 +207,9 @@ class Voice:
                                        row.get("text", row.get("message", "")))
                     if not self._emit(event) or kind in {"error", "turn_error"}:
                         return
-            self._emit(VoiceEvent(session, "error", text=
-                                  "Voice helper exited. Listening stopped; type or start a new session."))
+            message = ("Push-to-talk closed without completing the local final. Type or try again."
+                       if ptt else "Voice helper exited. Listening stopped; type or start a new session.")
+            self._emit(VoiceEvent(session, "error", text=message))
         except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError):
             self._emit(VoiceEvent(session, "error", text=
                                   "Voice helper unavailable. Check local Speech Recognition and microphone permissions, or type."))

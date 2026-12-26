@@ -1,0 +1,194 @@
+{
+  "recorded_at": "2026-12-26T18:29:03+05:30",
+  "checkpoint": "3bf13de + uncommitted M2",
+  "host": "arm64",
+  "scope": "Native application framebuffer and simulated typed/ASR/PTT activity; not physical speech latency, optical time, acoustic output, or real meetings.",
+  "repro": [
+    ".venv/bin/python -B tests/native_m2_ptt.py --size <800x450|1280x720>",
+    ".venv/bin/python -B tests/native_m2_window.py --size <800x450|1280x720>",
+    ".venv/bin/python -B scripts/check-m1-native.py --scenario ten --size <size> --input <typed|injected> --out <new_directory>"
+  ],
+  "m1_regressions": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "input": "injected",
+      "completed": 10,
+      "observed_frames": 22,
+      "passed": true,
+      "physical_microphone": false,
+      "scenario": "ten",
+      "turn_ack_ms_internal": [
+        134.87,
+        115.02,
+        139.4,
+        145.74,
+        158.82,
+        147.03,
+        115.61,
+        75.24,
+        104.46,
+        91.38
+      ],
+      "native_frame_rgb_sha256": [
+        "901f4504c78d4a5b23b52e59d3786b099b552ffa21e217e5d4a11fc52de00c9f",
+        "41a5c4437aa1f9d5678ba5f7ca68986bf49a2cb8f737ff2a65b368f4bb02e0fb",
+        "91f5fc57e6c66d6bd14d1d7a9f5ff8b79dfb1cf81de5a1cde7345a72a1d53752",
+        "bcff12564fdb35efb3050a6fafde4a7eedad1c1e5f54d8bf594f59a0ed69060d",
+        "87326080b1c260973604a1942fce80d67d29075159052349db83e39b87833b3a",
+        "571f3583fda68702b1324392071c26060cc1129b8bb3f0b9a1dea5de0b291916",
+        "58b089361be0a48e75018136c54de9a4c28c900434754208855b17e8ab3e0600",
+        "4ede0678146a0eba105e51e74d45acb5bcdb59233b39ee38024ef176adc3dcf2",
+        "9c2aa3e447364f1c56aebae153f41a849eafde9f90457119a934f52a82632c33",
+        "c55dff0b13003eabfcd07b24b09240155ba58dd0cc47580c5102b6ef9f2a0fca"
+      ]
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "input": "typed",
+      "completed": 10,
+      "observed_frames": 21,
+      "passed": true,
+      "physical_microphone": false,
+      "scenario": "ten",
+      "turn_ack_ms_internal": [
+        117.36,
+        78.68,
+        102.34,
+        85.7,
+        84.81,
+        89.78,
+        93.17,
+        74.21,
+        137.09,
+        87.33
+      ],
+      "native_frame_rgb_sha256": [
+        "615323e145e31f7f13d7e721170bd820f552f20424a0811017d835267cf5a4fc",
+        "abf80998eff2d5f865e39329a327c193437854f7f43601aa478e9ef009535604",
+        "b95cabf47326b13b4e62ae872c94a3b23016e5066ba8f87dde827f27ddc79118",
+        "9759f255345a4dcd12d34a71471189f9b74ee0c3272003a099340770868f9bf8",
+        "cf4e3a71728d2184e15a97b7c1c22bb1ae01da756c81600810e89663ca8f36ef",
+        "dd77851de190dc2bfcf0e09630aa7484accc222585ef23d446f028901c1312d6",
+        "ffc25d04723287340b6c71484849a3ee01282436e69258d90aa006a2e1f092d8",
+        "b063ddc215eab393ba2cd57970aa79cbb1ba474a87d0205b1721c711310e8769",
+        "b01aad49f708b073d8c282c163643dbbb0b7bd37fe13b4fc5a2c657d1861c8c6",
+        "760b29911c8c0a5707dacf11ee221eabb7c228b8306f892c14f14002b2c1b52d"
+      ]
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "input": "injected",
+      "completed": 10,
+      "observed_frames": 22,
+      "passed": true,
+      "physical_microphone": false,
+      "scenario": "ten",
+      "turn_ack_ms_internal": [
+        139.04,
+        113.51,
+        140.1,
+        145.94,
+        162.69,
+        141.47,
+        107.47,
+        74.77,
+        107.08,
+        92.17
+      ],
+      "native_frame_rgb_sha256": [
+        "4a7a75ea4aa66ece6ddee94f20443d3fb71bebdc598be2e9c47d118dc6086569",
+        "73d193c0197483a47e5f7f4fd902732661b4a9a7a0ac6de269d793eb8c1322c0",
+        "38a62ac0687b4524aee3cb532e20b96bfc3e1ae22d13d70a85931b2f626b7d19",
+        "32174a687343bb2a4606a6c25455ffa471b0075bd54b7382f42b89f77a66d3a7",
+        "4b01d7c8cd502b17e6442fa0350ded80e0599e3f2ebbbc6201959cec79a8736b",
+        "86f5f950f82bef112b6b1d2c1de26bff540497fd6c1c1b2b430be86590151ca4",
+        "2f9ca0ad13fb94f9625d176eb6b19ab1ca79ee26ef5cd7e4aaedaee425779ee0",
+        "f8bc5e8e2833b492572fc7ef0092c1da80565d4682e2903ee9d8a8d46b003728",
+        "6bda6a1459509f2a13e27b4ee2ef8de4d06f5ef5bfaa48f591c233642979a9b3",
+        "8bda6389007834b2683856dc89dffc390118784385b75c9149db479bc4f4ef1e"
+      ]
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "input": "typed",
+      "completed": 10,
+      "observed_frames": 21,
+      "passed": true,
+      "physical_microphone": false,
+      "scenario": "ten",
+      "turn_ack_ms_internal": [
+        114.2,
+        78.26,
+        98.46,
+        82.82,
+        88.06,
+        86.14,
+        86.21,
+        81.11,
+        139.31,
+        83.68
+      ],
+      "native_frame_rgb_sha256": [
+        "18919c5b82ddbe5b7f9f4253ed0e6abe0f646c13315ea5ed6600176e3535aa54",
+        "9c2cd8367ccc6bdb715884a1f97074c33441873aa6b14629e7e72292fdeb158c",
+        "6209bbf34c5757e6e708a8b6f01331e14f9813c322c8216815ed8a8ba8739093",
+        "8d9619c5654c857d6041f185b9fc6d1672e14d91f270b9ab44afb6347da1ee09",
+        "be5018e80c43a033a36d84a8e2775ca5e853dc2609eda51174a968c4e271b154",
+        "e0c4f666cc5fd51f5d48f8d054246f37143344730137a5f1fc77b9d848f7b641",
+        "b829e9656572b134b0827bf313631ffe6acf37f7f221aec5e9b4786e1e85ce31",
+        "a5197b56af47bcc47051f8d2390720a5d038a3d3a40ed21a7544836f177b5452",
+        "30e167ec0fe36d8ea17bca9c6d04f11648a094d1f45ff2085be80236bcd3cec2",
+        "4d1389c695a0e74299b27f38d3c6c213cf776fc663b84bd0fe68c3120270ecb9"
+      ]
+    }
+  ],
+  "m2_ui": {
+    "800x450": {
+      "ptt_test_seconds": 2.116,
+      "window_test_seconds": 1.546
+    },
+    "1280x720": {
+      "ptt_test_seconds": 2.094,
+      "window_test_seconds": 1.612
+    },
+    "ptt_frames_per_size": 9,
+    "one_final_after_release": true,
+    "tested_stop_paths": [
+      "release acknowledgement",
+      "Escape before final",
+      "focus loss before final"
+    ],
+    "number_of_pixels_changed_in_complete_offcanvas_masks_after_right_and_bottom_pans_each_size": 0,
+    "unsaved_close": "cancel/unknown response retained graph, deliberate discard exited"
+  },
+  "synthetic_fixture_png_sha256": {
+    "1280x720-bottom-clip.png": "06f270c32fc012bc916058f331bfb2cbcbf1aec8ed1c3e1aabc6cad59a824ded",
+    "1280x720-present-held.png": "cdb44b72f71eece3db53e10ceab40bde2217cb128a177fd1351953886c9ea9b3",
+    "1280x720-present-released.png": "dce23639929c3c5922ea8ce39bc8035f344a6da46d766439da9055f6595a6d2d",
+    "1280x720-right-clip.png": "42e9c4aaab0913a21fdbfd9dbb1b5c8e7f4bdc1890dc3551bb8db6b7623c6ad4",
+    "800x450-bottom-clip.png": "c59d33f965bff6b75723899440f308757ea9c38f3f8279e0becc91550d57b29d",
+    "800x450-present-held.png": "b66252cc5844cb1f915ccab967e0566c9f988759bbc45532c1457f5b1e3b78b8",
+    "800x450-present-released.png": "d3ae0cab617812040aa772eb90768c1ffc659c13d37a9b6b301b993db506f3e3",
+    "800x450-right-clip.png": "9b206a68d888061c5103190a16e8e8c092932e8c16d59200e1d58b464cd4f905"
+  },
+  "source_sha256_at_recording": {
+    "drawvoice/app.py": "764ea0ed8381564e4ff1b18be45b093bd5352a64c9befd2cbe16b93c198df7c6",
+    "drawvoice/render.py": "9f4c5e963a786b69ae7e2a79a3a3f6435371e1b6603e800bf1d4d6e49cf7f430",
+    "drawvoice/viewport.py": "aab219b2420eff6f91fd946eb4da887b21a1bf1cfa2a4005323ff5c44f227292",
+    "tests/native_m2_ptt.py": "aac55ab2ee6d35f5258d21a511838b592896b416cfff4f6e7f3c5bf582a967c0",
+    "tests/native_m2_window.py": "14730c172eaca6ddaefaf66dae4fd98ac75a09557e7e61fb34d8188d19e0eb71",
+    "scripts/check-m1-native.py": "a03987865e3d4d9a956a47f5b1f4fdc943d676c167de0e4ecb8a1c13c875fe23"
+  }
+}

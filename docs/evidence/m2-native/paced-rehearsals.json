@@ -1,0 +1,112 @@
+{
+  "label": "paced-synthetic",
+  "started_utc": "2026-12-26T13:01:56+00:00",
+  "ended_utc": "2026-12-26T14:02:05+00:00",
+  "product_and_driver_sha256": "db3414b72b924d1112f06fd755089f91cae3fbebdea0e013dc4846a758cbcb8b",
+  "primary_cases_passed": 3,
+  "supplemental_width_checks": 1,
+  "native_runs": [
+    {
+      "case": "A",
+      "supplemental_size_retest": false,
+      "size": "1280x720",
+      "wall_seconds": 1200.006,
+      "steps": 11,
+      "native_revision_acks": 8,
+      "internal_input_to_ack_median_ms": 90.19,
+      "internal_input_to_ack_nearest_rank_p95_ms": 117.1,
+      "seeded_correction_actions": [
+        1,
+        1
+      ],
+      "final_nodes": 4,
+      "final_edges": 2,
+      "verified_captures": 1,
+      "rss_start_bytes": 310837248,
+      "rss_end_bytes": 441106432,
+      "rss_growth_bytes": 130269184,
+      "process_peak_rss_bytes": 441106432,
+      "periodic_rss_samples": 40,
+      "svg_sha256": "496efac3864279404b8c1891162637fc26a8fa346055a1ade09e9650a9cab85c"
+    },
+    {
+      "case": "B",
+      "supplemental_size_retest": false,
+      "size": "800x450",
+      "wall_seconds": 1200.016,
+      "steps": 12,
+      "native_revision_acks": 7,
+      "internal_input_to_ack_median_ms": 83.04,
+      "internal_input_to_ack_nearest_rank_p95_ms": 122.31,
+      "seeded_correction_actions": [
+        1
+      ],
+      "final_nodes": 4,
+      "final_edges": 2,
+      "verified_captures": 4,
+      "rss_start_bytes": 311328768,
+      "rss_end_bytes": 470990848,
+      "rss_growth_bytes": 159662080,
+      "process_peak_rss_bytes": 471007232,
+      "periodic_rss_samples": 40,
+      "svg_sha256": "df5d146fb0a6ab467f7761d21a966f65ca3aa89b1db1c1e6d9e0bf6ebcdbf914"
+    },
+    {
+      "case": "C",
+      "supplemental_size_retest": false,
+      "size": "800x450",
+      "wall_seconds": 1200.004,
+      "steps": 6,
+      "native_revision_acks": 3,
+      "internal_input_to_ack_median_ms": 108.8,
+      "internal_input_to_ack_nearest_rank_p95_ms": 143.99,
+      "seeded_correction_actions": [
+        1
+      ],
+      "final_nodes": 4,
+      "final_edges": 2,
+      "verified_captures": 2,
+      "rss_start_bytes": 309936128,
+      "rss_end_bytes": 406257664,
+      "rss_growth_bytes": 96321536,
+      "process_peak_rss_bytes": 406372352,
+      "periodic_rss_samples": 40,
+      "svg_sha256": "496efac3864279404b8c1891162637fc26a8fa346055a1ade09e9650a9cab85c"
+    },
+    {
+      "case": "B",
+      "supplemental_size_retest": true,
+      "size": "1280x720",
+      "wall_seconds": 1.757,
+      "steps": 12,
+      "native_revision_acks": 7,
+      "internal_input_to_ack_median_ms": 77.93,
+      "internal_input_to_ack_nearest_rank_p95_ms": 114.93,
+      "seeded_correction_actions": [
+        1
+      ],
+      "final_nodes": 4,
+      "final_edges": 2,
+      "verified_captures": 4,
+      "rss_start_bytes": 310132736,
+      "rss_end_bytes": 535855104,
+      "rss_growth_bytes": 225722368,
+      "process_peak_rss_bytes": 535855104,
+      "periodic_rss_samples": 1,
+      "svg_sha256": "df5d146fb0a6ab467f7761d21a966f65ca3aa89b1db1c1e6d9e0bf6ebcdbf914"
+    }
+  ],
+  "observed_duplicate_edits": 0,
+  "observed_lost_accepted_edits": 0,
+  "observed_unintended_destructive_edits": 0,
+  "fidelity": {
+    "successful_reopen_pairs": 1,
+    "attempts": 1,
+    "graph_identity_and_order": true,
+    "byte_identical_svg": true
+  },
+  "physical_speech_latency": null,
+  "physical_escape_stop_latency": null,
+  "realistic_mic_meeting_trials_completed": 0,
+  "limits": "Injected transcript and route failure, not a live microphone, acoustic/optical clock or physical device route change. No personal meeting content."
+}

@@ -1,0 +1,30 @@
+{
+  "dev": {
+    "gold.json": "4197cd5da16437545d2ff87f8f6aa69b2ed2d3fef881b45f4bec773d537f8216",
+    "inputs.json": "5c4ea443f960e5fd95091971f1666808ebe46a5d29f380c0546bc63b92d9bba7",
+    "sessions.json": "6ff5b59ead38691158494fb77d08b19052fe5f05a6ea4f5f073e6369a7fcd652"
+  },
+  "groups": {
+    "ambiguous": 10,
+    "compound": 20,
+    "connection": 20,
+    "creation": 20,
+    "explicit": 20,
+    "references": 20,
+    "retraction": 10,
+    "unsafe": 10
+  },
+  "held": {
+    "gold.json": "ee5c701a5b451543980dd2e4509a0901be0d83979e25b14b7291e724bd80d848",
+    "inputs.json": "bdd268aecc5e7577a7077f813ae1f8d6792a53212342992778b6c06d07a9bc2f",
+    "sessions.json": "c3b0aa3418681d93927bc569e952eecd3b6fc20797fbde269885ca7296289184"
+  },
+  "held_archive_sha256": "c9151a2ba0f834f6ebdf504b11530902cad849db28cf7eb3e5b805946d7e6f95",
+  "m2_git": "874dabd864d336c1e07d24e9573e6804d0a6f335",
+  "paired_recognition": true,
+  "protocol": "One archived result per candidate source digest; no tuning on sealed outcomes. Extra sessions measured separately.",
+  "scorer_sha256": "f2c88f5222d10b9a0414fbeaa20cc59f78847f6a93e50084916e7f67ff54a7c8",
+  "source": "synthetic evaluator-authored only",
+  "unique_held": 130,
+  "version": 1
+}

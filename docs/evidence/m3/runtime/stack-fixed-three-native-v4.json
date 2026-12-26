@@ -1,0 +1,178 @@
+{
+  "schema": "drawvoice-m3-stack-fixed-three-native-v4",
+  "size": "800x450",
+  "manifest_sha256": "01d749c83765c737f0663e81f4ae3b5253f6d83bf046f098258fc8d46dea0e80",
+  "independent_synthetic_fixture_sha256": "ef22094e7678ae68e5a43a0191d6ec83312777a7ff2c7fad38dc392696c84c57",
+  "physical_microphone": false,
+  "worker_calls": [
+    {
+      "transcript": "Make a pile of boxes called Hemlock.",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"intent\": \"stack\"}",
+      "wall_ms": 1176.279,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.771274291,
+        "time_to_first_token_in_second": 0.046053577,
+        "last_prefill_token_count": 80,
+        "last_prefill_tokens_per_second": 2969.125768381913,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 52.32966667332998,
+        "host_inference_s": 1.1762449170055334
+      }
+    }
+  ],
+  "checks": {
+    "independent_model_stack": {
+      "settled": true,
+      "command": "Make a pile of boxes called Hemlock.",
+      "model_calls": 1,
+      "published_revision": 1,
+      "status": "Stack drawn.",
+      "injected_final_to_result_ms": 1338.664,
+      "frame_before": "be9bc7422344586294507f76f53f3cc64a68aeaa7b081cd1b93f772cb8e0f36e",
+      "frame_after": "f22e8852f86735e2f2e64786391dff9db9a0d8981251798c985f4f6623f5289e",
+      "exact_one_stack_of_three": true,
+      "pass": true
+    },
+    "exact_user_stack": {
+      "settled": true,
+      "command": "Draw a stacked box with name DB",
+      "model_calls": 0,
+      "published_revision": 2,
+      "status": "Applied.",
+      "injected_final_to_result_ms": 149.519,
+      "frame_before": "f22e8852f86735e2f2e64786391dff9db9a0d8981251798c985f4f6623f5289e",
+      "frame_after": "fa8ff26f0cc293ebe2a28a703286fecc266410e38d4ee02a60dca683032d5cdf",
+      "exact_one_stack_of_three": true,
+      "pass": true
+    },
+    "canonical_stack": {
+      "settled": true,
+      "command": "Draw a stack of three boxes labeled Queue",
+      "model_calls": 0,
+      "published_revision": 3,
+      "status": "Applied.",
+      "injected_final_to_result_ms": 198.093,
+      "frame_before": "fa8ff26f0cc293ebe2a28a703286fecc266410e38d4ee02a60dca683032d5cdf",
+      "frame_after": "5c19819847e9c014346890f83e2e1d1cb9e841ccd0d92b8be932b04c7595351d",
+      "exact_one_stack_of_three": true,
+      "pass": true
+    },
+    "explicit_non_three_refused": {
+      "settled": true,
+      "command": "Draw a stack of five boxes labeled Unsupported",
+      "model_calls": 0,
+      "published_revision": 3,
+      "status": "Stacks always contain three boxes. Board retained. Still listening.",
+      "injected_final_to_result_ms": 143.457,
+      "pass": true
+    },
+    "direct_setup_RAM": {
+      "settled": true,
+      "command": "Draw a box labeled RAM",
+      "model_calls": 0,
+      "published_revision": 4,
+      "status": "Applied.",
+      "injected_final_to_result_ms": 108.964,
+      "pass": true
+    },
+    "direct_setup_CPU": {
+      "settled": true,
+      "command": "Draw a box labeled CPU",
+      "model_calls": 0,
+      "published_revision": 5,
+      "status": "Applied.",
+      "injected_final_to_result_ms": 116.254,
+      "pass": true
+    },
+    "exact_directed_connection": {
+      "settled": true,
+      "command": "Make a connection from CPU to RAM",
+      "model_calls": 0,
+      "published_revision": 6,
+      "status": "Applied.",
+      "injected_final_to_result_ms": 110.193,
+      "edge": {
+        "from": "n5",
+        "to": "n4",
+        "label": "",
+        "heads": "end",
+        "color": "white",
+        "direction": "auto"
+      },
+      "pass": true
+    },
+    "direction_not_guessed": {
+      "settled": true,
+      "command": "Make a connection between CPU and RAM",
+      "model_calls": 0,
+      "published_revision": 6,
+      "status": "Try: draw a box labeled RAM, or connect RAM to CPU. Still listening.",
+      "injected_final_to_result_ms": 131.948,
+      "pass": true
+    },
+    "one_start": {
+      "pass": true
+    },
+    "legacy_count_preserved": {
+      "pass": true
+    }
+  },
+  "latency_scope": "Synthetic final transcript to native board publication, not acoustic.",
+  "frame_observations": {
+    "manual_preview": false,
+    "count_question": false,
+    "mic_clicks_by_test": 1
+  },
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 32170033152,
+      "host_headroom_proxy_bytes": 19369574400,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 11874942320
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 3026.666,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "resources": {
+    "samples": 19,
+    "reason": null,
+    "peak_worker_rss_bytes": 3762012160,
+    "min_host_headroom_proxy_bytes": 16574660608,
+    "max_swap_growth_bytes": 0
+  },
+  "source_stable": true,
+  "visible_worker_responses_within_1s": [
+    false
+  ],
+  "worker_responses_within_2s": [
+    true
+  ],
+  "seconds": 8.434,
+  "passed": true
+}

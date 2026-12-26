@@ -10,6 +10,8 @@ The first release earns trust by drawing exactly what was requested, making unce
 
 ## Where to start
 
+**26 December review.** M1 is checkpointed at 3bf13de. See [M2 acceptance](M2-ACCEPTANCE.md) for meeting trial status. The next design starts at M3.0. The original prototype notes below describe ca344f9.
+
 Read [README](../README.md), [build log](BUILD-LOG.md) and [research roadmap](ROADMAP.md). This document defines delivery order. Existing measurements remain historical evidence. Recheck the current branch before implementing.
 
 - There are 13 passing software tests at this snapshot. The rule path accepts a narrow typed grammar. A five-command SVG exists. The app currently requires explicit baseline selection or a configured model. The speech wrapper ends after one final utterance.
@@ -22,7 +24,7 @@ Read [README](../README.md), [build log](BUILD-LOG.md) and [research roadmap](RO
 |---|---|---|---|
 | M1 | Speak precise commands, draw a readable diagram and correct it in one window | Existing prototype | Personal pilot after physical trial |
 | M2 | Use the board during a real system design meeting and recover from mistakes | M1 | Meeting beta |
-| M3 | Understand varied phrasing and contextual edits through a measured local model | M1 action contract, M2 evaluation traces | Opt-in model mode |
+| M3 | Turn varied explicit speech into checked, predictable drawing commands | M1 action contract, M2 evaluation traces | One Gemma-first app candidate; physical and meeting gates separate |
 | M4 | Specialize a small model and compare inference backends | M3 failure analysis | Promote only a measured improvement |
 | M5 | Suggest diagrams from ordinary explanatory speech | M2 interaction model, M3 or better planner | Opt-in conversational pilot |
 | M6 | Install, use and evaluate the product outside the developer's Mac | M2 for explicit mode, later features gated separately | Open-source release |
@@ -94,6 +96,7 @@ python3 -B -m unittest discover -s tests -v
 ./scripts/build-voice.sh
 "./build/draw.voice Speech.app/Contents/MacOS/DrawVoiceSpeech" vad-self-test
 .venv/bin/python -m drawvoice.app --fixture-png /tmp/draw-voice-m1.png
+# M1 checkpoint only: this former flag is not part of the current app.
 .venv/bin/python -m drawvoice.app --baseline
 ```
 
@@ -175,13 +178,28 @@ Correction effort	≤2 interactions
 Save and reopen fidelity	100%
 Meeting rehearsal duration	3 × 20 minutes
 
-## M3 | Local model for varied commands
+## M3 | Model-first interpretation of drawing commands
 
-Freeze 100 unseen in-scope utterances across independent diagram sessions and 30 ambiguity or unrelated-speech controls. Include transcripts with common recognition errors. Compare the grammar, prompted E2B and constrained action decoding where supported, using identical board states. Investigate Core AI startup separately from prompt quality. Record actual device/backend, cold and warm runs, generated tokens, peak memory, swap and per-stage latency. Evaluate E4B only under an explicitly identified compatible runtime.
+**Goal.** A speaker should not have to learn the interpreter’s word order. The same request said as “draw a labeled box CPU,” “create a CPU labeled box,” or “create a box with label CPU” must add exactly one ordinary box named CPU. The model interprets the whole finalized request; the existing interpreter runs only after the model produces a predictable command. No growing list of replacement phrases in front of Gemma. Ordinary conversation is not a drawing command; meeting inference remains M5.
 
-Send the exact transcript and a compact board summary to the selected model. Validate output with the same transaction contract. Prefer a request for clarification over guessing a target. Label neural mode explicitly. Keep the rule mode available.
+**What changed.** M3 initially sent only rule misses to an optional model and later limited the pilot to stack intent. That meant common requests could bypass the model while unfamiliar wording failed before it could help. Preserve those runs as evidence, not as the architecture for M3. The former Experiment D is the sole public launch, not a promoted release. Historical mode selectors have been removed; the deterministic interpreter remains internal after model translation.
 
-**Gate.** At least 95/100 correct semantic outcomes, zero edits on the 30 negative controls and improved accuracy over rules on paraphrases. Publish paired disagreements and p95 latency. Keep neural mode experimental if it misses these targets or slows ordinary commands beyond the M1 budget.
+### M3.0 | Lock the interaction and drawing contract
+
+1. Start muted. Once started, listening remains on between commands, including declines and unclear recognition; a partial transcript never changes the board. Stop/focus loss and permission or device failures remain explicit controls.
+2. Send finalized English input (typed or recognized) to local Gemma. The compact response represents one supported action or no edit: plain labeled box, fixed three-card stack, or a directed connection between unique existing labels. Support an explicit label on the new arrow and renaming an existing uniquely matched arrow without changing its identity. Do not infer an endpoint, direction, label, or count the speaker did not authorize.
+3. Validate the response, input evidence, and applicable graph revision. Then drive the existing interpreter and stage the exact edit. A successful native frame commits one undoable edit; failure, cancellation, silence, stale reply, or ambiguity never leave a partial edit. Host controls and destructive safeguards stay outside model authority. No model-authored code, cloud fallback, or silent switch to baseline if the worker is unavailable.
+
+### M3.1 | Independent evaluation before tuning
+
+Freeze graph seeds, utterances, expected outcomes, scoring rules, candidate source hashes and a private held-out split. Keep public regressions separate. Exercise all routes independently: actual keyboard entry, injected finalized ASR text, and the physical microphone where explicitly opted in. Scores must measure exact labels/case, ordered endpoints, edge-label and identity preservation, plain versus three-card stack, absence of extra edits and single undo, not just well-formed model output. Include duplicates and missing nodes, parallel or ambiguous edges, missed recognition, retractions and ordinary background speech, as well as system-design vocabulary, multiword names and disfluencies.
+
+### M3.2 | Release gate and handoff
+
+- Pass the complete software regression suite, including independent deterministic interpreter regressions and rejecting all removed mode flags. Failed/unsupported cases should retain the prior board; stop, timeout, or malformed replies should not affect the next turn.
+- Run native ManimGL with real local Gemma and independently scored typed and injected-final scenarios. Verify actual frames and graph/history at the supported window sizes. Record model-vs-host disagreements, rejected correct replies, timings, peak memory and swap. Normalize neither the held-out score nor the result after seeing the answers; newly exposed cases become public regressions.
+- The single public launch is in the working-tree candidate. V3 passed 312 software tests and 6/6 public native checks, but 16/20 sealed native checks without wrong edits does not clear this gate. Do not stage or promote on that result. Do not claim physical-mic latency, all-language understanding, or meeting readiness from text injection. Physical opt-in and the separate M2 meeting gate remain distinct; further model work goes into M4 only when evidence identifies the model as the bottleneck.
+- Append measured data and remaining gaps to the [build log](BUILD-LOG.md) and [M3 changelog](M3-CHANGELOG.md). Review the scoped changes before staging them; do not use model experiments as permission to stage unrelated files.
 
 ## M4 | Model specialization and inference engineering
 
@@ -225,4 +243,4 @@ Use [BUILD-LOG.md](BUILD-LOG.md) as the single chronological timeline. During im
 - Evidence paths, distinguishing synthetic, typed, native, model-backed and real speech runs.
 - Gate status, remaining blockers and smallest next action. Omit private meeting content and credentials.
 
-**First assignment when implementation is authorized:** execute M1.0, freeze M1.1 examples with expected graphs and report the baseline. Keep all later work scoped to its own milestone. This design makes no implementation, release or benchmark claims.
+**Next assignment when implementation is authorized.** Start with M3.0 and M3.1. Keep the physical M2 gate visible in the acceptance record.

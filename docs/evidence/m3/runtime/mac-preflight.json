@@ -1,0 +1,42 @@
+{
+  "schema": "draw.voice-m3.4-public-v1",
+  "utc": "2026-12-26T16:25:28.217301+00:00",
+  "configuration": "prompted",
+  "diagnostic_deadline_seconds": 30,
+  "interactive_deadline_seconds": 1,
+  "cold_definition": "Independent new OS process and engine. Existing OS/file/compiler caches not purged.",
+  "warm_definition": "Three fresh conversations in one resident process after a declared same-input warmup; same initial board every time.",
+  "stage_timing_note": "Worker RPC uses text, no ASR, interactive queue, audio, or real frame in this probe. Null means unobserved.",
+  "recognition_finalization_ms": null,
+  "interactive_queue_delay_ms": null,
+  "model_stack_actual_bytes": null,
+  "runs": [],
+  "placement": "unknown",
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 32443564032,
+      "host_headroom_proxy_bytes": 19096043520,
+      "swap_used_bytes": 1080358339,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 11601411440
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false
+  },
+  "status": "preflight_only_no_load"
+}

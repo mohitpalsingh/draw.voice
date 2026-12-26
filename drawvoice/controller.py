@@ -2,8 +2,9 @@
 from collections import deque
 from dataclasses import dataclass, replace
 from time import monotonic
+from uuid import uuid4
 import re
-from .baseline import interpret, SPOKEN_ID_NUMBERS
+from .baseline import classify, interpret, SPOKEN_ID_NUMBERS, STACK_SIZE
 from .board import Board, Rejected
 
 MAX_CHARS = 500
@@ -11,7 +12,10 @@ CLEAR = {"clear", "clear canvas", "clear the canvas", "clear board", "clear the 
 CONFIRM_CLEAR = {"confirm clear", "confirm clear canvas", "confirm clear the canvas"}
 CONFIRM = CONFIRM_CLEAR | {"confirm delete"}
 CONFIRM_SECONDS = 30
-RESUME_HINT = ' Say “resume listening” to retry.'
+GEMMA_TIMEOUT_SECONDS = 2.
+STOP_LISTENING = {"cancel", "stop", "stop listening", "mic off", "microphone off"}
+START_LISTENING = {"start listening", "mic on", "microphone on", "resume listening"}
+PTT_RETRY = ' Type a correction or start a new recording.'
 
 
 @dataclass(frozen=True)
@@ -34,6 +38,7 @@ class Turn:
     source: str
     session: int | None
     turn: int = 0
+    original: str | None = None  # preserve untrimmed model input
 
 
 @dataclass(frozen=True)
@@ -43,17 +48,29 @@ class ChoiceRequest:
     ids: tuple
     answers: tuple
     deadline: float
+    document_id: str
     direct_deletes: bool = False
 
 
 def choice_number(text):
     """Exact selection controls, never grab a number embedded in drawing prose."""
     words = control_text(text).replace("-", " ")
+    ordinal = re.fullmatch(r"(?:choose |pick )?(?:the )?(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)(?: one| option| choice)?", words)
+    if ordinal:
+        return ("first second third fourth fifth sixth seventh eighth ninth tenth".split().index(ordinal[1]) + 1)
     match = re.fullmatch(r"(?:choose |pick )?(?:option |number )?([a-z ]+|[0-9]{1,2})", words)
     if not match:
         return None
     value = match[1]
     return int(value) if value.isdecimal() else SPOKEN_ID_NUMBERS.get(value)
+
+
+@dataclass(frozen=True)
+class InferenceTurn:
+    request: object
+    turn: Turn
+    serial: int
+    deadline: float
 
 
 class Controller:
@@ -81,8 +98,15 @@ class Controller:
         self.status = "Ready. Type a command or enable the microphone."
         self.overload = False
         self.rejected_input = None
-        self.speech_paused = False
+        self.speech_paused = False  # legacy PTT gate only
+        self._ptt = False
+        self._voice_gap = None
         self.request_export = False
+        self._document_owner = self.board
+        self._document_id = uuid4().hex
+        self._selection_generation = 0
+        self._inference = self._model_stage = None
+        self.route_reason = None
 
     def _pending_discard(self):
         count = len(self.pending)
@@ -90,6 +114,7 @@ class Controller:
         return f" Repeat {count} queued command{'s' if count != 1 else ''}." if count else ""
 
     def cancel(self, reason="Cancelled; listening stopped.", *, error=False):
+        self._discard_model()
         self._generation += 1
         self._released_session = None
         discarded = self._pending_discard()
@@ -101,7 +126,9 @@ class Controller:
         self._choice, self._answers, self._replacing = None, (), False
         self.overload = False
         self.rejected_input = None
-        self.speech_paused = False
+        self.speech_paused = False  # legacy PTT gate only
+        self._ptt = False
+        self._voice_gap = None
         self.request_export = False
         self.phase = "error" if error else "ready"
         self.status = reason + discarded
@@ -113,8 +140,18 @@ class Controller:
         elif self.rejected_input and self.rejected_input not in text:
             self.status += " " + self.rejected_input
 
-    def begin(self, session):
+    @property
+    def can_continue_choice(self):
+        c = self._choice
+        return bool(c and self.choice_ids and c.turn.source == "voice" and self.session is None
+                    and self._released_session is not None and not c.direct_deletes
+                    and not re.search(r"\b(?:delete|remove|clear)\b", c.turn.text, re.I))
+
+    def begin(self, session, *, continue_choice=False, ptt=False):
+        saved_choice = self._choice if continue_choice and self.can_continue_choice else None
         self.cancel()
+        self._choice = saved_choice
+        self._ptt = bool(ptt or continue_choice)
         self.session = session
         self.phase = "preparing"
         self.status = "Preparing on-device microphone…"
@@ -133,14 +170,40 @@ class Controller:
             self._notice(f"Mic off. Type “confirm {self.clear_request.action}” to confirm that edit.")
         elif self.phase == "review":
             # Keep the original refusal visible, but never advise speaking after key-up.
-            self.status = self.status.replace(RESUME_HINT, " Type a correction or start a new recording.")
-        elif self.phase != "error" and not (self.active or self.pending or self.review or self._choice):
+            if PTT_RETRY not in self.status and not self._choice:
+                self.status += PTT_RETRY
+        elif self.phase != "error" and not (self.active or self.pending or self.review or self._choice
+                                           or self._inference):
             self.phase = "ready"
             self._notice("Mic off. Ready.")
         return True
 
+    @property
+    def _continuous(self):
+        return self.session is not None and not self._ptt
+
+    def _missed(self, turn):
+        """Keep listening. Fence only inferred references after the dropped turn.
+
+        The range handles multiple drops interleaved with at most two already
+        accepted commands. A frame for an earlier command cannot lift this fence.
+        """
+        if self._continuous:
+            self._voice_gap = ((turn, turn) if self._voice_gap is None else
+                               (min(self._voice_gap[0], turn), max(self._voice_gap[1], turn)))
+
+    def _prompt_superseded(self, turn):
+        # Never apply a number/confirmation spoken before the host actually
+        # showed its prompt. A buffered fresh command is still its own intent.
+        return (turn.source == "voice" and self._continuous and
+                (bool(self.pending) or (self._voice_gap is not None and 0 < turn.turn < self._voice_gap[1])))
+
     def _context(self):
         ctx = self.board.context()
+        turn = self.active[1] if self.active else None
+        if (turn and turn.source == "voice" and self._continuous and self._voice_gap is not None
+                and (not turn.turn or turn.turn > self._voice_gap[0])):
+            ctx["explicit_voice_refs"] = True
         if self.selected in self.board.nodes or self.selected in self.board.edges:
             ctx["selected"] = self.selected
         return ctx
@@ -148,7 +211,8 @@ class Controller:
     @property
     def choice_ids(self):
         request = self._choice
-        if request and request.revision == self.board.revision and self.clock() < request.deadline:
+        if (request and request.document_id == self._document() and request.revision == self.board.revision
+                and self.clock() < request.deadline):
             return request.ids
         return ()
 
@@ -166,6 +230,9 @@ class Controller:
                 return self.choose(self.choice_ids.index(object_id) + 1)
             self._notice("Click one of the numbered choices, or cancel.")
             return False
+        if self.selected != object_id:
+            self._discard_model()
+            self._selection_generation += 1
         self._choice = self.clear_request = None
         self.selected = object_id
         self._notice(f"Selected {object_id}." if object_id else "Selection cleared.")
@@ -222,6 +289,7 @@ class Controller:
         if origin is not self.board or rev != self.board.revision:
             self._notice("Board changed. Repeat the operation.")
             return False
+        self._discard_model()
         self._choice = self.clear_request = None
         self._replacing = replacing
         self._serial += 1
@@ -235,6 +303,7 @@ class Controller:
         if self.session is None or event.session != self.session:
             return
         if event.kind == "capture_stopped":
+            self._ptt = True
             self.partial = ""
             if not self.active and not self.review and self.phase not in {"error", "review"}:
                 self.phase, self.status = "processing", "Microphone stopped; finishing the local transcript."
@@ -252,6 +321,16 @@ class Controller:
             return
         if type(event.turn) is not int or event.turn <= self.last_final or event.turn < 1:
             return
+        if event.kind == "turn_dropped" and self._continuous:
+            self.last_final = event.turn  # a late partial/final cannot revive it
+            self.partial = self.last_transcript = ""
+            self._discard_model()
+            self._choice = self.clear_request = None
+            self._missed(event.turn)
+            if not (self.active or self.review or self.pending):
+                self.phase = "listening"
+            self._notice("Skipped that utterance. Still listening.")
+            return
         if event.kind == "partial":
             if isinstance(event.text, str):
                 self.partial = event.text[:MAX_CHARS]
@@ -260,24 +339,36 @@ class Controller:
             return
         self.last_final = event.turn
         self.partial = ""
-        if isinstance(event.text, str) and len(event.text) <= MAX_CHARS:
-            self.last_transcript = event.text
+        self.last_transcript = (event.text if isinstance(event.text, str) and len(event.text) <= MAX_CHARS
+                                else "")
         self.submit(event.text, source="voice", turn=event.turn)
 
     def submit(self, text, *, source="typed", turn=0):
+        # A new final intent invalidates inference immediately, not when the
+        # worker next polls. Partial transcripts never pass this boundary.
+        if not isinstance(text, str) or control_text(text) != "apply":
+            self._discard_model()
         if not isinstance(text, str) or not text.strip() or len(text) > MAX_CHARS:
             # An unacceptable *later* final is not a failure of a previously
             # accepted command that may still be resolving or awaiting a frame.
             self._choice = self.clear_request = None
-            self.rejected_input = "Empty or too long. Repeat a shorter command."
-            self.speech_paused = self.session is not None
+            self.rejected_input = ("Skipped empty or too long instruction. Still listening."
+                                   if self._continuous and source == "voice"
+                                   else "Empty or too long. Repeat a shorter command.")
+            self.speech_paused = self.session is not None and self._ptt
+            if source == "voice":
+                self._missed(turn)
             if not (self.active or self.review or self.pending):
-                self.phase = "review"
+                self.phase = "listening" if self._continuous else "review"
             self._notice(self.rejected_input)
             return False
+        original = text if text != text.strip() else None
         text = text.strip()
         ctl = control_text(text)
-        if ctl in {"cancel", "stop listening"}:
+        if ctl == "apply":
+            self._notice("There is no pending edit to apply.")
+            return False
+        if ctl in STOP_LISTENING:
             self.cancel("Cancelled; listening stopped.")
             return True
         if self._choice:
@@ -295,10 +386,14 @@ class Controller:
                 if confirm_delete:
                     return self._confirm_numbered_delete(number, source, self.session if source == "voice" else None)
                 return self.choose(number)
-            if ctl in {"resume listening", "undo", "undo that", "redo", "redo that"} or source == "typed":
-                self._choice = None
+            # Any new non-choice intent disarms the old numbered action.
+            self._choice = None
         if self.clear_request is not None and ctl not in CONFIRM:
             self.clear_request = None
+        if source == "voice" and self._continuous and ctl == "resume listening":
+            # Compatibility with older instructions; no re-arming or implicit target.
+            self._notice("Already listening.")
+            return True
         if source == "voice" and self.speech_paused:
             if ctl == "resume listening":
                 if self.active or self.pending or self.review:
@@ -309,21 +404,23 @@ class Controller:
                     self.phase, self.status = "listening", "Listening. Repeat the intended command."
                 return True
             if ctl not in {"undo", "undo that", "redo", "redo that"} | CONFIRM:
-                self._notice('Command not applied. Say “resume listening”, then repeat it, or type the correction.')
+                self._notice("Command not applied. Type a correction or start a new recording.")
                 return False
         if len(self.pending) >= 2:
             self.overload = True
-            self.speech_paused = self.session is not None
+            if source == "voice":
+                self._missed(turn)
+            self.speech_paused = self.session is not None and self._ptt
             self._notice("Not accepted.")
             return False
         if self.active is None and not self.pending and self.review is None:
             self.overload = False
             self.rejected_input = None
-        self.pending.append(Turn(text, source, self.session if source == "voice" else None, turn))
+        self.pending.append(Turn(text, source, self.session if source == "voice" else None, turn, original))
         return True
 
     def advance(self):
-        """Returns (token, original text, acknowledged context) for one planner call."""
+        """Prepare a finalized turn; the normal drawing path is route()."""
         if self.active or self.review or not self.pending:
             return None
         turn = self.pending.popleft()
@@ -352,7 +449,8 @@ class Controller:
                     self.choose(number)
                 return None
             self._choice = None
-        return self._start(Turn(text.strip(), turn.source, turn.session, turn.turn))
+        return self._start(Turn(text.strip(), turn.source, turn.session, turn.turn,
+                                text if text != text.strip() else None))
 
     def _start(self, turn):
         self._answers = ()
@@ -362,7 +460,10 @@ class Controller:
         self.phase = "applying"
         self._notice("Applying drawing command…")
         ctl = control_text(turn.text)
-        if ctl in {"stop listening", "cancel"}:
+        if ctl == "apply":
+            self._failure("There is no pending edit to apply.", advise=False)
+            return None
+        if ctl in STOP_LISTENING:
             self.cancel()
             return None
         if ctl in {"export", "export svg"}:
@@ -398,7 +499,162 @@ class Controller:
             return None
         return token, turn.text, self._context()
 
+    def _document(self):
+        if self.board is not self._document_owner:
+            self._document_owner, self._document_id = self.board, uuid4().hex
+        return self._document_id
+
+    def _binding(self, turn, serial):
+        from .planner_contract import Binding
+        return Binding(self._document(), turn.session, serial, self.board.revision, self._selection_generation)
+
+    def _current(self, inference):
+        return self._binding(inference.turn, inference.serial) == inference.request.binding
+
+    def _discard_model(self):
+        """Invalidate model work without discarding an unrelated staged host edit."""
+        self._inference = None
+        if self._model_stage is not None:
+            self.active = self.staged = self._model_stage = None
+
+    @property
+    def model_request(self):
+        """Only the current ticket may occupy the optional worker slot."""
+        return self._inference.request if self._inference else None
+
+    def route(self, job, *, worker_ready=False):
+        """Dispatch a finished draw request to Gemma. Local controls stay local.
+
+        Only the explicit destructive grammar can consult rules before Gemma.
+        The renderer owns the single frame acknowledgment, never the worker.
+        """
+        if job is None:
+            return None
+        token, text, context = job
+        if not self.active or self.active[0] != token:
+            return None
+        ctl = control_text(text)
+        turn = self.active[1]
+        if ctl in START_LISTENING:
+            self.route_reason = "host_control"
+            self.active = None
+            self.phase = "listening" if self.session is not None else "ready"
+            self._notice("Already listening." if self.session is not None else "Enable the microphone with MIC OFF.")
+            return None
+        if ctl.partition(" ")[0] in {"delete", "remove"}:
+            self.route_reason = "host_destructive"
+            self.resolved(token, classify(text, context, self._answers).document)
+            return None
+        self.route_reason = "model_first"
+        return self._route_gemma(turn, token[1], worker_ready=worker_ready)
+
+    def _route_gemma(self, turn, serial, *, worker_ready):
+        from .planner_contract import make_gemma_request
+        if self.pending or self._prompt_superseded(turn):
+            # Never ask Gemma to publish an already superseded turn, and never
+            # discard the newer pending command merely because both were typed.
+            self.active = None
+            if turn.source == "voice":
+                self._missed(turn.turn)
+            self.phase = "listening" if self.session is not None else "ready"
+            self._notice("A later instruction arrived. The earlier instruction was skipped.")
+            return None
+        if worker_ready is not True:
+            self._failure("Gemma is not ready. No drawing command ran; board retained.")
+            return None
+        try:
+            request = make_gemma_request(turn.original if turn.original is not None else turn.text,
+                                         self.board, self._binding(turn, serial))
+        except (ValueError, TypeError):
+            self._failure("Gemma could not receive this instruction. Board retained.")
+            return None
+        self.active = None
+        self._inference = InferenceTurn(request, turn, serial, self.clock() + GEMMA_TIMEOUT_SECONDS)
+        if turn.source == "voice":
+            self._missed(turn.turn)
+        self.phase = "listening" if self.session is not None else "ready"
+        self._notice("Gemma is translating your drawing instruction.")
+        return request
+
+    def _model_supported_edit(self, document):
+        # The contract grounds the full speech and compiles canonical text.
+        # Publication permits only one box/stack, one one-way connector, or a
+        # text change on one existing, uniquely identified one-way connector.
+        if (type(document) is not dict or set(document) != {"revision", "ops"}
+                or type(document["revision"]) is not int or document["revision"] != self.board.revision):
+            return False
+        ops = document["ops"]
+        if type(ops) is not list or len(ops) != 1 or type(ops[0]) is not dict:
+            return False
+        op = ops[0]
+        fields = set(op)
+        if fields == {"op", "id", "kind", "label", "instances"} and op["op"] == "add":
+            return (op["kind"] == "box" and type(op["instances"]) is int
+                    and op["instances"] in (1, STACK_SIZE))
+        if fields == {"op", "id", "from", "to", "heads", "label"} and op["op"] == "connect":
+            return op["heads"] == "end" and type(op["label"]) is str and op["from"] != op["to"]
+        if fields == {"op", "id", "value"} and op["op"] == "label":
+            if type(op["id"]) is not str or type(op["value"]) is not str or not op["value"].strip():
+                return False
+            edge = self.board.edges.get(op["id"])
+            if edge is None or edge["heads"] != "end":
+                return False
+            endpoints = edge["from"], edge["to"]
+            return sum((e["from"], e["to"]) == endpoints for e in self.board.edges.values()) == 1
+        return False
+
+    def expire_model(self):
+        inference = self._inference
+        if inference is None:
+            return False
+        current = self._current(inference)
+        if current and self.clock() < inference.deadline:
+            return False
+        self._inference = None
+        self._notice("Gemma translation timed out. Board retained." if current else
+                     "Local request expired or changed. Board retained.")
+        return True
+
+    def model_result(self, request, raw=None, error=None):
+        """Stage one grounded edit. Stale, stopped and superseded results cannot publish."""
+        self.expire_model()
+        item = self._inference
+        if not item or item.request is not request:
+            return False
+        self._inference = None
+        if error is not None:
+            self._notice("Gemma translation unavailable. No drawing command ran; board retained.")
+            return False
+        from .planner_contract import GEMMA_COMMAND_KIND, resolve_response
+        try:
+            decision = resolve_response(request, raw, self.board, self._binding(item.turn, item.serial))
+            if decision.status != "proposal":
+                self._notice(decision.message or "No edit proposed. Repeat the drawing instruction.")
+                return False
+            if (request.kind != GEMMA_COMMAND_KIND or not decision.canonical_text
+                    or not self._model_supported_edit(decision.document)):
+                self._notice("Gemma did not return one supported drawing instruction. Board retained.")
+                return False
+            candidate = self.board.stage(decision.document)
+        except (ValueError, TypeError, KeyError) as exc:
+            self._notice(f"Drawing not applied: {exc}")
+            return False
+        if (self.active or self.staged or self.review or self.pending or not self._current(item)
+                or self.clock() >= item.deadline):
+            self._notice("Translation expired or the board changed. Board retained.")
+            return False
+        self._serial += 1
+        token = self._generation, self._serial
+        self.active, self._model_stage = (token, item.turn), item
+        self.staged = token, candidate, f"Applied: {decision.canonical_text}"
+        self.phase = "applying"
+        self._notice(f"Drawing: {decision.canonical_text}")
+        return True
+
     def _ask_destructive(self, turn, action, target=None):
+        if self._prompt_superseded(turn):
+            self._failure("A later utterance arrived before confirmation. Board retained.")
+            return
         if target is None:
             impact = f"Clear all {len(self.board.nodes)} nodes and {len(self.board.edges)} edges?"
         else:
@@ -417,6 +673,7 @@ class Controller:
                                                 self.board.revision, self.clock() + CONFIRM_SECONDS)
 
     def resolved(self, token, doc=None, error=None):
+        """Resolve trusted host work, including target choice and confirmation."""
         if not self.active or self.active[0] != token:
             return
         if error:
@@ -428,6 +685,9 @@ class Controller:
         turn, answers = self.active[1], self._answers
         trusted, ids = interpret(turn.text, self._context(), answers)
         if ids:
+            if self._prompt_superseded(turn):
+                self._failure("A later utterance arrived before the choice. Name the target in a new command.")
+                return
             # Even a confident model cannot silently pick a duplicate.
             self._failure(trusted["message"], advise=False)
             if all(i in self.board.nodes or i in self.board.edges for i in ids):
@@ -439,7 +699,7 @@ class Controller:
                                   {"revision": self.board.revision, "ops": [{"op": "delete", "id": i}]}
                                   for i in ids))
                 self._choice = ChoiceRequest(turn, self.board.revision, ids, answers,
-                                             self.clock() + CONFIRM_SECONDS, direct)
+                                             self.clock() + CONFIRM_SECONDS, self._document(), direct)
                 if direct:
                     def impact(i):
                         total = sum(i in (e["from"],e["to"]) for e in self.board.edges.values())
@@ -471,6 +731,9 @@ class Controller:
             else:
                 self._ask_destructive(turn, "delete", ops[0]["id"])
             return
+        if doc != trusted:
+            self._failure("Unverified drawing response. Board retained.")
+            return
         self._stage(token, doc)
 
     def _stage(self, token, doc):
@@ -484,6 +747,9 @@ class Controller:
     def ack(self, token, *, error=None):
         if not self.staged or self.staged[0] != token:
             return False
+        if self._model_stage and not self._current(self._model_stage):
+            self._failure("Board or selection changed; proposed edit discarded.")
+            return False
         if error:
             self._failure(f"Board retained. {error}")
             return False
@@ -494,7 +760,17 @@ class Controller:
             self._failure(str(exc))
             return False
         if self._replacing or (self.selected not in self.board.nodes and self.selected not in self.board.edges):
+            if self.selected is not None:
+                self._selection_generation += 1
             self.selected = None
+        if self._replacing:
+            self._document_id = uuid4().hex
+        turn = self.active[1]
+        if (turn.source == "voice" and self._voice_gap is not None
+                and (not turn.turn or turn.turn > self._voice_gap[1]
+                     or (self._model_stage is not None and turn.turn == self._voice_gap[1]))):
+            self._voice_gap = None
+        self._model_stage = None
         self._replacing = False
         self.staged = self.active = None
         self.phase = "listening" if self.session is not None else "ready"
@@ -506,10 +782,17 @@ class Controller:
         return True
 
     def _failure(self, message, *, advise=True):
+        turn = self.active[1] if self.active else self.review
+        ordinary_voice = bool(self._continuous and turn and turn.source == "voice" and advise)
+        if ordinary_voice:
+            self._missed(turn.turn)
+        self._model_stage = None
         self._choice, self._answers, self._replacing = None, (), False
         self.active = self.staged = self.review = self.clear_request = None
-        self.phase = "review"
-        self.speech_paused = self.session is not None
-        discarded = self._pending_discard()
-        advice = RESUME_HINT if advise and self.speech_paused and len(message) < 115 else ""
-        self._notice(message + discarded + advice)
+        self.phase = "listening" if ordinary_voice else "review"
+        self.speech_paused = self.session is not None and self._ptt
+        # Never let already buffered answers confirm an unseen choice or deletion.
+        # Independent subsequent commands may, however, follow a rejected voice turn.
+        discarded = "" if ordinary_voice else self._pending_discard()
+        note = " Still listening." if ordinary_voice and len(message) < 115 else ""
+        self._notice(message + discarded + note)

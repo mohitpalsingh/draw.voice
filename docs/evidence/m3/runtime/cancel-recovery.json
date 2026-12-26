@@ -1,0 +1,26 @@
+{
+  "scope": "Worker cancellation and explicit opt-in recovery, not acoustic capture or GPU frame timings.",
+  "cancel_call_ms": 0.131,
+  "cancel_to_caller_return_ms": 1.479,
+  "cancelled_returned_text": false,
+  "cancel_to_child_exited_ms": 44.798,
+  "board_unchanged": true,
+  "explicit_reopt_in_ready_ms": 4007.147,
+  "recovery_kind": "ok",
+  "recovery_inference_ms": 642.411,
+  "passed": true,
+  "cancel_resources": {
+    "samples": 11,
+    "reason": null,
+    "peak_worker_rss_bytes": 3555770368,
+    "min_host_headroom_proxy_bytes": 18521489408,
+    "max_swap_growth_bytes": 0
+  },
+  "recovery_resources": {
+    "samples": 13,
+    "reason": null,
+    "peak_worker_rss_bytes": 3650535424,
+    "min_host_headroom_proxy_bytes": 18196447232,
+    "max_swap_growth_bytes": 0
+  }
+}

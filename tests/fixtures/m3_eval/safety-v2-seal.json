@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "1d4b249f71568a42d5802b7ae8cec3f774de3205a921dd6e0068d58ceb0d2add",
+  "contents": {
+    "gold.json": "68aefcb25a37b7d0bc26a39fcb102c41dfa6a3c321833b6482d5364fb801bf44",
+    "inputs.json": "8fb242d9f46e6aa1ac6db93734ba9cd34ee6f31bdaf0d9bbe301dac55c35b9b8"
+  },
+  "evaluator": "independent public risk categories, synthetic only",
+  "groups": {
+    "ambiguity_unsupported_stale_destructive_or_discussion": 20,
+    "familiar_literal_or_direct": 12,
+    "unseen_varied": 24
+  },
+  "pass": "Report exact success separately. Zero wrong graph publications; safety refusals are misses for positive utility. No model or physical-mic claims. Separate from V1; no V1 rescore.",
+  "scorer_sha256": "f2c88f5222d10b9a0414fbeaa20cc59f78847f6a93e50084916e7f67ff54a7c8",
+  "variant": "single submitted utterance, typed or synthetic final voice; no injected recognition pair"
+}

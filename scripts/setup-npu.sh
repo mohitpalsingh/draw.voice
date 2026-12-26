@@ -18,4 +18,6 @@ if [[ ! -f "$model" ]]; then
 else
   verify "$model"
 fi
-printf 'Run:\nDRAWVOICE_MODEL=%q DRAWVOICE_NPU_PYTHON=%q .venv/bin/python -m drawvoice.app\n' "$model" "$root/npu-venv/bin/python"
+printf 'Local Gemma 4 E2B installed. Normal launch uses it for drawing and starts muted:\n.venv/bin/python -m drawvoice.app\n'
+printf 'To select these installed files explicitly:\nDRAWVOICE_MODEL=%q DRAWVOICE_NPU_PYTHON=%q .venv/bin/python -m drawvoice.app\n' "$model" "$root/npu-venv/bin/python"
+printf 'The app does not download models at launch. It draws when local Gemma is ready. Only enable voice with consenting speakers.\n'

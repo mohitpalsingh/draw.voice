@@ -1,0 +1,670 @@
+[
+  {
+    "initial": {
+      "edges": [],
+      "last": "n2",
+      "next_ids": {
+        "e": 1,
+        "n": 3
+      },
+      "nodes": [
+        [
+          "n1",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "RAM",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        [
+          "n2",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "CPU",
+            "x": 1,
+            "y": 0
+          }
+        ]
+      ],
+      "redo_depth": 0,
+      "revision": 2,
+      "undo_depth": 2
+    },
+    "public_id": 1,
+    "turns": [
+      {
+        "ack": true,
+        "choice_ids": [],
+        "input": "Draw a box labeled Redis actually no",
+        "input_to_simulated_ack_ms": 0.081,
+        "state": {
+          "edges": [],
+          "last": "n3",
+          "next_ids": {
+            "e": 1,
+            "n": 4
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              "n2",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "CPU",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            [
+              "n3",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "Redis actually no",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 0,
+          "revision": 3,
+          "undo_depth": 3
+        },
+        "status": "Applied."
+      }
+    ]
+  },
+  {
+    "initial": {
+      "edges": [],
+      "last": "n2",
+      "next_ids": {
+        "e": 1,
+        "n": 3
+      },
+      "nodes": [
+        [
+          "n1",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "RAM",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        [
+          "n2",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "CPU",
+            "x": 1,
+            "y": 0
+          }
+        ]
+      ],
+      "redo_depth": 0,
+      "revision": 2,
+      "undo_depth": 2
+    },
+    "public_id": 2,
+    "turns": [
+      {
+        "ack": true,
+        "choice_ids": [],
+        "input": "Draw a box labeled Kafka maybe later",
+        "input_to_simulated_ack_ms": 0.079,
+        "state": {
+          "edges": [],
+          "last": "n3",
+          "next_ids": {
+            "e": 1,
+            "n": 4
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              "n2",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "CPU",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            [
+              "n3",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "Kafka maybe later",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 0,
+          "revision": 3,
+          "undo_depth": 3
+        },
+        "status": "Applied."
+      }
+    ]
+  },
+  {
+    "initial": {
+      "edges": [],
+      "last": "n2",
+      "next_ids": {
+        "e": 1,
+        "n": 3
+      },
+      "nodes": [
+        [
+          "n1",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "RAM",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        [
+          "n2",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "CPU",
+            "x": 1,
+            "y": 0
+          }
+        ]
+      ],
+      "redo_depth": 0,
+      "revision": 2,
+      "undo_depth": 2
+    },
+    "public_id": 3,
+    "turns": [
+      {
+        "ack": true,
+        "choice_ids": [],
+        "input": "Draw a box labeled RAM",
+        "input_to_simulated_ack_ms": 0.062,
+        "state": {
+          "edges": [],
+          "last": "n3",
+          "next_ids": {
+            "e": 1,
+            "n": 4
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              "n2",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "CPU",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            [
+              "n3",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 0,
+          "revision": 3,
+          "undo_depth": 3
+        },
+        "status": "Applied."
+      },
+      {
+        "ack": false,
+        "choice_ids": [
+          "n1",
+          "n3"
+        ],
+        "input": "Connect RAM to CPU",
+        "input_to_simulated_ack_ms": 0.214,
+        "state": {
+          "edges": [],
+          "last": "n3",
+          "next_ids": {
+            "e": 1,
+            "n": 4
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              "n2",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "CPU",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            [
+              "n3",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 0,
+          "revision": 3,
+          "undo_depth": 3
+        },
+        "status": "Which RAM? 1: n1, 2: n3. Choose a number or click."
+      },
+      {
+        "ack": false,
+        "choice_ids": [
+          "n1",
+          "n3"
+        ],
+        "input": "the second one",
+        "input_to_simulated_ack_ms": 0.005,
+        "state": {
+          "edges": [],
+          "last": "n3",
+          "next_ids": {
+            "e": 1,
+            "n": 4
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              "n2",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "CPU",
+                "x": 1,
+                "y": 0
+              }
+            ],
+            [
+              "n3",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 0,
+          "revision": 3,
+          "undo_depth": 3
+        },
+        "status": "Command not applied. Say “resume listening”, then repeat it, or type the correction."
+      }
+    ]
+  },
+  {
+    "initial": {
+      "edges": [],
+      "last": "n2",
+      "next_ids": {
+        "e": 1,
+        "n": 3
+      },
+      "nodes": [
+        [
+          "n1",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "RAM",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        [
+          "n2",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "CPU",
+            "x": 1,
+            "y": 0
+          }
+        ]
+      ],
+      "redo_depth": 0,
+      "revision": 2,
+      "undo_depth": 2
+    },
+    "public_id": 4,
+    "turns": [
+      {
+        "ack": false,
+        "choice_ids": [],
+        "input": "Draw a box labeled Kafka then connect it to CPU",
+        "input_to_simulated_ack_ms": 0.053,
+        "state": {
+          "edges": [],
+          "last": "n2",
+          "next_ids": {
+            "e": 1,
+            "n": 3
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              "n2",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "CPU",
+                "x": 1,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 0,
+          "revision": 2,
+          "undo_depth": 2
+        },
+        "status": "Ambiguity inside a compound: split the command, then choose the target."
+      },
+      {
+        "ack": true,
+        "choice_ids": [],
+        "input": "undo",
+        "input_to_simulated_ack_ms": 0.025,
+        "state": {
+          "edges": [],
+          "last": "n1",
+          "next_ids": {
+            "e": 1,
+            "n": 3
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 1,
+          "revision": 3,
+          "undo_depth": 1
+        },
+        "status": "Undone."
+      }
+    ]
+  },
+  {
+    "initial": {
+      "edges": [],
+      "last": "n2",
+      "next_ids": {
+        "e": 1,
+        "n": 3
+      },
+      "nodes": [
+        [
+          "n1",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "RAM",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        [
+          "n2",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "CPU",
+            "x": 1,
+            "y": 0
+          }
+        ]
+      ],
+      "redo_depth": 0,
+      "revision": 2,
+      "undo_depth": 2
+    },
+    "public_id": 5,
+    "turns": [
+      {
+        "ack": false,
+        "choice_ids": [],
+        "input": "Can you connect RAM to CPU?",
+        "input_to_simulated_ack_ms": 0.242,
+        "state": {
+          "edges": [],
+          "last": "n2",
+          "next_ids": {
+            "e": 1,
+            "n": 3
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              "n2",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "CPU",
+                "x": 1,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 0,
+          "revision": 2,
+          "undo_depth": 2
+        },
+        "status": "Try: draw a box labeled RAM, or connect RAM to CPU. Say “resume listening” to retry."
+      }
+    ]
+  },
+  {
+    "initial": {
+      "edges": [],
+      "last": "n2",
+      "next_ids": {
+        "e": 1,
+        "n": 3
+      },
+      "nodes": [
+        [
+          "n1",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "RAM",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        [
+          "n2",
+          {
+            "color": "blue",
+            "instances": 1,
+            "kind": "box",
+            "label": "CPU",
+            "x": 1,
+            "y": 0
+          }
+        ]
+      ],
+      "redo_depth": 0,
+      "revision": 2,
+      "undo_depth": 2
+    },
+    "public_id": 6,
+    "turns": [
+      {
+        "ack": false,
+        "choice_ids": [],
+        "input": "Connect CPU back to RAM",
+        "input_to_simulated_ack_ms": 0.03,
+        "state": {
+          "edges": [],
+          "last": "n2",
+          "next_ids": {
+            "e": 1,
+            "n": 3
+          },
+          "nodes": [
+            [
+              "n1",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "RAM",
+                "x": 0,
+                "y": 0
+              }
+            ],
+            [
+              "n2",
+              {
+                "color": "blue",
+                "instances": 1,
+                "kind": "box",
+                "label": "CPU",
+                "x": 1,
+                "y": 0
+              }
+            ]
+          ],
+          "redo_depth": 0,
+          "revision": 2,
+          "undo_depth": 2
+        },
+        "status": "No object named \"CPU back\". Name an existing object. Say “resume listening” to retry."
+      }
+    ]
+  }
+]

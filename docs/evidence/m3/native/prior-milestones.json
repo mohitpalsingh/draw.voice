@@ -1,0 +1,374 @@
+{
+  "native": true,
+  "physical_audio_or_mic": false,
+  "model": false,
+  "M1": [
+    {
+      "input": "typed",
+      "size": [
+        800,
+        450
+      ],
+      "scenario": "ten",
+      "completed": 10,
+      "passed": true
+    },
+    {
+      "input": "typed",
+      "size": [
+        800,
+        450
+      ],
+      "scenario": "pair",
+      "completed": 3,
+      "passed": true
+    },
+    {
+      "input": "injected",
+      "size": [
+        800,
+        450
+      ],
+      "scenario": "ten",
+      "completed": 10,
+      "passed": true
+    },
+    {
+      "input": "injected",
+      "size": [
+        800,
+        450
+      ],
+      "scenario": "pair",
+      "completed": 3,
+      "passed": true
+    },
+    {
+      "input": "typed",
+      "size": [
+        1280,
+        720
+      ],
+      "scenario": "ten",
+      "completed": 10,
+      "passed": true
+    },
+    {
+      "input": "typed",
+      "size": [
+        1280,
+        720
+      ],
+      "scenario": "pair",
+      "completed": 3,
+      "passed": true
+    },
+    {
+      "input": "injected",
+      "size": [
+        1280,
+        720
+      ],
+      "scenario": "ten",
+      "completed": 10,
+      "passed": true
+    },
+    {
+      "input": "injected",
+      "size": [
+        1280,
+        720
+      ],
+      "scenario": "pair",
+      "completed": 3,
+      "passed": true
+    }
+  ],
+  "M1_matching_rasters": {
+    "frames": 52,
+    "labels": 244,
+    "tips": 128,
+    "cards": 32,
+    "failures": []
+  },
+  "native_m1_controls": {
+    "passed": true,
+    "checks": [
+      "multiline paste refused atomically",
+      "oversized paste and its trailing bytes discarded",
+      "single command editable until Return",
+      "visible mic hit target opens only the synthetic stream",
+      "native Escape stops midutterance without closing the window",
+      "fresh capture ignores expired final",
+      "focus loss cancels a not-yet-shown typed transaction and capture",
+      "regaining focus cannot restart the microphone; Cmd-Z is host undo",
+      "same window retains RAM only"
+    ],
+    "physical_mic": false,
+    "real_clipboard": false,
+    "seconds": 1.848
+  },
+  "native_m1_rollback": {
+    "result": "pass",
+    "path": "typed/nativeGL, one injected frame fault",
+    "revisions": [
+      0,
+      1,
+      1,
+      1,
+      2
+    ],
+    "blank_rgb_sha256": "c3c0720c265602c2d3c30b5dc0f6998f969280eb6039052199ee75b858bedaa7",
+    "retained_rgb_sha256": "6465f09521ee9ba64e5ae6e1b87c9f84194f7e32cee8a5063b4694d914c6a2ec",
+    "recovered_rgb_sha256": "93b61f43c2074264a52eebed15dcff8eb93990ea182ed97f854ffd3baf8b5fed",
+    "microphone": false,
+    "model": false,
+    "seconds": 1.661
+  },
+  "native_m2_corrections": {
+    "checks": [
+      "seed board",
+      "ambiguous command has not published",
+      "picked the second visible choice",
+      "clicked and corrected the first RAM",
+      "deletion disclosed affected edge",
+      "confirmed specific delete",
+      "undo",
+      "clear requires confirmation even when typed",
+      "another command disarms clear",
+      "stale clear did not change displayed diagram"
+    ],
+    "passed": true,
+    "physical_microphone": false,
+    "seconds": 2.002
+  },
+  "native_m2_gestures": {
+    "passed": true,
+    "checks": [
+      "typed two-node one-arrow fixture",
+      "view change cancels a pending drop",
+      "focus loss discards preview without moving anything",
+      "collision fails without graph change or lost selection",
+      "off-center grab stages without jumping the node under the pointer",
+      "one visible drop reroutes the same connector exactly once",
+      "undo restores original anchor and connector route",
+      "redo restores moved route; open stages with colliding document IDs",
+      "stale drag cannot modify reused node ID in replacement document"
+    ],
+    "size": "800x450",
+    "seconds": 1.969,
+    "physical_input_or_audio": false
+  },
+  "native_m2_files": {
+    "canvas_crop_sha256": "8cd8dee0b45afbb2d9236f969f87be2ba14d49b35513b2de257446d762d013c8",
+    "fresh_process_restart": true,
+    "graph_sha256": "1fed340b55d1db2db1cc02e6c1ec7d154b24fb99c2c0ee5e9887cf35c0136f40",
+    "microphone": false,
+    "passed": true,
+    "real_file_picker": false,
+    "svg_sha256": "238101bfe315afc8cb228704fe510c967abd96fd6e693014f8ad7b1e7e0b4aa3"
+  },
+  "native_m2_window-800x450": {
+    "pass": true,
+    "size": "800x450",
+    "margin_changed_pixels": {
+      "right-clip": 0,
+      "bottom-clip": 0
+    },
+    "dirty_window_close": "cancel and explicit discard verified",
+    "mic": false,
+    "elapsed_seconds": 1.421
+  },
+  "native_m2_ptt-800x450": {
+    "passed": true,
+    "size": "800x450",
+    "native_frames_checked": 9,
+    "badge_sequence": [
+      "MIC OFF",
+      "MIC OFF",
+      "MIC ON \u00b7 HELD",
+      "MIC CLOSING",
+      "MIC OFF",
+      "MIC OFF",
+      "MIC OFF",
+      "MIC OFF",
+      "MIC OFF"
+    ],
+    "final_revision": 3,
+    "physical_audio_or_mic": false,
+    "seconds": 1.913
+  },
+  "native_m2_window-1280x720": {
+    "pass": true,
+    "size": "1280x720",
+    "margin_changed_pixels": {
+      "right-clip": 0,
+      "bottom-clip": 0
+    },
+    "dirty_window_close": "cancel and explicit discard verified",
+    "mic": false,
+    "elapsed_seconds": 1.475
+  },
+  "native_m2_ptt-1280x720": {
+    "passed": true,
+    "size": "1280x720",
+    "native_frames_checked": 9,
+    "badge_sequence": [
+      "MIC OFF",
+      "MIC OFF",
+      "MIC ON \u00b7 HELD",
+      "MIC CLOSING",
+      "MIC OFF",
+      "MIC OFF",
+      "MIC OFF",
+      "MIC OFF",
+      "MIC OFF"
+    ],
+    "final_revision": 3,
+    "physical_audio_or_mic": false,
+    "seconds": 1.918
+  },
+  "M2_rapid_rehearsals": {
+    "label": "accelerated-synthetic",
+    "started_utc": "2026-12-26T16:30:41+00:00",
+    "ended_utc": "2026-12-26T16:30:53+00:00",
+    "product_and_driver_sha256": "41e380c9e746028f9e0c538f55ac52b479bdf1d9e890a6a4dd3025cadc0e0a5a",
+    "primary_cases_passed": 3,
+    "supplemental_width_checks": 1,
+    "native_runs": [
+      {
+        "case": "A",
+        "supplemental_size_retest": false,
+        "size": "1280x720",
+        "wall_seconds": 0.953,
+        "steps": 11,
+        "native_revision_acks": 8,
+        "internal_input_to_ack_median_ms": 81.67,
+        "internal_input_to_ack_nearest_rank_p95_ms": 110.01,
+        "seeded_correction_actions": [
+          1,
+          1
+        ],
+        "final_nodes": 4,
+        "final_edges": 2,
+        "verified_captures": 1,
+        "rss_start_bytes": 311656448,
+        "rss_end_bytes": 437125120,
+        "rss_growth_bytes": 125468672,
+        "process_peak_rss_bytes": 437125120,
+        "periodic_rss_samples": 1,
+        "svg_sha256": "496efac3864279404b8c1891162637fc26a8fa346055a1ade09e9650a9cab85c"
+      },
+      {
+        "case": "B",
+        "supplemental_size_retest": false,
+        "size": "800x450",
+        "wall_seconds": 1.721,
+        "steps": 12,
+        "native_revision_acks": 7,
+        "internal_input_to_ack_median_ms": 92.18,
+        "internal_input_to_ack_nearest_rank_p95_ms": 117.5,
+        "seeded_correction_actions": [
+          1
+        ],
+        "final_nodes": 4,
+        "final_edges": 2,
+        "verified_captures": 4,
+        "rss_start_bytes": 309805056,
+        "rss_end_bytes": 459784192,
+        "rss_growth_bytes": 149979136,
+        "process_peak_rss_bytes": 459784192,
+        "periodic_rss_samples": 1,
+        "svg_sha256": "df5d146fb0a6ab467f7761d21a966f65ca3aa89b1db1c1e6d9e0bf6ebcdbf914"
+      },
+      {
+        "case": "C",
+        "supplemental_size_retest": false,
+        "size": "800x450",
+        "wall_seconds": 0.567,
+        "steps": 6,
+        "native_revision_acks": 3,
+        "internal_input_to_ack_median_ms": 114.44,
+        "internal_input_to_ack_nearest_rank_p95_ms": 148.56,
+        "seeded_correction_actions": [
+          1
+        ],
+        "final_nodes": 4,
+        "final_edges": 2,
+        "verified_captures": 2,
+        "rss_start_bytes": 310509568,
+        "rss_end_bytes": 407109632,
+        "rss_growth_bytes": 96600064,
+        "process_peak_rss_bytes": 407109632,
+        "periodic_rss_samples": 1,
+        "svg_sha256": "496efac3864279404b8c1891162637fc26a8fa346055a1ade09e9650a9cab85c"
+      },
+      {
+        "case": "B",
+        "supplemental_size_retest": true,
+        "size": "1280x720",
+        "wall_seconds": 1.817,
+        "steps": 12,
+        "native_revision_acks": 7,
+        "internal_input_to_ack_median_ms": 98.44,
+        "internal_input_to_ack_nearest_rank_p95_ms": 124.17,
+        "seeded_correction_actions": [
+          1
+        ],
+        "final_nodes": 4,
+        "final_edges": 2,
+        "verified_captures": 4,
+        "rss_start_bytes": 312492032,
+        "rss_end_bytes": 538017792,
+        "rss_growth_bytes": 225525760,
+        "process_peak_rss_bytes": 538017792,
+        "periodic_rss_samples": 1,
+        "svg_sha256": "df5d146fb0a6ab467f7761d21a966f65ca3aa89b1db1c1e6d9e0bf6ebcdbf914"
+      }
+    ],
+    "observed_duplicate_edits": 0,
+    "observed_lost_accepted_edits": 0,
+    "observed_unintended_destructive_edits": 0,
+    "fidelity": {
+      "successful_reopen_pairs": 1,
+      "attempts": 1,
+      "graph_identity_and_order": true,
+      "byte_identical_svg": true
+    },
+    "physical_speech_latency": null,
+    "physical_escape_stop_latency": null,
+    "realistic_mic_meeting_trials_completed": 0,
+    "limits": "Injected transcript and route failure, not a live microphone, acoustic/optical clock or physical device route change. No personal meeting content."
+  },
+  "M2_viewport_frames": [
+    {
+      "window_buffer": [
+        1600,
+        900
+      ],
+      "badge_count": 2,
+      "digit_widths_design_px": [
+        6,
+        12
+      ],
+      "selection_corners": 4,
+      "opaque_side_margins": true,
+      "synthetic_listening_badge": true
+    },
+    {
+      "window_buffer": [
+        2560,
+        1440
+      ],
+      "badge_count": 2,
+      "digit_widths_design_px": [
+        6,
+        12
+      ],
+      "selection_corners": 4,
+      "opaque_side_margins": true,
+      "synthetic_listening_badge": true
+    }
+  ],
+  "remarks": "Rules-only regression on the M3 working tree. Hidden native frames and short synthetic sessions, not physical latency, meetings or E2B quality."
+}

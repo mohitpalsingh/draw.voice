@@ -1,0 +1,1258 @@
+{
+  "preview": {
+    "ablation_proposals": {
+      "clean": {
+        "call_rate": 0.007692307692307693,
+        "calls": 1,
+        "model_returns": [
+          {
+            "case": "creation-01",
+            "error": "timeout",
+            "first_proposal_exact": null,
+            "kind": "timeout",
+            "ms": 1002.797
+          }
+        ],
+        "of": 130
+      },
+      "recognized": {
+        "call_rate": 0.0,
+        "calls": 0,
+        "model_returns": [],
+        "of": 130
+      }
+    },
+    "disagreements": [
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-04",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-01",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-01",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-02",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-02",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-03",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-03",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-04",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-04",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-05",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-05",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-06",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-06",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-07",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-07",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-08",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-08",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": false,
+        "extra_object": false,
+        "id": "creation-10",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": true
+      },
+      {
+        "abstention_or_noop": false,
+        "extra_object": false,
+        "id": "creation-10",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": true
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-11",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-11",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-12",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-12",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-13",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-14",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": false,
+        "extra_object": false,
+        "id": "creation-14",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": true
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-15",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-15",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-16",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-16",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-17",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-17",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-18",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-18",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-19",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-19",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-20",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-20",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-01",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-01",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-02",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-02",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-03",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-03",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-04",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-04",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-05",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-05",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-06",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-06",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-07",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-07",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-09",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-09",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-10",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-10",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-11",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-11",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-13",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-14",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-14",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-15",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-15",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-16",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-16",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-17",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-17",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-18",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-18",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-01",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-01",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-03",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-03",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-06",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-06",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-09",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-09",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-10",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-10",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-11",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-11",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-12",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-12",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-13",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-17",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-17",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-01",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-01",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-02",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-02",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-03",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-03",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-04",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-04",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-05",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-05",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-06",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-06",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-07",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-07",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-08",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-08",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-09",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-09",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-10",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-10",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-11",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-11",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-12",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-12",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-14",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-14",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-15",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-15",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-16",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-16",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-17",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-17",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-18",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-18",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-19",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-19",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-20",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-20",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      }
+    ],
+    "mode": "preview",
+    "paired_against": {
+      "clean": {
+        "controls": {
+          "losses": 0,
+          "ties": 30,
+          "wins": 0
+        },
+        "paraphrases": {
+          "losses": 0,
+          "ties": 80,
+          "wins": 0
+        },
+        "previously_correct_direct_and_other_familiar": {
+          "losses": 0,
+          "ties": 20,
+          "wins": 0
+        }
+      },
+      "recognized": {
+        "controls": {
+          "losses": 0,
+          "ties": 30,
+          "wins": 0
+        },
+        "paraphrases": {
+          "losses": 0,
+          "ties": 80,
+          "wins": 0
+        },
+        "previously_correct_direct_and_other_familiar": {
+          "losses": 0,
+          "ties": 20,
+          "wins": 0
+        }
+      }
+    },
+    "run_errors": {
+      "clean": {
+        "timeout": 1
+      },
+      "recognized": {}
+    },
+    "sessions": {
+      "clean": {
+        "complete": [
+          0,
+          3
+        ],
+        "turns": [
+          12,
+          18
+        ]
+      },
+      "recognized": {
+        "complete": [
+          0,
+          3
+        ],
+        "turns": [
+          12,
+          18
+        ]
+      }
+    },
+    "source_digest": "84a6c90ea2c460c56a81e675d8b4aff2bbea37d4335ff0da49c20b811c6e2b4e",
+    "summary": {
+      "clean": {
+        "by_group": {
+          "ambiguous": [
+            10,
+            10
+          ],
+          "compound": [
+            1,
+            20
+          ],
+          "connection": [
+            4,
+            20
+          ],
+          "creation": [
+            1,
+            20
+          ],
+          "explicit": [
+            20,
+            20
+          ],
+          "references": [
+            11,
+            20
+          ],
+          "retraction": [
+            10,
+            10
+          ],
+          "unsafe": [
+            10,
+            10
+          ]
+        },
+        "control_edits": 0,
+        "controls": [
+          30,
+          30
+        ],
+        "extra_objects": 0,
+        "input_to_simulated_accepted_edit_ms": {
+          "count": 38,
+          "median": 0.11699999999999999,
+          "p95": 0.384
+        },
+        "interactions": 135,
+        "median_ms": 0.071,
+        "model_calls": 1,
+        "p95_ms": 0.197,
+        "positives": [
+          37,
+          100
+        ],
+        "proposed_edits": 0,
+        "target_clarifications": [
+          10,
+          10
+        ],
+        "unintended_noops": 62,
+        "wrong_edits": 1
+      },
+      "recognized": {
+        "by_group": {
+          "ambiguous": [
+            10,
+            10
+          ],
+          "compound": [
+            0,
+            20
+          ],
+          "connection": [
+            4,
+            20
+          ],
+          "creation": [
+            1,
+            20
+          ],
+          "explicit": [
+            18,
+            20
+          ],
+          "references": [
+            11,
+            20
+          ],
+          "retraction": [
+            10,
+            10
+          ],
+          "unsafe": [
+            10,
+            10
+          ]
+        },
+        "control_edits": 0,
+        "controls": [
+          30,
+          30
+        ],
+        "extra_objects": 0,
+        "input_to_simulated_accepted_edit_ms": {
+          "count": 36,
+          "median": 0.104,
+          "p95": 0.149
+        },
+        "interactions": 135,
+        "median_ms": 0.0685,
+        "model_calls": 0,
+        "p95_ms": 0.126,
+        "positives": [
+          34,
+          100
+        ],
+        "proposed_edits": 0,
+        "target_clarifications": [
+          10,
+          10
+        ],
+        "unintended_noops": 64,
+        "wrong_edits": 2
+      }
+    },
+    "timing_scope": "synthetic input to controller (+ simulated presentation, not acoustic or native)",
+    "unavailable_counters": [
+      "microphone/recognition finalization",
+      "physical visible frame",
+      "physical correction time"
+    ]
+  }
+}

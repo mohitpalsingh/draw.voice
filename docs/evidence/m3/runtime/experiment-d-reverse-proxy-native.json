@@ -1,0 +1,298 @@
+{
+  "schema": "experiment-d-native-public-v1",
+  "fixture": "synthetic English final transcripts",
+  "physical_mic": false,
+  "size": "800x450",
+  "source_sha256": {
+    "drawvoice/metrics.py": "44e23b8d3a536ec4a8fb573471c594f7b69d2cd3d562f860651c725d14e33dc1",
+    "drawvoice/planner.py": "1f2aebcd09f0ec3b7146691354bc25c450981339afddcce3cdf06e70b6d14ac3",
+    "drawvoice/board.py": "87df4ea497321d9b1284ce2999584f3b10f9fb0b7ba68daa91c46be1ca3889ed",
+    "drawvoice/persistence.py": "08da6176804f89cb073595469821d10301aa0efe084c44d798592cd82220947d",
+    "drawvoice/experiment_d.py": "d95dbd3d48e0ef5c0e5692a2363dbdbd70014f01862873bf6565de33d19e1c82",
+    "drawvoice/controller.py": "ebbad0791c940c77d14f2cf760791c33894039185daa911f71b9ccb94807f146",
+    "drawvoice/baseline.py": "3be4d06ed749897ce81d88d83f2e431e5d9290ac5b3e684b32c0bb009bd295cf",
+    "drawvoice/runtime_guard.py": "444651a696a87a76364a42a38ee67e2718e27a78e7e9d1a6e6502319e5659231",
+    "drawvoice/render.py": "9f4c5e963a786b69ae7e2a79a3a3f6435371e1b6603e800bf1d4d6e49cf7f430",
+    "drawvoice/planner_contract.py": "2d070cd84d415c2cc8d69918c022905e1673a2d81254df55144eea606514be56",
+    "drawvoice/npu_worker.py": "41e10c73120906f27e223be0ace10b85a3118b969a745b8420f53b081251dc49",
+    "drawvoice/__init__.py": "b32f76198102d328e6b016a09689ad97dc48aae49329a631d31ef4ea418a4c76",
+    "drawvoice/export.py": "29c37f638dfe8b7b392ed947335fca362fadd0f7c8a6eb7426be518957353c89",
+    "drawvoice/voice.py": "c45843a5001b487ff4dfb63eb5956cd63676e3f872b7b3291029da0f461ba8e8",
+    "drawvoice/viewport.py": "aab219b2420eff6f91fd946eb4da887b21a1bf1cfa2a4005323ff5c44f227292",
+    "drawvoice/geometry.py": "907c66015015c0ce4cbf8332565d78be54aacc8148c2d4f043bf47accb392435",
+    "drawvoice/app.py": "17b343b8104c932217ecc83b1890ab209192c0cdb7320c85a21bd3b31d6e4608",
+    "drawvoice/reveal.py": "73c9bff8a09cfc7495e18c9eba7112a9a0259c2416bab91d61cbaad5aa2809ad",
+    "drawvoice/stack_intent.py": "824c2d28db5caeb0a5f8d03f4dcd519990f6a84b5105d6d958cd9bf9307db66d",
+    "scripts/probe_experiment_d.py": "6b9f54863db2f8dee4cc539820b1627fa3f7e931a756bfa4dbdcc51e2ea304e1",
+    "scripts/m3_runtime.py": "fd37341ce1ce772acbcd2ce6cc5814bef6a01331f8262c112623a784320d74d4",
+    "scripts/probe_m3_stack.py": "05efafe621b31a4e8727abe21690154743168e98776933d531c1b6aef0c44c91"
+  },
+  "cases": [
+    {
+      "synthetic_final": "Draw a box called reverse proxy",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1499.045,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"reverse proxy\"",
+      "revision_before": 0,
+      "revision_after": 1,
+      "pass": true
+    },
+    {
+      "synthetic_final": "Create an API-Gateway-labeled box",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1582.487,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"API-Gateway\"",
+      "revision_before": 2,
+      "revision_after": 3,
+      "pass": true
+    },
+    {
+      "synthetic_final": "Draw a box labeled CPU",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1360.515,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 3,
+      "revision_after": 4,
+      "pass": true
+    },
+    {
+      "synthetic_final": "Draw a box labeled RAM",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1384.644,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"RAM\"",
+      "revision_before": 4,
+      "revision_after": 5,
+      "pass": true
+    },
+    {
+      "synthetic_final": "Make a connection from CPU to RAM",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1483.258,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"CPU\" to \"RAM\"",
+      "revision_before": 5,
+      "revision_after": 6,
+      "pass": true
+    },
+    {
+      "synthetic_final": "Draw a stacked box with name DB",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1393.064,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a stack of 3 boxes labeled \"DB\"",
+      "revision_before": 6,
+      "revision_after": 7,
+      "pass": true
+    },
+    {
+      "synthetic_final": "Draw a box labeled BadReply",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1376.135,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: Model did not return a valid JSON command.",
+      "revision_before": 7,
+      "revision_after": 7,
+      "pass": true
+    }
+  ],
+  "calls": [
+    {
+      "transcript": "Draw a box called reverse proxy",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX reverse proxy\"}",
+      "wall_ms": 1282.188,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.941552417,
+        "time_to_first_token_in_second": 0.06929735925,
+        "last_prefill_token_count": 241,
+        "last_prefill_tokens_per_second": 4957.177494208484,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 48.35359777210798,
+        "host_inference_s": 1.2821523750026245
+      },
+      "worker_wire_transcript": "Draw a box called reverse proxy"
+    },
+    {
+      "transcript": "Create an API-Gateway-labeled box",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX API-Gateway\"}",
+      "wall_ms": 1342.176,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.941552417,
+        "time_to_first_token_in_second": 0.07569817575,
+        "last_prefill_token_count": 243,
+        "last_prefill_tokens_per_second": 4388.99500142236,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 49.182522806905816,
+        "host_inference_s": 1.3421371250005905
+      },
+      "worker_wire_transcript": "Create an API-Gateway-labeled box"
+    },
+    {
+      "transcript": "Draw a box labeled CPU",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1232.095,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.941552417,
+        "time_to_first_token_in_second": 0.06822995800000001,
+        "last_prefill_token_count": 243,
+        "last_prefill_tokens_per_second": 5043.905013678946,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 49.86785019697801,
+        "host_inference_s": 1.2320575829944573
+      },
+      "worker_wire_transcript": "Draw a box labeled CPU"
+    },
+    {
+      "transcript": "Draw a box labeled RAM",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX RAM\"}",
+      "wall_ms": 1255.009,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.941552417,
+        "time_to_first_token_in_second": 0.06658695225,
+        "last_prefill_token_count": 245,
+        "last_prefill_tokens_per_second": 5194.626212189879,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 51.485809863551424,
+        "host_inference_s": 1.2549496249994263
+      },
+      "worker_wire_transcript": "Draw a box labeled RAM"
+    },
+    {
+      "transcript": "Make a connection from CPU to RAM",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CPU -> RAM\"}",
+      "wall_ms": 1312.219,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.941552417,
+        "time_to_first_token_in_second": 0.06638984675000001,
+        "last_prefill_token_count": 249,
+        "last_prefill_tokens_per_second": 5315.420806388614,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 51.16394420003397,
+        "host_inference_s": 1.3121651669789571
+      },
+      "worker_wire_transcript": "Make a connection from CPU to RAM"
+    },
+    {
+      "transcript": "Draw a stacked box with name DB",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"STACK DB\"}",
+      "wall_ms": 1208.211,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.941552417,
+        "time_to_first_token_in_second": 0.06845332125,
+        "last_prefill_token_count": 249,
+        "last_prefill_tokens_per_second": 5198.058556442775,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 48.65985544547229,
+        "host_inference_s": 1.208120291994419
+      },
+      "worker_wire_transcript": "Draw a stacked box with name DB"
+    },
+    {
+      "transcript": "Draw a box labeled BadReply",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX BadReply\"}",
+      "wall_ms": 1245.329,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.941552417,
+        "time_to_first_token_in_second": 0.06436377674999999,
+        "last_prefill_token_count": 250,
+        "last_prefill_tokens_per_second": 5445.856758413887,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 54.179053183391176,
+        "host_inference_s": 1.2452955000044312
+      },
+      "worker_wire_transcript": "Draw a box labeled BadReply",
+      "malformed_reply_injected_after_real_inference": true
+    }
+  ],
+  "capture_stayed_on": true,
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 33040351232,
+      "host_headroom_proxy_bytes": 18499256320,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 11004624240
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 3235.242,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "resources": {
+    "samples": 45,
+    "reason": null,
+    "peak_worker_rss_bytes": 4187439104,
+    "min_host_headroom_proxy_bytes": 15522807808,
+    "max_swap_growth_bytes": 0
+  },
+  "source_stable": true,
+  "model_within_1000ms": 0,
+  "native_result_within_1000ms": 0,
+  "model_within_2000ms": 7,
+  "native_result_within_2000ms": 7,
+  "passed": true
+}

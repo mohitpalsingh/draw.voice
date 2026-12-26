@@ -1,0 +1,8 @@
+{"id": "cpu-canonical", "utterance": "Draw a box labeled CPU", "expected": "BOX CPU"}
+{"id": "cpu-fronted", "utterance": "Draw a CPU labeled box", "expected": "BOX CPU"}
+{"id": "cpu-loose", "utterance": "Draw a labeled box CPU", "expected": "BOX CPU"}
+{"id": "multiword", "utterance": "Draw a box called reverse proxy", "expected": "BOX reverse proxy"}
+{"id": "stack", "utterance": "Draw a stacked box with name DB", "expected": "STACK DB"}
+{"id": "malformed", "utterance": "Draw a box labeled BadReply", "expected": "MALFORMED"}
+{"id": "connect", "utterance": "Connect CPU to RAM labeled memory bus", "board": ["CPU", "RAM"], "expected_graph": {"operation": "connect", "source": "CPU", "target": "RAM", "label": "memory bus"}}
+{"id": "relabel", "utterance": "Label the arrow from CPU to RAM as request traffic", "board": ["CPU", "RAM"], "expected_graph": {"operation": "relabel", "source": "CPU", "target": "RAM", "label": "request traffic"}, "edges": [["CPU", "RAM", "memory bus"]]}

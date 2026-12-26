@@ -1,0 +1,981 @@
+{
+  "schema": "experiment-d-native-semantic-matrix-v2",
+  "fixture": "synthetic English final transcripts",
+  "physical_mic": false,
+  "size": "800x450",
+  "source_sha256": {
+    "drawvoice/metrics.py": "44e23b8d3a536ec4a8fb573471c594f7b69d2cd3d562f860651c725d14e33dc1",
+    "drawvoice/planner.py": "d3dbe3a667e179300f90070fa859601d087bb023dc2b1b5c19613301d1699060",
+    "drawvoice/board.py": "87df4ea497321d9b1284ce2999584f3b10f9fb0b7ba68daa91c46be1ca3889ed",
+    "drawvoice/persistence.py": "08da6176804f89cb073595469821d10301aa0efe084c44d798592cd82220947d",
+    "drawvoice/experiment_d.py": "bbdfc960076f6117dfe5ae074631e0388d661b9ee043c48397443960f2845f20",
+    "drawvoice/controller.py": "c2cae230e9eb4fc2f5312d104dfb5bd6581501bd84f3700153fc65b34adfedc9",
+    "drawvoice/gemma_wire.py": "430423179961112019dd013574f0adef821e4d7b94982c753c27612f3321a07b",
+    "drawvoice/baseline.py": "3be4d06ed749897ce81d88d83f2e431e5d9290ac5b3e684b32c0bb009bd295cf",
+    "drawvoice/runtime_guard.py": "444651a696a87a76364a42a38ee67e2718e27a78e7e9d1a6e6502319e5659231",
+    "drawvoice/render.py": "9f4c5e963a786b69ae7e2a79a3a3f6435371e1b6603e800bf1d4d6e49cf7f430",
+    "drawvoice/planner_contract.py": "a5e524c1dcb299111f1c0dc81d18bb243fbdfc64e1449b28413d2cc948e1e2ef",
+    "drawvoice/npu_worker.py": "f54fb777753e43e929d86c00777ebc8e24026397ab6ce21c0a59367762e24b23",
+    "drawvoice/__init__.py": "b32f76198102d328e6b016a09689ad97dc48aae49329a631d31ef4ea418a4c76",
+    "drawvoice/export.py": "29c37f638dfe8b7b392ed947335fca362fadd0f7c8a6eb7426be518957353c89",
+    "drawvoice/voice.py": "c45843a5001b487ff4dfb63eb5956cd63676e3f872b7b3291029da0f461ba8e8",
+    "drawvoice/viewport.py": "aab219b2420eff6f91fd946eb4da887b21a1bf1cfa2a4005323ff5c44f227292",
+    "drawvoice/geometry.py": "907c66015015c0ce4cbf8332565d78be54aacc8148c2d4f043bf47accb392435",
+    "drawvoice/app.py": "cecebf8f8b4814407c515c1e0bc7e6554756fd7167889b9c9d21d44f48d9f441",
+    "drawvoice/reveal.py": "73c9bff8a09cfc7495e18c9eba7112a9a0259c2416bab91d61cbaad5aa2809ad",
+    "drawvoice/design_vocabulary.py": "9ac5f68e96e04e171f66ecf262de35e2eb82ea0ef79dd0ae7bab3082c0d7a9d5",
+    "scripts/probe_experiment_d_matrix.py": "bcc7bff2f4b18afdf4c3737b9e3ba8af014ce7dbca4e1b9a5cee4b1142ba5764",
+    "scripts/m3_runtime.py": "d665da84f95ea303114c5319e5168637a6be77996067530c20e0e69d965604c2",
+    "scripts/probe_m3_stack.py": "05efafe621b31a4e8727abe21690154743168e98776933d531c1b6aef0c44c91"
+  },
+  "cases": [
+    {
+      "id": "cpu-canonical",
+      "channel": "typed",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a box labeled CPU",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1356.494,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 1,
+      "revision_after": 2,
+      "rendered_graph": {
+        "revision": 2,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "cpu-canonical",
+      "channel": "voice",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a box labeled CPU",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1289.42,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 3,
+      "revision_after": 4,
+      "rendered_graph": {
+        "revision": 4,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "cpu-fronted",
+      "channel": "typed",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a CPU labeled box",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1325.141,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 5,
+      "revision_after": 6,
+      "rendered_graph": {
+        "revision": 6,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "cpu-fronted",
+      "channel": "voice",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a CPU labeled box",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1278.082,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 7,
+      "revision_after": 8,
+      "rendered_graph": {
+        "revision": 8,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "cpu-loose",
+      "channel": "typed",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a labeled box CPU",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1298.59,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 9,
+      "revision_after": 10,
+      "rendered_graph": {
+        "revision": 10,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "cpu-loose",
+      "channel": "voice",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a labeled box CPU",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1305.244,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 11,
+      "revision_after": 12,
+      "rendered_graph": {
+        "revision": 12,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "multiword",
+      "channel": "typed",
+      "expected": "BOX reverse proxy",
+      "synthetic_final": "Draw a box called reverse proxy",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1355.178,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"reverse proxy\"",
+      "revision_before": 13,
+      "revision_after": 14,
+      "rendered_graph": {
+        "revision": 14,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "reverse proxy",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX reverse proxy\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "multiword",
+      "channel": "voice",
+      "expected": "BOX reverse proxy",
+      "synthetic_final": "Draw a box called reverse proxy",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1317.324,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"reverse proxy\"",
+      "revision_before": 15,
+      "revision_after": 16,
+      "rendered_graph": {
+        "revision": 16,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "reverse proxy",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX reverse proxy\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "stack",
+      "channel": "typed",
+      "expected": "STACK DB",
+      "synthetic_final": "Draw a stacked box with name DB",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1350.321,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a stack of 3 boxes labeled \"DB\"",
+      "revision_before": 17,
+      "revision_after": 18,
+      "rendered_graph": {
+        "revision": 18,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "DB",
+            "kind": "box",
+            "instances": 3
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"STACK DB\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "stack",
+      "channel": "voice",
+      "expected": "STACK DB",
+      "synthetic_final": "Draw a stacked box with name DB",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1299.474,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a stack of 3 boxes labeled \"DB\"",
+      "revision_before": 19,
+      "revision_after": 20,
+      "rendered_graph": {
+        "revision": 20,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "DB",
+            "kind": "box",
+            "instances": 3
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"STACK DB\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "malformed",
+      "channel": "typed",
+      "expected": "MALFORMED",
+      "synthetic_final": "Draw a box labeled BadReply",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1309.103,
+      "native_frame_changed": false,
+      "status": "Drawing not applied: Model did not return a valid JSON command.",
+      "revision_before": 21,
+      "revision_after": 21,
+      "rendered_graph": {
+        "revision": 21,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX BadReply\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "malformed",
+      "channel": "voice",
+      "expected": "MALFORMED",
+      "synthetic_final": "Draw a box labeled BadReply",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1281.993,
+      "native_frame_changed": false,
+      "status": "Drawing not applied: Model did not return a valid JSON command.",
+      "revision_before": 22,
+      "revision_after": 22,
+      "rendered_graph": {
+        "revision": 22,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX BadReply\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "connect",
+      "channel": "typed",
+      "expected": "CONNECT CPU -> RAM",
+      "synthetic_final": "Connect CPU to RAM labeled memory bus",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1481.209,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"CPU\" to \"RAM\" labeled \"memory bus\"",
+      "revision_before": 23,
+      "revision_after": 24,
+      "rendered_graph": {
+        "revision": 24,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "memory bus",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "connect",
+      "channel": "voice",
+      "expected": "CONNECT CPU -> RAM",
+      "synthetic_final": "Connect CPU to RAM labeled memory bus",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1398.4,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"CPU\" to \"RAM\" labeled \"memory bus\"",
+      "revision_before": 25,
+      "revision_after": 26,
+      "rendered_graph": {
+        "revision": 26,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "memory bus",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "relabel",
+      "channel": "typed",
+      "expected": "RELABEL CPU -> RAM AS request traffic",
+      "synthetic_final": "Label the arrow from CPU to RAM as request traffic",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1588.963,
+      "native_frame_changed": true,
+      "status": "Applied: Label edge id e1 as \"request traffic\"",
+      "revision_before": 27,
+      "revision_after": 28,
+      "rendered_graph": {
+        "revision": 28,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "request traffic",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "relabel",
+      "channel": "voice",
+      "expected": "RELABEL CPU -> RAM AS request traffic",
+      "synthetic_final": "Label the arrow from CPU to RAM as request traffic",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1461.839,
+      "native_frame_changed": true,
+      "status": "Applied: Label edge id e1 as \"request traffic\"",
+      "revision_before": 29,
+      "revision_after": 30,
+      "rendered_graph": {
+        "revision": 30,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "request traffic",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    }
+  ],
+  "calls": [
+    {
+      "transcript": "Draw a box labeled CPU",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1226.904,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10913372025,
+        "last_prefill_token_count": 481,
+        "last_prefill_tokens_per_second": 5307.622811191802,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 54.02676240373618,
+        "host_inference_s": 1.2268592499895021
+      },
+      "worker_wire_transcript": "Draw a box labeled CPU"
+    },
+    {
+      "transcript": "Draw a box labeled CPU",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1200.704,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10498017225,
+        "last_prefill_token_count": 481,
+        "last_prefill_tokens_per_second": 5577.913725283551,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 53.34125832028378,
+        "host_inference_s": 1.2006554160034284
+      },
+      "worker_wire_transcript": "Draw a box labeled CPU"
+    },
+    {
+      "transcript": "Draw a CPU labeled box",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1201.412,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10703236899999999,
+        "last_prefill_token_count": 481,
+        "last_prefill_tokens_per_second": 5416.506550341277,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 54.85540553943051,
+        "host_inference_s": 1.2013741249975283
+      },
+      "worker_wire_transcript": "Draw a CPU labeled box"
+    },
+    {
+      "transcript": "Draw a CPU labeled box",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1189.198,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10579533349999999,
+        "last_prefill_token_count": 481,
+        "last_prefill_tokens_per_second": 5520.539407888521,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 53.572863832183586,
+        "host_inference_s": 1.1891645419818815
+      },
+      "worker_wire_transcript": "Draw a CPU labeled box"
+    },
+    {
+      "transcript": "Draw a labeled box CPU",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1210.631,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.1050421315,
+        "last_prefill_token_count": 481,
+        "last_prefill_tokens_per_second": 5554.30721570674,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 54.22207633557417,
+        "host_inference_s": 1.2105918750166893
+      },
+      "worker_wire_transcript": "Draw a labeled box CPU"
+    },
+    {
+      "transcript": "Draw a labeled box CPU",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1215.418,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.1065037445,
+        "last_prefill_token_count": 481,
+        "last_prefill_tokens_per_second": 5536.733093113554,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 50.94396436833578,
+        "host_inference_s": 1.215356333006639
+      },
+      "worker_wire_transcript": "Draw a labeled box CPU"
+    },
+    {
+      "transcript": "Draw a box called reverse proxy",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX reverse proxy\"}",
+      "wall_ms": 1220.46,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10541672349999999,
+        "last_prefill_token_count": 482,
+        "last_prefill_tokens_per_second": 5578.3109622039,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 52.60212002981883,
+        "host_inference_s": 1.2204132500046398
+      },
+      "worker_wire_transcript": "Draw a box called reverse proxy"
+    },
+    {
+      "transcript": "Draw a box called reverse proxy",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX reverse proxy\"}",
+      "wall_ms": 1228.196,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10512774475,
+        "last_prefill_token_count": 482,
+        "last_prefill_tokens_per_second": 5546.956366628498,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 54.84487340082462,
+        "host_inference_s": 1.2281427500129212
+      },
+      "worker_wire_transcript": "Draw a box called reverse proxy"
+    },
+    {
+      "transcript": "Draw a stacked box with name DB",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"STACK DB\"}",
+      "wall_ms": 1197.909,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10541456025,
+        "last_prefill_token_count": 483,
+        "last_prefill_tokens_per_second": 5573.821842928454,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 53.306392181188976,
+        "host_inference_s": 1.1978759999910835
+      },
+      "worker_wire_transcript": "Draw a stacked box with name DB"
+    },
+    {
+      "transcript": "Draw a stacked box with name DB",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"STACK DB\"}",
+      "wall_ms": 1201.741,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.104223304,
+        "last_prefill_token_count": 483,
+        "last_prefill_tokens_per_second": 5648.897049342484,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 53.419125873997,
+        "host_inference_s": 1.2017050000140443
+      },
+      "worker_wire_transcript": "Draw a stacked box with name DB"
+    },
+    {
+      "transcript": "Draw a box labeled BadReply",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX BadReply\"}",
+      "wall_ms": 1216.981,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10762663575,
+        "last_prefill_token_count": 482,
+        "last_prefill_tokens_per_second": 5498.945634217643,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 50.06641623028048,
+        "host_inference_s": 1.216957334021572
+      },
+      "worker_wire_transcript": "Draw a box labeled BadReply",
+      "malformed_reply_injected_after_real_inference": true
+    },
+    {
+      "transcript": "Draw a box labeled BadReply",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX BadReply\"}",
+      "wall_ms": 1224.454,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10601049474999999,
+        "last_prefill_token_count": 482,
+        "last_prefill_tokens_per_second": 5564.245681071753,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 51.583631012795976,
+        "host_inference_s": 1.2244267499772832
+      },
+      "worker_wire_transcript": "Draw a box labeled BadReply",
+      "malformed_reply_injected_after_real_inference": true
+    },
+    {
+      "transcript": "Connect CPU to RAM labeled memory bus",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "wall_ms": 1305.605,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10465778149999999,
+        "last_prefill_token_count": 486,
+        "last_prefill_tokens_per_second": 5622.703281895549,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 54.877243607515666,
+        "host_inference_s": 1.3055639999802224
+      },
+      "worker_wire_transcript": "Connect CPU to RAM labeled memory bus"
+    },
+    {
+      "transcript": "Connect CPU to RAM labeled memory bus",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "wall_ms": 1290.383,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.10490078775,
+        "last_prefill_token_count": 486,
+        "last_prefill_tokens_per_second": 5613.057116563551,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 54.59422753940477,
+        "host_inference_s": 1.2903362920042127
+      },
+      "worker_wire_transcript": "Connect CPU to RAM labeled memory bus"
+    },
+    {
+      "transcript": "Label the arrow from CPU to RAM as request traffic",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "wall_ms": 1317.515,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.106799756,
+        "last_prefill_token_count": 501,
+        "last_prefill_tokens_per_second": 5682.143092967188,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 53.680328482317755,
+        "host_inference_s": 1.3174669159925543
+      },
+      "worker_wire_transcript": "Label the arrow from CPU to RAM as request traffic"
+    },
+    {
+      "transcript": "Label the arrow from CPU to RAM as request traffic",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "wall_ms": 1365.144,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.986625708,
+        "time_to_first_token_in_second": 0.11025198350000001,
+        "last_prefill_token_count": 501,
+        "last_prefill_tokens_per_second": 5631.596914168157,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 46.971179474282515,
+        "host_inference_s": 1.3651084580051247
+      },
+      "worker_wire_transcript": "Label the arrow from CPU to RAM as request traffic"
+    }
+  ],
+  "fixture_sha256": "4cc7a7af037ffdf6ae715fde028ac08836080d8368b596125b8d06ddda39c148",
+  "app_mode": "model_first",
+  "normal_startup_defaults": true,
+  "capture_stayed_on": true,
+  "total_seconds": 30.179,
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 30755028992,
+      "host_headroom_proxy_bytes": 20784578560,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 13289946480
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 4263.867,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "resources": {
+    "samples": 91,
+    "reason": null,
+    "peak_worker_rss_bytes": 4322590720,
+    "min_host_headroom_proxy_bytes": 17273405440,
+    "max_swap_growth_bytes": 0
+  },
+  "source_stable": true,
+  "model_within_1000ms": 0,
+  "native_result_within_1000ms": 0,
+  "model_within_2000ms": 16,
+  "native_result_within_2000ms": 16,
+  "passed": true
+}

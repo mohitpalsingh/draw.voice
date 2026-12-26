@@ -1,5 +1,7 @@
 """Bounded offline drawing language. It produces data; it never runs user code."""
 import re
+from dataclasses import dataclass
+from enum import Enum
 from functools import lru_cache
 
 from .board import COLORS, Rejected, label as check_label
@@ -17,6 +19,9 @@ for tens, word in enumerate("twenty thirty forty fifty sixty seventy eighty nine
 VERB = r"(?:draw|create|add)"
 PREFIX = r"(?:(?:with (?:the |a )?)?(?:title|label)(?: (?:of|as))?|titled|labeled|labelled|called|named)"
 ARTICLE = r"(?:(?:a|an|another|the) )?"
+STACK_SIZE = 3
+STACK_SIZE_MESSAGE = "Stacks always contain three boxes."
+STACK_LABEL = rf"(?:{PREFIX}|with (?:the )?name(?: (?:of|as))?)"
 REL = r"(?:above|below|under|to (?:the )?(?:left|right) of|(?:left|right) of)"
 ARROW = r"(?:arrow|line|connector|connection)"
 MOD = r"(?:upwards?|downwards?|leftwards?|rightwards?|forward|backward|up|down|left|right|one[- ]way|single[- ]headed|double[- ]headed|two[- ]way|bidirectional|unidirectional)"
@@ -45,8 +50,62 @@ def norm(s):
     return " ".join(s.casefold().split())
 
 
-def fail(message):
-    raise Rejected(message)
+class RuleReason(str, Enum):
+    DIRECT = "direct"
+    AMBIGUOUS = "ambiguous_reference"
+    MISSING_TARGET = "missing_target"
+    UNSUPPORTED = "unsupported_explicit_phrasing"
+    SAFETY = "safety_block"
+    UNCERTAIN = "uncertain_intent"
+    INVALID = "invalid_instruction"
+
+
+@dataclass(frozen=True)
+class RuleDecision:
+    reason: RuleReason
+    document: dict
+    ids: tuple = ()
+
+
+class RuleError(Rejected):
+    def __init__(self, message, reason):
+        super().__init__(message)
+        self.reason = reason
+
+
+def fail(message, reason=RuleReason.INVALID):
+    raise RuleError(message, reason)
+
+
+# Read only unquoted command words. A retraction takes precedence over an otherwise
+# valid grammar match. Quoted labels may deliberately contain these very words.
+HESITATION = re.compile(
+    r"\b(?:actually|no|not|never|don['’]?t|cannot|can['’]?t|shouldn['’]?t|wouldn['’]?t|"
+    r"maybe|perhaps|might|possibly|later|someday|eventually|if|unless|hypothetically|"
+    r"scratch (?:that|it)|take (?:it|that) back|(?:changed|change) my mind|on second thought|"
+    r"only (?:joking|kidding)|just (?:joking|kidding)|hold off|forget (?:it|that)|"
+    r"never ?mind|not yet|wait|instead)\b", re.I)
+POLITE = re.compile(r"^(?:(?:can|could|would|will)\s+you\s+(?:please\s+)?|please\s+)", re.I)
+
+# Reserve phrases, not directional words: "West Coast" can be a bare
+# label, while "Archive west of Gateway" is an unsupported position.
+COMPASS = r"(?:north(?:[- ]?(?:east|west))?|south(?:[- ]?(?:east|west))?|east|west)"
+OTHER_POSITION = re.compile(
+    rf"\b(?:{COMPASS}\s+of|(?:to|at|on)\s+the\s+{COMPASS}(?:ern)?\s+"
+    r"(?:side|edge|end)|across\s+from|adjacent\s+to|diagonal(?:ly)?\s+from|"
+    r"along\s+(?:the\s+)?(?:left|right)\s+(?:side|edge)|"
+    r"(?:at|on)\s+(?:the\s+)?(?:far\s+)?(?:left|right|top|bottom)\b|"
+    r"(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+"
+    r"(?:cells?|rows?|columns?|units?|steps?|spaces?|pixels?)\s+(?:to|away))\b", re.I)
+DANGLING_POSITION = re.compile(
+    r"\b(?:directly|immediately|closely|slightly|far|well|just|roughly|almost|exactly|"
+    r"diagonally|straight|somewhere|at the|on the|at the far|on the far|"
+    r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+"
+    r"(?:grid\s+)?(?:cells?|rows?|columns?|units?|steps?|spaces?|pixels?|squares?))$", re.I)
+HOST_WORD = re.compile(r"\b(?:delete|remove|erase|clear|undo|redo|export|save|load|open|import|"
+                       r"confirm|cancel|stop|start listening|microphone|execute|run|script|rotate|"
+                       r"resize|download|upload|disconnect)\b", re.I)
+
 
 
 def mask_quotes(text):
@@ -81,16 +140,22 @@ class NeedsChoice(Rejected):
 
 
 class Parser:
-    def __init__(self, context, literals, answers=()):
+    def __init__(self, context, literals, answers=(), *, prefaced=False):
         self.selected = context.get("selected")
         self.answers = iter(answers)
+        self.has_answers = bool(answers)
+        self.prefaced = prefaced
         self.revision = context["revision"]
-        self.last = context["last"]
+        # A missed speech turn may have named an object not on the board.
+        # Explicit labels/IDs still resolve; never guess the dropped referent.
+        self.explicit_refs = context.get("explicit_voice_refs", False)
+        self.last = None if self.explicit_refs else context["last"]
         self.nodes = {n["id"]: dict(n) for n in context["nodes"]}
         self.edges = {e["id"]: dict(e) for e in context["edges"]}
         self.next_ids = dict(context.get("next_ids", {}))
         self.literals = literals
         self.ops = []
+        self.local_referent = None
 
     def literal(self, token, *, reference=False):
         raw = token.strip()
@@ -132,7 +197,19 @@ class Parser:
             if (key in objects and (hint!="node" or key in self.nodes)
                     and (hint!="edge" or key in self.edges)):
                 return key
-            fail("No such ID. Name an existing object.")
+            fail("No such ID. Name an existing object.", RuleReason.MISSING_TARGET)
+        if not quoted and name in {"it", "them"} and self.local_referent:
+            # Inside one transaction the just-created object is unambiguous even
+            # if the user's selection or previous board's last object differs.
+            if self.local_referent in objects:
+                return self.local_referent
+        if self.explicit_refs and not quoted and name in {
+            "it", "them", "this", "that", "last", "this object", "that object", "current object", "last object",
+            "this node", "that node", "this edge", "that edge", "this arrow", "that arrow", "that box",
+            "this box", "current box", "last box", "previous box", "prior box", "the current box",
+            "the last box", "the previous box", "the prior box",
+        }:
+            fail("Name the object or its ID after a missed command.", RuleReason.MISSING_TARGET)
         if not quoted:
             # Only explicit selection changes pronoun semantics; quoted names stay literal.
             if name in ("it","that","this","selected","selection","the selection","this object",
@@ -146,11 +223,11 @@ class Parser:
                     if (target is None or ("box" in name and target.get("kind") != "box")
                             or ("node" in name and self.selected not in self.nodes)
                             or (edge_ref and self.selected not in self.edges)):
-                        fail("Selection is not the requested kind. Select or name the intended object.")
+                        fail("Selection is not the requested kind. Select or name the intended object.", RuleReason.MISSING_TARGET)
                     return self.selected
                 if "select" in name or name in ("this edge","that edge","this arrow","that arrow",
                                                  "that box","that node","this node","that object"):
-                    fail("Click the object first or name its ID.")
+                    fail("Click the object first or name its ID.", RuleReason.MISSING_TARGET)
         # Outside explicit selection, literal names win over implied last-object references.
         # A qualified ID remains unambiguous even when a label looks like an ID.
         matches = [i for i,v in objects.items() if v.get("label") and norm(v["label"]) == name]
@@ -172,7 +249,7 @@ class Parser:
                     return ids[0]
                 if ids:
                     return self.ask_which("arrow", ids)
-                fail("No such arrow. Name an existing connection.")
+                fail("No such arrow. Name an existing connection.", RuleReason.MISSING_TARGET)
         if not quoted:
             if name in ("this box","last box","current box","the last box","the current box",
                         "previous box","the previous box","prior box","the prior box"):
@@ -180,16 +257,16 @@ class Parser:
                 prior = "previous" in name or "prior" in name
                 if len(boxes) >= (2 if prior else 1):
                     return boxes[-2 if prior else -1]
-                fail("There is no previous box." if prior else "Draw a box first.")
+                fail("There is no previous box." if prior else "Draw a box first.", RuleReason.MISSING_TARGET)
             if name in ("it","that","this"):
                 if len(self.nodes)==1:
                     return next(iter(self.nodes))
                 if objects:
                     return self.ask_which("object", list(objects))
-                fail("Which object? Name the source or target.")
+                fail("Which object? Name the source or target.", RuleReason.MISSING_TARGET)
             if name in ("last","last object","this object","current object") and self.last:
                 return self.last
-        fail(f'No object named "{target[:33]}". Name an existing object.')
+        fail(f'No object named "{target[:33]}". Name an existing object.', RuleReason.MISSING_TARGET)
 
     def ask_which(self, name, ids):
         ids = tuple(ids)
@@ -217,7 +294,7 @@ class Parser:
         self.ops.append(op)
         i = op.get("id")
         if op["op"]=="add":
-            self.nodes[i] = dict(op); self.last=i
+            self.nodes[i] = dict(op); self.last=i; self.local_referent=i
         elif op["op"]=="connect":
             self.edges[i] = dict(op)
         elif op["op"]=="label":
@@ -234,28 +311,53 @@ class Parser:
     def node_spec(self, raw):
         text = re.sub(r"^(?:a|an|another)\s+", "", raw, flags=re.I)
         stack = grammar(r"(?:stack of )?([\w-]+) (?:stacked )?box(?:es)?\s+(.+)",re.I).fullmatch(text)
-        if stack:
+        bare_stack = grammar(rf"(?:stacked box|stack(?: of boxes)?) {STACK_LABEL} (.+)", re.I).fullmatch(text)
+        if bare_stack:
+            kind, count, tail = "box", STACK_SIZE, bare_stack[1]
+        elif stack:
             count, tail = stack.groups()
             count = NUMBER.get(count.casefold(), int(count) if re.fullmatch(r"[0-9]{1,2}",count) else 0)
-            if not 1<=count<=12:
-                fail("A stack needs one to twelve instances.")
+            if count != STACK_SIZE:
+                fail(STACK_SIZE_MESSAGE)
             kind="box"
         else:
             m=grammar(r"(box|circle|(?:free )?text)(?:\s+(.+))",re.I).fullmatch(text)
             if not m:
-                fail("Specify a box, circle, text or stack of one to twelve boxes.")
+                fail("Specify a box, circle, text or stack of three boxes.")
             kind=norm(m[1]).removeprefix("free "); tail=m[2]; count=1
-        heading=grammar(rf"^{PREFIX}\s+",re.I).match(tail)
-        if heading:
-            tail=tail[heading.end():]
-        elif grammar(PREFIX,re.I).fullmatch(tail):
-            fail("What should the label say?")
+            if kind == "text":
+                # In "text node named X", node is a type qualifier, not the
+                # start of the content. A bare "draw text node" stays literal.
+                qualifier = grammar(rf"^node\s+(?={PREFIX}\s+)", re.I).match(tail)
+                if qualifier:
+                    tail = tail[qualifier.end():]
+        if not bare_stack:
+            prefix = STACK_LABEL if stack else PREFIX
+            heading=grammar(rf"^{prefix}\s+",re.I).match(tail)
+            if heading:
+                tail=tail[heading.end():]
+            elif grammar(prefix,re.I).fullmatch(tail):
+                fail("What should the label say?")
         position=grammar(rf"(.+?)\s+({REL})\s+(.+)",re.I).fullmatch(tail)
         anchor={}
         if position:
             tail, rel, target = position.groups()
-            anchor={"direction":PLACEMENT[norm(rel)],"anchor":self.resolve(target)}
+        bare = not QUOTED.fullmatch(tail.strip())
+        if bare and (bare_stack and not re.fullmatch(r"\w[\w-]*", tail) or
+                     (bare_stack or stack) and re.search(r"\b(?:\d+|one|two|three|four|five|six|seven|"
+                                                        r"eight|nine|ten|eleven|twelve)\s+(?:stacked\s+)?boxes?\b",
+                                                        tail, re.I)):
+            fail("Quote a multiword stack label; stacks always contain three boxes.", RuleReason.UNCERTAIN)
+        # A matched "above" or "right of" must not leave unsupported distance
+        # modifiers in the label. Check literal boundaries before resolving an
+        # anchor so malformed requests cannot open a misleading choice.
+        if bare and (OTHER_POSITION.search(norm(tail)) or (position and DANGLING_POSITION.search(norm(tail)))):
+            fail("Use above, below, left of or right of. Quote a literal label.", RuleReason.UNCERTAIN)
+        if self.prefaced and bare:
+            fail("Quote the label and use an explicit position, if needed.", RuleReason.UNCERTAIN)
         title=self.literal(tail)
+        if position:
+            anchor={"direction":PLACEMENT[norm(rel)],"anchor":self.resolve(target)}
         return dict(kind=kind,label=title,instances=count,**anchor)
 
     def connector(self, raw):
@@ -293,13 +395,18 @@ class Parser:
     def clause(self,text,continuation):
         draw=grammar(rf"{VERB}\s+",re.I).match(text)
         body=text[draw.end():] if draw else text
+        sized_stack = grammar(rf"{ARTICLE}([\w]+)-box stack {STACK_LABEL} .+", re.I).fullmatch(body) if draw else None
+        if sized_stack:
+            size = sized_stack[1].casefold()
+            if not (size == str(STACK_SIZE) or NUMBER.get(size) == STACK_SIZE):
+                fail(STACK_SIZE_MESSAGE)
         connector_syntax=rf"(?:{MOD}\s+)*{ARROW}"
         # Arrows to new shapes use the source most recently created in this staged graph.
         arrow_new=grammar(rf"{ARTICLE}({connector_syntax}) to ((?:a |an |another )?(?:box|circle|(?:free )?text|stack)\b.+)",re.I).fullmatch(body)
         if arrow_new and (draw or continuation):
             source=self.last
             if not source:
-                fail("Draw the source object first.")
+                fail("Draw the source object first.", RuleReason.MISSING_TARGET)
             style,dest=arrow_new.groups()
             direction,_=self.connector(style)
             node=self.node_spec(dest)
@@ -310,10 +417,22 @@ class Parser:
             node.setdefault("anchor",source); node.setdefault("direction",direction or "right")
             self.add_op(dict(op="add",id=i,**node)); self.link(source,i,style,"")
             return
-        if draw and grammar(rf"{ARTICLE}(?:box|circle|(?:free )?text|stack|[\w-]+\s+(?:stacked )?boxes)\b",re.I).match(body):
+        # Speech often puts the label before "labeled box". Match that entire
+        # box phrase, with one bare identifier or one already-quoted literal.
+        label_first = grammar(r"(?:a|an) (\ue000\d+\ue001|\w+(?:-\w+)*?)(?:\s+|-)label(?:l)?ed box",
+                              re.I).fullmatch(body) if draw else None
+        if label_first:
+            title = label_first[1]
+            if not QUOTED.fullmatch(title) and (self.prefaced or HOST_WORD.search(title)):
+                fail("Quote the label after 'draw a box labeled'.", RuleReason.UNCERTAIN)
+            self.add_op(dict(op="add", id=self.uid("n"), kind="box", label=self.literal(title), instances=1))
+            return
+        if draw and grammar(rf"{ARTICLE}(?:box|circle|(?:free )?text|stacked box|stack|[\w-]+\s+(?:stacked )?boxes)\b",re.I).match(body):
             self.add_op(dict(op="add",id=self.uid("n"),**self.node_spec(body)))
             return
         from_to=grammar(rf"{ARTICLE}({connector_syntax}) from (.+)",re.I).fullmatch(body) if draw else None
+        if not from_to:
+            from_to=grammar(r"make a (connection) from (.+)", re.I).fullmatch(text)
         connect=grammar(r"connect (.+)",re.I).fullmatch(text)
         if connect or from_to:
             tail=(from_to[2] if from_to else connect[1])
@@ -329,8 +448,13 @@ class Parser:
                 tail,style=custom.groups()
             ends=grammar(r"(.+?)\s+to\s+(.+)",re.I).fullmatch(tail)
             if not ends:
-                fail("Name both endpoints, for example: connect RAM to CPU.")
-            self.link(self.resolve(ends[1]),self.resolve(ends[2]),style,title)
+                fail("Name both endpoints, for example: connect RAM to CPU.", RuleReason.UNCERTAIN)
+            a, b = ends.groups()
+            # Keep literal object names (including "CPU back") ahead of idioms.
+            back = re.fullmatch(r"(.+?)\s+back", a, re.I)
+            if back and not any(norm(n["label"]) == norm(a) for n in self.nodes.values()):
+                a = back[1]
+            self.link(self.resolve(a),self.resolve(b),style,title)
             return
         action=grammar(r"(rename|label) (.+) (?:to|as) (.+)",re.I).fullmatch(text)
         if action:
@@ -351,31 +475,97 @@ class Parser:
         if delete:
             self.add_op(dict(op="delete",id=self.resolve(delete[1],allow_edges=True)))
             return
-        fail("Try: draw a box labeled RAM, or connect RAM to CPU.")
+        # Deterministic bounded public stack idiom: relative placement is *not*
+        # an edge; only the explicitly directed connection is added.
+        stack = grammar(rf"(?:put|place) ([\w-]+) workers ({REL}) (.+?) and connect them to (.+)", re.I).fullmatch(text)
+        if stack:
+            count, rel, anchor, endpoint = stack.groups()
+            n = NUMBER.get(count.casefold(), int(count) if re.fullmatch(r"[0-9]{1,2}", count) else 0)
+            if n != STACK_SIZE:
+                fail(STACK_SIZE_MESSAGE)
+            target, sink = self.resolve(anchor), self.resolve(endpoint)
+            identifier = self.uid("n")
+            self.add_op(dict(op="add", id=identifier, kind="box", label="Workers", instances=n,
+                             anchor=target, direction=PLACEMENT[norm(rel)]))
+            self.link(identifier, sink, "arrow", "")
+            return
+        self.fallback(text)
+
+    def fallback(self, text):
+        """Only request inference for explicit, non-destructive drawing prose.
+        For supported reference forms validate the endpoints on the host first.
+        Unknown prose, controls and malformed recognized instructions fail closed.
+        """
+        if HOST_WORD.search(text) or re.search(r"(?:https?://|[/\\]|\b(?:x|y)\s*=)", text, re.I):
+            fail("Only supported drawing edits are eligible for a proposal.", RuleReason.SAFETY)
+        if re.search(r"\b(?:connect|link|wire|join)\s+[^;]+?\s+and\s+[^;]+$", text, re.I) and not re.search(
+                r"\b(?:connect|link|wire|join)\s+[^;]+?\s+to\s+", text, re.I):
+            fail("Which direction? Name the source, then the destination.", RuleReason.UNCERTAIN)
+        link = grammar(r"(?:link|wire|join|attach) (.+?) (?:back )?(?:to|into) (.+)", re.I).fullmatch(text)
+        if link:
+            source, end = self.resolve(link[1]), self.resolve(link[2])
+            if self.has_answers:
+                # Explicit endpoint choice completes a narrowly directed link;
+                # inference cannot reinterpret the ID the user just chose.
+                self.link(source, end, "arrow", "")
+                return
+            reason = RuleReason.UNSUPPORTED
+        elif grammar(r"(?:link|wire|join|attach|connect) .+", re.I).fullmatch(text):
+            fail("Which direction? Name the source, then the destination.", RuleReason.UNCERTAIN)
+        elif re.search(r"\b(?:arrow|edge|connector)\s+between\b", text, re.I):
+            fail("Which direction? Name the source, then the destination.", RuleReason.UNCERTAIN)
+        elif grammar(r"(?:put|place|make|draw|add|create|position|stack|arrange) .+", re.I).fullmatch(text) and re.search(
+                r"\b(?:box(?:es)?|circle|text|stack|node|left|right|above|below|arrow|line)\b", text, re.I):
+            # An unrecognized *phrasing* is not permission to invent a missing
+            # anchor or silently ignore a second, unsupported operation.
+            if re.search(r"\b(?:and|then)\b|;", text, re.I):
+                fail("Split that drawing request or name each operation explicitly.")
+            anchor = grammar(rf"\s+(?:{REL})\s+(.+)$", re.I).search(text)
+            if anchor:
+                self.resolve(anchor[1])
+            reason = RuleReason.UNSUPPORTED
+        else:
+            reason = RuleReason.UNCERTAIN
+        fail("Try: draw a box labeled RAM, or connect RAM to CPU.", reason)
 
 
-def interpret(command, context, answers=()):
-    """Parse one atomic command; optional choice evidence stays private to the host."""
+def classify(command, context, answers=()):
+    """Return a typed routing decision, not an inference based on UI messages."""
     try:
         if (not isinstance(command,str) or not 0<len(command)<=500
-            or not all(c.isprintable() or c in "\t\n\r" for c in command)):
+            or not all(c.isprintable() or c in "\t\n\r" for c in command)
+            or "\ue000" in command or "\ue001" in command):
             fail("Give one drawing command of at most 500 characters.")
-        # Keep line boundaries significant: a pasted second line cannot become a label.
         masked,literals=mask_quotes(command.strip())
         masked=re.sub(r"[\r\n]+",";",masked)
         text=masked.strip().rstrip(".!?").strip()
+        if HESITATION.search(text):
+            fail("No change. Repeat the final drawing instruction when ready.", RuleReason.SAFETY)
         if norm(text) in ("clear","clear board","clear canvas","clear the board","clear the canvas"):
-            return {"revision":context["revision"],"ops":[{"op":"clear"}]}, ()
-        # 'and' between endpoints of an edge reference is not a clause boundary.
+            return RuleDecision(RuleReason.DIRECT, {"revision":context["revision"],"ops":[{"op":"clear"}]})
+        text, prefaced = POLITE.subn("", text, count=1)
         pieces=re.split(r";|,?\s*\b(?:and\s+then|then)\b",text,flags=re.I)
-        p=Parser(context,literals,answers)
+        p=Parser(context,literals,answers,prefaced=bool(prefaced))
         for i,piece in enumerate(pieces):
-            p.clause(piece.strip(),i>0)
-        return {"revision":p.revision,"ops":p.ops}, ()
+            try:
+                p.clause(piece.strip(),i>0)
+            except RuleError as exc:
+                # Never forward a partly understood multi-clause transaction.
+                if exc.reason is RuleReason.UNSUPPORTED and len(pieces) > 1:
+                    fail("Repeat the whole edit using explicit drawing commands.")
+                raise
+        return RuleDecision(RuleReason.DIRECT, {"revision":p.revision,"ops":p.ops})
     except NeedsChoice as exc:
-        return {"status":"clarify","message":str(exc)[:80]}, exc.ids
+        return RuleDecision(RuleReason.AMBIGUOUS, {"status":"clarify","message":str(exc)[:80]}, exc.ids)
     except Rejected as exc:
-        return {"status":"clarify","message":str(exc)[:80]}, ()
+        return RuleDecision(getattr(exc,"reason",RuleReason.INVALID),
+                            {"status":"clarify","message":str(exc)[:80]})
+
+
+def interpret(command, context, answers=()):
+    """Stable host wire document and separately retained numbered choice IDs."""
+    result = classify(command, context, answers)
+    return result.document, result.ids
 
 
 def propose(command, context):

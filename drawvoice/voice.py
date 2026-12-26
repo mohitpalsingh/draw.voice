@@ -8,6 +8,10 @@ import threading
 
 HELPER = Path(__file__).resolve().parents[1] / "build/draw.voice Speech.app/Contents/MacOS/DrawVoiceSpeech"
 
+# Only these turn-local outcomes can leave the already-authorized continuous
+# helper running. A session-level error with the same code is always fatal.
+_DROPPABLE_TURN_CODES = frozenset({"no_speech", "no_final", "early_endpoint", "turn_too_long"})
+
 
 @dataclass(frozen=True)
 class VoiceEvent:
@@ -200,9 +204,20 @@ class Voice:
                         raise ValueError("Unacknowledged capture shutdown")
                     self._emit(VoiceEvent(session, "ptt_done"))
                     return
+                if kind == "idle" and not ptt:
+                    if type(turn) is not int or turn < 1:
+                        raise ValueError("Invalid idle turn")
+                    if not self._emit(VoiceEvent(session, "turn_dropped", turn, "No command heard.")):
+                        return
+                    continue
                 if kind in {"ready", "utterance", "partial", "error", "turn_error"}:
-                    if kind in {"utterance", "partial"} and (type(turn) is not int or turn < 1):
+                    if kind in {"utterance", "partial", "turn_error"} and (type(turn) is not int or turn < 1):
                         raise ValueError("Invalid turn")
+                    if not ptt and kind == "turn_error" and row.get("code") in _DROPPABLE_TURN_CODES:
+                        if not self._emit(VoiceEvent(session, "turn_dropped", turn,
+                                                     row.get("message") or "Turn not submitted.")):
+                            return
+                        continue
                     event = VoiceEvent(session, "final" if kind == "utterance" else kind, turn,
                                        row.get("text", row.get("message", "")))
                     if not self._emit(event) or kind in {"error", "turn_error"}:

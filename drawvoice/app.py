@@ -1,4 +1,4 @@
-"""One local window for drawing commands. The default needs no model or microphone."""
+"""One local window for Gemma-first drawing commands. Starts muted."""
 import argparse
 import json
 import os
@@ -7,41 +7,95 @@ import queue
 import sys
 import tempfile
 import threading
+import textwrap
 import time
 
-from .baseline import propose as baseline
 from .controller import Controller, MAX_CHARS
 from .planner import LocalPlanner
 from .voice import Voice
 
+_MODEL_NAME = "gemma-4-E2B-it_coreai_4k_32k.litertlm"
+_REOPEN = "Gemma unavailable. Board retained. Reopen to retry."
+
+
+def model_paths(a):
+    """Resolve existing local files only. The worker still verifies the model checksum."""
+    home = Path.home()
+    app_cache = home / "Library/Caches/draw.voice"
+    installs = ((app_cache, "npu-venv"), (home / ".cache/ai-pr-review", "litert-venv"))
+    def candidate(path):
+        try:
+            return Path(path).expanduser() if path else None
+        except RuntimeError:
+            raise ValueError("Configured local path cannot be resolved.") from None
+
+    python, model = candidate(a.npu_python), candidate(a.model)
+    # A supplied path is authoritative, even when wrong; never silently use other weights.
+    if python is not None and not _usable_worker(python):
+        raise ValueError("Configured Gemma runtime is missing or not executable.")
+    if model is not None and not model.is_file():
+        raise ValueError("Configured Gemma model is missing.")
+    if python is None or model is None:
+        for base, env_dir in installs:
+            py = python or base / env_dir / "bin/python"
+            weights = model or base / "models" / _MODEL_NAME
+            if _usable_worker(py) and weights.is_file():
+                python, model = py, weights
+                break
+    if python is None or model is None:
+        raise ValueError("Local Gemma setup was not found.")
+    repo_cache = Path(__file__).resolve().parents[1] / ".local/npu-cache"
+    cache = candidate(a.cache) or (repo_cache if repo_cache.is_dir() else app_cache)
+    return python, model, cache
+
+
+def _usable_worker(p):
+    return p.is_file() and os.access(p, os.X_OK)
+
 
 def options(argv=None):
-    p = argparse.ArgumentParser(description="draw.voice")
-    p.add_argument("--baseline", action="store_true", help="Use the deterministic rule interpreter.")
+    p = argparse.ArgumentParser(
+        description="draw.voice. Local Gemma interprets spoken and typed drawing commands. Starts muted.",
+        allow_abbrev=False)
     p.add_argument("--model", default=os.environ.get("DRAWVOICE_MODEL"))
     p.add_argument("--npu-python", default=os.environ.get("DRAWVOICE_NPU_PYTHON"))
-    p.add_argument("--cache", default=str(Path.home() / "Library/Caches/draw.voice"))
+    p.add_argument("--cache")
     p.add_argument("--review-voice", action="store_true", help="Edit each final transcript before applying.")
     p.add_argument("--ptt", action="store_true", help="Enable hold-F8 push-to-talk. Starts muted; release to finish.")
-    p.add_argument("--fixture-png", type=Path, help="Synthetic hidden native check; no model or microphone.")
     p.add_argument("--reveal", action="store_true", help="Briefly highlight new nodes unless Reduce Motion is on.")
     p.add_argument("--size", choices=("1280x720", "800x450"), default="1280x720")
-    a = p.parse_args(argv)
-    if not (a.baseline or a.fixture_png) and bool(a.model) != bool(a.npu_python):
-        p.error("Model mode requires both --model and --npu-python; use --baseline for rules.")
-    return a
+    return p.parse_args(argv)
 
 
-def run_app(a, *, voice=None, after_frame=None, hidden=False):
-    """after_frame is an in-process test observer, never loaded from a user file."""
-    planner = LocalPlanner(a.npu_python, a.model, a.cache) if (
-        not a.baseline and not a.fixture_png and a.model and a.npu_python) else None
+def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixture_png=None):
+    """Test observers and the static renderer fixture are Python-only; no alternate UI flow."""
+    from .controller import GEMMA_TIMEOUT_SECONDS
+    if fixture_png is not None and (planner is not None or after_frame is not None):
+        raise ValueError("A static fixture cannot run a planner or interactive observer.")
     ctl = Controller(review_voice=a.review_voice)
+    startup_notice = None
+    if fixture_png is None and planner is None:
+        try:
+            args = model_paths(a)
+        except (OSError, ValueError) as exc:
+            # Only our own sanitized ValueError messages may appear in chrome.
+            problem = str(exc) if isinstance(exc, ValueError) else "Local Gemma files could not be read."
+            startup_notice = f"{problem} Check the installation, then reopen draw.voice."
+            ctl.status = startup_notice
+        else:
+            planner = LocalPlanner(*args)
     voice = Voice() if voice is None else voice
     result = queue.SimpleQueue()
     width, height = map(int, a.size.split("x"))
     # Bound per-session work: one model thread at a time even across cancellations.
     model_slot = threading.BoundedSemaphore(1)
+    def prewarm():
+        try:
+            planner.start()
+        except Exception:
+            # Never echo a worker diagnostic or transcript into the meeting UI.
+            # Host commands do not depend on prewarming or worker success.
+            result.put((None, None, _REOPEN))
     temp = tempfile.TemporaryDirectory(prefix="drawvoice-")
     config = Path(temp.name) / "manim.yml"
     config.write_text("directories:\n  base: " + json.dumps(temp.name) +
@@ -49,7 +103,7 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
     original_argv, sys.argv = sys.argv, ["manimgl", "--config_file", str(config)]
     import moderngl_window.context.pyglet.window as backend
     original_wrapper = backend.PygletWrapper
-    if a.fixture_png or hidden:
+    if fixture_png is not None or hidden:
         class Hidden(original_wrapper):
             def __init__(self, *args, **kwargs):
                 kwargs["visible"] = False
@@ -79,8 +133,9 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
             self.controller = ctl
             self.drawn, self.chrome = VGroup(), VGroup()
             self.chrome_key, self.review_turn = None, None
+            self.worker_notice, self.inflight = startup_notice, None
             self.draft, self.focused, self.quit_interaction = "", True, False
-            self.capture = self.input_rejected = False
+            self.capture = self.capture_ready = self.input_rejected = False
             self.buttons = {}
             self.view = Viewport()
             self.layout = build_geometry(ctl.board)
@@ -98,9 +153,11 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                                               on_activate=self.on_activate, on_key_press=self.consume_key,
                                               on_key_release=self.consume_release, on_close=self.request_close)
             self.add(self.drawn)
+            if planner is not None:
+                threading.Thread(target=prewarm, daemon=True).start()
 
         def construct(self):
-            if a.fixture_png:
+            if fixture_png is not None:
                 doc = {"revision": 0, "ops": [
                     {"op": "add", "id": "ram", "kind": "box", "label": "RAM"},
                     {"op": "add", "id": "cpu", "kind": "box", "label": "CPU", "anchor": "ram", "direction": "up"},
@@ -113,7 +170,7 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 self.refresh_strip()
                 self.update_frame(0, force_draw=True)
                 ctl.board.ack(b)
-                self.get_image().save(a.fixture_png)
+                self.get_image().save(fixture_png)
                 self.quit_interaction = True
 
         def interact(self):
@@ -135,12 +192,14 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 return
             if not self.focused:
                 return
-            if ctl.active or ctl.pending or ctl.staged or ctl.review or ctl.choice_ids or self.draft:
+            continuing = bool(ptt and ctl.can_continue_choice)
+            if ctl.active or ctl.pending or ctl.staged or ctl.review or (ctl.choice_ids and not continuing) or self.draft:
                 ctl.status = "Finish or cancel the current edit before enabling the mic."
                 return
             try:
-                ctl.begin(voice.start_ptt() if ptt else voice.start())
+                ctl.begin(voice.start_ptt() if ptt else voice.start(), continue_choice=continuing, ptt=ptt)
                 self.capture = True
+                self.capture_ready = False
                 self.draft = ""
             except (RuntimeError, OSError) as exc:
                 self.stop(str(exc), error=True)
@@ -148,7 +207,8 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
         def stop(self, reason="Cancelled; listening stopped.", *, error=False):
             voice.stop()
             ctl.cancel(reason, error=error)
-            self.capture = self.input_rejected = False
+            self.retire_stale_request()
+            self.capture = self.capture_ready = self.input_rejected = False
             self.ptt_held = self.ptt_finishing = False
             self.ptt_deadline = self.drag_candidate = None
             self.gesture = self.open_pending = self.drag_point = None
@@ -204,9 +264,7 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
 
         def undo(self):
             if ctl.review:
-                ctl.cancel("Transcript discarded; listening stopped.")
-                voice.stop()
-                self.capture = False
+                self.stop("Transcript discarded; listening stopped.")
             self.draft = ""
             ctl.submit("undo")
             self.pump()
@@ -488,25 +546,35 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 self.add(self.selection)
                 self.bring_to_front(self.chrome)
 
+        def retire_stale_request(self):
+            # Controller invalidation is authoritative even if cancellation races
+            # an already computed reply. Never auto-restart or reissue that turn.
+            if self.inflight is not None and ctl.model_request is not self.inflight:
+                self.inflight = None
+                planner.cancel()  # nonblocking; no work to do for an idle worker
+
         def dispatch(self, job):
+            self.retire_stale_request()
             if job is None:
                 return
-            token, command, context = job
-            if planner is None:
-                try:
-                    ctl.resolved(token, baseline(command, context))
-                except Exception as exc:
-                    ctl.resolved(token, error=exc)
+            # Routing passes the original drawing instruction. The model never
+            # runs on the UI thread.
+            req = ctl.route(job, worker_ready=bool(planner and planner.ready))
+            if req is None:
+                if ctl.status.startswith("Gemma is not ready"):
+                    if self.worker_notice or planner and planner.state in {"cold", "failed"}:
+                        ctl.status = self.worker_notice or _REOPEN
                 return
-            if not model_slot.acquire(blocking=False):
-                ctl.resolved(token, error="Previous model request is finishing; repeat this command.")
+            if planner is None or not model_slot.acquire(blocking=False):
+                ctl.model_result(req, None, "Local worker is busy. No change made.")
                 return
 
+            self.inflight = req
             def work():
                 try:
-                    result.put((token, planner.propose(command, context), None))
-                except Exception as exc:
-                    result.put((token, None, str(exc)[:200]))
+                    result.put((req, planner.infer(req, timeout=GEMMA_TIMEOUT_SECONDS), None))
+                except Exception:
+                    result.put((req, None, "Local worker failed or timed out."))
                 finally:
                     model_slot.release()
             threading.Thread(target=work, daemon=True).start()
@@ -521,18 +589,20 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
         def sync_mic(self):
             if (self.capture or self.ptt_finishing) and ctl.session is None:
                 voice.stop()
-                self.capture = self.ptt_held = self.ptt_finishing = False
+                self.capture = self.capture_ready = self.ptt_held = self.ptt_finishing = False
                 self.ptt_deadline = None
                 self.draft = ""
 
         def tick(self):
             for e in voice.poll():
+                if e.kind == "ready" and self.capture and e.session == ctl.session:
+                    self.capture_ready = True
                 if e.kind == "capture_stopped" and self.ptt_finishing and e.session == ctl.session:
-                    self.capture = False
+                    self.capture = self.capture_ready = False
                     ctl.status = "Microphone off. Finishing local recognition."
                 elif e.kind == "ptt_done" and self.ptt_finishing and e.session == ctl.session:
                     ctl.end_capture(e.session)
-                    self.capture = self.ptt_finishing = False
+                    self.capture = self.capture_ready = self.ptt_finishing = False
                     self.ptt_deadline = None
                 else:
                     ctl.receive(e)
@@ -542,10 +612,21 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 self.stop("Release timed out. Microphone stopped; check the board and retry.", error=True)
             while True:
                 try:
-                    token, doc, error = result.get_nowait()
+                    req, raw, error = result.get_nowait()
                 except queue.Empty:
                     break
-                ctl.resolved(token, doc, error)
+                if req is None:
+                    self.worker_notice = error
+                    ctl.status = error
+                else:
+                    if self.inflight is req:
+                        self.inflight = None
+                    ctl.model_result(req, raw, error)
+            ctl.expire_model()
+            self.retire_stale_request()
+            if (planner and planner.state in {"cold", "failed"}
+                    and ctl.status.startswith(("Gemma translation", "Gemma timed out"))):
+                ctl.status = _REOPEN
             self.pump()
             self.sync_mic()
             if ctl.request_export:
@@ -601,13 +682,23 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
                 self.bring_to_front(self.chrome)
 
         def refresh_strip(self):
-            kind = "Local model" if planner else "Direct commands"
+            state = "unavailable" if self.worker_notice or planner is None else planner.state
+            if state in {"cold", "failed"}:
+                state = "reopen to retry"
+            kind = f"Gemma · {state}" if fixture_png is None else "Static render check"
             # Microphone state is independent of the editing/clarification status.
-            badge = ("MIC OFF" if self.ptt_finishing and not self.capture else "MIC CLOSING" if self.ptt_finishing else "MIC STARTING" if self.capture and ctl.phase=="preparing"
+            badge = ("MIC OFF" if self.ptt_finishing and not self.capture else "MIC CLOSING" if self.ptt_finishing else "MIC STARTING" if self.capture and not self.capture_ready
                      else "MIC ON · HELD" if self.ptt_held else "MIC ON" if self.capture else "MIC OFF")
             self.mic_badge = badge
-            transcript = self.draft or ctl.partial or ctl.last_transcript or "Type a command, or turn on the mic"
-            sig = (transcript if not self.presenting else None, ctl.status, ctl.phase, badge, self.presenting)
+            # A dropped/no-speech turn leaves no text. Do not ask a speaker to
+            # enable a microphone that is already on or still being authorized.
+            prompt = ("Finishing the spoken command…" if self.ptt_finishing else
+                      "Listening for your next command…" if self.capture and self.capture_ready else
+                      "Waiting for the local microphone…" if self.capture else
+                      "Type a command, or turn on the mic")
+            transcript = self.draft or ctl.partial or ctl.last_transcript or prompt
+            sig = (transcript if not self.presenting else None, ctl.status, ctl.phase, badge, self.presenting,
+                   kind, tuple(ctl.choice_ids))
             if sig == self.chrome_key:
                 return
             self.remove(self.chrome)
@@ -637,13 +728,18 @@ def run_app(a, *, voice=None, after_frame=None, hidden=False):
             active = self.capture
             button("mic",5.85,3.61,badge,2.08,"#245A49" if active else "#EFEEE8","#FFFFFF" if active else INK)
             button("present",3.66,3.61,"Edit" if self.presenting else "Present",1.50)
-            if not self.presenting:
-                g.add(label(transcript,-6.70,-3.04,26,8.3,INK,True))
-            import textwrap
-            lines = textwrap.wrap(ctl.status or "Ready.",width=74)
-            for i,line in enumerate(lines[:3]):
-                y = (-3.40 if not self.presenting else -3.05)-i*.22
-                g.add(label(line,-6.70,y,18,8.75,"#464943",True))
+            if ctl.choice_ids and not self.draft:
+                # The question is the primary action, not fine-print status
+                # beneath a duplicate transcript. Preserve tap targets at 800px.
+                for i,line in enumerate(textwrap.wrap(ctl.status,width=53)[:4]):
+                    g.add(label(line,-6.70,-2.93-i*.30,24,8.62,INK,True))
+            else:
+                if not self.presenting:
+                    g.add(label(transcript,-6.70,-3.04,26,8.3,INK,True))
+                lines = textwrap.wrap(ctl.status or "Ready.",width=74)
+                for i,line in enumerate(lines[:3]):
+                    y = (-3.40 if not self.presenting else -3.05)-i*.22
+                    g.add(label(line,-6.70,y,18,8.75,"#464943",True))
             button("fit",2.78,-3.25,"Fit",1.10)
             if not self.presenting:
                 button("undo",4.22,-3.25,"Undo",1.32)

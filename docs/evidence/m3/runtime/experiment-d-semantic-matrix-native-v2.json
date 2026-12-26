@@ -1,0 +1,1565 @@
+{
+  "schema": "experiment-d-native-semantic-matrix-v2",
+  "fixture": "synthetic English final transcripts",
+  "physical_mic": false,
+  "size": "800x450",
+  "source_sha256": {
+    "drawvoice/metrics.py": "44e23b8d3a536ec4a8fb573471c594f7b69d2cd3d562f860651c725d14e33dc1",
+    "drawvoice/planner.py": "1f2aebcd09f0ec3b7146691354bc25c450981339afddcce3cdf06e70b6d14ac3",
+    "drawvoice/board.py": "87df4ea497321d9b1284ce2999584f3b10f9fb0b7ba68daa91c46be1ca3889ed",
+    "drawvoice/persistence.py": "08da6176804f89cb073595469821d10301aa0efe084c44d798592cd82220947d",
+    "drawvoice/experiment_d.py": "32dec3ba548fafc352af972bd5ef4038287d28de341eee4c6ce4b03e2c696ed6",
+    "drawvoice/controller.py": "d2130031f86e684001e8d273a4db2773b2c108bdf6cab537831374cf72a46954",
+    "drawvoice/baseline.py": "3be4d06ed749897ce81d88d83f2e431e5d9290ac5b3e684b32c0bb009bd295cf",
+    "drawvoice/runtime_guard.py": "444651a696a87a76364a42a38ee67e2718e27a78e7e9d1a6e6502319e5659231",
+    "drawvoice/render.py": "9f4c5e963a786b69ae7e2a79a3a3f6435371e1b6603e800bf1d4d6e49cf7f430",
+    "drawvoice/planner_contract.py": "240a032cdac648ec4cd9ad4dae73311f5c78b5c66285088cdf7ad9554973c524",
+    "drawvoice/npu_worker.py": "41e10c73120906f27e223be0ace10b85a3118b969a745b8420f53b081251dc49",
+    "drawvoice/__init__.py": "b32f76198102d328e6b016a09689ad97dc48aae49329a631d31ef4ea418a4c76",
+    "drawvoice/export.py": "29c37f638dfe8b7b392ed947335fca362fadd0f7c8a6eb7426be518957353c89",
+    "drawvoice/voice.py": "c45843a5001b487ff4dfb63eb5956cd63676e3f872b7b3291029da0f461ba8e8",
+    "drawvoice/viewport.py": "aab219b2420eff6f91fd946eb4da887b21a1bf1cfa2a4005323ff5c44f227292",
+    "drawvoice/geometry.py": "907c66015015c0ce4cbf8332565d78be54aacc8148c2d4f043bf47accb392435",
+    "drawvoice/app.py": "26e85599dc633916d9d6185d51bd2417a51a40fc53b9b56b6c839cd67fa5bc99",
+    "drawvoice/reveal.py": "73c9bff8a09cfc7495e18c9eba7112a9a0259c2416bab91d61cbaad5aa2809ad",
+    "drawvoice/stack_intent.py": "824c2d28db5caeb0a5f8d03f4dcd519990f6a84b5105d6d958cd9bf9307db66d",
+    "drawvoice/design_vocabulary.py": "9ac5f68e96e04e171f66ecf262de35e2eb82ea0ef79dd0ae7bab3082c0d7a9d5",
+    "scripts/probe_experiment_d_matrix.py": "4b286eb0aa37ae7997c757493f9ebf681f3153321097213c32f95866f388aa03",
+    "scripts/m3_runtime.py": "fd37341ce1ce772acbcd2ce6cc5814bef6a01331f8262c112623a784320d74d4",
+    "scripts/probe_m3_stack.py": "05efafe621b31a4e8727abe21690154743168e98776933d531c1b6aef0c44c91"
+  },
+  "cases": [
+    {
+      "id": "public-cpu",
+      "channel": "typed",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a CPU labeled box",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1295.689,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 1,
+      "revision_after": 2,
+      "rendered_graph": {
+        "revision": 2,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-cpu",
+      "channel": "voice",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a CPU labeled box",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1215.866,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 3,
+      "revision_after": 4,
+      "rendered_graph": {
+        "revision": 4,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-label",
+      "channel": "typed",
+      "expected": "CONNECT CPU -> RAM",
+      "synthetic_final": "Connect CPU to RAM labeled memory bus",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1457.659,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"CPU\" to \"RAM\" labeled \"memory bus\"",
+      "revision_before": 5,
+      "revision_after": 6,
+      "rendered_graph": {
+        "revision": 6,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "memory bus",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-label",
+      "channel": "voice",
+      "expected": "CONNECT CPU -> RAM",
+      "synthetic_final": "Connect CPU to RAM labeled memory bus",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1383.041,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"CPU\" to \"RAM\" labeled \"memory bus\"",
+      "revision_before": 7,
+      "revision_after": 8,
+      "rendered_graph": {
+        "revision": 8,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "memory bus",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-relabel",
+      "channel": "typed",
+      "expected": "RELABEL CPU -> RAM AS request traffic",
+      "synthetic_final": "Label the arrow from CPU to RAM as request traffic",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1470.047,
+      "native_frame_changed": true,
+      "status": "Applied: Label edge id e1 as \"request traffic\"",
+      "revision_before": 9,
+      "revision_after": 10,
+      "rendered_graph": {
+        "revision": 10,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "request traffic",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-relabel",
+      "channel": "voice",
+      "expected": "RELABEL CPU -> RAM AS request traffic",
+      "synthetic_final": "Label the arrow from CPU to RAM as request traffic",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1436.253,
+      "native_frame_changed": true,
+      "status": "Applied: Label edge id e1 as \"request traffic\"",
+      "revision_before": 11,
+      "revision_after": 12,
+      "rendered_graph": {
+        "revision": 12,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "request traffic",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t01",
+      "channel": "typed",
+      "expected": "BOX Envoy Sidecar",
+      "synthetic_final": "Okay, a rectangle with Envoy Sidecar as the text, please.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1375.143,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"Envoy Sidecar\"",
+      "revision_before": 13,
+      "revision_after": 14,
+      "rendered_graph": {
+        "revision": 14,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Envoy Sidecar",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Envoy Sidecar\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t01",
+      "channel": "voice",
+      "expected": "BOX Envoy Sidecar",
+      "synthetic_final": "Okay, a rectangle with Envoy Sidecar as the text, please.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1327.631,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"Envoy Sidecar\"",
+      "revision_before": 15,
+      "revision_after": 16,
+      "rendered_graph": {
+        "revision": 16,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Envoy Sidecar",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Envoy Sidecar\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t02",
+      "channel": "typed",
+      "expected": "BOX OAuth Token Cache",
+      "synthetic_final": "I'd like a box that reads OAuth Token Cache.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1341.251,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"OAuth Token Cache\"",
+      "revision_before": 17,
+      "revision_after": 18,
+      "rendered_graph": {
+        "revision": 18,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "OAuth Token Cache",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX OAuth Token Cache\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t02",
+      "channel": "voice",
+      "expected": "BOX OAuth Token Cache",
+      "synthetic_final": "I'd like a box that reads OAuth Token Cache.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1300.977,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"OAuth Token Cache\"",
+      "revision_before": 19,
+      "revision_after": 20,
+      "rendered_graph": {
+        "revision": 20,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "OAuth Token Cache",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX OAuth Token Cache\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t03",
+      "channel": "typed",
+      "expected": "BOX HAProxy Frontend",
+      "synthetic_final": "Put a rectangle in the sketch, under the name HAProxy Frontend.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1390.165,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: a requested shape, style or edit is unsupported.",
+      "revision_before": 21,
+      "revision_after": 21,
+      "rendered_graph": {
+        "revision": 21,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX HAProxy Frontend\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "t03",
+      "channel": "voice",
+      "expected": "BOX HAProxy Frontend",
+      "synthetic_final": "Put a rectangle in the sketch, under the name HAProxy Frontend.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1289.523,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: a requested shape, style or edit is unsupported.",
+      "revision_before": 22,
+      "revision_after": 22,
+      "rendered_graph": {
+        "revision": 22,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX HAProxy Frontend\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "t04",
+      "channel": "typed",
+      "expected": "CONNECT Event Bridge -> Dead Letter Queue",
+      "synthetic_final": "Send a one-way connector out of Event Bridge and into Dead Letter Queue.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1471.12,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The label is missing or unclear in the original instruction.",
+      "revision_before": 23,
+      "revision_after": 23,
+      "rendered_graph": {
+        "revision": 23,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Event Bridge",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Dead Letter Queue",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Event Bridge -> Dead Letter Queue : records\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "t04",
+      "channel": "voice",
+      "expected": "CONNECT Event Bridge -> Dead Letter Queue",
+      "synthetic_final": "Send a one-way connector out of Event Bridge and into Dead Letter Queue.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1422.66,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The label is missing or unclear in the original instruction.",
+      "revision_before": 24,
+      "revision_after": 24,
+      "rendered_graph": {
+        "revision": 24,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Event Bridge",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Dead Letter Queue",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Event Bridge -> Dead Letter Queue : records\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "t05",
+      "channel": "typed",
+      "expected": "CONNECT Prometheus Scraper -> Metric Sink",
+      "synthetic_final": "Give me an arrow from Prometheus Scraper to Metric Sink with the caption remote write.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1562.551,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"Prometheus Scraper\" to \"Metric Sink\" labeled \"remote write\"",
+      "revision_before": 25,
+      "revision_after": 26,
+      "rendered_graph": {
+        "revision": 26,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Prometheus Scraper",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Metric Sink",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "remote write",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Prometheus Scraper -> Metric Sink : remote write\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t05",
+      "channel": "voice",
+      "expected": "CONNECT Prometheus Scraper -> Metric Sink",
+      "synthetic_final": "Give me an arrow from Prometheus Scraper to Metric Sink with the caption remote write.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1425.872,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"Prometheus Scraper\" to \"Metric Sink\" labeled \"remote write\"",
+      "revision_before": 27,
+      "revision_after": 28,
+      "rendered_graph": {
+        "revision": 28,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Prometheus Scraper",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Metric Sink",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "remote write",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Prometheus Scraper -> Metric Sink : remote write\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t06",
+      "channel": "typed",
+      "expected": "RELABEL Control Plane -> Etcd Member AS raft traffic",
+      "synthetic_final": "Update the caption on the arrow from Control Plane to Etcd Member to raft traffic.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1485.889,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: explicitly label or rename one existing directed arrow.",
+      "revision_before": 29,
+      "revision_after": 29,
+      "rendered_graph": {
+        "revision": 29,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Control Plane",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Etcd Member",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "RPC",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL Control Plane -> Etcd Member : raft traffic\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "t06",
+      "channel": "voice",
+      "expected": "RELABEL Control Plane -> Etcd Member AS raft traffic",
+      "synthetic_final": "Update the caption on the arrow from Control Plane to Etcd Member to raft traffic.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1361.242,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: explicitly label or rename one existing directed arrow.",
+      "revision_before": 30,
+      "revision_after": 30,
+      "rendered_graph": {
+        "revision": 30,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Control Plane",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Etcd Member",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "RPC",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL Control Plane -> Etcd Member : raft traffic\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "t07",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Create a box called Public Listener plus show its link to Tenant Router.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1423.555,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the translation omitted part of the explicit label.",
+      "revision_before": 31,
+      "revision_after": 31,
+      "rendered_graph": {
+        "revision": 31,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Tenant Router",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Public Listener plus\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t07",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Create a box called Public Listener plus show its link to Tenant Router.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1286.756,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the translation omitted part of the explicit label.",
+      "revision_before": 32,
+      "revision_after": 32,
+      "rendered_graph": {
+        "revision": 32,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Tenant Router",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Public Listener plus\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t08",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Draw a rhombus labeled Replication Quorum.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1322.486,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: Unsupported D command.",
+      "revision_before": 33,
+      "revision_after": 33,
+      "rendered_graph": {
+        "revision": 33,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"Draw a rhombus labeled Replication Quorum\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t08",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Draw a rhombus labeled Replication Quorum.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1347.954,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: Unsupported D command.",
+      "revision_before": 34,
+      "revision_after": 34,
+      "rendered_graph": {
+        "revision": 34,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"Draw a rhombus labeled Replication Quorum\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t09",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Connect Edge Gateway and Circuit Breaker together somehow.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1381.809,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the arrow direction is unclear.",
+      "revision_before": 35,
+      "revision_after": 35,
+      "rendered_graph": {
+        "revision": 35,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Edge Gateway",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Circuit Breaker",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Edge Gateway -> Circuit Breaker : somehow\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t09",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Connect Edge Gateway and Circuit Breaker together somehow.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1468.896,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the arrow direction is unclear.",
+      "revision_before": 36,
+      "revision_after": 36,
+      "rendered_graph": {
+        "revision": 36,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Edge Gateway",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Circuit Breaker",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Edge Gateway -> Circuit Breaker : somehow\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t10",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "The rate limiter has a token bucket so bursts are usually fine.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1240.603,
+      "native_frame_changed": false,
+      "status": "No clear supported drawing instruction.",
+      "revision_before": 37,
+      "revision_after": 37,
+      "rendered_graph": {
+        "revision": 37,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"NONE\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "t10",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "The rate limiter has a token bucket so bursts are usually fine.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1266.24,
+      "native_frame_changed": false,
+      "status": "No clear supported drawing instruction.",
+      "revision_before": 38,
+      "revision_after": 38,
+      "rendered_graph": {
+        "revision": 38,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"NONE\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    }
+  ],
+  "calls": [
+    {
+      "transcript": "Draw a CPU labeled box",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1153.419,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.109932821,
+        "last_prefill_token_count": 432,
+        "last_prefill_tokens_per_second": 4732.556702520129,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 53.61861829002918,
+        "host_inference_s": 1.15336858300725
+      },
+      "worker_wire_transcript": "Draw a CPU labeled box"
+    },
+    {
+      "transcript": "Draw a CPU labeled box",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1149.029,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.1067199225,
+        "last_prefill_token_count": 432,
+        "last_prefill_tokens_per_second": 4913.208512816139,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 53.20939739680929,
+        "host_inference_s": 1.1489838330016937
+      },
+      "worker_wire_transcript": "Draw a CPU labeled box"
+    },
+    {
+      "transcript": "Connect CPU to RAM labeled memory bus",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "wall_ms": 1281.237,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.105724212,
+        "last_prefill_token_count": 437,
+        "last_prefill_tokens_per_second": 5029.345019766477,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 53.094986164796104,
+        "host_inference_s": 1.281193583010463
+      },
+      "worker_wire_transcript": "Connect CPU to RAM labeled memory bus"
+    },
+    {
+      "transcript": "Connect CPU to RAM labeled memory bus",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "wall_ms": 1306.378,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.1046771185,
+        "last_prefill_token_count": 437,
+        "last_prefill_tokens_per_second": 5086.602669600399,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 53.290247339400025,
+        "host_inference_s": 1.3063382079999428
+      },
+      "worker_wire_transcript": "Connect CPU to RAM labeled memory bus"
+    },
+    {
+      "transcript": "Label the arrow from CPU to RAM as request traffic",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "wall_ms": 1293.739,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.107469317,
+        "last_prefill_token_count": 452,
+        "last_prefill_tokens_per_second": 5087.772059887399,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 53.68015292831407,
+        "host_inference_s": 1.2937240420142189
+      },
+      "worker_wire_transcript": "Label the arrow from CPU to RAM as request traffic"
+    },
+    {
+      "transcript": "Label the arrow from CPU to RAM as request traffic",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "wall_ms": 1347.281,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.106103513,
+        "last_prefill_token_count": 452,
+        "last_prefill_tokens_per_second": 5177.005067520574,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 53.20749079612731,
+        "host_inference_s": 1.3472216670052148
+      },
+      "worker_wire_transcript": "Label the arrow from CPU to RAM as request traffic"
+    },
+    {
+      "transcript": "Okay, a rectangle with Envoy Sidecar as the text, please.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Envoy Sidecar\"}",
+      "wall_ms": 1206.624,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10562481475,
+        "last_prefill_token_count": 441,
+        "last_prefill_tokens_per_second": 5066.98531608337,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 53.790003932228586,
+        "host_inference_s": 1.2065841250005178
+      },
+      "worker_wire_transcript": "Okay, a rectangle with Envoy Sidecar as the text, please."
+    },
+    {
+      "transcript": "Okay, a rectangle with Envoy Sidecar as the text, please.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Envoy Sidecar\"}",
+      "wall_ms": 1252.791,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10606369424999999,
+        "last_prefill_token_count": 441,
+        "last_prefill_tokens_per_second": 5066.577819648212,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 52.56878845005308,
+        "host_inference_s": 1.2527577910223044
+      },
+      "worker_wire_transcript": "Okay, a rectangle with Envoy Sidecar as the text, please."
+    },
+    {
+      "transcript": "I'd like a box that reads OAuth Token Cache.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX OAuth Token Cache\"}",
+      "wall_ms": 1181.514,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10515587100000001,
+        "last_prefill_token_count": 439,
+        "last_prefill_tokens_per_second": 5078.5962514707535,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 53.434040112506445,
+        "host_inference_s": 1.1814914590213448
+      },
+      "worker_wire_transcript": "I'd like a box that reads OAuth Token Cache."
+    },
+    {
+      "transcript": "I'd like a box that reads OAuth Token Cache.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX OAuth Token Cache\"}",
+      "wall_ms": 1210.167,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10645543974999999,
+        "last_prefill_token_count": 439,
+        "last_prefill_tokens_per_second": 4995.924452290486,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 53.81026511283268,
+        "host_inference_s": 1.210122250020504
+      },
+      "worker_wire_transcript": "I'd like a box that reads OAuth Token Cache."
+    },
+    {
+      "transcript": "Put a rectangle in the sketch, under the name HAProxy Frontend.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX HAProxy Frontend\"}",
+      "wall_ms": 1204.304,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10515750425,
+        "last_prefill_token_count": 441,
+        "last_prefill_tokens_per_second": 5099.0715492585405,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 53.55850375678984,
+        "host_inference_s": 1.2042633339879103
+      },
+      "worker_wire_transcript": "Put a rectangle in the sketch, under the name HAProxy Frontend."
+    },
+    {
+      "transcript": "Put a rectangle in the sketch, under the name HAProxy Frontend.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX HAProxy Frontend\"}",
+      "wall_ms": 1211.022,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10377305475000001,
+        "last_prefill_token_count": 441,
+        "last_prefill_tokens_per_second": 5160.329084365951,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 54.60485801220115,
+        "host_inference_s": 1.2109824999934062
+      },
+      "worker_wire_transcript": "Put a rectangle in the sketch, under the name HAProxy Frontend."
+    },
+    {
+      "transcript": "Send a one-way connector out of Event Bridge and into Dead Letter Queue.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Event Bridge -> Dead Letter Queue : records\"}",
+      "wall_ms": 1367.063,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.1071665535,
+        "last_prefill_token_count": 449,
+        "last_prefill_tokens_per_second": 5074.636143502573,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 53.512268165265,
+        "host_inference_s": 1.3670252500160132
+      },
+      "worker_wire_transcript": "Send a one-way connector out of Event Bridge and into Dead Letter Queue."
+    },
+    {
+      "transcript": "Send a one-way connector out of Event Bridge and into Dead Letter Queue.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Event Bridge -> Dead Letter Queue : records\"}",
+      "wall_ms": 1331.346,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.104455943,
+        "last_prefill_token_count": 449,
+        "last_prefill_tokens_per_second": 5242.175795769875,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 53.17880241883934,
+        "host_inference_s": 1.3313169159810059
+      },
+      "worker_wire_transcript": "Send a one-way connector out of Event Bridge and into Dead Letter Queue."
+    },
+    {
+      "transcript": "Give me an arrow from Prometheus Scraper to Metric Sink with the caption remote write.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Prometheus Scraper -> Metric Sink : remote write\"}",
+      "wall_ms": 1321.348,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10444009775,
+        "last_prefill_token_count": 451,
+        "last_prefill_tokens_per_second": 5264.957589832697,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 53.24986915708401,
+        "host_inference_s": 1.3213035420048982
+      },
+      "worker_wire_transcript": "Give me an arrow from Prometheus Scraper to Metric Sink with the caption remote write."
+    },
+    {
+      "transcript": "Give me an arrow from Prometheus Scraper to Metric Sink with the caption remote write.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Prometheus Scraper -> Metric Sink : remote write\"}",
+      "wall_ms": 1302.493,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10411120474999999,
+        "last_prefill_token_count": 451,
+        "last_prefill_tokens_per_second": 5303.197001151452,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 52.44343417102081,
+        "host_inference_s": 1.3024671669991221
+      },
+      "worker_wire_transcript": "Give me an arrow from Prometheus Scraper to Metric Sink with the caption remote write."
+    },
+    {
+      "transcript": "Update the caption on the arrow from Control Plane to Etcd Member to raft traffic.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL Control Plane -> Etcd Member : raft traffic\"}",
+      "wall_ms": 1361.695,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.107382997,
+        "last_prefill_token_count": 462,
+        "last_prefill_tokens_per_second": 5213.7285643531195,
+        "last_decode_token_count": 16,
+        "last_decode_tokens_per_second": 53.27426549146966,
+        "host_inference_s": 1.361666958022397
+      },
+      "worker_wire_transcript": "Update the caption on the arrow from Control Plane to Etcd Member to raft traffic."
+    },
+    {
+      "transcript": "Update the caption on the arrow from Control Plane to Etcd Member to raft traffic.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL Control Plane -> Etcd Member : raft traffic\"}",
+      "wall_ms": 1304.209,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.104699037,
+        "last_prefill_token_count": 462,
+        "last_prefill_tokens_per_second": 5365.817263213918,
+        "last_decode_token_count": 16,
+        "last_decode_tokens_per_second": 53.767912486001435,
+        "host_inference_s": 1.304152915981831
+      },
+      "worker_wire_transcript": "Update the caption on the arrow from Control Plane to Etcd Member to raft traffic."
+    },
+    {
+      "transcript": "Create a box called Public Listener plus show its link to Tenant Router.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Public Listener plus\"}",
+      "wall_ms": 1197.11,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.107272204,
+        "last_prefill_token_count": 443,
+        "last_prefill_tokens_per_second": 5060.151147514349,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 50.69602601963396,
+        "host_inference_s": 1.1970837090048008
+      },
+      "worker_wire_transcript": "Create a box called Public Listener plus show its link to Tenant Router."
+    },
+    {
+      "transcript": "Create a box called Public Listener plus show its link to Tenant Router.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Public Listener plus\"}",
+      "wall_ms": 1224.674,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10742044,
+        "last_prefill_token_count": 443,
+        "last_prefill_tokens_per_second": 4983.461096301594,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 53.97703288046343,
+        "host_inference_s": 1.2246530000120401
+      },
+      "worker_wire_transcript": "Create a box called Public Listener plus show its link to Tenant Router."
+    },
+    {
+      "transcript": "Draw a rhombus labeled Replication Quorum.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"Draw a rhombus labeled Replication Quorum\"}",
+      "wall_ms": 1238.921,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.106056302,
+        "last_prefill_token_count": 435,
+        "last_prefill_tokens_per_second": 5013.585664602644,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 51.83481755494086,
+        "host_inference_s": 1.2388717909925617
+      },
+      "worker_wire_transcript": "Draw a rhombus labeled Replication Quorum."
+    },
+    {
+      "transcript": "Draw a rhombus labeled Replication Quorum.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"Draw a rhombus labeled Replication Quorum\"}",
+      "wall_ms": 1295.797,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10730974575,
+        "last_prefill_token_count": 435,
+        "last_prefill_tokens_per_second": 4944.914448774017,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 51.70475800712593,
+        "host_inference_s": 1.2957492920104414
+      },
+      "worker_wire_transcript": "Draw a rhombus labeled Replication Quorum."
+    },
+    {
+      "transcript": "Connect Edge Gateway and Circuit Breaker together somehow.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Edge Gateway -> Circuit Breaker : somehow\"}",
+      "wall_ms": 1305.087,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10486995275,
+        "last_prefill_token_count": 443,
+        "last_prefill_tokens_per_second": 5139.561426025266,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 53.545149950461635,
+        "host_inference_s": 1.3050296249857638
+      },
+      "worker_wire_transcript": "Connect Edge Gateway and Circuit Breaker together somehow."
+    },
+    {
+      "transcript": "Connect Edge Gateway and Circuit Breaker together somehow.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Edge Gateway -> Circuit Breaker : somehow\"}",
+      "wall_ms": 1382.035,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10427533875,
+        "last_prefill_token_count": 443,
+        "last_prefill_tokens_per_second": 5191.532996411045,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 52.786914537735505,
+        "host_inference_s": 1.3819300839968491
+      },
+      "worker_wire_transcript": "Connect Edge Gateway and Circuit Breaker together somehow."
+    },
+    {
+      "transcript": "The rate limiter has a token bucket so bursts are usually fine.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"NONE\"}",
+      "wall_ms": 1147.97,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10464191625000001,
+        "last_prefill_token_count": 440,
+        "last_prefill_tokens_per_second": 5102.96046163607,
+        "last_decode_token_count": 6,
+        "last_decode_tokens_per_second": 54.29630852972384,
+        "host_inference_s": 1.1479219579778146
+      },
+      "worker_wire_transcript": "The rate limiter has a token bucket so bursts are usually fine."
+    },
+    {
+      "transcript": "The rate limiter has a token bucket so bursts are usually fine.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"NONE\"}",
+      "wall_ms": 1188.159,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.127182541,
+        "time_to_first_token_in_second": 0.10478155475,
+        "last_prefill_token_count": 440,
+        "last_prefill_tokens_per_second": 5131.963424123443,
+        "last_decode_token_count": 6,
+        "last_decode_tokens_per_second": 52.50890478825465,
+        "host_inference_s": 1.1880534999945667
+      },
+      "worker_wire_transcript": "The rate limiter has a token bucket so bursts are usually fine."
+    }
+  ],
+  "fixture_sha256": "39061d4ce4bc9e7cb2f896b18125003e015d23e0155cc236ebee19575098e760",
+  "app_mode": "experiment-d",
+  "normal_startup_defaults": true,
+  "capture_stayed_on": true,
+  "total_seconds": 44.792,
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 33713209344,
+      "host_headroom_proxy_bytes": 17826398208,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 10331766128
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 3374.888,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "resources": {
+    "samples": 132,
+    "reason": null,
+    "peak_worker_rss_bytes": 4348788736,
+    "min_host_headroom_proxy_bytes": 15159836672,
+    "max_swap_growth_bytes": 0
+  },
+  "source_stable": true,
+  "model_within_1000ms": 0,
+  "native_result_within_1000ms": 0,
+  "model_within_2000ms": 26,
+  "native_result_within_2000ms": 20,
+  "passed": false
+}

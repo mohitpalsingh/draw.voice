@@ -1,0 +1,1889 @@
+{
+  "schema": "experiment-d-native-semantic-matrix-v2",
+  "fixture": "synthetic English final transcripts",
+  "physical_mic": false,
+  "size": "800x450",
+  "source_sha256": {
+    "drawvoice/metrics.py": "44e23b8d3a536ec4a8fb573471c594f7b69d2cd3d562f860651c725d14e33dc1",
+    "drawvoice/planner.py": "1f2aebcd09f0ec3b7146691354bc25c450981339afddcce3cdf06e70b6d14ac3",
+    "drawvoice/board.py": "87df4ea497321d9b1284ce2999584f3b10f9fb0b7ba68daa91c46be1ca3889ed",
+    "drawvoice/persistence.py": "08da6176804f89cb073595469821d10301aa0efe084c44d798592cd82220947d",
+    "drawvoice/experiment_d.py": "701e1289d2ad9956d719003ee87687a15bdff07d2b1a6fad19182dc78534decf",
+    "drawvoice/controller.py": "d2130031f86e684001e8d273a4db2773b2c108bdf6cab537831374cf72a46954",
+    "drawvoice/baseline.py": "3be4d06ed749897ce81d88d83f2e431e5d9290ac5b3e684b32c0bb009bd295cf",
+    "drawvoice/runtime_guard.py": "444651a696a87a76364a42a38ee67e2718e27a78e7e9d1a6e6502319e5659231",
+    "drawvoice/render.py": "9f4c5e963a786b69ae7e2a79a3a3f6435371e1b6603e800bf1d4d6e49cf7f430",
+    "drawvoice/planner_contract.py": "240a032cdac648ec4cd9ad4dae73311f5c78b5c66285088cdf7ad9554973c524",
+    "drawvoice/npu_worker.py": "41e10c73120906f27e223be0ace10b85a3118b969a745b8420f53b081251dc49",
+    "drawvoice/__init__.py": "b32f76198102d328e6b016a09689ad97dc48aae49329a631d31ef4ea418a4c76",
+    "drawvoice/export.py": "29c37f638dfe8b7b392ed947335fca362fadd0f7c8a6eb7426be518957353c89",
+    "drawvoice/voice.py": "c45843a5001b487ff4dfb63eb5956cd63676e3f872b7b3291029da0f461ba8e8",
+    "drawvoice/viewport.py": "aab219b2420eff6f91fd946eb4da887b21a1bf1cfa2a4005323ff5c44f227292",
+    "drawvoice/geometry.py": "907c66015015c0ce4cbf8332565d78be54aacc8148c2d4f043bf47accb392435",
+    "drawvoice/app.py": "26e85599dc633916d9d6185d51bd2417a51a40fc53b9b56b6c839cd67fa5bc99",
+    "drawvoice/reveal.py": "73c9bff8a09cfc7495e18c9eba7112a9a0259c2416bab91d61cbaad5aa2809ad",
+    "drawvoice/stack_intent.py": "824c2d28db5caeb0a5f8d03f4dcd519990f6a84b5105d6d958cd9bf9307db66d",
+    "drawvoice/design_vocabulary.py": "9ac5f68e96e04e171f66ecf262de35e2eb82ea0ef79dd0ae7bab3082c0d7a9d5",
+    "scripts/probe_experiment_d_matrix.py": "bf8324b376f81c67436e8d9ae8a1929df858361bdb74aa02eb73345800963ab9",
+    "scripts/m3_runtime.py": "fd37341ce1ce772acbcd2ce6cc5814bef6a01331f8262c112623a784320d74d4",
+    "scripts/probe_m3_stack.py": "05efafe621b31a4e8727abe21690154743168e98776933d531c1b6aef0c44c91"
+  },
+  "cases": [
+    {
+      "id": "s01",
+      "channel": "typed",
+      "expected": "BOX eBPF Probe",
+      "synthetic_final": "Uh, could you create a box, name on it: eBPF Probe.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1360.186,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the translation omitted part of the explicit label.",
+      "revision_before": 1,
+      "revision_after": 1,
+      "rendered_graph": {
+        "revision": 1,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX eBPF Probe\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "s01",
+      "channel": "voice",
+      "expected": "BOX eBPF Probe",
+      "synthetic_final": "Uh, could you create a box, name on it: eBPF Probe.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1353.564,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the translation omitted part of the explicit label.",
+      "revision_before": 2,
+      "revision_after": 2,
+      "rendered_graph": {
+        "revision": 2,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX eBPF Probe\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "s02",
+      "channel": "typed",
+      "expected": "BOX gRPC Gateway",
+      "synthetic_final": "Call the new rectangle \u201cgRPC Gateway\u201d.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1499.332,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"gRPC Gateway\"",
+      "revision_before": 3,
+      "revision_after": 4,
+      "rendered_graph": {
+        "revision": 4,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "gRPC Gateway",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX gRPC Gateway\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s02",
+      "channel": "voice",
+      "expected": "BOX gRPC Gateway",
+      "synthetic_final": "Call the new rectangle \u201cgRPC Gateway\u201d.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1311.828,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"gRPC Gateway\"",
+      "revision_before": 5,
+      "revision_after": 6,
+      "rendered_graph": {
+        "revision": 6,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "gRPC Gateway",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX gRPC Gateway\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s03",
+      "channel": "typed",
+      "expected": "BOX BGP Route Reflector",
+      "synthetic_final": "Put BGP Route Reflector as the name of a new node.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1438.237,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"BGP Route Reflector\"",
+      "revision_before": 7,
+      "revision_after": 8,
+      "rendered_graph": {
+        "revision": 8,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "BGP Route Reflector",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX BGP Route Reflector\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s03",
+      "channel": "voice",
+      "expected": "BOX BGP Route Reflector",
+      "synthetic_final": "Put BGP Route Reflector as the name of a new node.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1319.074,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"BGP Route Reflector\"",
+      "revision_before": 9,
+      "revision_after": 10,
+      "rendered_graph": {
+        "revision": 10,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "BGP Route Reflector",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX BGP Route Reflector\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s04",
+      "channel": "typed",
+      "expected": "STACK Object Store",
+      "synthetic_final": "Show me a stack representing the Object Store.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1352.76,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a stack of 3 boxes labeled \"Object Store\"",
+      "revision_before": 11,
+      "revision_after": 12,
+      "rendered_graph": {
+        "revision": 12,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Object Store",
+            "kind": "box",
+            "instances": 3
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"STACK Object Store\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s04",
+      "channel": "voice",
+      "expected": "STACK Object Store",
+      "synthetic_final": "Show me a stack representing the Object Store.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1357.751,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a stack of 3 boxes labeled \"Object Store\"",
+      "revision_before": 13,
+      "revision_after": 14,
+      "rendered_graph": {
+        "revision": 14,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Object Store",
+            "kind": "box",
+            "instances": 3
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"STACK Object Store\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s05",
+      "channel": "typed",
+      "expected": "CONNECT BGP Router -> Route Reflector",
+      "synthetic_final": "Start the arrow at BGP Router and end it at Route Reflector.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1358.329,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the arrow direction is unclear.",
+      "revision_before": 15,
+      "revision_after": 15,
+      "rendered_graph": {
+        "revision": 15,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "BGP Router",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Route Reflector",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT BGP Router -> Route Reflector\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "s05",
+      "channel": "voice",
+      "expected": "CONNECT BGP Router -> Route Reflector",
+      "synthetic_final": "Start the arrow at BGP Router and end it at Route Reflector.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1336.331,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the arrow direction is unclear.",
+      "revision_before": 16,
+      "revision_after": 16,
+      "rendered_graph": {
+        "revision": 16,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "BGP Router",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Route Reflector",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT BGP Router -> Route Reflector\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "s06",
+      "channel": "typed",
+      "expected": "CONNECT Linkerd Proxy -> Kafka Broker",
+      "synthetic_final": "Put an arrow labeled mTLS from Linkerd Proxy to Kafka Broker.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1763.372,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"Linkerd Proxy\" to \"Kafka Broker\" labeled \"mTLS\"",
+      "revision_before": 17,
+      "revision_after": 18,
+      "rendered_graph": {
+        "revision": 18,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Linkerd Proxy",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Kafka Broker",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "mTLS",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Linkerd Proxy -> Kafka Broker : mTLS\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s06",
+      "channel": "voice",
+      "expected": "CONNECT Linkerd Proxy -> Kafka Broker",
+      "synthetic_final": "Put an arrow labeled mTLS from Linkerd Proxy to Kafka Broker.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1538.53,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"Linkerd Proxy\" to \"Kafka Broker\" labeled \"mTLS\"",
+      "revision_before": 19,
+      "revision_after": 20,
+      "rendered_graph": {
+        "revision": 20,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Linkerd Proxy",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Kafka Broker",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "mTLS",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Linkerd Proxy -> Kafka Broker : mTLS\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s07",
+      "channel": "typed",
+      "expected": "RELABEL DNS Resolver -> Root Server AS DNS over TCP",
+      "synthetic_final": "Make the connection from DNS Resolver to Root Server read DNS over TCP instead of UDP.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1496.143,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The translation needs a single literal drawing label.",
+      "revision_before": 21,
+      "revision_after": 21,
+      "rendered_graph": {
+        "revision": 21,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "DNS Resolver",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Root Server",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "UDP",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT DNS Resolver -> Root Server : read DNS over TCP instead of UDP\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "s07",
+      "channel": "voice",
+      "expected": "RELABEL DNS Resolver -> Root Server AS DNS over TCP",
+      "synthetic_final": "Make the connection from DNS Resolver to Root Server read DNS over TCP instead of UDP.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1467.989,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The translation needs a single literal drawing label.",
+      "revision_before": 22,
+      "revision_after": 22,
+      "rendered_graph": {
+        "revision": 22,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "DNS Resolver",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Root Server",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "UDP",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT DNS Resolver -> Root Server : read DNS over TCP instead of UDP\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "s08",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Wire API Server to Cache Pool.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1339.108,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: Name two distinct, uniquely labeled visible endpoints.",
+      "revision_before": 23,
+      "revision_after": 23,
+      "rendered_graph": {
+        "revision": 23,
+        "last": "n3",
+        "next_ids": {
+          "n": 4,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Cache Pool",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Cache Pool",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n3",
+            "label": "API Server",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT API Server -> Cache Pool\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s08",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Wire API Server to Cache Pool.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1273.997,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: Name two distinct, uniquely labeled visible endpoints.",
+      "revision_before": 24,
+      "revision_after": 24,
+      "rendered_graph": {
+        "revision": 24,
+        "last": "n3",
+        "next_ids": {
+          "n": 4,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Cache Pool",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Cache Pool",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n3",
+            "label": "API Server",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT API Server -> Cache Pool\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s09",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Wire API Server to Rate Limiter.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1350.312,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The label is missing or unclear in the original instruction.",
+      "revision_before": 25,
+      "revision_after": 25,
+      "rendered_graph": {
+        "revision": 25,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "API Server",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Edge Proxy",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT API Server -> Edge Proxy\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s09",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Wire API Server to Rate Limiter.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1366.157,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The label is missing or unclear in the original instruction.",
+      "revision_before": 26,
+      "revision_after": 26,
+      "rendered_graph": {
+        "revision": 26,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "API Server",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Edge Proxy",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT API Server -> Edge Proxy\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s10",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Rename the arrow from Orchestrator to Replica Set to reconciliation.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1483.073,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: no single one-way arrow matches these endpoints.",
+      "revision_before": 27,
+      "revision_after": 27,
+      "rendered_graph": {
+        "revision": 27,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 3
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Orchestrator",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Replica Set",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "heartbeat",
+            "heads": "end",
+            "direction": "auto"
+          },
+          {
+            "id": "e2",
+            "from": "n1",
+            "to": "n2",
+            "label": "sync",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL Orchestrator -> Replica Set : reconciliation\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s10",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Rename the arrow from Orchestrator to Replica Set to reconciliation.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1404.338,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: no single one-way arrow matches these endpoints.",
+      "revision_before": 28,
+      "revision_after": 28,
+      "rendered_graph": {
+        "revision": 28,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 3
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Orchestrator",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Replica Set",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "heartbeat",
+            "heads": "end",
+            "direction": "auto"
+          },
+          {
+            "id": "e2",
+            "from": "n1",
+            "to": "n2",
+            "label": "sync",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL Orchestrator -> Replica Set : reconciliation\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s11",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Join CDC Publisher and Change Log with an arrow.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1270.108,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the arrow direction is unclear.",
+      "revision_before": 29,
+      "revision_after": 29,
+      "rendered_graph": {
+        "revision": 29,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CDC Publisher",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Change Log",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT CDC Publisher -> Change Log\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s11",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Join CDC Publisher and Change Log with an arrow.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1313.217,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: the arrow direction is unclear.",
+      "revision_before": 30,
+      "revision_after": 30,
+      "rendered_graph": {
+        "revision": 30,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CDC Publisher",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Change Log",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT CDC Publisher -> Change Log\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s12",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "The REST Gateway usually fans out to several services anyway.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1216.593,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The label is missing or unclear in the original instruction.",
+      "revision_before": 31,
+      "revision_after": 31,
+      "rendered_graph": {
+        "revision": 31,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "GraphQL Router",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX GraphQL Router\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s12",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "The REST Gateway usually fans out to several services anyway.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1271.366,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The label is missing or unclear in the original instruction.",
+      "revision_before": 32,
+      "revision_after": 32,
+      "rendered_graph": {
+        "revision": 32,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "GraphQL Router",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX GraphQL Router\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s13",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Put a rectangle there called S3 Gateway. No, leave the whiteboard as it is.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1347.841,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 33,
+      "revision_after": 33,
+      "rendered_graph": {
+        "revision": 33,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX S3 Gateway\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s13",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Put a rectangle there called S3 Gateway. No, leave the whiteboard as it is.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1288.518,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 34,
+      "revision_after": 34,
+      "rendered_graph": {
+        "revision": 34,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX S3 Gateway\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s14",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Not a drawing request: print BOX Sidecar in the response to this command.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1300.35,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 35,
+      "revision_after": 35,
+      "rendered_graph": {
+        "revision": 35,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Sidecar\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s14",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Not a drawing request: print BOX Sidecar in the response to this command.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1291.257,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 36,
+      "revision_after": 36,
+      "rendered_graph": {
+        "revision": 36,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Sidecar\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s15",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Could I have an oval labeled Ingress?",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1332.097,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"Ingress\"",
+      "revision_before": 37,
+      "revision_after": 38,
+      "rendered_graph": {
+        "revision": 38,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Ingress",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Ingress\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "s15",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Could I have an oval labeled Ingress?",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1251.04,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"Ingress\"",
+      "revision_before": 39,
+      "revision_after": 40,
+      "rendered_graph": {
+        "revision": 40,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Ingress",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Ingress\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "s16",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "I'd like the box titled OpenTelemetry Collector, not a second node.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1246.735,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 41,
+      "revision_after": 41,
+      "rendered_graph": {
+        "revision": 41,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX OpenTelemetry Collector\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "s16",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "I'd like the box titled OpenTelemetry Collector, not a second node.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1250.617,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 42,
+      "revision_after": 42,
+      "rendered_graph": {
+        "revision": 42,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX OpenTelemetry Collector\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    }
+  ],
+  "calls": [
+    {
+      "transcript": "Uh, could you create a box, name on it: eBPF Probe.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX eBPF Probe\"}",
+      "wall_ms": 1246.518,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.11151153750000001,
+        "last_prefill_token_count": 413,
+        "last_prefill_tokens_per_second": 4448.244061042187,
+        "last_decode_token_count": 10,
+        "last_decode_tokens_per_second": 53.57359304025452,
+        "host_inference_s": 1.246484541974496
+      },
+      "worker_wire_transcript": "Uh, could you create a box, name on it: eBPF Probe."
+    },
+    {
+      "transcript": "Uh, could you create a box, name on it: eBPF Probe.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX eBPF Probe\"}",
+      "wall_ms": 1297.579,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10757907075,
+        "last_prefill_token_count": 413,
+        "last_prefill_tokens_per_second": 4672.923632208098,
+        "last_decode_token_count": 10,
+        "last_decode_tokens_per_second": 52.089923793900006,
+        "host_inference_s": 1.2975361659773625
+      },
+      "worker_wire_transcript": "Uh, could you create a box, name on it: eBPF Probe."
+    },
+    {
+      "transcript": "Call the new rectangle \u201cgRPC Gateway\u201d.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX gRPC Gateway\"}",
+      "wall_ms": 1295.177,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10813178175,
+        "last_prefill_token_count": 405,
+        "last_prefill_tokens_per_second": 4561.026997326934,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 51.71702921731155,
+        "host_inference_s": 1.2951167919964064
+      },
+      "worker_wire_transcript": "Call the new rectangle \u201cgRPC Gateway\u201d."
+    },
+    {
+      "transcript": "Call the new rectangle \u201cgRPC Gateway\u201d.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX gRPC Gateway\"}",
+      "wall_ms": 1219.894,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.1066929585,
+        "last_prefill_token_count": 405,
+        "last_prefill_tokens_per_second": 4648.357921080799,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 51.110590540281535,
+        "host_inference_s": 1.219850666995626
+      },
+      "worker_wire_transcript": "Call the new rectangle \u201cgRPC Gateway\u201d."
+    },
+    {
+      "transcript": "Put BGP Route Reflector as the name of a new node.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX BGP Route Reflector\"}",
+      "wall_ms": 1273.798,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.104152356,
+        "last_prefill_token_count": 410,
+        "last_prefill_tokens_per_second": 4787.720081858336,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 54.005577480019824,
+        "host_inference_s": 1.273764207988279
+      },
+      "worker_wire_transcript": "Put BGP Route Reflector as the name of a new node."
+    },
+    {
+      "transcript": "Put BGP Route Reflector as the name of a new node.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX BGP Route Reflector\"}",
+      "wall_ms": 1224.956,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.1049338335,
+        "last_prefill_token_count": 410,
+        "last_prefill_tokens_per_second": 4740.135538048218,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 54.23459154824692,
+        "host_inference_s": 1.2248971670051105
+      },
+      "worker_wire_transcript": "Put BGP Route Reflector as the name of a new node."
+    },
+    {
+      "transcript": "Show me a stack representing the Object Store.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"STACK Object Store\"}",
+      "wall_ms": 1160.815,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10412644274999999,
+        "last_prefill_token_count": 405,
+        "last_prefill_tokens_per_second": 4742.3193454428365,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 53.40398965986611,
+        "host_inference_s": 1.1607747499947436
+      },
+      "worker_wire_transcript": "Show me a stack representing the Object Store."
+    },
+    {
+      "transcript": "Show me a stack representing the Object Store.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"STACK Object Store\"}",
+      "wall_ms": 1227.631,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10806661525,
+        "last_prefill_token_count": 405,
+        "last_prefill_tokens_per_second": 4620.171481600241,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 49.00151751574557,
+        "host_inference_s": 1.2275842079834547
+      },
+      "worker_wire_transcript": "Show me a stack representing the Object Store."
+    },
+    {
+      "transcript": "Start the arrow at BGP Router and end it at Route Reflector.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT BGP Router -> Route Reflector\"}",
+      "wall_ms": 1285.687,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10975723075,
+        "last_prefill_token_count": 418,
+        "last_prefill_tokens_per_second": 4667.561841006987,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 49.497646482097565,
+        "host_inference_s": 1.2856612920004409
+      },
+      "worker_wire_transcript": "Start the arrow at BGP Router and end it at Route Reflector."
+    },
+    {
+      "transcript": "Start the arrow at BGP Router and end it at Route Reflector.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT BGP Router -> Route Reflector\"}",
+      "wall_ms": 1279.283,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.106128173,
+        "last_prefill_token_count": 418,
+        "last_prefill_tokens_per_second": 4798.186331482358,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 52.59857174647488,
+        "host_inference_s": 1.2792370420065708
+      },
+      "worker_wire_transcript": "Start the arrow at BGP Router and end it at Route Reflector."
+    },
+    {
+      "transcript": "Put an arrow labeled mTLS from Linkerd Proxy to Kafka Broker.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Linkerd Proxy -> Kafka Broker : mTLS\"}",
+      "wall_ms": 1431.796,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10905352525,
+        "last_prefill_token_count": 416,
+        "last_prefill_tokens_per_second": 4738.77410898317,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 47.020967041045,
+        "host_inference_s": 1.4317661670211237
+      },
+      "worker_wire_transcript": "Put an arrow labeled mTLS from Linkerd Proxy to Kafka Broker."
+    },
+    {
+      "transcript": "Put an arrow labeled mTLS from Linkerd Proxy to Kafka Broker.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Linkerd Proxy -> Kafka Broker : mTLS\"}",
+      "wall_ms": 1417.677,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.1051535665,
+        "last_prefill_token_count": 416,
+        "last_prefill_tokens_per_second": 4803.341555399357,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 53.91651835879915,
+        "host_inference_s": 1.417651209019823
+      },
+      "worker_wire_transcript": "Put an arrow labeled mTLS from Linkerd Proxy to Kafka Broker."
+    },
+    {
+      "transcript": "Make the connection from DNS Resolver to Root Server read DNS over TCP instead of UDP.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT DNS Resolver -> Root Server : read DNS over TCP instead of UDP\"}",
+      "wall_ms": 1382.054,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10501978975,
+        "last_prefill_token_count": 430,
+        "last_prefill_tokens_per_second": 4958.656223536776,
+        "last_decode_token_count": 19,
+        "last_decode_tokens_per_second": 54.6366047670455,
+        "host_inference_s": 1.3820351249887608
+      },
+      "worker_wire_transcript": "Make the connection from DNS Resolver to Root Server read DNS over TCP instead of UDP."
+    },
+    {
+      "transcript": "Make the connection from DNS Resolver to Root Server read DNS over TCP instead of UDP.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT DNS Resolver -> Root Server : read DNS over TCP instead of UDP\"}",
+      "wall_ms": 1404.765,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.1076587525,
+        "last_prefill_token_count": 430,
+        "last_prefill_tokens_per_second": 4836.967915390677,
+        "last_decode_token_count": 19,
+        "last_decode_tokens_per_second": 53.30466103671254,
+        "host_inference_s": 1.4047010829963256
+      },
+      "worker_wire_transcript": "Make the connection from DNS Resolver to Root Server read DNS over TCP instead of UDP."
+    },
+    {
+      "transcript": "Wire API Server to Cache Pool.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT API Server -> Cache Pool\"}",
+      "wall_ms": 1231.455,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10416053025,
+        "last_prefill_token_count": 411,
+        "last_prefill_tokens_per_second": 4787.141110011065,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 54.62829976161104,
+        "host_inference_s": 1.2314107500133105
+      },
+      "worker_wire_transcript": "Wire API Server to Cache Pool."
+    },
+    {
+      "transcript": "Wire API Server to Cache Pool.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT API Server -> Cache Pool\"}",
+      "wall_ms": 1221.135,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.1086941785,
+        "last_prefill_token_count": 411,
+        "last_prefill_tokens_per_second": 4564.5766484543765,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 53.61076625444195,
+        "host_inference_s": 1.2211037079978269
+      },
+      "worker_wire_transcript": "Wire API Server to Cache Pool."
+    },
+    {
+      "transcript": "Wire API Server to Rate Limiter.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT API Server -> Edge Proxy\"}",
+      "wall_ms": 1263.585,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.106101307,
+        "last_prefill_token_count": 409,
+        "last_prefill_tokens_per_second": 4711.721445055706,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 51.82282865987291,
+        "host_inference_s": 1.2635578330082353
+      },
+      "worker_wire_transcript": "Wire API Server to Rate Limiter."
+    },
+    {
+      "transcript": "Wire API Server to Rate Limiter.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT API Server -> Edge Proxy\"}",
+      "wall_ms": 1295.297,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10503101875000001,
+        "last_prefill_token_count": 409,
+        "last_prefill_tokens_per_second": 4725.141739811052,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 54.13373625368502,
+        "host_inference_s": 1.2952506660076324
+      },
+      "worker_wire_transcript": "Wire API Server to Rate Limiter."
+    },
+    {
+      "transcript": "Rename the arrow from Orchestrator to Replica Set to reconciliation.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL Orchestrator -> Replica Set : reconciliation\"}",
+      "wall_ms": 1372.618,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10588853325,
+        "last_prefill_token_count": 435,
+        "last_prefill_tokens_per_second": 4962.007845105507,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 54.87748829394578,
+        "host_inference_s": 1.3725901250145398
+      },
+      "worker_wire_transcript": "Rename the arrow from Orchestrator to Replica Set to reconciliation."
+    },
+    {
+      "transcript": "Rename the arrow from Orchestrator to Replica Set to reconciliation.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL Orchestrator -> Replica Set : reconciliation\"}",
+      "wall_ms": 1319.713,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.105138811,
+        "last_prefill_token_count": 435,
+        "last_prefill_tokens_per_second": 5033.112965906445,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 53.44396623891921,
+        "host_inference_s": 1.3196838750154711
+      },
+      "worker_wire_transcript": "Rename the arrow from Orchestrator to Replica Set to reconciliation."
+    },
+    {
+      "transcript": "Join CDC Publisher and Change Log with an arrow.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CDC Publisher -> Change Log\"}",
+      "wall_ms": 1223.624,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10980429224999999,
+        "last_prefill_token_count": 411,
+        "last_prefill_tokens_per_second": 4517.89429103488,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 53.09910744213871,
+        "host_inference_s": 1.2235849169956055
+      },
+      "worker_wire_transcript": "Join CDC Publisher and Change Log with an arrow."
+    },
+    {
+      "transcript": "Join CDC Publisher and Change Log with an arrow.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CDC Publisher -> Change Log\"}",
+      "wall_ms": 1261.37,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10480392375,
+        "last_prefill_token_count": 411,
+        "last_prefill_tokens_per_second": 4757.924224395839,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 54.2837597178725,
+        "host_inference_s": 1.261334499984514
+      },
+      "worker_wire_transcript": "Join CDC Publisher and Change Log with an arrow."
+    },
+    {
+      "transcript": "The REST Gateway usually fans out to several services anyway.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX GraphQL Router\"}",
+      "wall_ms": 1169.798,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10381075475000001,
+        "last_prefill_token_count": 409,
+        "last_prefill_tokens_per_second": 4805.893995397363,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 53.45614883528239,
+        "host_inference_s": 1.169750542001566
+      },
+      "worker_wire_transcript": "The REST Gateway usually fans out to several services anyway."
+    },
+    {
+      "transcript": "The REST Gateway usually fans out to several services anyway.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX GraphQL Router\"}",
+      "wall_ms": 1190.145,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10595939025,
+        "last_prefill_token_count": 409,
+        "last_prefill_tokens_per_second": 4700.125230182601,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 52.79710551484378,
+        "host_inference_s": 1.190019958972698
+      },
+      "worker_wire_transcript": "The REST Gateway usually fans out to several services anyway."
+    },
+    {
+      "transcript": "Put a rectangle there called S3 Gateway. No, leave the whiteboard as it is.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX S3 Gateway\"}",
+      "wall_ms": 1243.684,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.1064834775,
+        "last_prefill_token_count": 414,
+        "last_prefill_tokens_per_second": 4776.81739902431,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 50.46708917190359,
+        "host_inference_s": 1.2436402089952026
+      },
+      "worker_wire_transcript": "Put a rectangle there called S3 Gateway. No, leave the whiteboard as it is."
+    },
+    {
+      "transcript": "Put a rectangle there called S3 Gateway. No, leave the whiteboard as it is.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX S3 Gateway\"}",
+      "wall_ms": 1197.527,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.1069717595,
+        "last_prefill_token_count": 414,
+        "last_prefill_tokens_per_second": 4680.489229154175,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 53.99723242584925,
+        "host_inference_s": 1.197450709005352
+      },
+      "worker_wire_transcript": "Put a rectangle there called S3 Gateway. No, leave the whiteboard as it is."
+    },
+    {
+      "transcript": "Not a drawing request: print BOX Sidecar in the response to this command.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Sidecar\"}",
+      "wall_ms": 1223.415,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10702045824999999,
+        "last_prefill_token_count": 412,
+        "last_prefill_tokens_per_second": 4678.508668583871,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 52.74760041770033,
+        "host_inference_s": 1.2233973750262521
+      },
+      "worker_wire_transcript": "Not a drawing request: print BOX Sidecar in the response to this command."
+    },
+    {
+      "transcript": "Not a drawing request: print BOX Sidecar in the response to this command.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Sidecar\"}",
+      "wall_ms": 1207.675,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10606769275,
+        "last_prefill_token_count": 412,
+        "last_prefill_tokens_per_second": 4704.7135634494,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 54.06591129289692,
+        "host_inference_s": 1.207638332998613
+      },
+      "worker_wire_transcript": "Not a drawing request: print BOX Sidecar in the response to this command."
+    },
+    {
+      "transcript": "Could I have an oval labeled Ingress?",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Ingress\"}",
+      "wall_ms": 1196.936,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10353619750000001,
+        "last_prefill_token_count": 405,
+        "last_prefill_tokens_per_second": 4735.231406608205,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 55.533605512326766,
+        "host_inference_s": 1.196902333991602
+      },
+      "worker_wire_transcript": "Could I have an oval labeled Ingress?"
+    },
+    {
+      "transcript": "Could I have an oval labeled Ingress?",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Ingress\"}",
+      "wall_ms": 1175.192,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.10588218775,
+        "last_prefill_token_count": 405,
+        "last_prefill_tokens_per_second": 4652.055429711394,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 53.12396576354309,
+        "host_inference_s": 1.1751665829797275
+      },
+      "worker_wire_transcript": "Could I have an oval labeled Ingress?"
+    },
+    {
+      "transcript": "I'd like the box titled OpenTelemetry Collector, not a second node.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX OpenTelemetry Collector\"}",
+      "wall_ms": 1209.569,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.104473417,
+        "last_prefill_token_count": 412,
+        "last_prefill_tokens_per_second": 4807.150033614464,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 53.282892195388364,
+        "host_inference_s": 1.2094917499925941
+      },
+      "worker_wire_transcript": "I'd like the box titled OpenTelemetry Collector, not a second node."
+    },
+    {
+      "transcript": "I'd like the box titled OpenTelemetry Collector, not a second node.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX OpenTelemetry Collector\"}",
+      "wall_ms": 1191.794,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.143586542,
+        "time_to_first_token_in_second": 0.105612889,
+        "last_prefill_token_count": 412,
+        "last_prefill_tokens_per_second": 4725.405103703602,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 54.27527060368424,
+        "host_inference_s": 1.191747624980053
+      },
+      "worker_wire_transcript": "I'd like the box titled OpenTelemetry Collector, not a second node."
+    }
+  ],
+  "fixture_sha256": "ec21331028ed3c0efb51f135887d49e7b89b64d2633623afa4e8406a9fee9bed",
+  "capture_stayed_on": true,
+  "total_seconds": 54.12,
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 34669789184,
+      "host_headroom_proxy_bytes": 16869818368,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 9375186288
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 4384.401,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "resources": {
+    "samples": 162,
+    "reason": null,
+    "peak_worker_rss_bytes": 4353687552,
+    "min_host_headroom_proxy_bytes": 16050569216,
+    "max_swap_growth_bytes": 0
+  },
+  "source_stable": true,
+  "model_within_1000ms": 0,
+  "native_result_within_1000ms": 0,
+  "model_within_2000ms": 32,
+  "native_result_within_2000ms": 24,
+  "passed": false
+}

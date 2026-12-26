@@ -1,0 +1,1 @@
+{"passed": true, "size": "800x450", "checks": ["direct frame while worker prewarming", "shadow inspects but cannot offer or publish"], "frames": {}, "worker_calls": 1, "model": "injected", "physical_microphone": false, "seconds": 1.663}

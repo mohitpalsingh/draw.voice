@@ -49,13 +49,15 @@ class ModelFreeSession(unittest.TestCase):
         self.assertEqual([n["label"] for n in self.c.board.nodes.values()], ["A","B","C"])
         self.say("Rename this box to Wrong"); self.finish()
         self.assertEqual(self.c.board.revision, 3)
-        self.say("Resume listening."); self.say("Draw a box labeled D"); self.finish()
+        self.say("Draw a box labeled D"); self.finish()
         self.assertEqual(self.c.board.revision, 4)
 
     def test_late_dependent_after_ambiguous_or_unsupported_command(self):
         self.say("Draw a box labeled Existing"); self.finish()
         self.say("You know what I mean"); self.finish()
-        self.assertEqual(self.c.phase, "review")
+        self.assertEqual(self.c.session, 7)
+        self.assertEqual(self.c.phase, "listening")
+        self.assertNotIn("resume listening", self.c.status.lower())
         self.say("Rename this box to Something"); self.finish()
         self.assertEqual(next(iter(self.c.board.nodes.values()))["label"], "Existing")
         self.assertEqual(self.c.board.revision, 1)
@@ -80,9 +82,7 @@ class ModelFreeSession(unittest.TestCase):
         self.c.cancel(); self.c.begin(7)
         self.say("Confirm clear."); self.finish()
         self.assertEqual(self.c.board.revision, 1)
-        self.say("Resume listening")
         self.say("Clear"); self.finish()
-        self.say("Resume listening")
         self.say("Rename Keep to Changed"); self.finish()
         self.say("Confirm clear"); self.finish()
         self.assertEqual(next(iter(self.c.board.nodes.values()))["label"], "Changed")
@@ -158,9 +158,10 @@ class ModelFreeSession(unittest.TestCase):
         self.say("Draw a box labeled Keep"); self.finish()
         self.say("Clear"); self.finish()
         self.say("Draw a box labeled CPU"); self.finish()
+        self.assertEqual(self.c.board.revision, 2)
         self.say("Confirm clear"); self.finish()
-        self.assertEqual(self.c.board.revision, 1)
-        self.assertEqual(next(iter(self.c.board.nodes.values()))["label"], "Keep")
+        self.assertEqual(self.c.board.revision, 2)
+        self.assertEqual([n["label"] for n in self.c.board.nodes.values()], ["Keep", "CPU"])
 
     def test_nonexact_stop_or_undo_is_not_a_control(self):
         self.say("Draw a box called \"Stop listening\""); self.finish()
@@ -172,7 +173,6 @@ class ModelFreeSession(unittest.TestCase):
     def test_default_and_explicit_model_options(self):
         with patch.dict("os.environ", {}, clear=True):
             self.assertIsNone(options([]).model)
-            self.assertTrue(options(["--baseline"]).baseline)
         a=options(["--model","test","--npu-python","interpreter"])
         self.assertEqual((a.model,a.npu_python),("test","interpreter"))
 

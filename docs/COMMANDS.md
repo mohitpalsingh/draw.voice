@@ -1,29 +1,30 @@
-# Direct drawing commands (M1)
+# Drawing commands
 
-The rule interpreter edits what you ask it to draw. It does not turn ordinary meeting conversation into a diagram. Start on a blank board and try this:
+## Gemma interprets drawing requests
 
-1. **Draw a box labeled RAM.**
-2. **Draw an upward arrow to a box labeled CPU.** CPU should appear above RAM, with the tip pointing to CPU.
-3. **Draw a stack of three boxes labeled Workers.** This represents three instances of one logical group, not three unrelated nodes.
-4. **Connect CPU to Workers with a double-headed arrow labeled Jobs.**
-5. **Undo that.** Only the Jobs connection should disappear.
+Open draw.voice using the [launch steps](../README.md#try-it). The app starts muted. Wait for local Gemma to be ready, then type a command or click **Mic** to use on-device US English speech recognition. You can leave the microphone on between commands. You do not have to hold a key or say “resume listening” after a missed command.
 
-| What you want | Example |
-|---|---|
-| A shape or free text | `Create a circle called Scheduler.` · `Draw text labeled Cold Path.` |
-| A relative position | `Add a box labeled Cache below Workers.` · `Move Cache to the right of Workers.` |
-| A one-way arrow or plain line | `Connect Workers to Cache with a one-way arrow labeled Read.` · `Connect RAM to CPU with a line.` |
-| A group of identical instances | `Create a stack of 12 boxes called Replicas.` Use one through twelve. Edges connect to the group. |
-| A new connected target | `Draw a box labeled API, then a forward arrow to another box labeled Gateway.` Forward means right. |
-| A return connection | `Connect this box to the previous box with a one-way arrow.` After the preceding example, this is Gateway → API. |
-| A new label, without disconnecting anything | `Rename Cache to Redis.` · `Rename Memory bus to Data bus.` A named edge must be unique. |
-| A correction | `Color RAM green.` · `Delete CPU.` Node deletion also deletes incident edges. Undo restores them together. |
-| Literal label words and punctuation | `Draw a box labeled "Stage, then Commit".` · `Draw text called "Read and Write".` |
+The whole finalized instruction goes to Gemma as typed or transcribed. Gemma returns one small drawing command. The app checks it against the current drawing before applying it. The examples below explain what the app is meant to do, not a word order you have to memorize.
 
-**How references work.** “This box” and “previous box” mean the two most recently created boxes that still exist. A new edge, circle or text label does not become the previous box. Quoting a name makes it literal. Match names ignoring case and extra whitespace; the board keeps the case you typed or the recognizer supplied. If two objects have the same name, the app highlights numbered choices. Click the intended object or say/type its displayed number (for example, `option 2`), and the original edit resumes against that object. This is not confirmation to delete. For a different command you can still address an explicit stable ID: `Rename ID n1 to Memory.` That selects the first ID even if another box is literally labeled `n1`. The parser also understands the transcript `node ID N one`; microphone recognition of this wording is not yet measured. To target that literal label, use `Rename "n1" to Memory.` Undo also removes an accidental duplicate.
+On a blank board, try each instruction separately and wait for it to finish:
 
-**What changes the board.** Use “then”, “and then” or a semicolon between commands. Quote a long label (over six words) or one containing command words, conjunctions or punctuation. A compound command is atomic. If “then connect it to Missing” fails, its first clause must not appear either. A successful compound gets one undo entry. A partial transcript, failed edit or clarification gets none. Typed or spoken Clear and Delete show a preview; confirm from the same input mode with `confirm clear` or `confirm delete`. A stale confirmation, changed board, different command or Escape invalidates the request. Undo restores the whole confirmed edit, including connectors. Use explicit instructions rather than “maybe we should add Redis” or pasted paragraphs. A failed command should leave the previous diagram visible. Draw one operation at a time if space is tight.
+1. **Create a CPU labeled box.** One ordinary box named CPU.
+2. **Draw a labeled box RAM.** One ordinary box named RAM.
+3. **Draw an arrow labeled memory bus from CPU to RAM.** One arrow pointing toward RAM, with the caption memory bus. Say **Make a connection from CPU to RAM** instead if you want it unlabeled.
+4. **Label the arrow from CPU to RAM as data bus.** Changes the existing arrow's text without replacing it or changing its direction. You can also add a caption to an unlabeled arrow this way.
+5. **Draw a stacked box named DB.** One logical group with three cards. This size is fixed for new stacks; opening a previously saved diagram keeps its existing stack sizes.
 
-**Microphone controls.** The app starts muted. Control‑V (not Command‑V) or the mic control starts local speech only when you choose. Command‑V pastes text. In review mode, read the transcript and press Return to apply it. Escape stops capture and cancels unshown work; “stop listening” also stops the session. Undo is available by Command‑Z or “undo that.” For numbered ambiguities answer the pending question instead of repeating the original command. After an input overflow, check the visible board, then resume and repeat only unaccepted work. “Undo that” and “stop listening” still work. The typed command field works independently of microphone permission. Paste one command at a time; multiline paste is refused.
+Name both endpoints and the direction. If two arrows go from CPU to RAM, the caption command is ambiguous; use an unambiguous arrow rather than hoping it selects the right one. The old caption alone does not identify an arrow. Keep captions short enough to fit without overlap.
 
-**Evidence.** The [public transcript corpus](../tests/fixtures/m1-transcripts.json) lists 44 accepted examples, 24 negative controls and the ordered ten-turn pilot. Use [the score sheet](../tests/fixtures/M1-PHYSICAL-TRIAL.md) for actual speech. These are not measurements of recognition accuracy. See the [build log](BUILD-LOG.md) for what has actually passed.
+If you want to compare two phrasings for a CPU box, undo the first one before saying the second. Otherwise you will have two boxes with the same name and later commands that say only “CPU” are ambiguous.
+
+## Listening, editing and saving
+
+- **Mic and input:** Click **Mic** or press **Control-V** to toggle listening. **Command-V** pastes text into the input instead. Type one instruction at a time; Return submits it. If speech permission or recognition is unavailable, use the same typed input.
+- **Stop:** Say **Stop listening**, press Escape, or click **Stop**. Losing window focus also ends capture. A missed or unclear utterance does not require restarting listening. Deliberately stopped sessions need you to turn the mic on again.
+- **Correct or undo:** Drag a box to move it; the attached arrows follow their endpoints. **Command-Z** or **Undo that** undoes one acknowledged edit. **Command-Shift-Z** redoes it. Clear and Delete still require their own explicit confirmation; starting a different instruction or stopping invalidates it.
+- **Files:** Open, save, and export from the app. Opening a saved diagram should retain its labels, arrow direction and stack sizes. **Command-E** opens SVG export.
+
+If Gemma is unavailable or times out, no different drawing interpreter will take over. Let the current request settle. If the worker failed, check the [local model setup](../README.md#try-it) and reopen the same app. You can still open your saved diagrams and use the local controls without sending a drawing instruction.
+
+**Current scope:** plain labeled boxes, fixed-three stacks, directed arrows with optional captions, and caption changes on a unique directed arrow. It is not meant to turn ordinary conversation into a board, compose several edits at once, position nodes by speech, change styles, rename nodes, reverse arrows or create two-headed arrows. The [M3 evaluation](M3-CHANGELOG.md) has not cleared the release gate. It separates checks with real Gemma and injected English transcripts from physical microphone and meeting acceptance.

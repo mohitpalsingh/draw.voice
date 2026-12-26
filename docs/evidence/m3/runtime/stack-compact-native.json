@@ -1,0 +1,182 @@
+{
+  "check": "native-stack-pilot-v1",
+  "size": "800x450",
+  "physical_microphone": false,
+  "latency_scope": "Injected final transcript to native proposal frame; not ASR or acoustic latency.",
+  "worker_calls": [
+    {
+      "text": "{\"label\":\"DB\",\"count\":3}",
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "wall_ms": 1277.006,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.820667917,
+        "time_to_first_token_in_second": 0.0452630545,
+        "last_prefill_token_count": 91,
+        "last_prefill_tokens_per_second": 3616.396934455826,
+        "last_decode_token_count": 10,
+        "last_decode_tokens_per_second": 49.751522241107075,
+        "host_inference_s": 1.2769640419865027
+      }
+    },
+    {
+      "text": "{\"label\":\"DB\",\"count\":4}",
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "wall_ms": 1296.944,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.820667917,
+        "time_to_first_token_in_second": 0.0449364705,
+        "last_prefill_token_count": 96,
+        "last_prefill_tokens_per_second": 3864.176918442078,
+        "last_decode_token_count": 10,
+        "last_decode_tokens_per_second": 49.768854775103875,
+        "host_inference_s": 1.296886333002476
+      }
+    },
+    {
+      "text": "{\"label\":\"DB\",\"count\":2}",
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "wall_ms": 1231.012,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.820667917,
+        "time_to_first_token_in_second": 0.043469304,
+        "last_prefill_token_count": 90,
+        "last_prefill_tokens_per_second": 3776.03893515702,
+        "last_decode_token_count": 10,
+        "last_decode_tokens_per_second": 50.92997056726443,
+        "host_inference_s": 1.2309751670109108
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "counted_natural",
+      "text": "Draw three parallel DB boxes as a stack",
+      "expected_label": "DB",
+      "expected_count": 3,
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1492.723,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "4059441dac5842a19f1cb9eea7f7d50f449d1741066495afb496a25c1c12bc43",
+      "proposal_summary": "Draw a stack of 3 boxes labeled \"DB\"",
+      "accepted_frame_hash": "db5e72e290c5eda4eef9bd505a14093a35ecf986fc5df2ab5a090634dc7b0eb8",
+      "actual_added": [
+        [
+          "box",
+          "DB",
+          3
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "ask_count",
+      "text": "Draw a stacked box with name DB",
+      "expected_label": "DB",
+      "expected_count": 4,
+      "question": "How many boxes in the \u201cDB\u201d stack (1\u201312)? Say or type just the count.",
+      "question_visible_and_exact": true,
+      "question_preserved_board": true,
+      "question_model_calls": 0,
+      "question_frame_hash": "58e913c120b23d526fb37b273d364ea03f72133f0edc86930d652f594bb28498",
+      "reply": "Four.",
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1384.37,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "c7f258a247156b93f6aa3860767f3eb46a2d56b1bf8b22dcada6a901fc3eb993",
+      "proposal_summary": "Draw a stack of 4 boxes labeled \"DB\"",
+      "accepted_frame_hash": "5cc4377baaea2b7603360ca9bb5dada2604cf3e93787a0e5b2095e6757d4634f",
+      "actual_added": [
+        [
+          "box",
+          "DB",
+          4
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "counted_fresh",
+      "text": "Draw two Gateway replicas as a stack",
+      "expected_label": "Gateway",
+      "expected_count": 2,
+      "proposal_available": false,
+      "status": "Stack proposal did not match your request. Board retained.",
+      "synthetic_final_to_result_ms": 1347.461,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "pass_exact": false
+    }
+  ],
+  "controls": {
+    "canonical_rules_no_model": true,
+    "one_start_without_resume": true
+  },
+  "source_before": {
+    "drawvoice/app.py": "7b3e6510aeb5b4b952ae5b01c2607e0e15699247125f61c8131a634dc6878da3",
+    "drawvoice/baseline.py": "3417e1fdf8588a9065aaacd22873b0bd6834fb1360a6cdc5a6e335580e285f4d",
+    "drawvoice/controller.py": "68c90064573582e5c7746b443607c31407ef76dc58b5a9250f02af82b22d5b3e",
+    "drawvoice/planner_contract.py": "9bb838fafacbe955cf989ac57b908f1b3a62673dc1c01f8759ca7298605d1e60",
+    "drawvoice/planner.py": "4c50823b66f763c0e8e20d96be2c89dc102a344dd122a4fa7818ef6b662b59bb",
+    "drawvoice/npu_worker.py": "ea519abeb26ec722f56d2adc2780fe0bb6ca9b4b018a19e5411f196f31f5f9e0",
+    "drawvoice/runtime_guard.py": "444651a696a87a76364a42a38ee67e2718e27a78e7e9d1a6e6502319e5659231",
+    "drawvoice/stack_intent.py": "779c4ee1d488f03990db37a357db85b084fcf1e616e559aa3c9d06512a20ab86",
+    "scripts/m3_runtime.py": "fd37341ce1ce772acbcd2ce6cc5814bef6a01331f8262c112623a784320d74d4"
+  },
+  "prewarm_complete": true,
+  "resources": {
+    "samples": 28,
+    "reason": null,
+    "peak_worker_rss_bytes": 3951951872,
+    "min_host_headroom_proxy_bytes": 16156753920,
+    "max_swap_growth_bytes": 0
+  },
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 33450672128,
+      "host_headroom_proxy_bytes": 18088935424,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 10594303344
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 3139.237,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "source_stable": true,
+  "original_1s_worker_compatible": [
+    false,
+    false,
+    false
+  ],
+  "passed": false,
+  "seconds_total": 10.97
+}

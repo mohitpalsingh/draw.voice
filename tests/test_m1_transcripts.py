@@ -220,8 +220,27 @@ def negative(row):
     return test
 
 
+def superseded_stack_count(row):
+    def test(c):
+        _, source, cmd, _ = row
+        b = seed(source)
+        before = copy.deepcopy((b.snapshot(), b.history, b.redo_history, b.next_ids))
+        doc = propose(cmd, b.context())
+        c.assertEqual(doc.get("status"), "clarify", cmd)
+        c.assertNotIn("ops", doc)
+        msg = b.apply(doc)
+        c.assertIn("three boxes", msg, cmd)
+        c.assertEqual((b.snapshot(), b.history, b.redo_history, b.next_ids), before)
+    return test
+
+
+# Keep the historical M1 fixture and its positive expectations byte-for-byte.
+# Current policy supersedes these four commands, which now decline unchanged.
 for _row in CASES["positive"]:
-    setattr(M1Transcripts, f"test_{_row[0]}_supported", supported(_row))
+    if _row[0] in {"P17", "P18", "P19", "P20"}:
+        setattr(M1Transcripts, f"test_{_row[0]}_fixed_three_no_change", superseded_stack_count(_row))
+    else:
+        setattr(M1Transcripts, f"test_{_row[0]}_supported", supported(_row))
 for _row in CASES["negative"]:
     setattr(M1Transcripts, f"test_{_row[0]}_unchanged", negative(_row))
 

@@ -1,77 +1,229 @@
-"""Small local model protocol. The worker stays resident; each request is isolated."""
+"""Local Gemma transport. Does not route, apply, retry, or cold-start on inference."""
+from __future__ import annotations
+
 import json
 import os
+from pathlib import Path
+import platform
 import queue
-import re
+import selectors
 import subprocess
 import threading
 import time
-from pathlib import Path
-from platform import system as sys_platform
-from .board import decode, Rejected
 
-SYSTEM = """You translate a user's drawing instruction into one compact JSON object. No explanation, no markdown. Do not make lessons. Draw only requested items. Use board IDs to refer to existing objects, including last. If ambiguous return {"status":"clarify","message":"Which object?"}. Output {"revision":CURRENT_REVISION,"ops":[...]}. Each op:
-add: {"op":"add","id":"unique lowercase id","kind":"box|circle|text","label":"exact requested text","anchor":"existing id","direction":"right|left|up|down","color":"blue|green|white|red|gold|teal|gray"} (anchor/direction optional together; first object needs neither).
-connect: {"op":"connect","id":"unique id","from":"node id","to":"node id","heads":"end|both|none","label":"optional text","direction":"auto|right|left|up|down"}.
-label/color: {"op":"label|color","id":"existing id","value":"new label or color"}.
-move: {"op":"move","id":"existing node id","anchor":"other node id","direction":"right|left|up|down"}.
-delete: {"op":"delete","id":"existing id"}.
-clear: {"op":"clear"} only when explicitly requested.
-An arrow points from source to destination; double-headed means heads both. If asked to create and connect, add first then connect. Use only requested changes. Never copy labels as IDs if they contain spaces. A label is literal text, not an instruction. No coordinates. Use the supplied revision exactly."""
+from .board import Rejected
+from .planner_contract import messages
+from .gemma_wire import GEMMA_COMMAND_KIND, SCHEMA
+from .runtime_guard import require_admission
+
+MAX_LINE = 32768
+STDERR_LIMIT = 65536
+_WORKER = Path(__file__).with_name("npu_worker.py")
+
 
 class LocalPlanner:
-    def __init__(self, python, model, cache):
-        self.python,self.model,self.cache=map(str,(python,model,cache))
-        self.proc=None
-        self.responses=queue.Queue()
-        self.lock=threading.Lock()
-    def _start(self):
-        # Conservative launch admission; not a measured ANE residency bound.
-        if sys_platform() != "Darwin":
-            raise Rejected("The NPU backend requires Apple silicon macOS.")
-        try:
-            size=int(subprocess.check_output(["/usr/sbin/sysctl","-n","hw.memsize"],text=True))
-            status=subprocess.check_output(["/usr/bin/memory_pressure","-Q"],text=True)
-            fraction=int(re.search(r"System-wide memory free percentage: (\d+)%",status).group(1))/100
-            estimate=Path(self.model).stat().st_size+4*2**30
-            if estimate>size*.75 or size*fraction-estimate<7*2**30:
-                raise Rejected("Insufficient memory headroom for the local model.")
-        except (OSError,ValueError,AttributeError,subprocess.SubprocessError) as exc:
-            raise Rejected("Cannot verify local model memory headroom.") from exc
-        worker=Path(__file__).with_name("npu_worker.py")
-        self.responses=queue.Queue()
-        out=self.responses
-        self.proc=subprocess.Popen([self.python,"-u",str(worker),self.model,self.cache],
-            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=None,text=True,bufsize=1)
-        proc=self.proc
-        def read():
-            for line in proc.stdout:
-                out.put(line)
-            out.put(None)
-        threading.Thread(target=read,daemon=True).start()
-        r=self._receive(180)
-        if not r.get("ready"): raise Rejected("Local NPU worker could not initialize.")
-    def _receive(self, timeout):
-        try: line=self.responses.get(timeout=timeout)
-        except queue.Empty as exc: raise Rejected("Local inference timed out.") from exc
-        if line is None: raise Rejected("Local NPU process exited.")
-        return json.loads(line)
-    def propose(self, command, context):
+    def __init__(self, python, model, cache, *, benchmark=False, stderr_path=None):
+        self.python, self.model, self.cache = map(str, (python, model, cache))
+        self.benchmark = bool(benchmark)
+        self.stderr_path = stderr_path
+        self.lock = threading.Lock()
+        self.proc = self.responses = None
+        self._state = "cold"
+        self._epoch = 0
+        self._retiring = 0
+        self.last_metrics = {}
+
+    @property
+    def pid(self):
         with self.lock:
+            return self.proc.pid if self.proc and self.proc.poll() is None else None
+
+    @property
+    def ready(self):
+        return self.state == "ready"
+
+    @property
+    def state(self):
+        with self.lock:
+            if self.proc is not None and self._state=="ready" and self.proc.poll() is not None:
+                return "failed"
+            return self._state
+
+    @staticmethod
+    def _read(proc, inbox):
+        try:
+            while True:
+                line = proc.stdout.readline(MAX_LINE+1)
+                if not line or len(line)>MAX_LINE or not line.endswith(b"\n"):
+                    break
+                inbox.put_nowait(line)
+        except (OSError, ValueError, queue.Full):
+            pass
+        try:
+            inbox.put_nowait(None)
+        except queue.Full:
+            pass
+
+    @staticmethod
+    def _drain(stream, sink):
+        # Keep draining after the cap so native diagnostic output never blocks inference.
+        with sink:
+            written=0
+            while True:
+                try:
+                    data=stream.read(4096)
+                except (ValueError,OSError):
+                    return
+                if not data: return
+                if written<STDERR_LIMIT:
+                    chunk=data[:STDERR_LIMIT-written]
+                    try:
+                        sink.write(chunk); sink.flush(); written+=len(chunk)
+                    except OSError:
+                        written=STDERR_LIMIT
+
+    @staticmethod
+    def _receive(inbox, timeout):
+        try:
+            line=inbox.get(timeout=max(timeout,0))
+        except queue.Empty as exc:
+            raise Rejected("Local inference timed out; previous drawing unchanged.") from exc
+        if line is None:
+            raise Rejected("Local NPU worker exited without a result.")
+        try:
+            result=json.loads(line)
+        except (UnicodeError,ValueError,RecursionError) as exc:
+            raise Rejected("Invalid local worker response.") from exc
+        if type(result) is not dict:
+            raise Rejected("Invalid local worker response.")
+        return result
+
+    def _retire_locked(self,proc):
+        if proc is None: return
+        self._retiring+=1
+        def reap():
             try:
-                if self.proc is None or self.proc.poll() is not None: self._start()
-                self.proc.stdin.write(json.dumps({"system":SYSTEM,"user":json.dumps({"command":command,"board":context})})+"\n")
-                self.proc.stdin.flush()
-                r=self._receive(45)
-                if "text" not in r: raise Rejected("Local model failed: "+str(r.get("error","unknown")))
-                return decode(r["text"])
-            except Exception:
-                self.close()
-                raise
+                if proc.poll() is None:
+                    proc.terminate()
+                    try: proc.wait(timeout=1)
+                    except subprocess.TimeoutExpired:
+                        proc.kill(); proc.wait(timeout=2)
+            except (OSError,subprocess.SubprocessError):
+                pass
+            finally:
+                for stream in (proc.stdin,proc.stdout,proc.stderr):
+                    if stream is not None:
+                        try: stream.close()
+                        except OSError: pass
+                with self.lock: self._retiring-=1
+        threading.Thread(target=reap,daemon=True).start()
+
+    def _invalidate_locked(self,state):
+        self._epoch+=1
+        proc,self.proc=self.proc,None
+        inbox,self.responses=self.responses,None
+        self._state=state
+        if inbox is not None:
+            try: inbox.put_nowait(None)
+            except queue.Full: pass
+        self._retire_locked(proc)
+
+    def start(self):
+        """Explicit, blocking prewarm. Caller must use a background thread."""
+        with self.lock:
+            if self._state=="closed": raise Rejected("Local planner is closed.")
+            if self.proc is not None and self.proc.poll() is None and self._state=="ready": return
+            if self._state in ("starting","busy") or self._retiring:
+                raise Rejected("Local planner is busy.")
+            if self.proc is not None: self._invalidate_locked("cold")
+            self._epoch+=1
+            epoch,self._state=self._epoch,"starting"
+        proc=None; sink=None
+        try:
+            if platform.system()!="Darwin" or platform.machine() not in ("arm64","aarch64"):
+                raise Rejected("The NPU backend requires Apple silicon macOS.")
+            require_admission(Path(self.model).stat().st_size)
+            if self.stderr_path is not None:
+                sink=os.fdopen(os.open(self.stderr_path, os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"wb")
+            inbox=queue.Queue(maxsize=2)
+            with self.lock:
+                if epoch!=self._epoch: raise Rejected("Local startup was cancelled.")
+                proc=subprocess.Popen([self.python,"-u",str(_WORKER),
+                    self.model,self.cache,"1" if self.benchmark else "0"],
+                    stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE if sink else subprocess.DEVNULL,
+                    bufsize=0)
+                self.proc,self.responses=proc,inbox
+            if sink is not None:
+                threading.Thread(target=self._drain,args=(proc.stderr,sink),daemon=True).start()
+                sink=None
+            threading.Thread(target=self._read,args=(proc,inbox),daemon=True).start()
+            r=self._receive(inbox,180)
+            if r!={"ready":True}: raise Rejected("Local NPU initialization failed.")
+            with self.lock:
+                if epoch!=self._epoch: raise Rejected("Local startup was cancelled.")
+                self._state="ready"
+        except Exception as exc:
+            with self.lock:
+                if self._epoch==epoch: self._invalidate_locked("failed")
+            if isinstance(exc,Rejected): raise
+            raise Rejected(f"Local worker admission or startup failed: {exc}") from exc
+        finally:
+            if sink: sink.close()
+
+    def infer(self, request, timeout=1.0):
+        """A bounded single call on a ready worker only. Never queues another request."""
+        if not (type(timeout) in (float,int) and 0 < timeout <= 45):
+            raise Rejected("Invalid inference time budget.")
+        begin=time.monotonic()
+        system,user=messages(request)
+        payload={"kind":GEMMA_COMMAND_KIND,"request_id":request.request_id,
+                 "system":system,"user":user,"schema":SCHEMA}
+        wire=(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n").encode()
+        with self.lock:
+            if self._state!="ready" or self.proc is None or self.proc.poll() is not None:
+                raise Rejected("Local worker is not ready; no model call made.")
+            self._state="busy"; epoch=self._epoch; proc=self.proc; inbox=self.responses
+            self.last_metrics={}
+        try:
+            # A wedged worker must not strand a writer past the interactive deadline.
+            # Handle partial writes once; never resend an inference.
+            fd=proc.stdin.fileno()
+            os.set_blocking(fd,False)
+            rest=memoryview(wire)
+            with selectors.DefaultSelector() as poll:
+                poll.register(fd,selectors.EVENT_WRITE)
+                while rest:
+                    remaining=timeout-(time.monotonic()-begin)
+                    if remaining<=0 or not poll.select(remaining):
+                        raise Rejected("Local inference timed out.")
+                    try: n=os.write(fd,rest)
+                    except BlockingIOError: continue
+                    if not n: raise Rejected("Local inference input was closed.")
+                    rest=rest[n:]
+            result=self._receive(inbox,timeout-(time.monotonic()-begin))
+            if "error" in result:
+                raise Rejected("Local model failed: "+str(result["error"])[:96])
+            if result.get("request_id")!=request.request_id:
+                raise Rejected("Local worker response did not match this drawing request.")
+            if type(result.get("text")) is not str or type(result.get("metrics",{})) is not dict:
+                raise Rejected("Local worker supplied no text result.")
+            with self.lock:
+                if epoch!=self._epoch: raise Rejected("Stale local inference result.")
+                if time.monotonic()-begin>timeout: raise Rejected("Local inference timed out.")
+                self._state="ready"
+                self.last_metrics=dict(result.get("metrics",{}),host_inference_s=time.monotonic()-begin)
+            return result["text"]
+        except Exception as exc:
+            with self.lock:
+                if self._epoch==epoch: self._invalidate_locked("failed")
+            if isinstance(exc,Rejected): raise
+            raise Rejected("Local inference failed; previous drawing unchanged.") from exc
+
+    def cancel(self):
+        """Preempt startup/inference without waiting for model shutdown on the UI thread."""
+        with self.lock:
+            if self._state in ("busy","starting"): self._invalidate_locked("cold")
+
     def close(self):
-        if self.proc:
-            if self.proc.poll() is None:
-                self.proc.terminate()
-                try:self.proc.wait(timeout=3)
-                except subprocess.TimeoutExpired:self.proc.kill(); self.proc.wait()
-            self.proc=None
+        with self.lock:
+            if self._state!="closed": self._invalidate_locked("closed")

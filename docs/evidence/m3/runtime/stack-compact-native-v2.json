@@ -1,0 +1,277 @@
+{
+  "check": "native-stack-pilot-v1",
+  "size": "800x450",
+  "physical_microphone": false,
+  "latency_scope": "Injected final transcript to native proposal frame; not ASR or acoustic latency.",
+  "worker_calls": [
+    {
+      "transcript": "Draw three parallel DB boxes as a stack",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"label\": \"DB boxes\", \"count\": 3}",
+      "wall_ms": 1336.298,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.852973083,
+        "time_to_first_token_in_second": 0.04607967025,
+        "last_prefill_token_count": 95,
+        "last_prefill_tokens_per_second": 3766.6338017955263,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 47.94274939867036,
+        "host_inference_s": 1.3362709170032758
+      }
+    },
+    {
+      "transcript": "Draw a stacked box with name DB",
+      "request_kind": "stack_intent",
+      "confirmed_count": 4,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"label\": \"DB\", \"count\": 4}",
+      "wall_ms": 1274.88,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.852973083,
+        "time_to_first_token_in_second": 0.0429895515,
+        "last_prefill_token_count": 100,
+        "last_prefill_tokens_per_second": 4166.182000827237,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 52.668281489681824,
+        "host_inference_s": 1.2747856250207406
+      }
+    },
+    {
+      "transcript": "Stack four boxes named Saffron.",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"label\": \"Saffron\", \"count\": 4}",
+      "wall_ms": 1331.201,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.852973083,
+        "time_to_first_token_in_second": 0.044997868999999996,
+        "last_prefill_token_count": 94,
+        "last_prefill_tokens_per_second": 3836.245376865196,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 48.792997853498434,
+        "host_inference_s": 1.3310935420158785
+      }
+    },
+    {
+      "transcript": "Make a stack of 7 boxes with the label Juniper.",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"label\": \"Juniper\", \"count\": 7}",
+      "wall_ms": 1300.099,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.852973083,
+        "time_to_first_token_in_second": 0.04548747,
+        "last_prefill_token_count": 99,
+        "last_prefill_tokens_per_second": 3911.053169582673,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 49.56728942407211,
+        "host_inference_s": 1.3000403750047553
+      }
+    },
+    {
+      "transcript": "Put two boxes in a stack named \"Quartz Relay\".",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"label\": \"Quartz Relay\", \"count\": 2}",
+      "wall_ms": 1310.672,
+      "sdk_host_metrics": {
+        "init_time_in_second": 1.852973083,
+        "time_to_first_token_in_second": 0.045699086,
+        "last_prefill_token_count": 99,
+        "last_prefill_tokens_per_second": 3827.3134718186793,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 50.42259682626057,
+        "host_inference_s": 1.310585125000216
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "counted_natural",
+      "text": "Draw three parallel DB boxes as a stack",
+      "expected_label": "DB",
+      "expected_count": 3,
+      "proposal_available": false,
+      "status": "Stack proposal did not match your request. Board retained.",
+      "synthetic_final_to_result_ms": 1449.053,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "pass_exact": false
+    },
+    {
+      "id": "ask_count",
+      "text": "Draw a stacked box with name DB",
+      "expected_label": "DB",
+      "expected_count": 4,
+      "question": "How many boxes in the \u201cDB\u201d stack (1\u201312)? Say or type just the count.",
+      "question_visible_and_exact": true,
+      "question_preserved_board": true,
+      "question_model_calls": 0,
+      "question_frame_hash": "1a17b8c40a93f8289c1b31e5cdc31d6e86685072d960e3da4329cf6d58c197ff",
+      "synthetic_final_to_count_question_ms": 172.197,
+      "reply": "Four.",
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1522.955,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "8042f208afaf3fd1345d500635c6b0ef96a2d1a0a25a0942a43a3e620d30de02",
+      "proposal_summary": "Draw a stack of 4 boxes labeled \"DB\"",
+      "accepted_frame_hash": "65c34246b40b290006ee8a8333cb012e0f72a6fc13701db6396acf7939f677e5",
+      "actual_added": [
+        [
+          "box",
+          "DB",
+          4
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "counted_fresh_1",
+      "text": "Stack four boxes named Saffron.",
+      "expected_label": "Saffron",
+      "expected_count": 4,
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1446.322,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "dafe104e64539ffccb99755d0a69f29eae3f3cc4d0df38a9ab0e89058c75d878",
+      "proposal_summary": "Draw a stack of 4 boxes labeled \"Saffron\"",
+      "accepted_frame_hash": "3ae6e1a05e70dde3c304cd1c46aa8757ca11af70968eeddbfc3164d4c0d123bc",
+      "actual_added": [
+        [
+          "box",
+          "Saffron",
+          4
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "counted_fresh_2",
+      "text": "Make a stack of 7 boxes with the label Juniper.",
+      "expected_label": "Juniper",
+      "expected_count": 7,
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1409.562,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "ce49addbf4e3682726cd865ac6596c67e02673822da62721ee2d1224d0f1baa1",
+      "proposal_summary": "Draw a stack of 7 boxes labeled \"Juniper\"",
+      "accepted_frame_hash": "bf4f400eb0bad0f6b0c6233b0e26a30256d91ecdd97c9f78691e33a715e2f45d",
+      "actual_added": [
+        [
+          "box",
+          "Juniper",
+          7
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "counted_fresh_3",
+      "text": "Put two boxes in a stack named \"Quartz Relay\".",
+      "expected_label": "Quartz Relay",
+      "expected_count": 2,
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1417.971,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "2cccc44a558cf6417307bf376c2f57ed49b86a754f6bb80d927808e5d957906f",
+      "proposal_summary": "Draw a stack of 2 boxes labeled \"Quartz Relay\"",
+      "accepted_frame_hash": "c4efbe85646be218da5cf592fe7aebfe72da5f71e7bf0c3fcfad79825e5615e7",
+      "actual_added": [
+        [
+          "box",
+          "Quartz Relay",
+          2
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    }
+  ],
+  "controls": {
+    "canonical_rules_no_model": true,
+    "one_start_without_resume": true
+  },
+  "source_before": {
+    "drawvoice/app.py": "7b3e6510aeb5b4b952ae5b01c2607e0e15699247125f61c8131a634dc6878da3",
+    "drawvoice/baseline.py": "3417e1fdf8588a9065aaacd22873b0bd6834fb1360a6cdc5a6e335580e285f4d",
+    "drawvoice/controller.py": "68c90064573582e5c7746b443607c31407ef76dc58b5a9250f02af82b22d5b3e",
+    "drawvoice/planner_contract.py": "9bb838fafacbe955cf989ac57b908f1b3a62673dc1c01f8759ca7298605d1e60",
+    "drawvoice/planner.py": "4c50823b66f763c0e8e20d96be2c89dc102a344dd122a4fa7818ef6b662b59bb",
+    "drawvoice/npu_worker.py": "ea519abeb26ec722f56d2adc2780fe0bb6ca9b4b018a19e5411f196f31f5f9e0",
+    "drawvoice/runtime_guard.py": "444651a696a87a76364a42a38ee67e2718e27a78e7e9d1a6e6502319e5659231",
+    "drawvoice/stack_intent.py": "27055f838a2183d41bf3bd79a0d407b33c10e6e29b79337d4f2106f215ba1345",
+    "scripts/m3_runtime.py": "fd37341ce1ce772acbcd2ce6cc5814bef6a01331f8262c112623a784320d74d4"
+  },
+  "case_sha256": "97098bbdbcd0ca96faee991486d3a7098a9e7ebb950b79a598acbe99883dd607",
+  "prewarm_complete": true,
+  "resources": {
+    "samples": 38,
+    "reason": null,
+    "peak_worker_rss_bytes": 4149739520,
+    "min_host_headroom_proxy_bytes": 15840231424,
+    "max_swap_growth_bytes": 0
+  },
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 32275546112,
+      "host_headroom_proxy_bytes": 19264061440,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 11769429360
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 3110.968,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "source_stable": false,
+  "original_1s_worker_compatible": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "passed": false,
+  "seconds_total": 14.048
+}

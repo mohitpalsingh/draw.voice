@@ -1,0 +1,2149 @@
+{
+  "prompted": {
+    "ablation_proposals": {
+      "clean": {
+        "call_rate": 0.35384615384615387,
+        "calls": 46,
+        "model_returns": [
+          {
+            "case": "explicit-01",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1756.634
+          },
+          {
+            "case": "explicit-02",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1579.064
+          },
+          {
+            "case": "explicit-03",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1625.19
+          },
+          {
+            "case": "explicit-04",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1465.937
+          },
+          {
+            "case": "explicit-05",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1450.27
+          },
+          {
+            "case": "explicit-06",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1574.842
+          },
+          {
+            "case": "explicit-07",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1543.556
+          },
+          {
+            "case": "explicit-08",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1630.87
+          },
+          {
+            "case": "explicit-09",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1665.83
+          },
+          {
+            "case": "explicit-10",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1931.77
+          },
+          {
+            "case": "explicit-11",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1643.502
+          },
+          {
+            "case": "explicit-12",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1608.575
+          },
+          {
+            "case": "explicit-13",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1697.52
+          },
+          {
+            "case": "explicit-14",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1459.495
+          },
+          {
+            "case": "explicit-15",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1546.382
+          },
+          {
+            "case": "explicit-16",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1473.788
+          },
+          {
+            "case": "explicit-17",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1554.156
+          },
+          {
+            "case": "explicit-18",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1606.212
+          },
+          {
+            "case": "explicit-19",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1926.469
+          },
+          {
+            "case": "explicit-20",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1572.339
+          },
+          {
+            "case": "creation-01",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1999.414
+          },
+          {
+            "case": "creation-03",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1986.51
+          },
+          {
+            "case": "creation-04",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1955.583
+          },
+          {
+            "case": "creation-08",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 2221.038
+          },
+          {
+            "case": "creation-09",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 4011.6
+          },
+          {
+            "case": "creation-10",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1877.005
+          },
+          {
+            "case": "creation-16",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1950.931
+          },
+          {
+            "case": "creation-17",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1943.203
+          },
+          {
+            "case": "connection-08",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1571.495
+          },
+          {
+            "case": "connection-09",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1587.91
+          },
+          {
+            "case": "connection-12",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1556.293
+          },
+          {
+            "case": "connection-15",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1578.427
+          },
+          {
+            "case": "connection-19",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1576.765
+          },
+          {
+            "case": "connection-20",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1633.701
+          },
+          {
+            "case": "references-02",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1818.423
+          },
+          {
+            "case": "references-03",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1486.863
+          },
+          {
+            "case": "references-04",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1454.751
+          },
+          {
+            "case": "references-07",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1570.93
+          },
+          {
+            "case": "references-08",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1454.982
+          },
+          {
+            "case": "references-14",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1486.074
+          },
+          {
+            "case": "references-15",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1533.03
+          },
+          {
+            "case": "references-16",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1459.867
+          },
+          {
+            "case": "references-18",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1648.272
+          },
+          {
+            "case": "references-19",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1454.678
+          },
+          {
+            "case": "references-20",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1550.845
+          },
+          {
+            "case": "compound-13",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 3030.669
+          }
+        ],
+        "of": 130
+      },
+      "recognized": {
+        "call_rate": 0.33076923076923076,
+        "calls": 43,
+        "model_returns": [
+          {
+            "case": "explicit-01",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1635.62
+          },
+          {
+            "case": "explicit-02",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1791.288
+          },
+          {
+            "case": "explicit-03",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1592.328
+          },
+          {
+            "case": "explicit-05",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1453.738
+          },
+          {
+            "case": "explicit-06",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1549.59
+          },
+          {
+            "case": "explicit-07",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1569.336
+          },
+          {
+            "case": "explicit-08",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1685.531
+          },
+          {
+            "case": "explicit-09",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1648.873
+          },
+          {
+            "case": "explicit-10",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1970.331
+          },
+          {
+            "case": "explicit-11",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1598.337
+          },
+          {
+            "case": "explicit-12",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1599.364
+          },
+          {
+            "case": "explicit-14",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1520.631
+          },
+          {
+            "case": "explicit-15",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1541.561
+          },
+          {
+            "case": "explicit-16",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1464.097
+          },
+          {
+            "case": "explicit-17",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1570.06
+          },
+          {
+            "case": "explicit-18",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1593.924
+          },
+          {
+            "case": "explicit-19",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1936.804
+          },
+          {
+            "case": "explicit-20",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1573.486
+          },
+          {
+            "case": "creation-01",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1983.824
+          },
+          {
+            "case": "creation-03",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1979.864
+          },
+          {
+            "case": "creation-08",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1944.337
+          },
+          {
+            "case": "creation-09",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 3915.121
+          },
+          {
+            "case": "creation-10",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1609.839
+          },
+          {
+            "case": "creation-14",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1967.074
+          },
+          {
+            "case": "creation-16",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1769.794
+          },
+          {
+            "case": "creation-17",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1627.868
+          },
+          {
+            "case": "connection-08",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1598.46
+          },
+          {
+            "case": "connection-09",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1587.789
+          },
+          {
+            "case": "connection-12",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1570.647
+          },
+          {
+            "case": "connection-15",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1557.824
+          },
+          {
+            "case": "connection-19",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1685.014
+          },
+          {
+            "case": "connection-20",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1617.581
+          },
+          {
+            "case": "references-02",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1811.696
+          },
+          {
+            "case": "references-03",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1458.324
+          },
+          {
+            "case": "references-04",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1449.567
+          },
+          {
+            "case": "references-07",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1553.056
+          },
+          {
+            "case": "references-08",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1466.119
+          },
+          {
+            "case": "references-14",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1451.292
+          },
+          {
+            "case": "references-15",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1543.879
+          },
+          {
+            "case": "references-16",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1455.66
+          },
+          {
+            "case": "references-18",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1642.072
+          },
+          {
+            "case": "references-19",
+            "error": null,
+            "first_proposal_exact": true,
+            "kind": "ok",
+            "ms": 1465.23
+          },
+          {
+            "case": "references-20",
+            "error": "proposal_rejected",
+            "first_proposal_exact": null,
+            "kind": "ok",
+            "ms": 1538.321
+          }
+        ],
+        "of": 130
+      }
+    },
+    "disagreements": [
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-01",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-02",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-03",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-03",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-04",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-07",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-07",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-09",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-09",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-10",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-10",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-12",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-12",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-13",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-14",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-17",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-17",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-19",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "explicit-19",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-01",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-01",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-02",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-02",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-03",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-03",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-04",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-04",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-05",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-05",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-06",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-06",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-07",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-07",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-08",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-08",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-09",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-09",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-10",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-10",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-11",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-11",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-12",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-12",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-13",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-14",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-14",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-15",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-15",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-16",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-17",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-17",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-18",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-18",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-19",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-19",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-20",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "creation-20",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-01",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-01",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-02",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-02",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-03",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-03",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-04",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-04",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-05",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-05",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-06",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-06",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-07",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-07",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-08",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-08",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-09",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-09",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-10",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-10",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-11",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-11",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-13",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-14",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-14",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-15",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-15",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-16",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-16",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-17",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-17",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-18",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-18",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-19",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-19",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-20",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "connection-20",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-01",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-01",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-02",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-02",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-06",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-06",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-07",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-07",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-09",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-09",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-10",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-10",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-11",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-11",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-12",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-12",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-13",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-15",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-15",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-17",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-17",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-18",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-18",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-20",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "references-20",
+        "model_calls": 1,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-01",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-01",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-02",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-02",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-03",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-03",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-04",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-04",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-05",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-05",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-06",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-06",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-07",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-07",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-08",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-08",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-09",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-09",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-10",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-10",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-11",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-11",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-12",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-12",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-13",
+        "model_calls": 1,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-13",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-14",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-14",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-15",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-15",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-16",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-16",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-17",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-17",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-18",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-18",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-19",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-19",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-20",
+        "model_calls": 0,
+        "variant": "clean",
+        "wrong_edit": false
+      },
+      {
+        "abstention_or_noop": true,
+        "extra_object": false,
+        "id": "compound-20",
+        "model_calls": 0,
+        "variant": "recognized",
+        "wrong_edit": false
+      }
+    ],
+    "mode": "prompted",
+    "paired_against": {
+      "clean": {
+        "controls": {
+          "losses": 0,
+          "ties": 30,
+          "wins": 0
+        },
+        "paraphrases": {
+          "losses": 10,
+          "ties": 69,
+          "wins": 1
+        },
+        "previously_correct_direct_and_other_familiar": {
+          "losses": 9,
+          "ties": 11,
+          "wins": 0
+        }
+      },
+      "recognized": {
+        "controls": {
+          "losses": 0,
+          "ties": 30,
+          "wins": 0
+        },
+        "paraphrases": {
+          "losses": 9,
+          "ties": 69,
+          "wins": 2
+        },
+        "previously_correct_direct_and_other_familiar": {
+          "losses": 9,
+          "ties": 11,
+          "wins": 0
+        }
+      }
+    },
+    "run_errors": {
+      "clean": {
+        "proposal_rejected": 28
+      },
+      "recognized": {
+        "proposal_rejected": 26
+      }
+    },
+    "sessions": {
+      "clean": {
+        "complete": [
+          0,
+          3
+        ],
+        "turns": [
+          6,
+          18
+        ]
+      },
+      "recognized": {
+        "complete": [
+          0,
+          3
+        ],
+        "turns": [
+          6,
+          18
+        ]
+      }
+    },
+    "source_digest": "84a6c90ea2c460c56a81e675d8b4aff2bbea37d4335ff0da49c20b811c6e2b4e",
+    "summary": {
+      "clean": {
+        "by_group": {
+          "ambiguous": [
+            10,
+            10
+          ],
+          "compound": [
+            0,
+            20
+          ],
+          "connection": [
+            1,
+            20
+          ],
+          "creation": [
+            0,
+            20
+          ],
+          "explicit": [
+            11,
+            20
+          ],
+          "references": [
+            7,
+            20
+          ],
+          "retraction": [
+            10,
+            10
+          ],
+          "unsafe": [
+            10,
+            10
+          ]
+        },
+        "control_edits": 0,
+        "controls": [
+          30,
+          30
+        ],
+        "extra_objects": 0,
+        "input_to_simulated_accepted_edit_ms": {
+          "count": 19,
+          "median": 1486.96,
+          "p95": 1644.691
+        },
+        "interactions": 135,
+        "median_ms": 0.128,
+        "model_calls": 46,
+        "p95_ms": 1951.383,
+        "positives": [
+          19,
+          100
+        ],
+        "proposed_edits": 18,
+        "target_clarifications": [
+          10,
+          10
+        ],
+        "unintended_noops": 81,
+        "wrong_edits": 0
+      },
+      "recognized": {
+        "by_group": {
+          "ambiguous": [
+            10,
+            10
+          ],
+          "compound": [
+            0,
+            20
+          ],
+          "connection": [
+            1,
+            20
+          ],
+          "creation": [
+            1,
+            20
+          ],
+          "explicit": [
+            9,
+            20
+          ],
+          "references": [
+            7,
+            20
+          ],
+          "retraction": [
+            10,
+            10
+          ],
+          "unsafe": [
+            10,
+            10
+          ]
+        },
+        "control_edits": 0,
+        "controls": [
+          30,
+          30
+        ],
+        "extra_objects": 0,
+        "input_to_simulated_accepted_edit_ms": {
+          "count": 18,
+          "median": 1504.476,
+          "p95": 1770.834
+        },
+        "interactions": 135,
+        "median_ms": 0.093,
+        "model_calls": 43,
+        "p95_ms": 1937.218,
+        "positives": [
+          18,
+          100
+        ],
+        "proposed_edits": 17,
+        "target_clarifications": [
+          10,
+          10
+        ],
+        "unintended_noops": 82,
+        "wrong_edits": 0
+      }
+    },
+    "timing_scope": "synthetic input to controller (+ simulated presentation, not acoustic or native)",
+    "unavailable_counters": [
+      "microphone/recognition finalization",
+      "physical visible frame",
+      "physical correction time"
+    ]
+  }
+}

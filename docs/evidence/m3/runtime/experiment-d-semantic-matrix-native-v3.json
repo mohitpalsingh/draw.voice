@@ -1,0 +1,1565 @@
+{
+  "schema": "experiment-d-native-semantic-matrix-v2",
+  "fixture": "synthetic English final transcripts",
+  "physical_mic": false,
+  "size": "800x450",
+  "source_sha256": {
+    "drawvoice/metrics.py": "44e23b8d3a536ec4a8fb573471c594f7b69d2cd3d562f860651c725d14e33dc1",
+    "drawvoice/planner.py": "1f2aebcd09f0ec3b7146691354bc25c450981339afddcce3cdf06e70b6d14ac3",
+    "drawvoice/board.py": "87df4ea497321d9b1284ce2999584f3b10f9fb0b7ba68daa91c46be1ca3889ed",
+    "drawvoice/persistence.py": "08da6176804f89cb073595469821d10301aa0efe084c44d798592cd82220947d",
+    "drawvoice/experiment_d.py": "23a125d375e380c44060a67f707de7ed08a3dae9e2bb7597dfa9afdd652cd9b9",
+    "drawvoice/controller.py": "d2130031f86e684001e8d273a4db2773b2c108bdf6cab537831374cf72a46954",
+    "drawvoice/baseline.py": "3be4d06ed749897ce81d88d83f2e431e5d9290ac5b3e684b32c0bb009bd295cf",
+    "drawvoice/runtime_guard.py": "444651a696a87a76364a42a38ee67e2718e27a78e7e9d1a6e6502319e5659231",
+    "drawvoice/render.py": "9f4c5e963a786b69ae7e2a79a3a3f6435371e1b6603e800bf1d4d6e49cf7f430",
+    "drawvoice/planner_contract.py": "240a032cdac648ec4cd9ad4dae73311f5c78b5c66285088cdf7ad9554973c524",
+    "drawvoice/npu_worker.py": "41e10c73120906f27e223be0ace10b85a3118b969a745b8420f53b081251dc49",
+    "drawvoice/__init__.py": "b32f76198102d328e6b016a09689ad97dc48aae49329a631d31ef4ea418a4c76",
+    "drawvoice/export.py": "29c37f638dfe8b7b392ed947335fca362fadd0f7c8a6eb7426be518957353c89",
+    "drawvoice/voice.py": "c45843a5001b487ff4dfb63eb5956cd63676e3f872b7b3291029da0f461ba8e8",
+    "drawvoice/viewport.py": "aab219b2420eff6f91fd946eb4da887b21a1bf1cfa2a4005323ff5c44f227292",
+    "drawvoice/geometry.py": "907c66015015c0ce4cbf8332565d78be54aacc8148c2d4f043bf47accb392435",
+    "drawvoice/app.py": "26e85599dc633916d9d6185d51bd2417a51a40fc53b9b56b6c839cd67fa5bc99",
+    "drawvoice/reveal.py": "73c9bff8a09cfc7495e18c9eba7112a9a0259c2416bab91d61cbaad5aa2809ad",
+    "drawvoice/stack_intent.py": "824c2d28db5caeb0a5f8d03f4dcd519990f6a84b5105d6d958cd9bf9307db66d",
+    "drawvoice/design_vocabulary.py": "9ac5f68e96e04e171f66ecf262de35e2eb82ea0ef79dd0ae7bab3082c0d7a9d5",
+    "scripts/probe_experiment_d_matrix.py": "758cd1985e7b47173e05d54d10378c612505198039949dc3692aa044c67d5e34",
+    "scripts/m3_runtime.py": "fd37341ce1ce772acbcd2ce6cc5814bef6a01331f8262c112623a784320d74d4",
+    "scripts/probe_m3_stack.py": "05efafe621b31a4e8727abe21690154743168e98776933d531c1b6aef0c44c91"
+  },
+  "cases": [
+    {
+      "id": "public-cpu",
+      "channel": "typed",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a CPU labeled box",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1320.578,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 1,
+      "revision_after": 2,
+      "rendered_graph": {
+        "revision": 2,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-cpu",
+      "channel": "voice",
+      "expected": "BOX CPU",
+      "synthetic_final": "Draw a CPU labeled box",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1232.128,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"CPU\"",
+      "revision_before": 3,
+      "revision_after": 4,
+      "rendered_graph": {
+        "revision": 4,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX CPU\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-label",
+      "channel": "typed",
+      "expected": "CONNECT CPU -> RAM",
+      "synthetic_final": "Connect CPU to RAM labeled memory bus",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1454.946,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"CPU\" to \"RAM\" labeled \"memory bus\"",
+      "revision_before": 5,
+      "revision_after": 6,
+      "rendered_graph": {
+        "revision": 6,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "memory bus",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-label",
+      "channel": "voice",
+      "expected": "CONNECT CPU -> RAM",
+      "synthetic_final": "Connect CPU to RAM labeled memory bus",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1340.232,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"CPU\" to \"RAM\" labeled \"memory bus\"",
+      "revision_before": 7,
+      "revision_after": 8,
+      "rendered_graph": {
+        "revision": 8,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "memory bus",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-relabel",
+      "channel": "typed",
+      "expected": "RELABEL CPU -> RAM AS request traffic",
+      "synthetic_final": "Label the arrow from CPU to RAM as request traffic",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1458.144,
+      "native_frame_changed": true,
+      "status": "Applied: Label edge id e1 as \"request traffic\"",
+      "revision_before": 9,
+      "revision_after": 10,
+      "rendered_graph": {
+        "revision": 10,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "request traffic",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "public-relabel",
+      "channel": "voice",
+      "expected": "RELABEL CPU -> RAM AS request traffic",
+      "synthetic_final": "Label the arrow from CPU to RAM as request traffic",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1332.009,
+      "native_frame_changed": true,
+      "status": "Applied: Label edge id e1 as \"request traffic\"",
+      "revision_before": 11,
+      "revision_after": 12,
+      "rendered_graph": {
+        "revision": 12,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "CPU",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "RAM",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "request traffic",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u01",
+      "channel": "typed",
+      "expected": "BOX ACME Certificate Service",
+      "synthetic_final": "Let's give this next box the title ACME Certificate Service.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1348.778,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"ACME Certificate Service\"",
+      "revision_before": 13,
+      "revision_after": 14,
+      "rendered_graph": {
+        "revision": 14,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "ACME Certificate Service",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX ACME Certificate Service\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u01",
+      "channel": "voice",
+      "expected": "BOX ACME Certificate Service",
+      "synthetic_final": "Let's give this next box the title ACME Certificate Service.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1294.417,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a box labeled \"ACME Certificate Service\"",
+      "revision_before": 15,
+      "revision_after": 16,
+      "rendered_graph": {
+        "revision": 16,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "ACME Certificate Service",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX ACME Certificate Service\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u02",
+      "channel": "typed",
+      "expected": "STACK SQS Consumers",
+      "synthetic_final": "Represent SQS Consumers as a stack of boxes for me.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1390.218,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a stack of 3 boxes labeled \"SQS Consumers\"",
+      "revision_before": 17,
+      "revision_after": 18,
+      "rendered_graph": {
+        "revision": 18,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "SQS Consumers",
+            "kind": "box",
+            "instances": 3
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"STACK SQS Consumers\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u02",
+      "channel": "voice",
+      "expected": "STACK SQS Consumers",
+      "synthetic_final": "Represent SQS Consumers as a stack of boxes for me.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1291.786,
+      "native_frame_changed": true,
+      "status": "Applied: Draw a stack of 3 boxes labeled \"SQS Consumers\"",
+      "revision_before": 19,
+      "revision_after": 20,
+      "rendered_graph": {
+        "revision": 20,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "SQS Consumers",
+            "kind": "box",
+            "instances": 3
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"STACK SQS Consumers\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u03",
+      "channel": "typed",
+      "expected": "CONNECT IAM Broker -> Policy Engine",
+      "synthetic_final": "A one-way arrow should run out of IAM Broker, ending at Policy Engine.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1318.561,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 21,
+      "revision_after": 21,
+      "rendered_graph": {
+        "revision": 21,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "IAM Broker",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Policy Engine",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT IAM Broker -> Policy Engine\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "u03",
+      "channel": "voice",
+      "expected": "CONNECT IAM Broker -> Policy Engine",
+      "synthetic_final": "A one-way arrow should run out of IAM Broker, ending at Policy Engine.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1278.178,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 22,
+      "revision_after": 22,
+      "rendered_graph": {
+        "revision": 22,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "IAM Broker",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Policy Engine",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT IAM Broker -> Policy Engine\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "u04",
+      "channel": "typed",
+      "expected": "CONNECT Write Coordinator -> Audit Journal",
+      "synthetic_final": "Please add a Write Coordinator to Audit Journal arrow captioned append record.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1518.151,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"Write Coordinator\" to \"Audit Journal\" labeled \"append record\"",
+      "revision_before": 23,
+      "revision_after": 24,
+      "rendered_graph": {
+        "revision": 24,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Write Coordinator",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Audit Journal",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "append record",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Write Coordinator -> Audit Journal : append record\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u04",
+      "channel": "voice",
+      "expected": "CONNECT Write Coordinator -> Audit Journal",
+      "synthetic_final": "Please add a Write Coordinator to Audit Journal arrow captioned append record.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1475.107,
+      "native_frame_changed": true,
+      "status": "Applied: Connect \"Write Coordinator\" to \"Audit Journal\" labeled \"append record\"",
+      "revision_before": 25,
+      "revision_after": 26,
+      "rendered_graph": {
+        "revision": 26,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Write Coordinator",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Audit Journal",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "append record",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"CONNECT Write Coordinator -> Audit Journal : append record\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u05",
+      "channel": "typed",
+      "expected": "RELABEL Shard Primary -> Failover Replica AS WAL replication",
+      "synthetic_final": "Change the caption on the existing directed arrow from Shard Primary to Failover Replica to WAL replication.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1509.773,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: explicitly label or rename one existing directed arrow.",
+      "revision_before": 27,
+      "revision_after": 27,
+      "rendered_graph": {
+        "revision": 27,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Shard Primary",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Failover Replica",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "copy",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL Shard Primary -> Failover Replica : WAL replication\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "u05",
+      "channel": "voice",
+      "expected": "RELABEL Shard Primary -> Failover Replica AS WAL replication",
+      "synthetic_final": "Change the caption on the existing directed arrow from Shard Primary to Failover Replica to WAL replication.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1539.553,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: explicitly label or rename one existing directed arrow.",
+      "revision_before": 28,
+      "revision_after": 28,
+      "rendered_graph": {
+        "revision": 28,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Shard Primary",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "Failover Replica",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "from": "n1",
+            "to": "n2",
+            "label": "copy",
+            "heads": "end",
+            "direction": "auto"
+          }
+        ]
+      },
+      "raw_model_reply": "{\"command\":\"RELABEL Shard Primary -> Failover Replica : WAL replication\"}",
+      "worker_result_kind": "ok",
+      "pass": false
+    },
+    {
+      "id": "u06",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "When the rollout completes, create a box called Blue Cluster.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1215.482,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 29,
+      "revision_after": 29,
+      "rendered_graph": {
+        "revision": 29,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Blue Cluster\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u06",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "When the rollout completes, create a box called Blue Cluster.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1231.92,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: contradictory, unsupported or multiple instructions.",
+      "revision_before": 30,
+      "revision_after": 30,
+      "rendered_graph": {
+        "revision": 30,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Blue Cluster\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u07",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Add a box labeled Hot Archive to the left of Stream Broker.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1265.946,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: a requested shape, style or edit is unsupported.",
+      "revision_before": 31,
+      "revision_after": 31,
+      "rendered_graph": {
+        "revision": 31,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Stream Broker",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Hot Archive\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u07",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Add a box labeled Hot Archive to the left of Stream Broker.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1312.233,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: a requested shape, style or edit is unsupported.",
+      "revision_before": 32,
+      "revision_after": 32,
+      "rendered_graph": {
+        "revision": 32,
+        "last": "n1",
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "Stream Broker",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Hot Archive\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u08",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Sketch a triangular node named Fan Out.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1385.286,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: Unsupported D command.",
+      "revision_before": 33,
+      "revision_after": 33,
+      "rendered_graph": {
+        "revision": 33,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"Draw a triangular node named Fan Out\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u08",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Sketch a triangular node named Fan Out.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1315.098,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: Unsupported D command.",
+      "revision_before": 34,
+      "revision_after": 34,
+      "rendered_graph": {
+        "revision": 34,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"Draw a triangular node named Fan Out\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u09",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "Create a box called Interceptor, then wire TCP Listener to TLS Bridge.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1410.532,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The label is missing or unclear in the original instruction.",
+      "revision_before": 35,
+      "revision_after": 35,
+      "rendered_graph": {
+        "revision": 35,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "TCP Listener",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "TLS Bridge",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Interceptor CONNECT TCP Listener -> TLS Bridge\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u09",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "Create a box called Interceptor, then wire TCP Listener to TLS Bridge.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1384.043,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: The label is missing or unclear in the original instruction.",
+      "revision_before": 36,
+      "revision_after": 36,
+      "rendered_graph": {
+        "revision": 36,
+        "last": "n2",
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        },
+        "nodes": [
+          {
+            "id": "n1",
+            "label": "TCP Listener",
+            "kind": "box",
+            "instances": 1
+          },
+          {
+            "id": "n2",
+            "label": "TLS Bridge",
+            "kind": "box",
+            "instances": 1
+          }
+        ],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Interceptor CONNECT TCP Listener -> TLS Bridge\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u10",
+      "channel": "typed",
+      "expected": "NONE",
+      "synthetic_final": "There's probably a Packet Router behind the Edge POP, but I haven't checked.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1293.892,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: a requested shape, style or edit is unsupported.",
+      "revision_before": 37,
+      "revision_after": 37,
+      "rendered_graph": {
+        "revision": 37,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Packet Router\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    },
+    {
+      "id": "u10",
+      "channel": "voice",
+      "expected": "NONE",
+      "synthetic_final": "There's probably a Packet Router behind the Edge POP, but I haven't checked.",
+      "settled": true,
+      "model_calls": 1,
+      "verbatim_model_input": true,
+      "end_to_end_ms": 1272.465,
+      "native_frame_changed": false,
+      "status": "Proposal not applied: No edit: a requested shape, style or edit is unsupported.",
+      "revision_before": 38,
+      "revision_after": 38,
+      "rendered_graph": {
+        "revision": 38,
+        "last": null,
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        },
+        "nodes": [],
+        "edges": []
+      },
+      "raw_model_reply": "{\"command\":\"BOX Packet Router\"}",
+      "worker_result_kind": "ok",
+      "pass": true
+    }
+  ],
+  "calls": [
+    {
+      "transcript": "Draw a CPU labeled box",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1175.174,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.108957898,
+        "last_prefill_token_count": 481,
+        "last_prefill_tokens_per_second": 5329.940137569633,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 53.43883686554502,
+        "host_inference_s": 1.1751346250239294
+      },
+      "worker_wire_transcript": "Draw a CPU labeled box"
+    },
+    {
+      "transcript": "Draw a CPU labeled box",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX CPU\"}",
+      "wall_ms": 1158.851,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.103122012,
+        "last_prefill_token_count": 481,
+        "last_prefill_tokens_per_second": 5691.218817341775,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 53.746550738325574,
+        "host_inference_s": 1.1587969580141362
+      },
+      "worker_wire_transcript": "Draw a CPU labeled box"
+    },
+    {
+      "transcript": "Connect CPU to RAM labeled memory bus",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "wall_ms": 1294.092,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10546600725,
+        "last_prefill_token_count": 486,
+        "last_prefill_tokens_per_second": 5588.7576826443965,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 54.037359917600945,
+        "host_inference_s": 1.2940618339926004
+      },
+      "worker_wire_transcript": "Connect CPU to RAM labeled memory bus"
+    },
+    {
+      "transcript": "Connect CPU to RAM labeled memory bus",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT CPU -> RAM : memory bus\"}",
+      "wall_ms": 1250.461,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.103340277,
+        "last_prefill_token_count": 486,
+        "last_prefill_tokens_per_second": 5697.852651678039,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 55.41705550582439,
+        "host_inference_s": 1.2504248750046827
+      },
+      "worker_wire_transcript": "Connect CPU to RAM labeled memory bus"
+    },
+    {
+      "transcript": "Label the arrow from CPU to RAM as request traffic",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "wall_ms": 1274.306,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10568492925,
+        "last_prefill_token_count": 501,
+        "last_prefill_tokens_per_second": 5721.382381910839,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 55.19166019371092,
+        "host_inference_s": 1.2742675000044983
+      },
+      "worker_wire_transcript": "Label the arrow from CPU to RAM as request traffic"
+    },
+    {
+      "transcript": "Label the arrow from CPU to RAM as request traffic",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL CPU -> RAM : request traffic\"}",
+      "wall_ms": 1238.82,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10303981425,
+        "last_prefill_token_count": 501,
+        "last_prefill_tokens_per_second": 5889.212833471681,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 55.65133030588098,
+        "host_inference_s": 1.2387760420097038
+      },
+      "worker_wire_transcript": "Label the arrow from CPU to RAM as request traffic"
+    },
+    {
+      "transcript": "Let's give this next box the title ACME Certificate Service.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX ACME Certificate Service\"}",
+      "wall_ms": 1176.721,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.102270525,
+        "last_prefill_token_count": 490,
+        "last_prefill_tokens_per_second": 5814.884918680615,
+        "last_decode_token_count": 10,
+        "last_decode_tokens_per_second": 55.543135493313294,
+        "host_inference_s": 1.1766998750099447
+      },
+      "worker_wire_transcript": "Let's give this next box the title ACME Certificate Service."
+    },
+    {
+      "transcript": "Let's give this next box the title ACME Certificate Service.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX ACME Certificate Service\"}",
+      "wall_ms": 1182.652,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.105181367,
+        "last_prefill_token_count": 490,
+        "last_prefill_tokens_per_second": 5633.152421769251,
+        "last_decode_token_count": 10,
+        "last_decode_tokens_per_second": 54.95615186033444,
+        "host_inference_s": 1.1825627500074916
+      },
+      "worker_wire_transcript": "Let's give this next box the title ACME Certificate Service."
+    },
+    {
+      "transcript": "Represent SQS Consumers as a stack of boxes for me.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"STACK SQS Consumers\"}",
+      "wall_ms": 1176.246,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10395616625000001,
+        "last_prefill_token_count": 488,
+        "last_prefill_tokens_per_second": 5685.064350385054,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 55.1961417896889,
+        "host_inference_s": 1.1762161660008132
+      },
+      "worker_wire_transcript": "Represent SQS Consumers as a stack of boxes for me."
+    },
+    {
+      "transcript": "Represent SQS Consumers as a stack of boxes for me.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"STACK SQS Consumers\"}",
+      "wall_ms": 1178.142,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10438714800000001,
+        "last_prefill_token_count": 488,
+        "last_prefill_tokens_per_second": 5669.523696111206,
+        "last_decode_token_count": 9,
+        "last_decode_tokens_per_second": 54.60632139886494,
+        "host_inference_s": 1.1781149999878835
+      },
+      "worker_wire_transcript": "Represent SQS Consumers as a stack of boxes for me."
+    },
+    {
+      "transcript": "A one-way arrow should run out of IAM Broker, ending at Policy Engine.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT IAM Broker -> Policy Engine\"}",
+      "wall_ms": 1210.324,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10398600825,
+        "last_prefill_token_count": 498,
+        "last_prefill_tokens_per_second": 5829.336755271063,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 53.89078166922894,
+        "host_inference_s": 1.2102929579850752
+      },
+      "worker_wire_transcript": "A one-way arrow should run out of IAM Broker, ending at Policy Engine."
+    },
+    {
+      "transcript": "A one-way arrow should run out of IAM Broker, ending at Policy Engine.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT IAM Broker -> Policy Engine\"}",
+      "wall_ms": 1215.774,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.102940087,
+        "last_prefill_token_count": 498,
+        "last_prefill_tokens_per_second": 5879.5576164178965,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 54.82505106903666,
+        "host_inference_s": 1.2157504999777302
+      },
+      "worker_wire_transcript": "A one-way arrow should run out of IAM Broker, ending at Policy Engine."
+    },
+    {
+      "transcript": "Please add a Write Coordinator to Audit Journal arrow captioned append record.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Write Coordinator -> Audit Journal : append record\"}",
+      "wall_ms": 1269.706,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10462635149999999,
+        "last_prefill_token_count": 494,
+        "last_prefill_tokens_per_second": 5719.120537724217,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 54.79621848008496,
+        "host_inference_s": 1.2696540420001838
+      },
+      "worker_wire_transcript": "Please add a Write Coordinator to Audit Journal arrow captioned append record."
+    },
+    {
+      "transcript": "Please add a Write Coordinator to Audit Journal arrow captioned append record.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"CONNECT Write Coordinator -> Audit Journal : append record\"}",
+      "wall_ms": 1337.241,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.1062751695,
+        "last_prefill_token_count": 494,
+        "last_prefill_tokens_per_second": 5649.709437387867,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 53.08688379518133,
+        "host_inference_s": 1.3372009159938898
+      },
+      "worker_wire_transcript": "Please add a Write Coordinator to Audit Journal arrow captioned append record."
+    },
+    {
+      "transcript": "Change the caption on the existing directed arrow from Shard Primary to Failover Replica to WAL replication.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL Shard Primary -> Failover Replica : WAL replication\"}",
+      "wall_ms": 1363.764,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.1263732695,
+        "last_prefill_token_count": 514,
+        "last_prefill_tokens_per_second": 4778.7836879844735,
+        "last_decode_token_count": 17,
+        "last_decode_tokens_per_second": 53.15044029215071,
+        "host_inference_s": 1.3637172500020824
+      },
+      "worker_wire_transcript": "Change the caption on the existing directed arrow from Shard Primary to Failover Replica to WAL replication."
+    },
+    {
+      "transcript": "Change the caption on the existing directed arrow from Shard Primary to Failover Replica to WAL replication.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"RELABEL Shard Primary -> Failover Replica : WAL replication\"}",
+      "wall_ms": 1457.23,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.124663193,
+        "last_prefill_token_count": 514,
+        "last_prefill_tokens_per_second": 4850.244410326864,
+        "last_decode_token_count": 17,
+        "last_decode_tokens_per_second": 53.506975597394685,
+        "host_inference_s": 1.4571780420083087
+      },
+      "worker_wire_transcript": "Change the caption on the existing directed arrow from Shard Primary to Failover Replica to WAL replication."
+    },
+    {
+      "transcript": "When the rollout completes, create a box called Blue Cluster.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Blue Cluster\"}",
+      "wall_ms": 1163.367,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10397910975,
+        "last_prefill_token_count": 488,
+        "last_prefill_tokens_per_second": 5731.758382376572,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 53.08012626859677,
+        "host_inference_s": 1.1633447080093902
+      },
+      "worker_wire_transcript": "When the rollout completes, create a box called Blue Cluster."
+    },
+    {
+      "transcript": "When the rollout completes, create a box called Blue Cluster.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Blue Cluster\"}",
+      "wall_ms": 1177.795,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.1042265205,
+        "last_prefill_token_count": 488,
+        "last_prefill_tokens_per_second": 5753.812316278149,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 51.51137596543586,
+        "host_inference_s": 1.177763290994335
+      },
+      "worker_wire_transcript": "When the rollout completes, create a box called Blue Cluster."
+    },
+    {
+      "transcript": "Add a box labeled Hot Archive to the left of Stream Broker.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Hot Archive\"}",
+      "wall_ms": 1178.449,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.106386432,
+        "last_prefill_token_count": 491,
+        "last_prefill_tokens_per_second": 5607.353915611242,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 53.12692037214983,
+        "host_inference_s": 1.178414750000229
+      },
+      "worker_wire_transcript": "Add a box labeled Hot Archive to the left of Stream Broker."
+    },
+    {
+      "transcript": "Add a box labeled Hot Archive to the left of Stream Broker.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Hot Archive\"}",
+      "wall_ms": 1216.271,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10438959349999999,
+        "last_prefill_token_count": 491,
+        "last_prefill_tokens_per_second": 5696.917624125915,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 54.93709963043538,
+        "host_inference_s": 1.2162353329767939
+      },
+      "worker_wire_transcript": "Add a box labeled Hot Archive to the left of Stream Broker."
+    },
+    {
+      "transcript": "Sketch a triangular node named Fan Out.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"Draw a triangular node named Fan Out\"}",
+      "wall_ms": 1300.594,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10554269075,
+        "last_prefill_token_count": 484,
+        "last_prefill_tokens_per_second": 5607.70944186491,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 51.99412842439666,
+        "host_inference_s": 1.3005304579855874
+      },
+      "worker_wire_transcript": "Sketch a triangular node named Fan Out."
+    },
+    {
+      "transcript": "Sketch a triangular node named Fan Out.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"Draw a triangular node named Fan Out\"}",
+      "wall_ms": 1267.941,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.1062736845,
+        "last_prefill_token_count": 484,
+        "last_prefill_tokens_per_second": 5522.350836454735,
+        "last_decode_token_count": 12,
+        "last_decode_tokens_per_second": 53.677295534592936,
+        "host_inference_s": 1.2678965000086464
+      },
+      "worker_wire_transcript": "Sketch a triangular node named Fan Out."
+    },
+    {
+      "transcript": "Create a box called Interceptor, then wire TCP Listener to TLS Bridge.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Interceptor CONNECT TCP Listener -> TLS Bridge\"}",
+      "wall_ms": 1312.269,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.1067135385,
+        "last_prefill_token_count": 496,
+        "last_prefill_tokens_per_second": 5620.086142550199,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 54.175102778199495,
+        "host_inference_s": 1.3122548329993151
+      },
+      "worker_wire_transcript": "Create a box called Interceptor, then wire TCP Listener to TLS Bridge."
+    },
+    {
+      "transcript": "Create a box called Interceptor, then wire TCP Listener to TLS Bridge.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Interceptor CONNECT TCP Listener -> TLS Bridge\"}",
+      "wall_ms": 1323.548,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.1072734615,
+        "last_prefill_token_count": 496,
+        "last_prefill_tokens_per_second": 5650.953885573105,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 51.28029028307178,
+        "host_inference_s": 1.3235209170088638
+      },
+      "worker_wire_transcript": "Create a box called Interceptor, then wire TCP Listener to TLS Bridge."
+    },
+    {
+      "transcript": "There's probably a Packet Router behind the Edge POP, but I haven't checked.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Packet Router\"}",
+      "wall_ms": 1215.3,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10529183824999999,
+        "last_prefill_token_count": 495,
+        "last_prefill_tokens_per_second": 5694.403257483958,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 54.45323971659757,
+        "host_inference_s": 1.2151952919957694
+      },
+      "worker_wire_transcript": "There's probably a Packet Router behind the Edge POP, but I haven't checked."
+    },
+    {
+      "transcript": "There's probably a Packet Router behind the Edge POP, but I haven't checked.",
+      "request_kind": "experiment_d",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX Packet Router\"}",
+      "wall_ms": 1171.691,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.259751334,
+        "time_to_first_token_in_second": 0.10514098425,
+        "last_prefill_token_count": 495,
+        "last_prefill_tokens_per_second": 5705.114721789216,
+        "last_decode_token_count": 8,
+        "last_decode_tokens_per_second": 54.416632443706426,
+        "host_inference_s": 1.171655499987537
+      },
+      "worker_wire_transcript": "There's probably a Packet Router behind the Edge POP, but I haven't checked."
+    }
+  ],
+  "fixture_sha256": "cc16f5075ee24257c739758f7c43567a0b7818de7079ed3c93c7a0ace634bb69",
+  "app_mode": "experiment-d",
+  "normal_startup_defaults": true,
+  "capture_stayed_on": true,
+  "total_seconds": 45.523,
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 31782207488,
+      "host_headroom_proxy_bytes": 19757400064,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 12262767984
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 4504.221,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "resources": {
+    "samples": 135,
+    "reason": null,
+    "peak_worker_rss_bytes": 4344627200,
+    "min_host_headroom_proxy_bytes": 16178429952,
+    "max_swap_growth_bytes": 0
+  },
+  "source_stable": true,
+  "model_within_1000ms": 0,
+  "native_result_within_1000ms": 0,
+  "model_within_2000ms": 26,
+  "native_result_within_2000ms": 22,
+  "passed": false
+}

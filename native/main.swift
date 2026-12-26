@@ -146,11 +146,23 @@ struct Inbox {
     var blocks: [AudioBlock] = []
     var overrun = false
 }
+enum RecognitionFailure {
+    case noSpeech, unavailable
+
+    init(_ error: NSError) {
+        // SFSpeechRecognitionTask.h documents 1110 ("Failed to recognize any
+        // speech"). Do not use localized descriptions or recover connection,
+        // authorization, device, or unrecognized framework errors as silence.
+        self = error.domain == "kAFAssistantErrorDomain" && error.code == 1110 ? .noSpeech : .unavailable
+    }
+}
+
 struct Recognition {
     var partial = ""
     var revision = 0
     var final: String?
-    var failed = false
+    var failure: RecognitionFailure?
+    var failed: Bool { failure != nil }
 }
 final class Utterance {
     let id: Int
@@ -182,7 +194,7 @@ final class Utterance {
                     } else if s != value.partial && !s.isEmpty && s.utf8.count <= 8192 {
                         value.partial = s; value.revision += 1
                     }
-                } else if error != nil { value.failed = true }
+                } else if let error { value.failure = RecognitionFailure(error as NSError) }
             }
         }
     }
@@ -367,7 +379,7 @@ func session(_ stream: Int, _ mode: String) throws {
     var finalization = FinalizationBuffer<AudioBlock>()
     var retained: [AudioBlock] = []
     var detector = Detector()
-    var consecutiveRecognitionFailures = 0
+    var consecutiveFinalTimeouts = 0
     var blockedUntilQuiet = false
     var quietAfterLimit = 0.0
     while command.get() == "start" {
@@ -451,30 +463,38 @@ func session(_ stream: Int, _ mode: String) throws {
         }
         if let job = active {
             let result = job.box.get()
+            if result.failure == .unavailable {
+                throw Fault("recognition_failed", "Local recognition became unavailable. Microphone closed; check voice access or type.")
+            }
             if let ended = job.endedAt {
                 if let final = result.final, !final.isEmpty {
                     try checkRoute()
                     publish("utterance", ["turn":job.id,"text":final])
                     job.cancel(); active = nil; detector.reset()
-                    consecutiveRecognitionFailures = 0
+                    consecutiveFinalTimeouts = 0
                     retained = finalization.drain()
                 } else if result.failed || result.final != nil || now() - ended > 3.2 {
-                    consecutiveRecognitionFailures += 1
-                    publish("turn_error", ["turn":job.id,"code":"no_final",
+                    let timedOut = !result.failed && result.final == nil
+                    consecutiveFinalTimeouts = timedOut ? consecutiveFinalTimeouts + 1 : 0
+                    if consecutiveFinalTimeouts >= 3 {
+                        throw Fault("recognition_failed", "Local recognition repeatedly timed out. Microphone closed; restart or type.")
+                    }
+                    publish("turn_error", ["turn":job.id,"code":result.failure == .noSpeech ? "no_speech" : "no_final",
                             "message":"This turn had no final local transcript; speak again or type."])
                     job.cancel(); active = nil; detector.reset()
                     retained = finalization.drain()
                 }
             } else if result.failed {
-                consecutiveRecognitionFailures += 1
-                publish("turn_error", ["turn":job.id,"code":"recognition_failed","message":"Local recognition could not finish that turn."])
+                consecutiveFinalTimeouts = 0
+                publish("turn_error", ["turn":job.id,"code":"no_speech","message":"No speech recognized in that turn."])
                 job.cancel(); active = nil; detector.reset()
+                // Do not reinterpret the tail of this discarded turn as a new command.
+                blockedUntilQuiet = true; quietAfterLimit = 0
             } else if result.revision > job.sent, currentTime - job.lastPartial >= 0.075 {
                 publish("partial", ["turn":job.id,"text":result.partial])
                 job.sent = result.revision; job.lastPartial = currentTime
             }
         }
-        if consecutiveRecognitionFailures >= 3 { throw Fault("recognition_failed", "Repeated local recognition failures. Microphone closed; restart or type.") }
         waitLoop()
     }
 }
@@ -485,7 +505,16 @@ let stream = args.first == "session" && args.count == 3 ? Int(args[1]) : nil
 do {
     switch args.first {
     case "vad-self-test" where args.count == 1:
-        let result = vadSelfTest()
+        var result = vadSelfTest()
+        let samples: [(String, Int, RecognitionFailure)] = [
+            ("kAFAssistantErrorDomain", 1110, .noSpeech),
+            ("kAFAssistantErrorDomain", 1107, .unavailable),
+            ("kAFAssistantErrorDomain", 1700, .unavailable),
+            ("kLSRErrorDomain", 1110, .unavailable)
+        ]
+        let classification = samples.allSatisfy { RecognitionFailure(NSError(domain: $0.0, code: $0.1)) == $0.2 }
+        result["no_speech_classifier"] = classification
+        result["passed"] = result["passed"] as? Bool == true && classification
         emit(result)
         if result["passed"] as? Bool != true { exit(4) }
     case "status" where args.count == 1: emit(status())

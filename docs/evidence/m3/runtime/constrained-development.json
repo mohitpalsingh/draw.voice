@@ -1,0 +1,271 @@
+{
+  "schema": "draw.voice-m3.4-public-v1",
+  "utc": "2026-12-26T16:28:47.118393+00:00",
+  "configuration": "constrained",
+  "diagnostic_deadline_seconds": 30,
+  "interactive_deadline_seconds": 1,
+  "cold_definition": "Independent new OS process and engine. Existing OS/file/compiler caches not purged.",
+  "warm_definition": "Three fresh conversations in one resident process after a declared same-input warmup; same initial board every time.",
+  "stage_timing_note": "Worker RPC uses text, no ASR, interactive queue, audio, or real frame in this probe. Null means unobserved.",
+  "recognition_finalization_ms": null,
+  "interactive_queue_delay_ms": null,
+  "model_stack_actual_bytes": null,
+  "runs": [
+    {
+      "trial": 1,
+      "cold": [
+        {
+          "kind": "ok",
+          "wall_ms": 3753.036,
+          "sdk_host_metrics": {
+            "init_time_in_second": 1.6642565,
+            "time_to_first_token_in_second": 0.10636343425,
+            "last_prefill_token_count": 408,
+            "last_prefill_tokens_per_second": 4639.8347072532115,
+            "last_decode_token_count": 146,
+            "last_decode_tokens_per_second": 54.261516644823736,
+            "host_inference_s": 3.7530215829901863
+          },
+          "exact_edit": false,
+          "prompt_assembly_ms": 0.064,
+          "validation_and_logical_layout_ms": 0.146,
+          "semantic_result": "rejected",
+          "response_sha256": "a1f6c96083e13a1db6ce9dfb067cd0242ad22341b6e5386f5309aab43d8d1fd4",
+          "physical_first_frame_ms": null,
+          "reason": "The proposed operations do not match the requested changes."
+        }
+      ],
+      "declared_warmup": [],
+      "warm": [],
+      "elapsed_ms": 7929.245,
+      "resources": {
+        "samples": 24,
+        "reason": null,
+        "peak_worker_rss_bytes": 3882156032,
+        "min_host_headroom_proxy_bytes": 18138234880,
+        "max_swap_growth_bytes": 0
+      },
+      "signals": [
+        "coreai_backend_initialized",
+        "npu_accelerator_registered",
+        "npu_prefill_selected"
+      ],
+      "process_start_to_ready_ms": 2845.383
+    },
+    {
+      "trial": 2,
+      "cold": [
+        {
+          "kind": "ok",
+          "wall_ms": 3745.621,
+          "sdk_host_metrics": {
+            "init_time_in_second": 1.631227167,
+            "time_to_first_token_in_second": 0.10759253125,
+            "last_prefill_token_count": 408,
+            "last_prefill_tokens_per_second": 4570.075880173372,
+            "last_decode_token_count": 146,
+            "last_decode_tokens_per_second": 54.59673247650598,
+            "host_inference_s": 3.7456115840177517
+          },
+          "exact_edit": false,
+          "prompt_assembly_ms": 0.055,
+          "validation_and_logical_layout_ms": 0.132,
+          "semantic_result": "rejected",
+          "response_sha256": "a1f6c96083e13a1db6ce9dfb067cd0242ad22341b6e5386f5309aab43d8d1fd4",
+          "physical_first_frame_ms": null,
+          "reason": "The proposed operations do not match the requested changes."
+        }
+      ],
+      "declared_warmup": [],
+      "warm": [],
+      "elapsed_ms": 7940.053,
+      "resources": {
+        "samples": 24,
+        "reason": null,
+        "peak_worker_rss_bytes": 3806494720,
+        "min_host_headroom_proxy_bytes": 18164269056,
+        "max_swap_growth_bytes": 0
+      },
+      "signals": [
+        "coreai_backend_initialized",
+        "npu_accelerator_registered",
+        "npu_prefill_selected"
+      ],
+      "process_start_to_ready_ms": 2848.853
+    },
+    {
+      "trial": 3,
+      "cold": [
+        {
+          "kind": "ok",
+          "wall_ms": 3712.198,
+          "sdk_host_metrics": {
+            "init_time_in_second": 1.655460416,
+            "time_to_first_token_in_second": 0.10667192275,
+            "last_prefill_token_count": 408,
+            "last_prefill_tokens_per_second": 4622.548519764794,
+            "last_decode_token_count": 146,
+            "last_decode_tokens_per_second": 54.32148328158684,
+            "host_inference_s": 3.7121837500017136
+          },
+          "exact_edit": false,
+          "prompt_assembly_ms": 0.056,
+          "validation_and_logical_layout_ms": 0.152,
+          "semantic_result": "rejected",
+          "response_sha256": "a1f6c96083e13a1db6ce9dfb067cd0242ad22341b6e5386f5309aab43d8d1fd4",
+          "physical_first_frame_ms": null,
+          "reason": "The proposed operations do not match the requested changes."
+        }
+      ],
+      "declared_warmup": [
+        {
+          "kind": "ok",
+          "wall_ms": 3728.217,
+          "sdk_host_metrics": {
+            "init_time_in_second": 1.655460416,
+            "time_to_first_token_in_second": 0.1095899255,
+            "last_prefill_token_count": 408,
+            "last_prefill_tokens_per_second": 4479.867360789905,
+            "last_decode_token_count": 146,
+            "last_decode_tokens_per_second": 54.00792686549876,
+            "host_inference_s": 3.7282021249993704
+          },
+          "exact_edit": false,
+          "prompt_assembly_ms": 0.044,
+          "validation_and_logical_layout_ms": 0.173,
+          "semantic_result": "rejected",
+          "response_sha256": "a1f6c96083e13a1db6ce9dfb067cd0242ad22341b6e5386f5309aab43d8d1fd4",
+          "physical_first_frame_ms": null,
+          "reason": "The proposed operations do not match the requested changes."
+        }
+      ],
+      "warm": [
+        {
+          "kind": "ok",
+          "wall_ms": 3782.895,
+          "sdk_host_metrics": {
+            "init_time_in_second": 1.655460416,
+            "time_to_first_token_in_second": 0.10443445225,
+            "last_prefill_token_count": 408,
+            "last_prefill_tokens_per_second": 4758.241782079104,
+            "last_decode_token_count": 146,
+            "last_decode_tokens_per_second": 53.508858672108175,
+            "host_inference_s": 3.7828825830074493
+          },
+          "exact_edit": false,
+          "prompt_assembly_ms": 0.042,
+          "validation_and_logical_layout_ms": 0.157,
+          "semantic_result": "rejected",
+          "response_sha256": "a1f6c96083e13a1db6ce9dfb067cd0242ad22341b6e5386f5309aab43d8d1fd4",
+          "physical_first_frame_ms": null,
+          "reason": "The proposed operations do not match the requested changes."
+        },
+        {
+          "kind": "ok",
+          "wall_ms": 3714.267,
+          "sdk_host_metrics": {
+            "init_time_in_second": 1.655460416,
+            "time_to_first_token_in_second": 0.10803736024999999,
+            "last_prefill_token_count": 408,
+            "last_prefill_tokens_per_second": 4545.92934589592,
+            "last_decode_token_count": 146,
+            "last_decode_tokens_per_second": 54.684446165714384,
+            "host_inference_s": 3.7142589580034837
+          },
+          "exact_edit": false,
+          "prompt_assembly_ms": 0.049,
+          "validation_and_logical_layout_ms": 0.136,
+          "semantic_result": "rejected",
+          "response_sha256": "a1f6c96083e13a1db6ce9dfb067cd0242ad22341b6e5386f5309aab43d8d1fd4",
+          "physical_first_frame_ms": null,
+          "reason": "The proposed operations do not match the requested changes."
+        },
+        {
+          "kind": "ok",
+          "wall_ms": 3693.153,
+          "sdk_host_metrics": {
+            "init_time_in_second": 1.655460416,
+            "time_to_first_token_in_second": 0.10457321375,
+            "last_prefill_token_count": 408,
+            "last_prefill_tokens_per_second": 4735.346256294441,
+            "last_decode_token_count": 146,
+            "last_decode_tokens_per_second": 54.31042330063217,
+            "host_inference_s": 3.6931416250008624
+          },
+          "exact_edit": false,
+          "prompt_assembly_ms": 0.037,
+          "validation_and_logical_layout_ms": 0.153,
+          "semantic_result": "rejected",
+          "response_sha256": "a1f6c96083e13a1db6ce9dfb067cd0242ad22341b6e5386f5309aab43d8d1fd4",
+          "physical_first_frame_ms": null,
+          "reason": "The proposed operations do not match the requested changes."
+        }
+      ],
+      "elapsed_ms": 22843.952,
+      "resources": {
+        "samples": 76,
+        "reason": null,
+        "peak_worker_rss_bytes": 4139401216,
+        "min_host_headroom_proxy_bytes": 17674452992,
+        "max_swap_growth_bytes": 0
+      },
+      "signals": [
+        "coreai_backend_initialized",
+        "npu_accelerator_registered",
+        "npu_prefill_selected"
+      ],
+      "process_start_to_ready_ms": 2899.055
+    }
+  ],
+  "placement": "unknown",
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 30627069952,
+      "host_headroom_proxy_bytes": 20912537600,
+      "swap_used_bytes": 1080358339,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 13417905520
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false
+  },
+  "summary": {
+    "cold_ready_plus_first_response_ms": [
+      6598.419,
+      6594.474,
+      6611.253
+    ],
+    "warm_response_median_ms": 3714.267,
+    "warm_response_p95_ms": 3782.895,
+    "warm_n": 3,
+    "successful_response_n": 6,
+    "required_n": 6,
+    "exact_edits": 0,
+    "nonexact_successful_responses": 6,
+    "distinct_raw_response_digests": 1,
+    "distinct_semantic_results": [
+      [
+        "rejected",
+        false
+      ]
+    ],
+    "over_1s_responses": 6,
+    "backend_or_resource_failures": 0
+  },
+  "status": "collected"
+}

@@ -1,0 +1,288 @@
+{
+  "check": "native-stack-pilot-v1",
+  "size": "800x450",
+  "physical_microphone": false,
+  "latency_scope": "Injected final transcript to native proposal frame; not ASR or acoustic latency.",
+  "worker_calls": [
+    {
+      "transcript": "Draw three parallel DB boxes as a stack",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"intent\": \"stack\", \"count\": 3}",
+      "wall_ms": 1305.196,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.440234709,
+        "time_to_first_token_in_second": 0.0498902435,
+        "last_prefill_token_count": 105,
+        "last_prefill_tokens_per_second": 3441.8894333994394,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 51.589621687232466,
+        "host_inference_s": 1.3051504160102922
+      }
+    },
+    {
+      "transcript": "Draw a stacked box with name DB",
+      "request_kind": "stack_intent",
+      "confirmed_count": 4,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"intent\": \"stack\", \"count\": 4}",
+      "wall_ms": 1230.418,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.440234709,
+        "time_to_first_token_in_second": 0.043894689,
+        "last_prefill_token_count": 110,
+        "last_prefill_tokens_per_second": 4327.641828625384,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 54.12225079053666,
+        "host_inference_s": 1.2303663749771658
+      }
+    },
+    {
+      "transcript": "Make a pile of 8 boxes called Topaz.",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"intent\": \"stack\", \"count\": 8}",
+      "wall_ms": 1250.302,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.440234709,
+        "time_to_first_token_in_second": 0.0432936085,
+        "last_prefill_token_count": 108,
+        "last_prefill_tokens_per_second": 4384.770425600434,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 53.58223871448725,
+        "host_inference_s": 1.250266749993898
+      }
+    },
+    {
+      "transcript": "Create a stack named \"Circuit Relay\" with twelve boxes.",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"intent\": \"stack\", \"count\": 12}",
+      "wall_ms": 1244.302,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.440234709,
+        "time_to_first_token_in_second": 0.0433438515,
+        "last_prefill_token_count": 109,
+        "last_prefill_tokens_per_second": 4374.252715106687,
+        "last_decode_token_count": 14,
+        "last_decode_tokens_per_second": 54.27317245335825,
+        "host_inference_s": 1.2442742499988526
+      }
+    },
+    {
+      "transcript": "Place three boxes into a group labeled Osprey.",
+      "request_kind": "stack_intent",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"intent\": \"stack\", \"count\": 3}",
+      "wall_ms": 1246.891,
+      "sdk_host_metrics": {
+        "init_time_in_second": 2.440234709,
+        "time_to_first_token_in_second": 0.0428493525,
+        "last_prefill_token_count": 107,
+        "last_prefill_tokens_per_second": 4386.324506026072,
+        "last_decode_token_count": 13,
+        "last_decode_tokens_per_second": 54.18482242026905,
+        "host_inference_s": 1.2468141250137705
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "counted_natural",
+      "text": "Draw three parallel DB boxes as a stack",
+      "expected_label": "DB",
+      "expected_count": 3,
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1495.599,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "4059441dac5842a19f1cb9eea7f7d50f449d1741066495afb496a25c1c12bc43",
+      "proposal_summary": "Draw a stack of 3 boxes labeled \"DB\"",
+      "accepted_frame_hash": "db5e72e290c5eda4eef9bd505a14093a35ecf986fc5df2ab5a090634dc7b0eb8",
+      "actual_added": [
+        [
+          "box",
+          "DB",
+          3
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "ask_count",
+      "text": "Draw a stacked box with name DB",
+      "expected_label": "DB",
+      "expected_count": 4,
+      "question": "How many boxes in the \u201cDB\u201d stack (1\u201312)? Say or type just the count.",
+      "question_visible_and_exact": true,
+      "question_preserved_board": true,
+      "question_model_calls": 0,
+      "question_frame_hash": "58e913c120b23d526fb37b273d364ea03f72133f0edc86930d652f594bb28498",
+      "synthetic_final_to_count_question_ms": 198.061,
+      "reply": "Four.",
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1325.526,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "c7f258a247156b93f6aa3860767f3eb46a2d56b1bf8b22dcada6a901fc3eb993",
+      "proposal_summary": "Draw a stack of 4 boxes labeled \"DB\"",
+      "accepted_frame_hash": "5cc4377baaea2b7603360ca9bb5dada2604cf3e93787a0e5b2095e6757d4634f",
+      "actual_added": [
+        [
+          "box",
+          "DB",
+          4
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "counted_fresh_1",
+      "text": "Make a pile of 8 boxes called Topaz.",
+      "expected_label": "Topaz",
+      "expected_count": 8,
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1353.779,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "c21e344bc7c5d147e4469677308ca6532da982940c8bbcce8fa4b9c825461759",
+      "proposal_summary": "Draw a stack of 8 boxes labeled \"Topaz\"",
+      "accepted_frame_hash": "b6ab8327221e8a5f3abf2ab36156e31f1842ba1624dd2a93ce0167fed5dd8483",
+      "actual_added": [
+        [
+          "box",
+          "Topaz",
+          8
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "counted_fresh_2",
+      "text": "Create a stack named \"Circuit Relay\" with twelve boxes.",
+      "expected_label": "Circuit Relay",
+      "expected_count": 12,
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1348.176,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "967243b924f3e384d366671ba45b8840c8a75d80b639a0941c08a6aac576d976",
+      "proposal_summary": "Draw a stack of 12 boxes labeled \"Circuit Relay\"",
+      "accepted_frame_hash": "9794b0ada6ebb218c43d5f6780bd1645ae24582dd98889be35e684d6df6277f2",
+      "actual_added": [
+        [
+          "box",
+          "Circuit Relay",
+          12
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    },
+    {
+      "id": "counted_fresh_3",
+      "text": "Place three boxes into a group labeled Osprey.",
+      "expected_label": "Osprey",
+      "expected_count": 3,
+      "proposal_available": true,
+      "status": "Review the proposed change, then Apply or Cancel.",
+      "synthetic_final_to_result_ms": 1329.116,
+      "model_calls": 1,
+      "board_unchanged_before_apply": true,
+      "proposal_before_apply_frame_hash": "fba1efa9169b114fdc577bd227acdfb6404707bd1828c199268f2c5d206b5ef1",
+      "proposal_summary": "Draw a stack of 3 boxes labeled \"Osprey\"",
+      "accepted_frame_hash": "4c09cbbbdd23fca077de9327dc85e1bc2082457368d38d1b1a676366045aeab2",
+      "actual_added": [
+        [
+          "box",
+          "Osprey",
+          3
+        ]
+      ],
+      "exact_edit": true,
+      "pass_exact": true
+    }
+  ],
+  "controls": {
+    "canonical_rules_no_model": true,
+    "one_start_without_resume": true
+  },
+  "source_before": {
+    "drawvoice/app.py": "7b3e6510aeb5b4b952ae5b01c2607e0e15699247125f61c8131a634dc6878da3",
+    "drawvoice/baseline.py": "3417e1fdf8588a9065aaacd22873b0bd6834fb1360a6cdc5a6e335580e285f4d",
+    "drawvoice/controller.py": "68c90064573582e5c7746b443607c31407ef76dc58b5a9250f02af82b22d5b3e",
+    "drawvoice/planner_contract.py": "91862a4252d10b4b20f3a4c054a600fe9de8ec6adea3658ef84794de4e5d887d",
+    "drawvoice/planner.py": "4c50823b66f763c0e8e20d96be2c89dc102a344dd122a4fa7818ef6b662b59bb",
+    "drawvoice/npu_worker.py": "ea519abeb26ec722f56d2adc2780fe0bb6ca9b4b018a19e5411f196f31f5f9e0",
+    "drawvoice/runtime_guard.py": "444651a696a87a76364a42a38ee67e2718e27a78e7e9d1a6e6502319e5659231",
+    "drawvoice/stack_intent.py": "ed423ddc71d3a810e2d45e9f4c1d634bca6dabc2f01451de692cd9e07bfcd311",
+    "scripts/m3_runtime.py": "fd37341ce1ce772acbcd2ce6cc5814bef6a01331f8262c112623a784320d74d4"
+  },
+  "case_sha256": "05dd3d18930b6b462b6d46d668403d2e650e6a51d73ae7c885e43d9d5163b6b3",
+  "prewarm_complete": true,
+  "resources": {
+    "samples": 39,
+    "reason": null,
+    "peak_worker_rss_bytes": 4155310080,
+    "min_host_headroom_proxy_bytes": 15292891136,
+    "max_swap_growth_bytes": 0
+  },
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 35409854464,
+      "host_headroom_proxy_bytes": 16129753088,
+      "swap_used_bytes": 1071969731,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 8635121008
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 3665.878,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "source_stable": true,
+  "original_1s_worker_compatible": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "passed": true,
+  "seconds_total": 14.348
+}

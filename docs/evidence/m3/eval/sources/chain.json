@@ -1,0 +1,23 @@
+[
+  {
+    "patch": "01-m2-to-v1.patch.gz",
+    "patch_sha256": "82bde3f6235de0f9bfd738b88c4bb03c4c00aa8d3690120e741bb2c688ac68c1",
+    "compressed_sha256": "722e2bb8792efa974a7522f8ac74d9a99d194ada12c40bcd2212a872b3fbfa99",
+    "source": "82c2540accd5ed830024b09e3bd0fd65f1bea7c5c0c89410e6275b701e4022da",
+    "target": "84a6c90ea2c460c56a81e675d8b4aff2bbea37d4335ff0da49c20b811c6e2b4e"
+  },
+  {
+    "patch": "02-v1-to-v2.patch.gz",
+    "patch_sha256": "47b365b4977666756d8b7bbc2de8e752d31b8ebdfe5194dfd794c4d718408f1a",
+    "compressed_sha256": "b60411ca776be9cf6147a2f572a88e64d4e5c02b3aab3658620d56ac29c532d8",
+    "source": "84a6c90ea2c460c56a81e675d8b4aff2bbea37d4335ff0da49c20b811c6e2b4e",
+    "target": "5068721f7606bc5b60951e264e026ac12126c4431223470f57f9c2cedf87d400"
+  },
+  {
+    "patch": "03-v2-to-v3.patch.gz",
+    "patch_sha256": "e79edf81d81e1411a36ad9dbda25e9e9b1d562ab32b04a016410058a8ea65de2",
+    "compressed_sha256": "c0b91b236f19bbcd1b06aa71af8c71740038c08fc096f4cc232365ab4baa4881",
+    "source": "5068721f7606bc5b60951e264e026ac12126c4431223470f57f9c2cedf87d400",
+    "target": "c0588d0c94f705595604b5fda8adc8452d19170ed5df909110e3508627fb2639"
+  }
+]

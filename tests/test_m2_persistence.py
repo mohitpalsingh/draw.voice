@@ -49,7 +49,7 @@ class PersistenceTests(unittest.TestCase):
         save_board(self.path, b)
         raw = self.path.read_text()
         doc = json.loads(raw)
-        self.assertEqual(set(doc), {"format","version","revision","last","next_ids","nodes","edges"})
+        self.assertEqual(set(doc), {"format","version","revision","last","next_ids","next_labels","nodes","edges"})
         self.assertNotIn("SECRET", raw)
         self.assertEqual(b.history, before_history)
         self.assertTrue(b.redo_history)
@@ -65,6 +65,22 @@ class PersistenceTests(unittest.TestCase):
         self.assertEqual((self.dir / "after.svg").read_bytes(), svg(b).encode())
         self.assertEqual([g.get("data-node") for g in ElementTree.fromstring(svg(b)).iter()
                           if g.get("data-node")], ["n8", "n2"])
+
+    def test_preexisting_parallel_and_undirected_edges_round_trip(self):
+        b = Board()
+        b.apply({"revision": 0, "ops": [
+            {"op": "add", "id": "n1", "label": "Client", "kind": "box"},
+            {"op": "add", "id": "n2", "label": "Journal", "kind": "box"},
+            {"op": "connect", "id": "e1", "from": "n1", "to": "n2", "heads": "end", "label": "known"},
+            {"op": "connect", "id": "e2", "from": "n1", "to": "n2", "heads": "none", "label": "reference"},
+        ]})
+        save_board(self.path, b)
+        restored = load_board(self.path)
+        self.assertEqual(restored.snapshot(), b.snapshot())
+        self.assertEqual(list(restored.edges), ["e1", "e2"])
+        self.assertEqual([e["heads"] for e in restored.edges.values()], ["end", "none"])
+        self.assertEqual(restored.next_ids, {"n": 3, "e": 3})
+        self.assertEqual(svg(restored), svg(b))
 
     def test_replacement_staged_until_ack_stale_candidate_leaves_current_scene(self):
         b = fixture()
@@ -99,7 +115,7 @@ class PersistenceTests(unittest.TestCase):
         save_board(self.path, b)
         original = json.loads(self.path.read_text())
         patches = [
-            ("unknown_version", lambda d: d.update(version=2)),
+            ("unknown_version", lambda d: d.update(version=3)),
             ("wrong_format", lambda d: d.update(format="other")),
             ("bool_version", lambda d: d.update(version=True)),
             ("nonint_rev", lambda d: d.update(revision=1.5)),

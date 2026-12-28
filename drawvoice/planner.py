@@ -12,8 +12,8 @@ import threading
 import time
 
 from .board import Rejected
-from .planner_contract import messages
-from .gemma_wire import GEMMA_COMMAND_KIND, SCHEMA
+from .planner_contract import messages, response_schema
+from .gemma_wire import GEMMA_COMMAND_KIND
 from .runtime_guard import require_admission
 
 MAX_LINE = 32768
@@ -177,7 +177,7 @@ class LocalPlanner:
         begin=time.monotonic()
         system,user=messages(request)
         payload={"kind":GEMMA_COMMAND_KIND,"request_id":request.request_id,
-                 "system":system,"user":user,"schema":SCHEMA}
+                 "system":system,"user":user,"schema":response_schema(request)}
         wire=(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n").encode()
         with self.lock:
             if self._state!="ready" or self.proc is None or self.proc.poll() is not None:

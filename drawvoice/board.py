@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from copy import deepcopy
 import json
 import re
+from . import label_registry
 
 ID = re.compile(r"[a-z][a-z0-9_-]{0,31}\Z")
 COLORS = {"blue":"#58C4DD", "green":"#83C167", "white":"#EDEFF4", "red":"#FC6255", "gold":"#F0AC5F", "teal":"#5CD0B3", "gray":"#A3A7AD"}
@@ -79,6 +80,7 @@ class Board:
     next_ids: dict = field(default_factory=lambda: {"n":1, "e":1}, repr=False)
 
     redo_history: list = field(default_factory=list, repr=False)
+    next_labels: dict = field(default_factory=label_registry.counters, repr=False)
 
     def _candidate(self, board):
         board._staged_by = (self, self.revision)
@@ -129,6 +131,34 @@ class Board:
         candidate._record_edit(before)
         return self._candidate(candidate)
 
+    def stage_label_normalization(self):
+        """Explicit legacy migration, one reversible graph edit; never invoked on load."""
+        candidate = deepcopy(self)
+        values = label_registry.seeded(self)
+        occupied = {label_registry.key(o["label"]) for o in (*self.nodes.values(), *self.edges.values()) if o["label"].strip()}
+        seen = set()
+        changes = []
+        for group, objects in (("node", candidate.nodes), ("edge", candidate.edges)):
+            for ident, obj in objects.items():
+                old = obj["label"]
+                normalized = label_registry.key(old)
+                if not normalized or normalized in seen:
+                    kind = ("Arrow" if group == "edge" else "Stack" if obj["instances"] > 1
+                            else obj["kind"].title())
+                    try: new = label_registry.allocate(values, occupied, kind)
+                    except ValueError as exc: raise Rejected(str(exc)) from exc
+                    obj["label"] = new
+                    occupied.add(label_registry.key(new))
+                    changes.append((ident, old, new))
+                seen.add(label_registry.key(obj["label"]))
+        if not changes:
+            return None, ()
+        candidate.next_labels = values
+        from .geometry import build_geometry
+        build_geometry(candidate)
+        candidate._record_edit(self.snapshot())
+        return self._candidate(candidate), tuple(changes)
+
     def stage_open(self, loaded):
         """Stage a decoded, validated document without importing its session state.
 
@@ -138,6 +168,7 @@ class Board:
         require(isinstance(loaded, Board), "Expected a validated drawing document.")
         candidate = Board(nodes=deepcopy(loaded.nodes), edges=deepcopy(loaded.edges),
                           last=loaded.last, next_ids=dict(loaded.next_ids),
+                          next_labels=label_registry.seeded(loaded),
                           revision=self.revision+1)
         check_placement(candidate.nodes, candidate.edges)
         return self._candidate(candidate)
@@ -152,6 +183,7 @@ class Board:
         self.nodes, self.edges, self.last = deepcopy(candidate.nodes), deepcopy(candidate.edges), candidate.last
         self.history, self.redo_history = deepcopy(candidate.history), deepcopy(candidate.redo_history)
         self.revision, self.next_ids = candidate.revision, dict(candidate.next_ids)
+        self.next_labels = dict(candidate.next_labels)
         del candidate._staged_by
 
     def snapshot(self):
@@ -196,6 +228,7 @@ class Board:
         require(type(ops) is list and 1<=len(ops)<=8,"Expected one to eight drawing operations.")
         before=self.snapshot()
         nodes,edges,last=deepcopy(self.nodes),deepcopy(self.edges),self.last
+        next_labels=label_registry.seeded(self)
         def node(i):
             i=identifier(i)
             require(i in nodes,"Unknown object. Name an existing box or circle.")
@@ -230,6 +263,7 @@ class Board:
                 require(type(instances) is int and 1<=instances<=12 and (k=="box" or instances==1),
                         "Only boxes may be stacked, with one to twelve instances.")
                 nodes[i]={"instances":instances,"kind":k,"label":label(op["label"]),"x":x,"y":y,"color":color(op.get("color","blue"))}
+                label_registry.observe(next_labels, nodes[i]["label"])
                 last=i
             elif action=="connect":
                 fields(op,["op","id","from","to"],["label","heads","color","direction"])
@@ -246,6 +280,7 @@ class Board:
                     require((nodes[b]["x"]-nodes[a]["x"])*dx+(nodes[b]["y"]-nodes[a]["y"])*dy>0,
                             "Arrow direction conflicts with existing placement; move an object first.")
                 edges[i]={"from":a,"to":b,"label":label(op.get("label",""),True),"heads":heads,"color":color(op.get("color","white")),"direction":direction}
+                label_registry.observe(next_labels, edges[i]["label"])
             elif action in ("label","color","delete"):
                 fields(op,["op","id"]+([] if action=="delete" else ["value"]))
                 i=identifier(op["id"])
@@ -259,6 +294,7 @@ class Board:
                 else:
                     item=nodes.get(i,edges.get(i))
                     item[action]=label(op["value"],i in edges) if action=="label" else color(op["value"])
+                    if action=="label": label_registry.observe(next_labels, item["label"])
             elif action=="move":
                 fields(op,["op","id","anchor","direction"])
                 i=identifier(op["id"]); obj=node(i)
@@ -279,5 +315,6 @@ class Board:
             if match:
                 prefix=match[1]; self.next_ids[prefix]=max(self.next_ids.get(prefix,1),int(match[2])+1)
         self.nodes,self.edges,self.last=nodes,edges,last
+        self.next_labels=next_labels
         self._record_edit(before)
         return "Drawn."

@@ -7,12 +7,13 @@ import stat
 import tempfile
 
 from .board import Board, DIRECTIONS, LIMIT, POSITION_LIMIT, Rejected, check_placement, color, identifier, label, require
+from . import label_registry
 from .export import svg
 from .geometry import build_geometry
 
 
 FORMAT = "draw.voice"
-VERSION = 1
+VERSION = 2
 MAX_BYTES = 128 * 1024
 MAX_COUNTER = 2**53 - 1
 NODE = ("kind", "label", "x", "y", "instances", "color")
@@ -40,9 +41,10 @@ def _nonfinite(value):
 
 
 def _validate(doc):
-    _keys(doc, ("format", "version", "revision", "next_ids", "last", "nodes", "edges"))
+    require(type(doc) is dict and type(doc.get("version")) is int and doc["version"] in (1, VERSION), "Unsupported diagram version.")
+    common = ("format", "version", "revision", "next_ids", "last", "nodes", "edges")
+    _keys(doc, common if doc["version"] == 1 else (*common, "next_labels"))
     require(doc["format"] == FORMAT, "Not a draw.voice diagram.")
-    require(type(doc["version"]) is int and doc["version"] == VERSION, "Unsupported diagram version.")
     require(_integer(doc["revision"], 0, MAX_COUNTER), "Invalid document revision.")
     counters = doc["next_ids"]
     _keys(counters, ("n", "e"))
@@ -78,6 +80,14 @@ def _validate(doc):
     require((not board.nodes and latest is None) or
             (type(latest) is str and latest in board.nodes), "Invalid last object.")
     board.last = latest
+    if doc["version"] == VERSION:
+        seq = doc["next_labels"]
+        _keys(seq, label_registry.DEFAULTS)
+        require(all(_integer(v, 0, label_registry.MAX_NUMBER + 1) for v in seq.values()), "Invalid label sequence.")
+        board.next_labels = dict(seq)
+        require(label_registry.seeded(board) == seq, "Label sequence went backwards.")
+    else:
+        board.next_labels = label_registry.seeded(board)
     check_placement(board.nodes, board.edges)
     build_geometry(board)
     return board
@@ -90,7 +100,7 @@ def _document(board):
     # Ordered rows preserve creation order (including “previous box”) and routing order.
     # Never include command history, UI state, model data or microphone content.
     return {"format": FORMAT, "version": VERSION, "revision": board.revision,
-            "last": board.last, "next_ids": dict(board.next_ids),
+            "last": board.last, "next_ids": dict(board.next_ids), "next_labels": label_registry.seeded(board),
             "nodes": rows(board.nodes, NODE), "edges": rows(board.edges, EDGE)}
 
 

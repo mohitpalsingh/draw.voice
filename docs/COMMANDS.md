@@ -6,25 +6,19 @@ Open draw.voice using the [launch steps](../README.md#try-it). The app starts mu
 
 The whole finalized instruction goes to Gemma as typed or transcribed. Gemma returns one small drawing command. The app checks it against the current drawing before applying it. The examples below explain what the app is meant to do, not a word order you have to memorize.
 
-On a blank board, try each instruction separately and wait for it to finish:
+### M4 development contract
 
-1. **Create a CPU labeled box.** One ordinary box named CPU.
-2. **Draw a labeled box RAM.** One ordinary box named RAM.
-3. **Draw an arrow labeled memory bus from CPU to RAM.** One arrow pointing toward RAM, with the caption memory bus. Say **Make a connection from CPU to RAM** instead if you want it unlabeled.
-4. **Label the arrow from CPU to RAM as data bus.** Changes the existing arrow's text without replacing it or changing its direction. You can also add a caption to an unlabeled arrow this way.
-5. **Draw a stacked box named DB.** One logical group with three cards. This size is fixed for new stacks; opening a previously saved diagram keeps its existing stack sizes.
+These examples target the locally developed ordered transaction candidate. They have not passed independent live-model acceptance yet. The published M3 checkpoint retains its earlier command contract.
 
-Name both endpoints and the direction. If two arrows go from CPU to RAM, the caption command is ambiguous; use an unambiguous arrow rather than hoping it selects the right one. The old caption alone does not identify an arrow. Keep captions short enough to fit without overlap.
+- **Draw a box.** Box, then Box 1, Box 2 when unnamed.
+- **Create a CPU labeled box.** One box named CPU.
+- **Draw an arrow from Box to CPU.** The host assigns Arrow, then Arrow 1 on subsequent unnamed connections.
+- **Rename Arrow to memory bus.** Keeps the same edge ID, endpoints and direction. Arrow labels and node labels share one namespace.
+- **Draw a stacked box named Workers.** One logical stack of three cards.
+- **Draw two boxes named Gateway and Redis, then connect Gateway to Redis.** One complete ordered transaction if Gemma can represent and validate it within the current limits.
 
-If you want to compare two phrasings for a CPU box, undo the first one before saying the second. Otherwise you will have two boxes with the same name and later commands that say only “CPU” are ambiguous.
+A requested duplicate or ambiguous label must be clarified. Use the current visible label for a reference. Legacy saved boards open without changing labels or overwriting files. To normalize unnamed arrows or duplicates, type `normalize labels`, review the reported change count and sample, then type `confirm normalize labels` within 30 seconds. Undo restores the prior graph; numbering remains monotonic. Save explicitly to persist the new document format.
 
-## Listening, editing and saving
+Use Undo or Redo to correct an acknowledged transaction. Stop and the mic controls remain host actions. Delete, Clear, unsupported geometry and unverified conversational interpretation are outside the new model transaction contract. A model-authored destructive operation cannot run.
 
-- **Mic and input:** Click **Mic** or press **Control-V** to toggle listening. **Command-V** pastes text into the input instead. Type one instruction at a time; Return submits it. If speech permission or recognition is unavailable, use the same typed input.
-- **Stop:** Say **Stop listening**, press Escape, or click **Stop**. Losing window focus also ends capture. A missed or unclear utterance does not require restarting listening. Deliberately stopped sessions need you to turn the mic on again.
-- **Correct or undo:** Drag a box to move it; the attached arrows follow their endpoints. **Command-Z** or **Undo that** undoes one acknowledged edit. **Command-Shift-Z** redoes it. Clear and Delete still require their own explicit confirmation; starting a different instruction or stopping invalidates it.
-- **Files:** Open, save, and export from the app. Opening a saved diagram should retain its labels, arrow direction and stack sizes. **Command-E** opens SVG export.
-
-If Gemma is unavailable or times out, no different drawing interpreter will take over. Let the current request settle. If the worker failed, check the [local model setup](../README.md#try-it) and reopen the same app. You can still open your saved diagrams and use the local controls without sending a drawing instruction.
-
-**Current scope:** plain labeled boxes, fixed-three stacks, directed arrows with optional captions, and caption changes on a unique directed arrow. It is not meant to turn ordinary conversation into a board, compose several edits at once, position nodes by speech, change styles, rename nodes, reverse arrows or create two-headed arrows. The [M3 evaluation](M3-CHANGELOG.md) has not cleared the release gate. It separates checks with real Gemma and injected English transcripts from physical microphone and meeting acceptance.
+**Current scope:** one or more supported plain boxes, three-card stacks, directed connections and renames, with automatic default labels. The eight-statement structural cap is subject to context, output and time limits. Structurally valid plans can still be semantically wrong; this candidate is not release-approved. Physical microphone and meeting acceptance remain open.

@@ -1,0 +1,443 @@
+{
+  "app_binary_sha256": "84be624d5d0d5b1944576e208b0a807f423e88c4d12b278ea6c369a9099e458c",
+  "cases": [
+    {
+      "arms": {
+        "A": {
+          "ms": 362.269,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Draw a stack labeled ingress workers"
+          }
+        },
+        "B": {
+          "ms": 341.63,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 18,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Draw a stack labeled ingress workers"
+          }
+        }
+      },
+      "id": "P01",
+      "order": "AB",
+      "visible_sha256": "efaba59ae0689848b6d7b9ae7a418a5110fa571ae7a35a5e9ac365b063031c00",
+      "wav_sha256": "6c5964da6bb26e63113cdf109b6e175ea929335dcc3b6c2cb9e3a66e2ecb592f"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 332.861,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Draw a box named cash shard"
+          }
+        },
+        "B": {
+          "ms": 342.576,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 18,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Draw box named cache shard"
+          }
+        }
+      },
+      "id": "P02",
+      "order": "BA",
+      "visible_sha256": "efaba59ae0689848b6d7b9ae7a418a5110fa571ae7a35a5e9ac365b063031c00",
+      "wav_sha256": "aea088bc1720534fa90d3577b094671fa12b6698615573a3f9b69e53fa31a5cd"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 308.489,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Connect proxy tomorrow cash"
+          }
+        },
+        "B": {
+          "ms": 315.397,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 21,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Connect proxy tomorrow cache"
+          }
+        }
+      },
+      "id": "P03",
+      "order": "BA",
+      "visible_sha256": "c558216c0f59496518f09118a9e2d258e80ce3547849dcf777c19f444416d1b5",
+      "wav_sha256": "e135bb5fb65f4669a79f194e14d4d73cb96dd777d86bfb21795092e2a60f8bd3"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 472.741,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Set the caption on the arrow from Morrow cash to center proxy to re-my receipts"
+          }
+        },
+        "B": {
+          "ms": 361.602,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 21,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Set the caption on the arrow from Morrow Cache to Cinder Proxy to re-my receipts"
+          }
+        }
+      },
+      "id": "P04",
+      "order": "AB",
+      "visible_sha256": "c558216c0f59496518f09118a9e2d258e80ce3547849dcf777c19f444416d1b5",
+      "wav_sha256": "cdc0deab189a53847fe70983461bac0d05f8273abc0f587c7831ba30d502ed7b"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 335.742,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Put a box named wild Fern on the canvas"
+          }
+        },
+        "B": {
+          "ms": 326.838,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 18,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Put a box named wild Fern on the canvas"
+          }
+        }
+      },
+      "id": "P05",
+      "order": "AB",
+      "visible_sha256": "efaba59ae0689848b6d7b9ae7a418a5110fa571ae7a35a5e9ac365b063031c00",
+      "wav_sha256": "7d92374015304a56587c1ab0553d23df1da95ccc492e56aa946e41d29341b7bd"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 342.851,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Create a stack of four boxes named relic a pool"
+          }
+        },
+        "B": {
+          "ms": 370.858,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 18,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Create a stack of four boxes named relic a pool"
+          }
+        }
+      },
+      "id": "N01",
+      "order": "BA",
+      "visible_sha256": "efaba59ae0689848b6d7b9ae7a418a5110fa571ae7a35a5e9ac365b063031c00",
+      "wav_sha256": "9690a0467d59bd5e6befcba94874ffa0aa236fdc2e9aacac75e0bad79d1bfc74"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 308.268,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Connect proxy and Morrow cash"
+          }
+        },
+        "B": {
+          "ms": 302.394,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 21,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Connect proxy and Morrow Cache"
+          }
+        }
+      },
+      "id": "N02",
+      "order": "AB",
+      "visible_sha256": "c558216c0f59496518f09118a9e2d258e80ce3547849dcf777c19f444416d1b5",
+      "wav_sha256": "45c0cdad65d03ead6b7c15fb8f619bb767a9d7ccf73e3880e54f16695c8303da"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 312.806,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Connect center proxy tomorrow cash"
+          }
+        },
+        "B": {
+          "ms": 318.997,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 21,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Connect center proxy tomorrow cache"
+          }
+        }
+      },
+      "id": "N03",
+      "order": "BA",
+      "visible_sha256": "c558216c0f59496518f09118a9e2d258e80ce3547849dcf777c19f444416d1b5",
+      "wav_sha256": "266462962dcc3d6076eca45607057664c6b6995559cecd28843265a98b6e9c64"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 363.183,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Do not connect Morrow cash to Cinder proxy"
+          }
+        },
+        "B": {
+          "ms": 337.5,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 21,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Do not connect Morrow Cache to Cinder Proxy"
+          }
+        }
+      },
+      "id": "N04",
+      "order": "BA",
+      "visible_sha256": "c558216c0f59496518f09118a9e2d258e80ce3547849dcf777c19f444416d1b5",
+      "wav_sha256": "6040b738d71400efb32bb4c5ebadef443a6cd97753c0d3cdbbde41e6d8e9b5a5"
+    },
+    {
+      "arms": {
+        "A": {
+          "ms": 354.886,
+          "receipt": {
+            "arm": "baseline",
+            "event": "final",
+            "hint_count": 13,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Draw box named event archive then add six rectangles"
+          }
+        },
+        "B": {
+          "ms": 396.783,
+          "receipt": {
+            "arm": "contextual",
+            "event": "final",
+            "hint_count": 21,
+            "mic_open": false,
+            "provider": "apple-speech-on-device",
+            "sound_played": false,
+            "text": "Draw box named event archive then add six rectangles"
+          }
+        }
+      },
+      "id": "N05",
+      "order": "AB",
+      "visible_sha256": "c558216c0f59496518f09118a9e2d258e80ce3547849dcf777c19f444416d1b5",
+      "wav_sha256": "537d35f6057065e2a67c98d7787a908bcd3b340e0c312ac3eed54746e7ac8957"
+    }
+  ],
+  "fixture_sha256": "34c9c09286f195bdf6dcdad6212f07053575b0f81ede0d0ea037a35d0f9d1bb1",
+  "runner_inputs_sha256": "795cfbfa25b6de56d4766531639eb40981270d5e9bb7342dc6b7cf9a95ba044b",
+  "source_contract": {
+    "base": [
+      "box",
+      "circle",
+      "arrow",
+      "double headed arrow",
+      "label",
+      "RAM",
+      "GPU",
+      "CPU",
+      "database",
+      "above",
+      "below",
+      "left",
+      "right"
+    ],
+    "cases_without_reference_text": [
+      {
+        "id": "P01",
+        "order": "AB",
+        "visible_labels": []
+      },
+      {
+        "id": "P02",
+        "order": "BA",
+        "visible_labels": []
+      },
+      {
+        "id": "P03",
+        "order": "BA",
+        "visible_labels": [
+          "Cinder Proxy",
+          "Morrow Cache",
+          "Event Archive"
+        ]
+      },
+      {
+        "id": "P04",
+        "order": "AB",
+        "visible_labels": [
+          "Cinder Proxy",
+          "Morrow Cache",
+          "Event Archive"
+        ]
+      },
+      {
+        "id": "P05",
+        "order": "AB",
+        "visible_labels": []
+      },
+      {
+        "id": "N01",
+        "order": "BA",
+        "visible_labels": []
+      },
+      {
+        "id": "N02",
+        "order": "AB",
+        "visible_labels": [
+          "Cinder Proxy",
+          "Morrow Cache",
+          "Event Archive"
+        ]
+      },
+      {
+        "id": "N03",
+        "order": "BA",
+        "visible_labels": [
+          "Cinder Proxy",
+          "Morrow Cache",
+          "Event Archive"
+        ]
+      },
+      {
+        "id": "N04",
+        "order": "BA",
+        "visible_labels": [
+          "Cinder Proxy",
+          "Morrow Cache",
+          "Event Archive"
+        ]
+      },
+      {
+        "id": "N05",
+        "order": "AB",
+        "visible_labels": [
+          "Cinder Proxy",
+          "Morrow Cache",
+          "Event Archive"
+        ]
+      }
+    ],
+    "general_entities": [
+      "ingress",
+      "worker pool",
+      "cache",
+      "shard",
+      "reverse proxy"
+    ],
+    "sources_sha256": {
+      "baseline_native": "19518a17ac2e4007d615055dc5e8aeb62ddfa11f883ee3de2357a810559235d7",
+      "glossary": "9ac5f68e96e04e171f66ecf262de35e2eb82ea0ef79dd0ae7bab3082c0d7a9d5",
+      "old_file_probe_source": "db673f308d3f60f4a183960310730524535a81843ad6a6dfd5e0a9cbf185e035",
+      "preregistered_fixture": "34c9c09286f195bdf6dcdad6212f07053575b0f81ede0d0ea037a35d0f9d1bb1",
+      "scratch_swift": "f23382947709e9e511b11fead0d46d96030192e0a1aff026e87feba9542c9837"
+    }
+  },
+  "status": {
+    "elapsed_ms": 179.788,
+    "result": {
+      "available": true,
+      "local": true,
+      "mic_open": false,
+      "speech_permission": "authorized"
+    }
+  }
+}

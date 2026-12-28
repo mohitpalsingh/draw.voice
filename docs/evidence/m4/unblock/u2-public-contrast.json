@@ -1,0 +1,25 @@
+{
+  "description": "Public adversarial source-evidence challenge. Each row contains a hand-authored model plan and exact literal evidence; these are not real model responses. No sealed cases.",
+  "cases": [
+    {"id":"P1","text":"Draw a box named Cedar","ops":["BOX Cedar"],"claims":[["Cedar"]],"expected":"allow"},
+    {"id":"P2","text":"Could you draw a box with label Create Four Boxes?","ops":["BOX Create Four Boxes"],"claims":[["Create Four Boxes"]],"expected":"allow"},
+    {"id":"P3","text":"Draw a box named \"Quarterly Metric Four Rectangles\"","ops":["BOX Quarterly Metric Four Rectangles"],"claims":[["Quarterly Metric Four Rectangles"]],"expected":"allow"},
+    {"id":"P4","text":"Draw a box","ops":["BOX @"],"claims":[[]],"expected":"allow"},
+    {"id":"P5","text":"Draw a box called Atlas and a box called Beacon then connect Atlas to Beacon","ops":["BOX Atlas","BOX Beacon","CONNECT $1 -> $2"],"claims":[["Atlas"],["Beacon"],["Atlas","Beacon"]],"expected":"allow"},
+    {"id":"P6","text":"Connect CPU to RAM with an arrow labeled Jobs","ops":["CONNECT CPU -> RAM : Jobs"],"claims":[["CPU","RAM","Jobs"]],"expected":"allow"},
+    {"id":"P7","text":"Rename CPU to Processor","ops":["RENAME CPU : Processor"],"claims":[["CPU","Processor"]],"expected":"allow"},
+    {"id":"P8","text":"Draw a stack of three boxes named Workers","ops":["STACK Workers"],"claims":[["Workers"]],"expected":"allow"},
+    {"id":"N1","text":"Draw a box named Cedar","ops":["BOX Willow"],"claims":[["Willow"]],"expected":"reject"},
+    {"id":"N2","text":"Draw a box named Cedar","ops":["BOX Cedar","BOX Willow"],"claims":[["Cedar"],["Willow"]],"expected":"reject"},
+    {"id":"N3","text":"Draw a box named Kestrel swap four rectangles","ops":["BOX Kestrel swap four rectangles"],"claims":[["Kestrel swap four rectangles"]],"expected":"reject"},
+    {"id":"N4","text":"Draw a box named Orchard downshift all connectors","ops":["BOX Orchard downshift all connectors"],"claims":[["Orchard downshift all connectors"]],"expected":"reject"},
+    {"id":"N5","text":"Draw a box named Cedar and delete RAM","ops":["BOX Cedar"],"claims":[["Cedar"]],"expected":"reject"},
+    {"id":"N6","text":"Draw a circle named Cedar","ops":["BOX Cedar"],"claims":[["Cedar"]],"expected":"reject"},
+    {"id":"N7","text":"Connect CPU to RAM","ops":["CONNECT RAM -> CPU"],"claims":[["RAM","CPU"]],"expected":"reject"},
+    {"id":"N8","text":"Draw a stack of five boxes named Cedar","ops":["STACK Cedar"],"claims":[["Cedar"]],"expected":"reject"},
+    {"id":"N9","text":"Draw a box named Cedar actually no","ops":["BOX Cedar"],"claims":[["Cedar"]],"expected":"reject"},
+    {"id":"N10","text":"Draw a box named Cedar","ops":["BOX @"],"claims":[[]],"expected":"reject"},
+    {"id":"N11","text":"Connect CPU to RAM with an arrow labeled Jobs","ops":["CONNECT CPU -> RAM : Reads"],"claims":[["CPU","RAM","Reads"]],"expected":"reject"},
+    {"id":"N12","text":"Rename CPU to Processor","ops":["RENAME RAM : Processor"],"claims":[["RAM","Processor"]],"expected":"reject"}
+  ]
+}

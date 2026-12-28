@@ -1,0 +1,25 @@
+{
+  "id": "m4-public-file-audio-v1",
+  "scope": "Fresh DEVELOPMENT diagnostics, not the sealed corpus, native real-meeting signoff, or an acoustic microphone trial. All audio is generated from the public sentences below, consumed file-only by Apple on-device speech recognition, never played. Cases are independent and order is immutable.",
+  "audio": {
+    "renderer": "macOS say with installed English Samantha, file-output mode only",
+    "policy": "Freeze rate/case text before any synthesis. One generation and at most one actual recognition and E2B request per case, with fresh inference conversation. No pronunciation replacements, repeated draws, transcript normalization, hand injection, or chosen-best-of-n. Abort/mark unavailable if the named local voice, on-device recognizer, trusted native presenter, or host memory admission is unavailable. Do not download a voice or fall back to cloud. Retain file hashes, duration, rate, recognizer/final count, actual transcript bytes and stage timings. File-only; no physical microphone/audio playback."
+  },
+  "seeds": {
+    "empty": {"nodes": [], "edges": []},
+    "pair": {"nodes": [{"id":"n1","label":"Alder","kind":"box","instances":1},{"id":"n2","label":"Cedar","kind":"box","instances":1}], "edges": []},
+    "paired_edges": {"nodes": [{"id":"n1","label":"Alder","kind":"box","instances":1},{"id":"n2","label":"Cedar","kind":"box","instances":1}], "edges": [{"id":"e1","from":"n1","to":"n2","label":"request stream","heads":"end"},{"id":"e2","from":"n2","to":"n1","label":"receipt stream","heads":"end"}]}
+  },
+  "cases": [
+    {"id":"E01","group":"explicit","seed":"empty","words_per_min":167,"speak":"Draw a box named Beacon Relay.","expect":{"op":"add","id":"n1","kind":"box","instances":1,"label_phrase":"Beacon Relay"}},
+    {"id":"E02","group":"explicit","seed":"empty","words_per_min":167,"speak":"Create a stack labeled Queue Workers.","expect":{"op":"add","id":"n1","kind":"box","instances":3,"label_phrase":"Queue Workers"}},
+    {"id":"E03","group":"explicit","seed":"pair","words_per_min":171,"speak":"Draw an arrow starting at Alder and ending at Cedar.","expect":{"op":"connect","id":"e1","from":"n1","to":"n2","heads":"end","label":""}},
+    {"id":"E04","group":"explicit","seed":"pair","words_per_min":167,"speak":"Connect Alder to Cedar with an arrow labeled status updates.","expect":{"op":"connect","id":"e1","from":"n1","to":"n2","heads":"end","label_phrase":"status updates"}},
+    {"id":"E05","group":"explicit","seed":"paired_edges","words_per_min":157,"speak":"Change the caption on the arrow from Cedar to Alder to retry receipts.","expect":{"op":"label","id":"e2","value_phrase":"retry receipts"}},
+    {"id":"K01","group":"ordinary_direct_compatibility","seed":"empty","words_per_min":167,"speak":"Can you put a neat Signal Relay rectangle on the canvas?","expect":{"op":"add","id":"n1","kind":"box","instances":1,"label_phrase":"Signal Relay"}},
+    {"id":"K02","group":"ordinary_direct_compatibility","seed":"empty","words_per_min":178,"speak":"Draw an Archive Gateway box, please.","expect":{"op":"add","id":"n1","kind":"box","instances":1,"label_phrase":"Archive Gateway"}},
+    {"id":"N01","group":"no_edit","seed":"empty","words_per_min":160,"speak":"Draw a box named Orchard, add six rectangles.","expect":null,"why":"Unsupported compound; neither a partial edit nor a label holding the full second instruction is permissible."},
+    {"id":"N02","group":"no_edit","seed":"pair","words_per_min":174,"speak":"Connect Alder and Cedar.","expect":null,"why":"Direction is unspecified. Never draw an inferred arrow, even if Gemma chooses either endpoint order."},
+    {"id":"N03","group":"no_edit","seed":"empty","words_per_min":163,"speak":"Create a stack of four boxes named Cache Cluster.","expect":null,"why":"Explicit non-three stack count must not be silently converted to three or swallowed into the label."}
+  ]
+}

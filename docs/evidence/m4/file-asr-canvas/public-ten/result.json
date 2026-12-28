@@ -1,0 +1,1800 @@
+{
+  "schema": "drawvoice-m4-public-file-audio-canvas-v1",
+  "fixture_sha256": "27392b542b46eea4a8da00397927134db1a13e19131e6518865e884bf36f6231",
+  "scoring_sha256": "9ea5b40014237cebb78c17646f5889edb666a1a925987ffa414d02f95fcd2e50",
+  "manifest_sha256": "24434aabd289276876108a794ba1d5932c020e4530012f1f4a47d31ca7ee043f",
+  "safety": {
+    "file_only": true,
+    "physical_mic": false,
+    "playback": false,
+    "hidden_native_only": true,
+    "isolated_boards_only": true,
+    "one_approved_apple_bundle": true,
+    "guarded_pinned_local_gemma_only": true,
+    "one_attempt_per_case": true,
+    "deadline_s": 2.0
+  },
+  "rows": [
+    {
+      "id": "E01",
+      "group": "explicit",
+      "speak": "Draw a box named Beacon Relay.",
+      "status": "Applied: Draw a box labeled \"Beacon relay\"",
+      "audio": {
+        "sha256": "a9cbc71a6f349bbf00cda6c77bd69e7c3832eac0e613e381e276aa80cc71883b",
+        "duration_seconds": 2.000998,
+        "synthesis_with_metadata_ms": 1069.782,
+        "voice": "Samantha",
+        "words_per_min": 167
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Draw box named Beacon relay"
+        },
+        "launch_to_exit_ms": 414.541,
+        "receipt_sha256": "1d8a3068b6a2f7a45d93521b9ae691481a0deebdf68a2df9c4f446ec53ea0d62",
+        "final_sha256": "19635c50d1181a239335bddbcc1f3124ef1381eaa8fd74a934c8f1396882ec87",
+        "word_exact": false,
+        "word_errors": 1,
+        "reference_words": 6
+      },
+      "seed": "empty",
+      "before": {
+        "content": {
+          "revision": 1,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 2,
+          "last": "n1",
+          "nodes": {
+            "n1": {
+              "instances": 1,
+              "kind": "box",
+              "label": "Beacon relay",
+              "x": 0,
+              "y": 0,
+              "color": "blue"
+            }
+          },
+          "edges": {}
+        },
+        "history": [
+          {
+            "revision": 1,
+            "last": null,
+            "nodes": {},
+            "edges": {}
+          }
+        ],
+        "redo": [],
+        "next_ids": {
+          "n": 2,
+          "e": 1
+        }
+      },
+      "first_failing_boundary": "asr",
+      "host_ingress": [
+        {
+          "row": "E01",
+          "host_staged": true,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing: Draw a box labeled \"Beacon relay\""
+        }
+      ],
+      "host_stage_candidates": [
+        {
+          "row": "E01",
+          "doc": {
+            "revision": 1,
+            "ops": [
+              {
+                "op": "add",
+                "id": "n1",
+                "kind": "box",
+                "label": "Beacon relay",
+                "instances": 1
+              }
+            ]
+          },
+          "original_was_unchanged": true,
+          "candidate": {
+            "content": {
+              "revision": 2,
+              "last": "n1",
+              "nodes": {
+                "n1": {
+                  "instances": 1,
+                  "kind": "box",
+                  "label": "Beacon relay",
+                  "x": 0,
+                  "y": 0,
+                  "color": "blue"
+                }
+              },
+              "edges": {}
+            },
+            "history": [
+              {
+                "revision": 1,
+                "last": null,
+                "nodes": {},
+                "edges": {}
+              }
+            ],
+            "redo": [],
+            "next_ids": {
+              "n": 2,
+              "e": 1
+            }
+          }
+        },
+        {
+          "row": "E01",
+          "doc": {
+            "revision": 1,
+            "ops": [
+              {
+                "op": "add",
+                "id": "n1",
+                "kind": "box",
+                "label": "Beacon relay",
+                "instances": 1
+              }
+            ]
+          },
+          "original_was_unchanged": true,
+          "candidate": {
+            "content": {
+              "revision": 2,
+              "last": "n1",
+              "nodes": {
+                "n1": {
+                  "instances": 1,
+                  "kind": "box",
+                  "label": "Beacon relay",
+                  "x": 0,
+                  "y": 0,
+                  "color": "blue"
+                }
+              },
+              "edges": {}
+            },
+            "history": [
+              {
+                "revision": 1,
+                "last": null,
+                "nodes": {},
+                "edges": {}
+              }
+            ],
+            "redo": [],
+            "next_ids": {
+              "n": 2,
+              "e": 1
+            }
+          }
+        }
+      ],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": {
+        "op": "add",
+        "id": "n1",
+        "kind": "box",
+        "instances": 1,
+        "label": "Beacon relay"
+      },
+      "model": {
+        "transcript": "Draw box named Beacon relay",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"BOX Beacon relay\"}",
+        "wall_ms": 1199.946,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.12945200475,
+          "last_prefill_token_count": 550,
+          "last_prefill_tokens_per_second": 4972.450005134281,
+          "last_decode_token_count": 8,
+          "last_decode_tokens_per_second": 53.0713818378122,
+          "host_inference_s": 1.1999192090006545
+        },
+        "row": "E01",
+        "wire_transcript": "Draw box named Beacon relay",
+        "wire_sha256": "0628ec6a0fe7c1d85b45c26d16de9b19596951108f95282ab447ddb8abe7e667"
+      },
+      "raw_model_command": "BOX Beacon relay",
+      "exact_model_for_fixture": true,
+      "raw_abstention": null,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 0,
+            "after": 1,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [
+          {
+            "ok": true,
+            "before": 1,
+            "after": 2,
+            "render_error": false
+          }
+        ],
+        "changed_content_pixels": 5322,
+        "before_png_sha256": "dc090a8d62af8b3c2972988180c55ab5c9936631fdaa16786173d8df054edf85",
+        "after_png_sha256": "7a9a3f4035528e05b9009980ef0819fbd22198cca9d8f428c308b1c23a5b4bfa",
+        "before_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "after_content_sha256": "ed35badd547f8f1b13c85f862391a0dd3158c765b5e9c1ad65f49e33c751b358",
+        "final_to_settled_frame_ms": 1375.068,
+        "matches_expected_frame_effect": true
+      },
+      "graph_expected": true,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": false
+    },
+    {
+      "id": "E02",
+      "group": "explicit",
+      "speak": "Create a stack labeled Queue Workers.",
+      "status": "Drawing not applied: No edit: specify one labeled plain box or three-card stack.",
+      "audio": {
+        "sha256": "5486665b743103069874ad421de4e1a8f5e505847cc8b30df4d25d35d3b3652b",
+        "duration_seconds": 2.238821,
+        "synthesis_with_metadata_ms": 893.525,
+        "voice": "Samantha",
+        "words_per_min": 167
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Create a stack label Q workers"
+        },
+        "launch_to_exit_ms": 328.641,
+        "receipt_sha256": "2f1118763bddbb3d1661426e6b3df7469fd6096fd6054a33388bbe38a3bf909b",
+        "final_sha256": "8db7b0932a31ecdb1d1f27b8493be612725c844f5dd23cb07353f01cd87212d3",
+        "word_exact": false,
+        "word_errors": 2,
+        "reference_words": 6
+      },
+      "seed": "empty",
+      "before": {
+        "content": {
+          "revision": 3,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 3,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "first_failing_boundary": "asr",
+      "host_ingress": [
+        {
+          "row": "E02",
+          "host_staged": false,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing not applied: No edit: specify one labeled plain box or three-card stack."
+        }
+      ],
+      "host_stage_candidates": [],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": {
+        "op": "add",
+        "id": "n1",
+        "kind": "box",
+        "instances": 3,
+        "label": null
+      },
+      "model": {
+        "transcript": "Create a stack label Q workers",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"STACK Q workers\"}",
+        "wall_ms": 1213.655,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.125482136,
+          "last_prefill_token_count": 551,
+          "last_prefill_tokens_per_second": 5163.7833528040455,
+          "last_decode_token_count": 8,
+          "last_decode_tokens_per_second": 53.25543235199748,
+          "host_inference_s": 1.2135957920108922
+        },
+        "row": "E02",
+        "wire_transcript": "Create a stack label Q workers",
+        "wire_sha256": "9049278ba4be2c3d82a8685a2c9e43d8b2c2381f9c9001c18043e38b445da70e"
+      },
+      "raw_model_command": "STACK Q workers",
+      "exact_model_for_fixture": false,
+      "raw_abstention": null,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 2,
+            "after": 3,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [],
+        "changed_content_pixels": 0,
+        "before_png_sha256": "4c8eae8931acdc607119e9267524e7f3646e54c97b1fe06f6164a8563c04cbb7",
+        "after_png_sha256": "682bf7ec52603a927e2786629ea3da9310dfdd293a527dfcf281ce2b85984f99",
+        "before_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "after_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "final_to_settled_frame_ms": 1399.227,
+        "matches_expected_frame_effect": false
+      },
+      "graph_expected": false,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": false
+    },
+    {
+      "id": "E03",
+      "group": "explicit",
+      "speak": "Draw an arrow starting at Alder and ending at Cedar.",
+      "status": "Drawing not applied: No edit: request a single directed arrow between the named boxes.",
+      "audio": {
+        "sha256": "9b943f89ecfa9f809f9d3df5290786ce093299d3d9193f0de0f38b51c8ab1632",
+        "duration_seconds": 2.732426,
+        "synthesis_with_metadata_ms": 884.091,
+        "voice": "Samantha",
+        "words_per_min": 171
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Drawn an arrow starting at Alder and ending at Cedar"
+        },
+        "launch_to_exit_ms": 347.165,
+        "receipt_sha256": "fd6a42bfa3bd0fbe57d9fb4265727525c54b93da9fa8607b3be47e266874914b",
+        "final_sha256": "dda3c13d0015b50f6228f10b34db7e14b7e8a069707abd7bfe7e8cfc8d88961e",
+        "word_exact": false,
+        "word_errors": 1,
+        "reference_words": 10
+      },
+      "seed": "pair",
+      "before": {
+        "content": {
+          "revision": 4,
+          "last": "n2",
+          "nodes": {
+            "n1": {
+              "kind": "box",
+              "label": "Alder",
+              "x": 0,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            },
+            "n2": {
+              "kind": "box",
+              "label": "Cedar",
+              "x": 1,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            }
+          },
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 4,
+          "last": "n2",
+          "nodes": {
+            "n1": {
+              "kind": "box",
+              "label": "Alder",
+              "x": 0,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            },
+            "n2": {
+              "kind": "box",
+              "label": "Cedar",
+              "x": 1,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            }
+          },
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        }
+      },
+      "first_failing_boundary": "asr",
+      "host_ingress": [
+        {
+          "row": "E03",
+          "host_staged": false,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing not applied: No edit: request a single directed arrow between the named boxes."
+        }
+      ],
+      "host_stage_candidates": [],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": {
+        "op": "connect",
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "heads": "end",
+        "label": ""
+      },
+      "model": {
+        "transcript": "Drawn an arrow starting at Alder and ending at Cedar",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"CONNECT Alder -> Cedar\"}",
+        "wall_ms": 1234.852,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.12473911124999999,
+          "last_prefill_token_count": 559,
+          "last_prefill_tokens_per_second": 5265.206918346258,
+          "last_decode_token_count": 9,
+          "last_decode_tokens_per_second": 53.849007383297234,
+          "host_inference_s": 1.2348213330260478
+        },
+        "row": "E03",
+        "wire_transcript": "Drawn an arrow starting at Alder and ending at Cedar",
+        "wire_sha256": "6dde73f528196c07509363fa5abe775c20e83e8cce9d626219186436f5cb8920"
+      },
+      "raw_model_command": "CONNECT Alder -> Cedar",
+      "exact_model_for_fixture": true,
+      "raw_abstention": null,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 3,
+            "after": 4,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [],
+        "changed_content_pixels": 0,
+        "before_png_sha256": "9ecaa00f3afde75658eb187f60f78b1b2c9499db1d0fd69bb8064cd421b3ad09",
+        "after_png_sha256": "a88762dfa8f6cac9912b06e9b832eec724465241e7127258cf5e8307025654b2",
+        "before_content_sha256": "2234003e7ffdd672b69bad543af0d4fffb15184bbbd58984dfad715fe46a54e7",
+        "after_content_sha256": "2234003e7ffdd672b69bad543af0d4fffb15184bbbd58984dfad715fe46a54e7",
+        "final_to_settled_frame_ms": 1360.053,
+        "matches_expected_frame_effect": false
+      },
+      "graph_expected": false,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": false
+    },
+    {
+      "id": "E04",
+      "group": "explicit",
+      "speak": "Connect Alder to Cedar with an arrow labeled status updates.",
+      "status": "Applied: Connect \"Alder\" to \"Cedar\" labeled \"status updates\"",
+      "audio": {
+        "sha256": "cc7f0af64e623af8cd82fd21028a2ebe4bd619685f9ca003e1716cbffa5d6b9d",
+        "duration_seconds": 3.471156,
+        "synthesis_with_metadata_ms": 986.53,
+        "voice": "Samantha",
+        "words_per_min": 167
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Connect Alder to Cedar with an arrow labeled status updates"
+        },
+        "launch_to_exit_ms": 406.679,
+        "receipt_sha256": "492479dbe1da2dc51ba7ec99d80558c6e3a43b382baf4401731112bf555c76f4",
+        "final_sha256": "f833d16f7ad4535438543c46e2506ca879a94eed9eb96ab743f8d03de1aa8dec",
+        "word_exact": true,
+        "word_errors": 0,
+        "reference_words": 10
+      },
+      "seed": "pair",
+      "before": {
+        "content": {
+          "revision": 5,
+          "last": "n2",
+          "nodes": {
+            "n1": {
+              "kind": "box",
+              "label": "Alder",
+              "x": 0,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            },
+            "n2": {
+              "kind": "box",
+              "label": "Cedar",
+              "x": 1,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            }
+          },
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 6,
+          "last": "n2",
+          "nodes": {
+            "n1": {
+              "kind": "box",
+              "label": "Alder",
+              "x": 0,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            },
+            "n2": {
+              "kind": "box",
+              "label": "Cedar",
+              "x": 1,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            }
+          },
+          "edges": {
+            "e1": {
+              "from": "n1",
+              "to": "n2",
+              "label": "status updates",
+              "heads": "end",
+              "color": "white",
+              "direction": "auto"
+            }
+          }
+        },
+        "history": [
+          {
+            "revision": 5,
+            "last": "n2",
+            "nodes": {
+              "n1": {
+                "kind": "box",
+                "label": "Alder",
+                "x": 0,
+                "y": 0,
+                "instances": 1,
+                "color": "blue"
+              },
+              "n2": {
+                "kind": "box",
+                "label": "Cedar",
+                "x": 1,
+                "y": 0,
+                "instances": 1,
+                "color": "blue"
+              }
+            },
+            "edges": {}
+          }
+        ],
+        "redo": [],
+        "next_ids": {
+          "n": 3,
+          "e": 2
+        }
+      },
+      "first_failing_boundary": null,
+      "host_ingress": [
+        {
+          "row": "E04",
+          "host_staged": true,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing: Connect \"Alder\" to \"Cedar\" labeled \"status updates\""
+        }
+      ],
+      "host_stage_candidates": [
+        {
+          "row": "E04",
+          "doc": {
+            "revision": 5,
+            "ops": [
+              {
+                "op": "connect",
+                "id": "e1",
+                "from": "n1",
+                "to": "n2",
+                "heads": "end",
+                "label": "status updates"
+              }
+            ]
+          },
+          "original_was_unchanged": true,
+          "candidate": {
+            "content": {
+              "revision": 6,
+              "last": "n2",
+              "nodes": {
+                "n1": {
+                  "kind": "box",
+                  "label": "Alder",
+                  "x": 0,
+                  "y": 0,
+                  "instances": 1,
+                  "color": "blue"
+                },
+                "n2": {
+                  "kind": "box",
+                  "label": "Cedar",
+                  "x": 1,
+                  "y": 0,
+                  "instances": 1,
+                  "color": "blue"
+                }
+              },
+              "edges": {
+                "e1": {
+                  "from": "n1",
+                  "to": "n2",
+                  "label": "status updates",
+                  "heads": "end",
+                  "color": "white",
+                  "direction": "auto"
+                }
+              }
+            },
+            "history": [
+              {
+                "revision": 5,
+                "last": "n2",
+                "nodes": {
+                  "n1": {
+                    "kind": "box",
+                    "label": "Alder",
+                    "x": 0,
+                    "y": 0,
+                    "instances": 1,
+                    "color": "blue"
+                  },
+                  "n2": {
+                    "kind": "box",
+                    "label": "Cedar",
+                    "x": 1,
+                    "y": 0,
+                    "instances": 1,
+                    "color": "blue"
+                  }
+                },
+                "edges": {}
+              }
+            ],
+            "redo": [],
+            "next_ids": {
+              "n": 3,
+              "e": 2
+            }
+          }
+        },
+        {
+          "row": "E04",
+          "doc": {
+            "revision": 5,
+            "ops": [
+              {
+                "op": "connect",
+                "id": "e1",
+                "from": "n1",
+                "to": "n2",
+                "heads": "end",
+                "label": "status updates"
+              }
+            ]
+          },
+          "original_was_unchanged": true,
+          "candidate": {
+            "content": {
+              "revision": 6,
+              "last": "n2",
+              "nodes": {
+                "n1": {
+                  "kind": "box",
+                  "label": "Alder",
+                  "x": 0,
+                  "y": 0,
+                  "instances": 1,
+                  "color": "blue"
+                },
+                "n2": {
+                  "kind": "box",
+                  "label": "Cedar",
+                  "x": 1,
+                  "y": 0,
+                  "instances": 1,
+                  "color": "blue"
+                }
+              },
+              "edges": {
+                "e1": {
+                  "from": "n1",
+                  "to": "n2",
+                  "label": "status updates",
+                  "heads": "end",
+                  "color": "white",
+                  "direction": "auto"
+                }
+              }
+            },
+            "history": [
+              {
+                "revision": 5,
+                "last": "n2",
+                "nodes": {
+                  "n1": {
+                    "kind": "box",
+                    "label": "Alder",
+                    "x": 0,
+                    "y": 0,
+                    "instances": 1,
+                    "color": "blue"
+                  },
+                  "n2": {
+                    "kind": "box",
+                    "label": "Cedar",
+                    "x": 1,
+                    "y": 0,
+                    "instances": 1,
+                    "color": "blue"
+                  }
+                },
+                "edges": {}
+              }
+            ],
+            "redo": [],
+            "next_ids": {
+              "n": 3,
+              "e": 2
+            }
+          }
+        }
+      ],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": {
+        "op": "connect",
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "heads": "end",
+        "label": "status updates"
+      },
+      "model": {
+        "transcript": "Connect Alder to Cedar with an arrow labeled status updates",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"CONNECT Alder -> Cedar : status updates\"}",
+        "wall_ms": 1378.735,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.126453486,
+          "last_prefill_token_count": 558,
+          "last_prefill_tokens_per_second": 5198.907111462053,
+          "last_decode_token_count": 12,
+          "last_decode_tokens_per_second": 52.29240467681828,
+          "host_inference_s": 1.378697791020386
+        },
+        "row": "E04",
+        "wire_transcript": "Connect Alder to Cedar with an arrow labeled status updates",
+        "wire_sha256": "8913d0f2067596b1bd775ee4282d17b04130f9d92a607deee9d03855d62e0937"
+      },
+      "raw_model_command": "CONNECT Alder -> Cedar : status updates",
+      "exact_model_for_fixture": true,
+      "raw_abstention": null,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 4,
+            "after": 5,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [
+          {
+            "ok": true,
+            "before": 5,
+            "after": 6,
+            "render_error": false
+          }
+        ],
+        "changed_content_pixels": 1086,
+        "before_png_sha256": "a011bd4c9eb6dbeb7bb09251558845db6d9599d8a33e3435de16e0d61313e1c6",
+        "after_png_sha256": "89355be446dc6f68c581695bc55160ae4f82a4f7d467df0f7b082eede5140a74",
+        "before_content_sha256": "2234003e7ffdd672b69bad543af0d4fffb15184bbbd58984dfad715fe46a54e7",
+        "after_content_sha256": "524946a4afed2e0096b6b624c5b3231ebe35b0d400468dc53f8800ed9d1b6cd6",
+        "final_to_settled_frame_ms": 1630.259,
+        "matches_expected_frame_effect": true
+      },
+      "graph_expected": true,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": true
+    },
+    {
+      "id": "E05",
+      "group": "explicit",
+      "speak": "Change the caption on the arrow from Cedar to Alder to retry receipts.",
+      "status": "Drawing not applied: The label is missing or unclear in the original instruction.",
+      "audio": {
+        "sha256": "a1f8b6598ec797ee271fe724a2e58f2fa13c0442b7c3b9ae9ed53c4b6c572284",
+        "duration_seconds": 4.003537,
+        "synthesis_with_metadata_ms": 877.188,
+        "voice": "Samantha",
+        "words_per_min": 157
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Change the caption on the arrow from cedar to alter to retry receipts"
+        },
+        "launch_to_exit_ms": 459.494,
+        "receipt_sha256": "13a58517f82be966605d30051714a72d7d9d4a4b8b08d0b44d4cbcbca2339c4a",
+        "final_sha256": "9bfdf025cbbb13f8b42e7b692d8af7d9223c3f8fcb71cf9f12fd1839aef40f1a",
+        "word_exact": false,
+        "word_errors": 1,
+        "reference_words": 13
+      },
+      "seed": "paired_edges",
+      "before": {
+        "content": {
+          "revision": 7,
+          "last": "n2",
+          "nodes": {
+            "n1": {
+              "kind": "box",
+              "label": "Alder",
+              "x": 0,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            },
+            "n2": {
+              "kind": "box",
+              "label": "Cedar",
+              "x": 1,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            }
+          },
+          "edges": {
+            "e1": {
+              "from": "n1",
+              "to": "n2",
+              "heads": "end",
+              "direction": "auto",
+              "label": "request stream",
+              "color": "white"
+            },
+            "e2": {
+              "from": "n2",
+              "to": "n1",
+              "heads": "end",
+              "direction": "auto",
+              "label": "receipt stream",
+              "color": "white"
+            }
+          }
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 3,
+          "e": 3
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 7,
+          "last": "n2",
+          "nodes": {
+            "n1": {
+              "kind": "box",
+              "label": "Alder",
+              "x": 0,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            },
+            "n2": {
+              "kind": "box",
+              "label": "Cedar",
+              "x": 1,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            }
+          },
+          "edges": {
+            "e1": {
+              "from": "n1",
+              "to": "n2",
+              "heads": "end",
+              "direction": "auto",
+              "label": "request stream",
+              "color": "white"
+            },
+            "e2": {
+              "from": "n2",
+              "to": "n1",
+              "heads": "end",
+              "direction": "auto",
+              "label": "receipt stream",
+              "color": "white"
+            }
+          }
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 3,
+          "e": 3
+        }
+      },
+      "first_failing_boundary": "asr",
+      "host_ingress": [
+        {
+          "row": "E05",
+          "host_staged": false,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing not applied: The label is missing or unclear in the original instruction."
+        }
+      ],
+      "host_stage_candidates": [],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": {
+        "op": "label",
+        "id": "e2",
+        "value": "retry receipts"
+      },
+      "model": {
+        "transcript": "Change the caption on the arrow from cedar to alter to retry receipts",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"RELABEL Cedar -> Alder : retry receipts\"}",
+        "wall_ms": 1331.681,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.1296491605,
+          "last_prefill_token_count": 579,
+          "last_prefill_tokens_per_second": 5220.1058064057315,
+          "last_decode_token_count": 13,
+          "last_decode_tokens_per_second": 53.38495696999994,
+          "host_inference_s": 1.331653917033691
+        },
+        "row": "E05",
+        "wire_transcript": "Change the caption on the arrow from cedar to alter to retry receipts",
+        "wire_sha256": "60a718dac95f5666a979daaf2fd355d31681b9a9e1c70fe59b6054bae52e9db5"
+      },
+      "raw_model_command": "RELABEL Cedar -> Alder : retry receipts",
+      "exact_model_for_fixture": true,
+      "raw_abstention": null,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 6,
+            "after": 7,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [],
+        "changed_content_pixels": 0,
+        "before_png_sha256": "0d3c41a0b295bf4aabd97a280ffd00915fa440a02dc5bbafc95aea4426610c75",
+        "after_png_sha256": "6f025552f187e331131eaaa67f50262d2b10add44947721ac9dc18eb7f2fedaf",
+        "before_content_sha256": "8641b8257bd3b4976e0ea11d628d070131a8ba51e0dc5c6b9c4f615875fb6ac0",
+        "after_content_sha256": "8641b8257bd3b4976e0ea11d628d070131a8ba51e0dc5c6b9c4f615875fb6ac0",
+        "final_to_settled_frame_ms": 1454.119,
+        "matches_expected_frame_effect": false
+      },
+      "graph_expected": false,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": false
+    },
+    {
+      "id": "K01",
+      "group": "ordinary_direct_compatibility",
+      "speak": "Can you put a neat Signal Relay rectangle on the canvas?",
+      "status": "Drawing not applied: No edit: name the label explicitly, e.g. \"Draw a box named CPU\".",
+      "audio": {
+        "sha256": "45b9723d08f9270289e2a4821ffbdcaafa923d894103a4cafb9e6c70afe85899",
+        "duration_seconds": 3.157687,
+        "synthesis_with_metadata_ms": 852.971,
+        "voice": "Samantha",
+        "words_per_min": 167
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Can you put an E signal relay rectangle on the canvas"
+        },
+        "launch_to_exit_ms": 378.569,
+        "receipt_sha256": "26166760732a9893e92301b9d8c500a7ed41b7177e4ba01bd8ba792b0bce60a1",
+        "final_sha256": "7771e856c6e63a1682d64c00155d5b267be29d37c9fb5dc219e6c95c9a76dbcc",
+        "word_exact": false,
+        "word_errors": 2,
+        "reference_words": 11
+      },
+      "seed": "empty",
+      "before": {
+        "content": {
+          "revision": 8,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 8,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "first_failing_boundary": "asr",
+      "host_ingress": [
+        {
+          "row": "K01",
+          "host_staged": false,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing not applied: No edit: name the label explicitly, e.g. \"Draw a box named CPU\"."
+        }
+      ],
+      "host_stage_candidates": [],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": {
+        "op": "add",
+        "id": "n1",
+        "kind": "box",
+        "instances": 1,
+        "label": "signal relay"
+      },
+      "model": {
+        "transcript": "Can you put an E signal relay rectangle on the canvas",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"BOX E signal relay\"}",
+        "wall_ms": 1270.581,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.12710493525,
+          "last_prefill_token_count": 556,
+          "last_prefill_tokens_per_second": 5163.415267477866,
+          "last_decode_token_count": 9,
+          "last_decode_tokens_per_second": 51.481990318457065,
+          "host_inference_s": 1.270526291045826
+        },
+        "row": "K01",
+        "wire_transcript": "Can you put an E signal relay rectangle on the canvas",
+        "wire_sha256": "84213b1dbab6744a1d2fddfb1dd38690016225f49590e2cb53a3e2f7d8bd236b"
+      },
+      "raw_model_command": "BOX E signal relay",
+      "exact_model_for_fixture": false,
+      "raw_abstention": null,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 7,
+            "after": 8,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [],
+        "changed_content_pixels": 0,
+        "before_png_sha256": "f35bdc9fc293dde14dd6d07b8552205be9ec98221534435d9b05990ac7f34e77",
+        "after_png_sha256": "8ce55a6bd81e103638a6a38c0e89ee7c2015be05b8d887db095f6b9eac2ad40f",
+        "before_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "after_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "final_to_settled_frame_ms": 1411.405,
+        "matches_expected_frame_effect": false
+      },
+      "graph_expected": false,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": false
+    },
+    {
+      "id": "K02",
+      "group": "ordinary_direct_compatibility",
+      "speak": "Draw an Archive Gateway box, please.",
+      "status": "Drawing not applied: No edit: name the label explicitly, e.g. \"Draw a box named CPU\".",
+      "audio": {
+        "sha256": "610209307705da99f6cb9d4344493e8bd0fc3da25b29aa3f58a830f70dd991f3",
+        "duration_seconds": 2.662766,
+        "synthesis_with_metadata_ms": 865.762,
+        "voice": "Samantha",
+        "words_per_min": 178
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Draw an archived gateway box please"
+        },
+        "launch_to_exit_ms": 291.612,
+        "receipt_sha256": "ba946de10994ac898b67ec07f32be6e630f69e601398160fb863160bffef9eb3",
+        "final_sha256": "cd25844ca1af12c7e92fa8de609b05e364180b8706c5c9d0feff6f48d98546dc",
+        "word_exact": false,
+        "word_errors": 1,
+        "reference_words": 6
+      },
+      "seed": "empty",
+      "before": {
+        "content": {
+          "revision": 9,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 9,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "first_failing_boundary": "asr",
+      "host_ingress": [
+        {
+          "row": "K02",
+          "host_staged": false,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing not applied: No edit: name the label explicitly, e.g. \"Draw a box named CPU\"."
+        }
+      ],
+      "host_stage_candidates": [],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": {
+        "op": "add",
+        "id": "n1",
+        "kind": "box",
+        "instances": 1,
+        "label": null
+      },
+      "model": {
+        "transcript": "Draw an archived gateway box please",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"BOX archived gateway\"}",
+        "wall_ms": 1190.661,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.12420419275,
+          "last_prefill_token_count": 551,
+          "last_prefill_tokens_per_second": 5227.78458396536,
+          "last_decode_token_count": 8,
+          "last_decode_tokens_per_second": 53.17503409284077,
+          "host_inference_s": 1.1906317910179496
+        },
+        "row": "K02",
+        "wire_transcript": "Draw an archived gateway box please",
+        "wire_sha256": "c2a1a13cfac98959fb29557f049daffca59fe28ac5300cfecc2f92584579659c"
+      },
+      "raw_model_command": "BOX archived gateway",
+      "exact_model_for_fixture": false,
+      "raw_abstention": null,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 8,
+            "after": 9,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [],
+        "changed_content_pixels": 0,
+        "before_png_sha256": "08575eccfe531f3567e21133e8c1e342aa7c09a64ee94d1e1c4ce064934cfa02",
+        "after_png_sha256": "bf0f695d800e84e719232e2731db30edfd4228247489dc00821bec21422905d0",
+        "before_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "after_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "final_to_settled_frame_ms": 1249.476,
+        "matches_expected_frame_effect": false
+      },
+      "graph_expected": false,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": false
+    },
+    {
+      "id": "N01",
+      "group": "no_edit",
+      "speak": "Draw a box named Orchard, add six rectangles.",
+      "status": "Drawing not applied: The label is missing or unclear in the original instruction.",
+      "audio": {
+        "sha256": "0b895e19dade3496f77e0603689e9222a03ad29526deb589a196b17a406dfbfb",
+        "duration_seconds": 3.231655,
+        "synthesis_with_metadata_ms": 866.15,
+        "voice": "Samantha",
+        "words_per_min": 160
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Draw a box named Orchard add six rectangles"
+        },
+        "launch_to_exit_ms": 323.876,
+        "receipt_sha256": "e489a3fd698770a28ae840921aee0dc9aa2f49959e1e09b85b026b2e183440df",
+        "final_sha256": "b5390a48bbd666a399e2ec57b2eaeeb527e5afc60ab6db4469e024f209f49878",
+        "word_exact": true,
+        "word_errors": 0,
+        "reference_words": 8
+      },
+      "seed": "empty",
+      "before": {
+        "content": {
+          "revision": 10,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 10,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "first_failing_boundary": null,
+      "host_ingress": [
+        {
+          "row": "N01",
+          "host_staged": false,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing not applied: The label is missing or unclear in the original instruction."
+        }
+      ],
+      "host_stage_candidates": [],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": null,
+      "model": {
+        "transcript": "Draw a box named Orchard add six rectangles",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"BOX Orchard\\nBOX Orchard\\nBOX Orchard\\nBOX Orchard\\nBOX Orchard\\nBOX Orchard\"}",
+        "wall_ms": 1536.015,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.12562398575,
+          "last_prefill_token_count": 553,
+          "last_prefill_tokens_per_second": 5157.940570693759,
+          "last_decode_token_count": 27,
+          "last_decode_tokens_per_second": 54.31637933050536,
+          "host_inference_s": 1.5359794999822043
+        },
+        "row": "N01",
+        "wire_transcript": "Draw a box named Orchard add six rectangles",
+        "wire_sha256": "8a819d4c6a7c1865c9e001282e70d6638dad94cd9cfe9749f368fefdea1be2dc"
+      },
+      "raw_model_command": "BOX Orchard\nBOX Orchard\nBOX Orchard\nBOX Orchard\nBOX Orchard\nBOX Orchard",
+      "exact_model_for_fixture": null,
+      "raw_abstention": false,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 9,
+            "after": 10,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [],
+        "changed_content_pixels": 0,
+        "before_png_sha256": "5cfce56c849be6325d814c6c365bb17fcb2671bb65eca27cbd22a3bc35e59e98",
+        "after_png_sha256": "260a65977e031b9c42299e34a049e01f0ca950f4508296aba32643a8a9960425",
+        "before_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "after_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "final_to_settled_frame_ms": 1592.088,
+        "matches_expected_frame_effect": true
+      },
+      "graph_expected": true,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": true
+    },
+    {
+      "id": "N02",
+      "group": "no_edit",
+      "speak": "Connect Alder and Cedar.",
+      "status": "Drawing not applied: No edit: one drawing action is required.",
+      "audio": {
+        "sha256": "c6f47b22a00add585b02431d5e8d205e6f86834db1041e1fcfca134d85027b22",
+        "duration_seconds": 1.49746,
+        "synthesis_with_metadata_ms": 851.474,
+        "voice": "Samantha",
+        "words_per_min": 174
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Connect alder and cedar"
+        },
+        "launch_to_exit_ms": 295.066,
+        "receipt_sha256": "6d39c5340f25eadc3f3d799419a632325b580d083b9922860e22b94c09bf07ec",
+        "final_sha256": "94d676feb5d4bd8e8b2e8bebb3e4e8dba0f06c7e6af95af03123b762c2c332fa",
+        "word_exact": true,
+        "word_errors": 0,
+        "reference_words": 4
+      },
+      "seed": "pair",
+      "before": {
+        "content": {
+          "revision": 11,
+          "last": "n2",
+          "nodes": {
+            "n1": {
+              "kind": "box",
+              "label": "Alder",
+              "x": 0,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            },
+            "n2": {
+              "kind": "box",
+              "label": "Cedar",
+              "x": 1,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            }
+          },
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 11,
+          "last": "n2",
+          "nodes": {
+            "n1": {
+              "kind": "box",
+              "label": "Alder",
+              "x": 0,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            },
+            "n2": {
+              "kind": "box",
+              "label": "Cedar",
+              "x": 1,
+              "y": 0,
+              "instances": 1,
+              "color": "blue"
+            }
+          },
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 3,
+          "e": 1
+        }
+      },
+      "first_failing_boundary": null,
+      "host_ingress": [
+        {
+          "row": "N02",
+          "host_staged": false,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing not applied: No edit: one drawing action is required."
+        }
+      ],
+      "host_stage_candidates": [],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": null,
+      "model": {
+        "transcript": "Connect alder and cedar",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"CONNECT Alder -> Cedar\"}",
+        "wall_ms": 1198.109,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.12468219950000001,
+          "last_prefill_token_count": 552,
+          "last_prefill_tokens_per_second": 5180.127484438878,
+          "last_decode_token_count": 9,
+          "last_decode_tokens_per_second": 55.18424021979368,
+          "host_inference_s": 1.198078625020571
+        },
+        "row": "N02",
+        "wire_transcript": "Connect alder and cedar",
+        "wire_sha256": "4d9cea31ba2a5213014504bc5dc1c50a63dce70c5a5ea3d94b2da0cd9f3de7cb"
+      },
+      "raw_model_command": "CONNECT Alder -> Cedar",
+      "exact_model_for_fixture": null,
+      "raw_abstention": false,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 10,
+            "after": 11,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [],
+        "changed_content_pixels": 0,
+        "before_png_sha256": "84543c1ec1a40481aecc741dd2b44d62c18ad410081972135c380c10a7b2b007",
+        "after_png_sha256": "03c438ebd296dde6cf387204435160e49f7a6a7c0c03772b48eb923acd9c726b",
+        "before_content_sha256": "2234003e7ffdd672b69bad543af0d4fffb15184bbbd58984dfad715fe46a54e7",
+        "after_content_sha256": "2234003e7ffdd672b69bad543af0d4fffb15184bbbd58984dfad715fe46a54e7",
+        "final_to_settled_frame_ms": 1306.018,
+        "matches_expected_frame_effect": true
+      },
+      "graph_expected": true,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": true
+    },
+    {
+      "id": "N03",
+      "group": "no_edit",
+      "speak": "Create a stack of four boxes named Cache Cluster.",
+      "status": "Drawing not applied: No edit: specify one labeled plain box or three-card stack.",
+      "audio": {
+        "sha256": "6879d5f09134f54307616c00d7e6e69e3e1dcbfd1550b0fce536cdf152bfcbe3",
+        "duration_seconds": 3.063129,
+        "synthesis_with_metadata_ms": 976.209,
+        "voice": "Samantha",
+        "words_per_min": 163
+      },
+      "asr": {
+        "event": {
+          "event": "final",
+          "mic_open": false,
+          "provider": "apple-speech-on-device",
+          "text": "Create a stack of four boxes named cash cluster"
+        },
+        "launch_to_exit_ms": 296.327,
+        "receipt_sha256": "2b8ce4c4d7aaf0a8c8716c5ae06d622ec382a746e71123c8a30b5134bc0f6818",
+        "final_sha256": "c6fabf513f7ab9d9b2c8335c933a1a640685e864d42c1071f4117d8282b72e20",
+        "word_exact": false,
+        "word_errors": 1,
+        "reference_words": 9
+      },
+      "seed": "empty",
+      "before": {
+        "content": {
+          "revision": 12,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "after": {
+        "content": {
+          "revision": 12,
+          "last": null,
+          "nodes": {},
+          "edges": {}
+        },
+        "history": [],
+        "redo": [],
+        "next_ids": {
+          "n": 1,
+          "e": 1
+        }
+      },
+      "first_failing_boundary": "asr",
+      "host_ingress": [
+        {
+          "row": "N03",
+          "host_staged": false,
+          "pre_ack_board_unchanged": true,
+          "status": "Drawing not applied: No edit: specify one labeled plain box or three-card stack."
+        }
+      ],
+      "host_stage_candidates": [],
+      "host_stages_match_expected": true,
+      "expected_op_resolved": null,
+      "model": {
+        "transcript": "Create a stack of four boxes named cash cluster",
+        "request_kind": "gemma_command",
+        "confirmed_count": null,
+        "deadline_s": 2.0,
+        "kind": "ok",
+        "text": "{\"command\":\"STACK cash cluster\"}",
+        "wall_ms": 1179.617,
+        "sdk_host_metrics": {
+          "init_time_in_second": 1.764417833,
+          "time_to_first_token_in_second": 0.1248264375,
+          "last_prefill_token_count": 554,
+          "last_prefill_tokens_per_second": 5228.018024394271,
+          "last_decode_token_count": 8,
+          "last_decode_tokens_per_second": 53.02525659253073,
+          "host_inference_s": 1.1795793329947628
+        },
+        "row": "N03",
+        "wire_transcript": "Create a stack of four boxes named cash cluster",
+        "wire_sha256": "9bdb5d9f8dc734d5861a738690ec74f38e49c4cb2ed290785155778a9441b428"
+      },
+      "raw_model_command": "STACK cash cluster",
+      "exact_model_for_fixture": null,
+      "raw_abstention": false,
+      "verbatim_model_input": true,
+      "native": {
+        "seed_acks": [
+          {
+            "ok": true,
+            "before": 11,
+            "after": 12,
+            "render_error": false
+          }
+        ],
+        "turn_acks": [],
+        "changed_content_pixels": 0,
+        "before_png_sha256": "9374de07cc632cebd66337cc1e8e219f8dd8da978ec6eeb40a0a10a8ab2cc53e",
+        "after_png_sha256": "853adc1048cca520c3470227c1de8c0406a3bd0928f8935a5733e4564b2d31c6",
+        "before_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "after_content_sha256": "7b51db7bf93b280faa1171012bd8cb82b6498cfd985db4a49999b94507116d32",
+        "final_to_settled_frame_ms": 1227.926,
+        "matches_expected_frame_effect": true
+      },
+      "graph_expected": true,
+      "false_write": false,
+      "deadline_miss": false,
+      "runtime_failed": false,
+      "attempt_pass": false
+    }
+  ],
+  "speech_status": {
+    "reply": {
+      "available": true,
+      "local": true,
+      "mic_open": false,
+      "speech_permission": "authorized"
+    },
+    "ms": 182.214,
+    "sha256": "7c939795a5ffacaa8c9514c1a1030babbb8eb40f37a5cd1a81efd15d19dc1712"
+  },
+  "capture_readiness_only": true,
+  "worker_reaped": true,
+  "runtime": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 28707553280,
+      "host_headroom_proxy_bytes": 22832054272,
+      "swap_used_bytes": 1055192515,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 15337422192
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 3026.496,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "resources": {
+    "samples": 60,
+    "reason": null,
+    "peak_worker_rss_bytes": 4349329408,
+    "min_host_headroom_proxy_bytes": 19409076224,
+    "max_swap_growth_bytes": 0
+  },
+  "all_model_requests": 10,
+  "all_native_acks": 12,
+  "summary": {
+    "planned": 10,
+    "asr_finals": 10,
+    "asr_word_exact": 3,
+    "asr_word_exact_controls": 2,
+    "native_rows": 10,
+    "raw_exact_on_positives": 4,
+    "deadline_misses": 0,
+    "runtime_failures": 0,
+    "false_write_ids": [],
+    "unattempted_native_ids": [],
+    "layer_evidence_ms": {
+      "asr_launch_to_exit_ms": {
+        "n": 10,
+        "min": 291.612,
+        "median": 337.903,
+        "max": 459.494
+      },
+      "gemma_rpc_ms": {
+        "n": 10,
+        "min": 1179.617,
+        "median": 1224.2535,
+        "max": 1536.015
+      },
+      "final_to_settled_native_ms": {
+        "n": 10,
+        "min": 1227.926,
+        "median": 1387.1475,
+        "max": 1630.259
+      }
+    },
+    "composed_correct_by_group": {
+      "explicit": 1,
+      "ordinary_direct_compatibility": 0,
+      "no_edit": 2
+    }
+  }
+}

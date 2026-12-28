@@ -281,3 +281,192 @@ The historical mode rollout above has been superseded. The only public launch us
 The current one-app software suite independently passed **264 tests in 3.155 s**. It checks that former public mode flags and native fixture launch are rejected, that an unavailable worker cannot produce an edit, and that the correlated Gemma transport fails closed on timeout, malformed output or cancellation. A separate offline historical-contract suite passed **20 tests** and is not counted in current app acceptance.
 
 **Single-launch live smoke passed.** The [public native result](evidence/m3/runtime/single-launch-native-public.json) passed **16/16 checks**: eight typed and eight injected English finals, using the sole app launch without a mode flag and real pinned Gemma 4 E2B. The complete utterance reached Gemma; checks covered an ordinary box, multiword labels, a three-card stack, labeled arrow creation, arrow relabeling, and rejection of malformed output. Native decisions took **1.278–1.589 s**: all 16 under 2 seconds, none under 1. No physical mic was used, swap did not grow, and the worker was reaped. The current software suite passed 264 checks and the archival suite passed 20 separately. This public smoke did not rerun or supersede the broader **16/20** held-out result. The current build remains a working-tree candidate, not staged or promoted. M4 is unchanged.
+
+## 27 December 2026, 01:22 IST | M4 kickoff: plan against the M3 that shipped
+
+**Starting point.** Verified local HEAD `e647d3c17c8881550d7ff027fb36fdcf6feb649a`, M2 `874dabd`, M1 `3bf13de`. This is a new planning decision, not a rewrite of the earlier working-tree observations: Mohit pushed the M3 checkpoint to personal GitHub. One local Gemma-first path shipped. Its [native public smoke](evidence/m3/runtime/single-launch-native-public.json) was 16/16, using eight typed and eight injected-final requests. The prior [semantic holdout](evidence/m3/runtime/experiment-d-semantic-matrix-native-v3.json) remains 16/20 across both channels, no wrong edits; two distinct correct model proposals were declined by the host. These are **prior measurements**, not M4 passes. The physical and meeting gates remain as recorded in [M2 acceptance](M2-ACCEPTANCE.md).
+
+**Decision.** Replace the original “train a model next” sequence with [M4 explicit edit reliability, M5 connected speech, M6 reproducible install](MILESTONES.md#delivery-order). Changing model size does not remedy these two observed host decisions. Keep the model-first boundary and fixed-three stacks; judge a change by the visible graph, not a parsed model string. The planning edit changes no runtime code. The M6 install gate still needs an independent machine; mocked audio and a clean checkout on the same Mac are not substitutes.
+
+**Kickoff checks:** `git status --short --branch` (clean before the planning edit); `git rev-parse HEAD`; `git log -3 --oneline`; inspected the M3 public/held-out evidence, current command reference, renderer comparison, and prior delivery plans. No new model, audio, renderer or physical trials in this planning stage.
+
+**Next unchecked task:** freeze independent M4 scoring and fixtures, fix the existing connect-vs-relabel validation boundary, and verify positive and adverse outcomes through real Gemma and the native UI. Save the exact result and outstanding TODO before independent review. The user owns the eventual push.
+
+### M4 candidate 1 independent review
+
+- Frozen candidate passed 268 active tests and 20 archival checks. Both known M3 validator misses passed with recorded model replies. The scripted narrow and wide ManimGL baseline used fixtures, not a physical mic.
+- A separate reviewer found three reproducible wrong mutations when injecting incorrect proposals: a longer unknown endpoint collapsed to a shorter known name, a question changed an edge label, and a mixed request silently applied only one part. This is a host safety failure, not a measured live-model error rate.
+- The independent native evaluator stopped before any blind request was sent or scored. Gemma initialization had started in a guarded hidden process; there is no real-model result for this candidate. Held-out cases remain sealed. M4 has not passed, no milestone commit was made, and M5 did not start.
+- Next: account for complete endpoint names, distinguish questions from edit directives, and reject partial compound edits. Add public reproductions, re-review a frozen candidate, then run the sealed gate.
+
+### M4 candidate 2 independent review
+
+- Candidate `dd3f5a1c` passed 271 active tests. The reviewer reproduced remaining false edits on instructions about monitoring, document/mock creation, and drawing constraints outside the supported action. These were injected reply tests. Passing the targeted regressions did not close the broader authority problem.
+- The review kept the blind live run sealed. Next candidate will require the proposed drawing artifact to be the object of a direct request and account for its full argument phrase, instead of relying on a drawing word and a shape mention somewhere in the sentence. Clearly unsupported or ungrounded requests leave the board unchanged. Gemma still receives the full original utterance first.
+
+### M4 candidate 3 independent review
+
+- Candidate `ff029fd9` passed 274 active tests. Independent software checks verified the earlier blockers and kept the typed and synthetic-final edit journeys green. Both reviewers found unsafe direction inference remained: an outbound verb with a source but no recipient could be interpreted as an arrow into the subject. Unquoted unsupported qualifiers, counts and competing names could still be mistaken for the label, and some valid direction/quoted-caption forms were refused.
+- The gate remains open. One targeted pass will tighten verb/direction agreement and distinguish opaque quoted labels from unquoted modifiers or counts. If the same classes recur after that, recheck the policy boundary between auto-applied direct edits and user-reviewed uncertain drafts rather than layering more phrase patterns onto the model-first path.
+
+### M4 candidate 4 independent review
+
+- Candidate `dc0123fc` passed 277 active tests. Both independent reviewers reproduced prior fixes. Fresh injected-reply cases still wrongly committed: an unsupported style or quantity became a label, and conflicting source markers became a directed edge or an existing edge caption change. These were not live-model or microphone results.
+- Kept the blind set sealed. Preserved the V4 work in a local snapshot; no milestone commit or push.
+- Decision: stop layering English phrase patterns on this candidate. Review a narrow automatic edit path with independently witnessed fields, plus clarification or a non-mutating draft for unresolved but supported intent. Ordinary clear supported edits should remain immediate. Treat a draft as distinct from a completed edit in evaluation. Do not start M5 until M4 is verified and committed.
+
+### M4 candidate 5 compatibility experiment
+
+- Candidate `b5e63c7` binds each directed endpoint once, blocks repeat links from the direct path, and asks for an explicit name where an implicit label may hide a modifier. The unchanged full suite ran 280 tests with seven errors. Six are natural attributive forms that were supported before; one fixture uses a duplicate connection to construct an ambiguous pre-existing board. Tests were not revised to count the refusals as passes.
+- This candidate remains unpromoted. The stricter witness is not acceptable on its own if it removes ordinary M3 speech. Independent reviewers will recommend the smallest way to recover that workflow. A public, non-mutating real-Gemma diagnostic can distinguish what the model actually proposes from the deliberately wrong replies used in authority tests. The held-out release set stays sealed.
+
+### M4 public real-model diagnostic and decision checkpoint
+
+- [Public diagnostic](evidence/m4/PUBLIC-DIAGNOSTIC.md): 28 guarded E2B calls, no board mutation or physical mic. Compact 6/14 exact proposal outcomes, experimental typed 3/14; both proposed edits for all eight abstain/clarify controls. All calls were under two seconds, zero swap growth. This was not a release run.
+- The scratch noun-role probe restored six bare-label positives but misclassified six of 27 adverse requests. Independent reviewers recommend clarifying only when a phrase could be an unsupported modifier, quantity or ambiguous literal, with clear edits drawing immediately. The original M4 gate remains open; choosing a narrower automatic scope requires explicitly documenting it and keeping the original regressions visible.
+- Pause milestone promotion on that product choice. The shipped M3 commit is unchanged; working experiments and evidence are local. No milestone commit, push, publication or M5 implementation.
+
+### M4 resumed with targeted clarification
+
+Mohit chose the narrow clarification flow. Separate compiler and controller work started on at most one unresolved literal slot, no board mutation before a clear answer, and instant behavior for clear commands. The independent evaluation will check refusal, cancellation, stale state and normal workflow alongside recovery. Earlier candidate results remain unchanged.
+
+### M4 integrated clarification candidate (V6)
+
+- Implemented one short label question for an independently clear unnamed box or fixed-three stack. Scoped next finalized reply can resolve that one slot; no edit before a grounded answer and visible frame acknowledgment. Clear supported commands still have no Apply step. New commands, control changes, stale or expired state discard the question.
+- Nine new simulated controller checks and 20 historical checks passed. Full active suite ran 292 checks with the same seven prior compatibility errors (six bare-label commands and one parallel-edge seed fixture). Independent review is in progress; no newer real Gemma, native screen, acoustic, or sealed result is claimed.
+
+### M4 V6b scoped answer and frame freshness
+
+- Independent V6 injected tests found that punctuationless instructions, such as a second drawing command after a label, could be swallowed as the label. V6b requires one exact bare token or an explicitly delimited complete literal for a scoped answer. Direct unambiguous multiword naming remains separate; the next command still goes to Gemma as written. The UI checks freshness before swapping candidate renderables and again at acknowledgment.
+- Full suite: 298 checks, two failures and eight errors. The original six bare-label misses and the duplicate-edge setup error remain. Three V6 bare-multiword clarification expectations also still fail and were not weakened. Exact one-word, quoted, cancellation and preflight checks passed. No screen, microphone, sealed run or release pass.
+- Independent re-review and strict non-mutating public E2B attribution follow. Explicit speech quotation is evidence for boundary safety, not proof the resulting interaction is natural enough.
+
+### V6b read-only attribution and next validator pass
+
+The [public Gemma diagnostic](evidence/m4/PUBLIC-DIAGNOSTIC.md#v6b-public-clarification-attribution) traced the six legacy misses to host rejection of correct model proposals. Independent injected review passed scoped compound-reply containment but found the same boundary bug in direct named boxes and captions. Share one literal-boundary witness across both paths and measure compatibility against the existing bar. No sealed automation, milestone commit or push.
+
+### V7 review and next bounded proof
+
+V7 fixed the original direct-label tail examples, but independent injected tests found that second actions using quantified nouns could still become labels or captions. Focused scoped clarification passed; full suite 299 with 10 known compatibility issues. The glossary scratch comparison restored one of six legacy positives, not enough to resolve the regression. The [17-call public comparison](evidence/m4/PUBLIC-DIAGNOSTIC.md#v7-scoped-context-projection) did not fix the written-quote failure; keep transport unchanged. Proceed only with a scratch proof of positively delimited labels and captions; preserve old automatic results, and don't use another list of residual phrases to claim authority.
+
+### V8 strict delimiter proof, scratch only
+
+The proof stopped 22/22 adverse cases, versus 19/22 for V7, including all three quantified residuals. On matched public name and caption cases, automatic unquoted results fell from 25/26 to 5/26. All 26 equivalents with exact written delimiters and all 26 with exact spoken delimiters passed with injected correct proposals. The unchanged 299-check suite increased from 10 to 26 issues. The proof is not a usable replacement; it was not merged to the working source and does not establish what live Gemma will return on quotations.
+
+Next, test one independently witnessed direct boundary without a phrasebook, and separately a scratch exact label field when the user has authorized the whole edit and just one datum is missing. Text entered into a dedicated label field is data and is not a second diagram request. Neither recovery nor structured input counts as first-turn voice automation. Keep the sealed gate untouched.
+
+### M4 optional exact-label recovery
+
+The preregistered offline clause-witness ablation stopped at prerequisites. No suitable clause/dependency parser was available in the checked local environments. macOS lexical tagging is not evidence of clause boundaries; earlier lexical tests admitted six adverse cases. No dependency was downloaded, no new model was invoked and no score was claimed.
+
+A separate exact-label field passed independent scratch proof (eight focused tests), then was integrated into the local M4 experiment behind an explicit blank `Type label` action for a current single-slot question. Enter writes literal text only after the normal frame acknowledgment, without a second diagram inference. Ordinary commands remain Gemma-first. The 13 focused checks passed and the full software suite ran 312 with the same 10 broader issues.
+
+Independent app event review exposed one gap before a real window trial: focus could leave and return before repaint, allowing late field text into the normal command editor. Keep cancelled field input quarantined until explicit return to commands, then re-review and test hidden ManimGL with fixture inference at both sizes. This is recovery-only evidence and does not satisfy the automatic milestone gate.
+
+### M4 exact-label native fixture diagnostic
+
+On manifest `495ad39e` the hidden ManimGL workflow passed all seven scoped checks at 800×450 and 1280×720. Four publications per window were explicitly acknowledged after a real GL draw. Exact text produced the intended label with no additional model call, Undo recovered the canvas, cancelled and expired fields did not apply, and ordinary typed and injected-final requests returned to the model-first fixture. An inactive GL repaint followed by stale Return and text before a focused repaint did not escape the exact-field fence. Setup used synthetic command data, a fake model and a fake recognizer, not actual spoken input or E2B. The first narrow-window fault was preserved separately.
+
+Evidence: [800×450 receipt](evidence/m4/label-field-native/800x450/result.json) and [1280×720 receipt](evidence/m4/label-field-native/1280x720/result.json), with synthetic screenshots. This validates only optional recovery UI. No automatic voice gate, sealed suite, milestone completion, commit or push is claimed.
+
+### M4 independent syntax witness rejected
+
+The [frozen offline syntax probe](evidence/m4/PUBLIC-DIAGNOSTIC.md#independent-offline-dependency-witness) fell well below the public gate and allowed a definite conflicting count in one input form. Do not add a syntax-model runtime or continue tuning it against these public cases. The optional exact-label field remains useful separately; neither this probe nor its CPU timing improves the automatic voice score. M4 remains on hold and M5 has not started.
+
+### Test fixture integrity and overnight checkpoint
+
+The old parallel-edge relabel test seeded a pre-existing duplicate using the current user-facing connect route. That route now refuses a duplicate. Test setup now seeds the same persisted shape through trusted low-level board operations. An independent reviewer verified identical graph, edge order, IDs, allocator and history, with the actual relabel assertions unchanged. A separate test verifies new blank/captioned duplicates refuse but reverse edges are allowed. Another fixture verifies a persisted parallel graph containing directed and unheaded edges round-trips. Production file hashes did not change in this pass.
+
+Latest full software: 314 checked, 9 genuine compatibility failures (six legacy bare-name forms and three bare-multiword clarification expectations); historical 20/20. Optional exact-label field: 7/7 per hidden window size with fake Gemma and synthetic input. The larger automatic feature remains on hold: none of grammar extensions, strict quoting, shorter prompt or standalone dependency parsing cleared the coverage and wrong-edit checks together. Do not spend the sealed test set, switch defaults, claim acoustic or live-native success, or start M5. Shipped M3 remains `e647d3c`. M4 work and test evidence stay local, with no commit, push or X release post.
+
+Resume automatic work only on a materially different small, reviewable design that preserves ordinary requests and independent no-write checks. Preserve the option to enter an exact label for an otherwise established edit without automatic credit. Checkpoints do not count as milestone commits.
+
+### Dec 27 M4 restart: registered values in an explicit pending slot
+
+Independent baseline reproduced 314 active checks with nine incompatibilities, 20/20 historical and 14/14 exact-field. A fresh public injected panel scored 7/12 exact positive and 13/16 no-write before changes. Existing/reopened board labels did not confer authority in a new utterance. Two scratch shared-veto ideas caught those three controls but left six of twelve fresh adverse cases able to stage wrong edits at best; one also withheld a valid name. Do not integrate them or open the held-out gate.
+
+An isolated new design fills a live one-use box/stack name slot only on an expressly addressed reply, exact entire supported term and matching Gemma proposal. It is not global speech vocabulary or authority from board history. Independent scratch tests recovered the three historical scoped expectations. Integrated locally: 317 active checks, six unchanged direct bare-name errors; historical 20/20. The broader safety cases were unchanged. Independent review found two scoped edge cases (exact `load balancer` blocked by an out-of-slot host word check, and Unicode confusables in the model proposal); targeted correction and re-review pending. No actual model, acoustic, native acceptance or milestone promotion in this pass.
+
+Scoped correction keeps exact `load balancer` valid only as a complete literal for an existing label slot, and rejects Unicode model/source confusables before ASCII case-insensitive matching. Independent software: 318 active with six unchanged direct errors; 20/20 historical. The [frozen real-Gemma read-only diagnostic](evidence/m4/PUBLIC-DIAGNOSTIC.md#dec-27-explicit-known-name-reply) scored 8/9, short of its 9/9 bar. No board edit, live native window, microphone, acceptance, commit or push. Do not generalize this reply result to direct speech.
+
+### Real synthetic speech file to canvas
+
+A standalone app obtained Speech Recognition permission, then the sample audio returned an actual Apple on-device final without opening the mic. The [one-turn composed test](evidence/m4/file-asr-canvas/README.md) forwarded that exact final to real E2B and hidden ManimGL: one box, one native frame acknowledgment and one undo entry. Final to canvas 1.388 s (not acoustic latency). Independent public audio cohort preparation follows; no M4 release or M5/M6 re-plan gate yet.
+
+### Ten-case public synthetic file audio diagnostic
+
+The [frozen public set and results](evidence/m4/file-asr-canvas/public-ten/) scored 3/10 strict intended outcomes: one of five explicit edits, zero of two plain-name compatibility cases and two of three no-edit controls. On-device recognition returned all ten finals; normalized exact words in three, aggregate nine word errors over 83 reference tokens. One deviation was a missing article that still led to the right drawing; others included a misheard label, endpoint, or verb. All actual finalized bytes went to Gemma without correction. Two exact rendered edits relative to actual transcripts; both observed visually. No control wrote to the board, but one of those controls was misheard and did not earn strict success. All three control proposals were non-abstentions from Gemma, one malformed. No audio-loop device or physical microphone was used.
+
+Median ASR launch-to-exit 0.338 s (recorded file, not acoustic), median Gemma RPC 1.224 s and final-to-settled native 1.387 s. No timeout, swap growth or guard breach. The public diagnostic failed; this does not loosen direct-command authority or change the sealed gate. Next, independently audit which recognition errors changed intent, then consider one small preregistered contextual-vocabulary comparison using fresh audio; protect directions and quantities and do not correct transcripts with test answers.
+
+### Paired recognition-hint diagnostic
+
+The [frozen contextual-hints result](evidence/m4/file-asr-canvas/context-ab/README.md) improved individual words, not exact positive commands. One invalid audio generation attempt was preserved and scored zero observations; all ten corrected source clips were independently verified before any recognition. We ran 20 on-device finals on identical clips per pair. Hints gave 19 to 13 word errors out of 81, 2/5 exact positive results in both arms, and two of five protected controls versus one at baseline. Three controls remained incorrect in both arms; no new role substitution was seen. The preregistered gate failed. No hint or dependency change was made.
+
+An SDK review found potential alternate transcription and token-range metadata, but it is not guaranteed on-device and is not present in the approved probe's receipts. Do not assume confidence is calibrated or silently replace the best final. Any future metadata-only diagnostic needs a fresh cohort, trustworthy exact spans, and no false vetoes on clear commands; count only actual wrong stages a safe veto would prevent. This does not solve the six direct text failures or open M5/M6.
+
+### Durable offline regression replay
+
+Preserved the exact public R1 sources, synthetic audio and Apple finals in a local ignored replay archive with a checked ledger. An independent default offline check matched 25 source files, ten audio inputs, ten historical recognizer receipts and ten in-memory graph expectations. No recognizer, inference, window or input hardware started. Real replay still needs an explicitly supplied, already-authorized identical helper and pinned model under the usual guard; a replay is not a fresh corpus. The 3/10 strict R1 result and the contextual-hints no-go stand. No production change or release.
+
+Decision: M4 remains gated by first-turn direct-command authority and coverage (six active direct-name failures plus independent wrong-edit injections); the file-based harness is now ready to measure a genuinely changed candidate without live microphone access. No further runs on the same inputs to improve the score. M5 and M6 stay gated.
+
+### M4 counted-command guard
+
+The restarted fleet evaluated a non-publishing single-hole direction chooser in mock only. It passed transaction checks with an injected authority witness, but there is no production transcript witness for the unordered phrase. No UI or automatic benefit was integrated. The optional missing caption field likewise does not address the direct-command gate.
+
+The separate counted-residual guard now rejects an unquoted proposed literal if it swallows a recognized drawing predicate with its own count and drawable argument. It reuses the existing role inventory, keeps exact quoted literals, and changes neither Gemma's input nor the presentation/ACK gate. First scratch candidate missed one mandatory control; that result stays failed. After using the shared role inventory for counted plurals, a **fresh** independent public mock set preserved 8/8 valid numeric or quoted labels and blocked 11/11 registered controls (7/11 before); only 1/4 exploratory broader controls passed. The three still-stageable cases use unrecognized verbs. That is a narrow improvement, not automatic safety.
+
+Integrated only the reviewed local compiler `202da47e` and the focused public tests. Independent same-checkout run: 322 active, six unchanged direct-name misses, 20/20 archival, index empty and diff check clean. No live Gemma, mic, held-out test, committed release, push or next milestone. Keep broader automatic M4 on hold until a materially different candidate achieves compatibility and independent no-write checks together.
+
+### M4: exact API Gateway plain-box request
+
+Added only the documented [API Gateway](SYSTEMS-VOCABULARY.md) spelling to the existing independent plain-box check for CPU and RAM. It recognizes the complete English two-word name, compares the proposed name case-insensitively in ASCII, and keeps the casing supplied by the user. Extra modifiers, placement, counts, aliases, and compounds do not qualify for this rule. It adds no authority for a stack, a connection, or other names from the glossary.
+
+The frozen independent mock gate passed **4/4** exact new requests, **8/8** carryover cases, and **26/26** no-write controls. Eight older frozen panels remained unchanged. The local working tree ran **329 tests with four known direct-request failures**: neat CPU rectangle, little CPU rectangle, bare Transit box, and bare Event Archive box. Focused tests passed 3/3 and historical checks passed 20/20. Compiler `022abb30`; focused tests `8f3313c6`.
+
+The broader safeguard still fails a public injected-reply control: “Draw a box named Kestrel swap four rectangles” can stage a box with the swallowed second instruction in its label when the model proposes precisely that. This was an in-memory stage, not a published canvas edit. No native window, physical microphone, live model, sealed test, release or push was part of this increment. M4 remains held. The next verifier direction is a research question, not a shipped change; see the [decision log](DECISION-LOG.md).
+
+An independent review froze a fresh no-model public diagnostic for that direction but did not run it. The available local stack has no eligible independent role verifier; deliberate source evidence can support the assisted exact-input route, not an automatic pass. No candidate-blind score was recorded. Stop this M4 round with the four known direct failures and the broader safety blocker still open. M5 and M6 remain gated.
+
+### Revised M4 gate: source-count experiment rejected
+
+The user approved a separate gate: keep independently clear commands automatic; for genuine ambiguity, leave the board unchanged and ask one focused question. A safe restatement or later exact entry is assisted, not automatic credit. Known unsupported or compound commands must not acquire edit authority. The revised independent acceptance set remains unopened; earlier automatic results and the M3 checkpoint are unchanged.
+
+Scratch V1 (`aeea5c49`) measured counted drawable roles in the untouched utterance before comparing a proposed label. It also tested host input provenance without changing the model request: typed literal quotes can bound exact data, but punctuation in an ASR final could not exempt a conflicting count. The independent public mock packet retained **10/10** positives and blocked **11/11** scoped adverse cases, versus **6/11** before the change. Both ambiguous samples left the board unchanged, but neither received the required question: **0/2 clarification credit**. No canvas was published.
+
+The guard still let the numberless “Orchard downshift all connectors” and unsupported-unit “tam shift five markers” become labels under injected proposals. It also withheld legitimate authored titles “Create Four Boxes” and “Quarterly Metric Four Rectangles”; the latter has two words before the count, so a prefix-length rule would not fix the collision. The original suite ran **329 tests with eight errors**; the independent combined run, including five new focused tests, ran **334 with the same eight errors**. Those were the four pre-existing direct misses, three old compiler API tests for deliberate quoted text that supply no input provenance, and the unquoted “Create Four Boxes” regression. Typed controller success did not turn those compiler API checks into passes. Historical tests passed 20/20. No expectation changed.
+
+**No-go.** V1 stays in scratch and V2 was not attempted. A separate design for one neutral complete restatement without an editable draft is pending. That interaction must not be credited with fixing unsafe stage behavior. No integrated compiler or prompt change, live model, native window, microphone, release, stage, commit, or push. M4 is still open, and M5/M6 remain gated.
+
+### M4: one restatement for a genuinely missing arrow caption
+
+The local experiment now asks one status-only question after Gemma abstains when the original request independently establishes an explicit caption change on exactly one existing directed arrow and supplies no caption. The host verifies both exact, unique endpoint names and their order, the existing edge, and the empty tail. A reverse-direction twin does not block a uniquely identified arrow; same-direction duplicates and unsupported requests do. No ticket, draft, target or candidate text is retained by the question. A complete answer starts a new Gemma-first command; bare labels, “yes”, Apply and old callbacks do not inherit authority.
+
+Independent public software checks passed **3/3** such questions, **3/3** already-complete direct edits, **20/20** no-question/no-write controls and **10/10** lifecycle checks, including synthetic frame acknowledgements. A separate development harness injected the ambiguity disposition for three different requests and verified no-scope mechanics only; it did not establish the host's ability to recognize those requests. The working-tree rerun held the original **329 tests with four known failures**; with the three new focused tests it ran **332 with the same four**. Historical tests passed 20/20. Reviewed compiler `82c7728a`, planner `7b01b8d5`, tests `3d269f1b`.
+
+This is one assisted software path, not an addition to the automatic score or a native result. Neat CPU rectangle, little CPU rectangle, bare Transit box and bare Event Archive box still fail. The earlier Kestrel/swap and numberless swallowed-command counterexamples still block broader safety. No live model, physical speech, window, sealed evaluation, stage, commit, or push. M4 remains open; M5/M6 stay gated.
+
+## M4 | Local default: Gemma plans an ordered transaction, with bounded repairs
+
+Owner-approved development candidate, not a milestone pass or release. Normal launch uses Gemma for the original typed or finalized English drawing request. Python validates the ordered plan against a frozen board, uses bounded structured feedback for up to two repairs, then stages the entire valid transaction once. One matching frame acknowledgment publishes it; one Undo reverses it. There are at most three calls, two seconds per call and four seconds total from acceptance for publication. No unconsumed operation prefix is rendered or written on validation failure. Earlier user and model output stays in bounded user-side data during a repair, not trusted instructions. A canceled call already admitted to the worker may finish, but cannot trigger a repair or publish.
+
+The pinned successor (`1bb8e682` manifest) passed **56 independent software checks**: 40 controller, repair and timing; 4 pre-render Canvas routing; 10 busy, cancellation and failure; and 2 deliberate transcript review. All 15 new repository tests passed. The full active run had 347 cases with the same four historical compact-route errors, and the archival run passed 20/20. Two independent source reviews confirmed the harness and lifecycle boundaries. These were injected software checks; no live model, physical microphone, native frame or sealed run exercised this version.
+
+Known limits: eight statements is a structural upper bound, not a promise that multi-step intent fits existing board geometry, response bytes or the local worker's 64-token output cap. A structurally valid but wrong Gemma batch can still omit a requested edit or turn part of it into a label. The old automatic failures, earlier real shadow failures, and synthetic wrong-plan stages are kept separate (wrong-plan diagnostics were not acknowledged). Remains gated on exact intent and native evidence. Nothing staged in Git, committed, pushed or released; M3 and M5/M6 unchanged.
+
+Owner pilot follow-up: Mohit reports that the new Gemma-first path passed all four exact prompts that the historical compact validator rejected. Record this as an owner-reported spot check, not an independently scored or held-out run. Keep the four failing historical test rows intact. The full automatic and native gates remain open.
+
+### 28 December 2026, 12:44 IST | Independent M4 unblock review
+
+Reviewed uncommitted M4 over e647d3c. `.venv/bin/python -B -m unittest discover -s tests -q` ran 352 cases in 8.169 s: 348 passed, four historical compact-route errors (neat CPU rectangle, little CPU rectangle, Transit, Event Archive). Owner reports four equivalent production commands passed; not independently repeated. `git diff --check` clean before doc edits. Scratch `model_authority.compile_plan` and `Board.stage` accepted BOX Kestrel swap four rectangles, two BOX CPU statements, and a Queue/Store/CONNECT batch with blank arrow name. No frame was acknowledged. The earlier 3/10 file-ASR diagnostic is on a different candidate; no real model, native UI, microphone, or sealed evaluation rerun in this review.
+
+Added the label-addressed identity and semantic coverage unblock plan M4.U0–U4 to MILESTONES.md, recorded D12, recalibrated M5 to reuse the namespace and atomic plan, and M6 to validate migration and label-addressed installation smoke. No application changes, commit, or push. Next unchecked task: freeze the source/fixtures, agree the label namespace and migration contract, and implement/test M4.U1. Keep M4 release and M5/M6 implementation held pending independent acceptance.
+
+### 28 December 2026, 13:25 IST | M4.U0 and U1 developer checkpoint; U2 diagnostic held
+
+Frozen pre-change source/test archive and hash manifest in [unblock receipt](evidence/m4/unblock/README.md). Baseline 352 tests, four historical compact-route errors. Implemented host label registry across nodes/stacks/arrows on the model transaction path, unnamed BOX/STACK marker and automatic Arrow numbering, label-addressed RENAME with internal batch aliases, duplicate and ambiguous-name refusal without automatic repair, transaction-owned monotonic counters and version-2 persistence with version-1 reads. A typed explicit normalization plus confirmation prepares reversible legacy label changes without modifying a loaded file. No model-authored delete authority. Intentional contract-related tests were updated; their original text is archived. No application model fallback or new pre-model parser.
+
+Eight new registry software cases passed; final full run 360 cases in 8.376 s, 356 passed and the same four known compact-route errors. Git diff check clean. Native fake-worker fixture launched for both sizes but did not produce a verdict; a narrow retry with writable temporary cache aborted with exit 134. Model preflight twice denied host memory counters; no live Gemma, native acceptance, or mic used. Public real runtime/native harness prepared but only its blocked admission step ran.
+
+M4.U2 preliminary source-alignment diagnostic froze 20 public hand-authored plan/claim pairs. 8/8 positives and 4/12 adverse cases passed; eight wrong plans remained admissible, including omitted and swallowed instructions, incorrect count/type/direction. Reject this verifier as edit authority, no production integration. No sealed cohort opened. U0 complete, U1 software checkpoint ready for native/independent review, U2 unresolved, U3 access blocked and U4 held. Next unchecked task is a materially distinct independent role/coverage experiment, followed by native fixture and real model smoke on supported desktop once admission is available. Keep M5/M6 held. No commit/push.

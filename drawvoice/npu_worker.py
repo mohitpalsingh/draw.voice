@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .gemma_wire import SCHEMA, check_worker_message
+    from .gemma_wire import check_worker_message
 else:
-    from gemma_wire import SCHEMA, check_worker_message
+    from gemma_wire import check_worker_message
 
 MAX_LINE = 32768
 MODEL_SHA = "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772"
@@ -30,7 +30,7 @@ def serve(engine, lm, source, reply, *, benchmark=False):
             with engine.create_conversation(system_message=request["system"],
                  sampler_config=lm.SamplerConfig(temperature=0.0),max_output_tokens=64,
                  constrained_decoding_config=config) as conversation:
-                answer=str(conversation.send_message(request["user"],response_format=lm.ResponseFormat.json(SCHEMA)))
+                answer=str(conversation.send_message(request["user"],response_format=lm.ResponseFormat.json(request["schema"])))
                 metrics={}
                 if benchmark:
                     try:

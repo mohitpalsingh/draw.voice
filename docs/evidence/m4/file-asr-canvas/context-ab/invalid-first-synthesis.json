@@ -1,0 +1,82 @@
+{
+  "audio_bytes": 0,
+  "audio_info_without_playback": {
+    "P01.aiff": "File:           /private/tmp/drawvoice-m4-asr-context.ZHZMzh/clips-frozen/P01.aiff\nFile type ID:   AIFC\nNum Tracks:     1\n----\nData format:     1 ch,  22050 Hz, lpcm (0x0000000E) 16-bit big-endian signed integer\n                no channel layout.\nestimated duration: 0.000000 sec\naudio bytes: 0\naudio packets: 0\nbit rate: 352800 bits per second\npacket size upper bound: 2\nmaximum packet size: 2\naudio data file offset: 4096\noptimized\nsource bit depth: I16\n----\n",
+    "P01.wav": "File:           /private/tmp/drawvoice-m4-asr-context.ZHZMzh/clips-frozen/P01.wav\nFile type ID:   WAVE\nNum Tracks:     1\n----\nData format:     1 ch,  22050 Hz, Int16\n                no channel layout.\nestimated duration: 0.000000 sec\naudio bytes: 0\naudio packets: 0\nbit rate: 352800 bits per second\npacket size upper bound: 2\nmaximum packet size: 2\naudio data file offset: 4096\noptimized\nsource bit depth: I16\n----\n"
+  },
+  "expected_asr_calls": 20,
+  "first_case": "P01",
+  "frozen_files": [
+    {
+      "name": "P01.txt",
+      "sha256": "8fad55362bf5dec084c562b7a65b42c1f24c8d721f32df69b65d9b85207ea48f",
+      "size": 38
+    },
+    {
+      "name": "P01.wav",
+      "sha256": "f1b48c06312c32ba2012a26e32c85567cde6d401edb32205f875face04f0190d",
+      "size": 4096
+    },
+    {
+      "name": "P01.visible.json",
+      "sha256": "efaba59ae0689848b6d7b9ae7a418a5110fa571ae7a35a5e9ac365b063031c00",
+      "size": 27
+    },
+    {
+      "name": "P01.aiff",
+      "sha256": "81e189e3fb2aaddaaa96ea834d5d615efa340f41d532a2d3095adc6db215aa19",
+      "size": 4096
+    },
+    {
+      "name": "freeze_clips.py",
+      "sha256": "f203ef27a2f6bd9c6c2b9793faf19bc3586183bc17a7c0faada2bb14c5bae4e0",
+      "size": 3892
+    },
+    {
+      "name": "run_paired.py",
+      "sha256": "84a3b67d6d7e0bd79005dfc781144792141735024dbd04205767e2e5b87ff461",
+      "size": 5415
+    },
+    {
+      "name": "main.swift",
+      "sha256": "f23382947709e9e511b11fead0d46d96030192e0a1aff026e87feba9542c9837",
+      "size": 13026
+    },
+    {
+      "name": "explicit-authorization.jsonl",
+      "sha256": "addcb70277f56d517ad5c71c3e5daa632337646f8ecb86835438000793121ddd",
+      "size": 122
+    },
+    {
+      "name": "DrawVoiceContextAB",
+      "sha256": "84be624d5d0d5b1944576e208b0a807f423e88c4d12b278ea6c369a9099e458c",
+      "size": 182240
+    },
+    {
+      "name": "fixture.json",
+      "sha256": "34c9c09286f195bdf6dcdad6212f07053575b0f81ede0d0ea037a35d0f9d1bb1",
+      "size": 5269
+    },
+    {
+      "name": "SCORING.md",
+      "sha256": "817120f22051524bf637b56176f2b2fd1712720e3d5dff0ebaf8e92b0a2ffd49",
+      "size": 3127
+    }
+  ],
+  "observed_asr_calls": 0,
+  "python_wav_read": {
+    "compname": "not compressed",
+    "comptype": "NONE",
+    "framerate": 22050,
+    "nchannels": 1,
+    "nframes": 0,
+    "sampwidth": 2
+  },
+  "requested_authorization_again": false,
+  "rerendered": false,
+  "source_fixture_has_spoken_text": true,
+  "status": "stopped_before_any_recognition",
+  "swapped_app": false,
+  "synthesis_process_exit": 0,
+  "when": "2026-12-27T06:12:52.110580+00:00"
+}

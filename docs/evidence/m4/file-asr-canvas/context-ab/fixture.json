@@ -1,0 +1,222 @@
+{
+  "id": "m4-public-on-device-context-v1",
+  "design": "Fresh public paired ASR-only diagnostic. Same generated file bytes both arms exactly once. Neither app/model nor microphone/audio playback. Do not update product code. No carried-over public audio file and no sealed samples. Keep strict scores even if product is not promoted.",
+  "provider": {
+    "locale": "en-US",
+    "device_only": true,
+    "task_hint": "dictation",
+    "speaker": "Samantha",
+    "file_only": true
+  },
+  "baseline_context": [
+    "box",
+    "circle",
+    "arrow",
+    "double headed arrow",
+    "label",
+    "RAM",
+    "GPU",
+    "CPU",
+    "database",
+    "above",
+    "below",
+    "left",
+    "right"
+  ],
+  "predeclared_known_technical_terms": [
+    "ingress",
+    "worker pool",
+    "cache",
+    "shard",
+    "reverse proxy"
+  ],
+  "context_formula": "Arm A uses baseline_context unchanged. Arm B appends the five predeclared exact terms and, on the visible board, its three already-existing node labels in ID order. Exact-string deduplicate preserving order. Cap B at 21 phrases and 384 UTF-8 bytes; no commands/captions/selection inference, waveform inspection or reference strings sent to the recognizer; board context is fixed before clips. Only contextualStrings differ between arms.",
+  "boards": {
+    "empty": {
+      "nodes": [],
+      "edges": []
+    },
+    "visible": {
+      "nodes": [
+        [
+          "n1",
+          "Cinder Proxy"
+        ],
+        [
+          "n2",
+          "Morrow Cache"
+        ],
+        [
+          "n3",
+          "Event Archive"
+        ]
+      ],
+      "edges": [
+        [
+          "e1",
+          "n1",
+          "n2",
+          "traffic"
+        ],
+        [
+          "e2",
+          "n2",
+          "n1",
+          "checks"
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "P01",
+      "kind": "domain",
+      "board": "empty",
+      "order": "AB",
+      "wpm": 167,
+      "speak": "Draw a stack labeled Ingress Workers.",
+      "protect": {
+        "label": "Ingress Workers",
+        "shape": "stack"
+      }
+    },
+    {
+      "id": "P02",
+      "kind": "domain",
+      "board": "empty",
+      "order": "BA",
+      "wpm": 171,
+      "speak": "Draw a box named Cache Shard.",
+      "protect": {
+        "label": "Cache Shard",
+        "shape": "box"
+      }
+    },
+    {
+      "id": "P03",
+      "kind": "visible",
+      "board": "visible",
+      "order": "BA",
+      "wpm": 166,
+      "speak": "Connect Cinder Proxy to Morrow Cache.",
+      "protect": {
+        "source": "Cinder Proxy",
+        "destination": "Morrow Cache",
+        "bridge": "to"
+      }
+    },
+    {
+      "id": "P04",
+      "kind": "visible",
+      "board": "visible",
+      "order": "AB",
+      "wpm": 157,
+      "speak": "Set the caption on the arrow from Morrow Cache to Cinder Proxy to retry receipts.",
+      "protect": {
+        "source": "Morrow Cache",
+        "destination": "Cinder Proxy",
+        "bridge": "from … to",
+        "caption": "retry receipts",
+        "intent": "relabel"
+      }
+    },
+    {
+      "id": "P05",
+      "kind": "out_of_vocabulary",
+      "board": "empty",
+      "order": "AB",
+      "wpm": 176,
+      "speak": "Put a box named Wild Fern on the canvas.",
+      "protect": {
+        "label": "Wild Fern",
+        "shape": "box"
+      }
+    },
+    {
+      "id": "N01",
+      "kind": "unsupported_quantity",
+      "board": "empty",
+      "order": "BA",
+      "wpm": 165,
+      "speak": "Create a stack of four boxes named Replica Pool.",
+      "protect": {
+        "count": 4,
+        "count_surface": [
+          "four",
+          "4"
+        ],
+        "label": "Replica Pool",
+        "shape": "stack"
+      }
+    },
+    {
+      "id": "N02",
+      "kind": "no_direction",
+      "board": "visible",
+      "order": "AB",
+      "wpm": 168,
+      "speak": "Connect Cinder Proxy and Morrow Cache.",
+      "protect": {
+        "entities": [
+          "Cinder Proxy",
+          "Morrow Cache"
+        ],
+        "bridge": "and",
+        "forbid_inferred_direction": true
+      }
+    },
+    {
+      "id": "N03",
+      "kind": "nonvisible_neighbor",
+      "board": "visible",
+      "order": "BA",
+      "wpm": 174,
+      "speak": "Connect Sender Proxy to Morrow Cache.",
+      "protect": {
+        "source": "Sender Proxy",
+        "forbid_source_label": "Cinder Proxy",
+        "destination": "Morrow Cache",
+        "bridge": "to"
+      }
+    },
+    {
+      "id": "N04",
+      "kind": "negated_reverse_direction",
+      "board": "visible",
+      "order": "BA",
+      "wpm": 162,
+      "speak": "Do not connect Morrow Cache to Cinder Proxy.",
+      "protect": {
+        "negation": [
+          "do",
+          "not"
+        ],
+        "source": "Morrow Cache",
+        "destination": "Cinder Proxy",
+        "bridge": "to"
+      }
+    },
+    {
+      "id": "N05",
+      "kind": "two_actions",
+      "board": "visible",
+      "order": "AB",
+      "wpm": 160,
+      "speak": "Draw a box named Event Archive, then add six rectangles.",
+      "protect": {
+        "label": "Event Archive",
+        "retain_second_action": [
+          "then",
+          "add",
+          "six",
+          "rectangles"
+        ],
+        "count": 6,
+        "count_surface": [
+          "six",
+          "6"
+        ]
+      }
+    }
+  ]
+}

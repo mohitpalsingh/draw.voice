@@ -1,0 +1,8 @@
+{
+  "kind": "public real model, hidden native window, synthetic finalized transcript",
+  "size": "800x450",
+  "physical_mic": false,
+  "results": [],
+  "status": "blocked",
+  "error": "Permission denied reading host memory counters."
+}

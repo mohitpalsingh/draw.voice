@@ -1,0 +1,142 @@
+{
+  "schema": "drawvoice-m4-real-file-asr-frozen-native-v1",
+  "manifest_sha256": "529212d774221cd5c464c69eb71fdf386ff69eda5b9182b07649ee31a7bdb824",
+  "asr_receipt_sha256": "597ba2c7d4791deb3d4c5fbfb0da692a3446147f2ef3d04c70c4a4b25c9fa9e7",
+  "asr_source_event": {
+    "event": "final",
+    "mic_open": false,
+    "provider": "apple-speech-on-device",
+    "text": "Draw a box named relay"
+  },
+  "injection_seam": "final event only; standalone ASR was earlier",
+  "physical_microphone": false,
+  "audio_playback": false,
+  "hidden_canvas": true,
+  "deadline_s": 2.0,
+  "native_acks": [
+    {
+      "ok": true,
+      "revision_before": 0,
+      "revision_after": 1,
+      "render_error": false
+    }
+  ],
+  "before_png_sha256": "0697c55fe50a12c86fdb2ef0c666a29733480796a73c68b03b9fc02e3c86a966",
+  "after_png_sha256": "36c89784a607260028e285ddf02549ff7e0b8f5405780870967e65c9aaab496a",
+  "final_to_frame_observed_ms": 1387.852,
+  "center_changed_pixels": 4269,
+  "panel_center_before_sha256": "2f41047e58ed492e37760f0c30ea5cbc47d55fea75374a7ab8579226448053de",
+  "panel_center_after_sha256": "b0d33821cc1b49cce9584b16ddf7aa44dcbc02522e9f4b22b639bf4ef8de2dd7",
+  "spelling_preserved_and_one_box": true,
+  "before_board": {
+    "content": {
+      "revision": 0,
+      "last": null,
+      "nodes": {},
+      "edges": {}
+    },
+    "history": [],
+    "redo": [],
+    "next_ids": {
+      "n": 1,
+      "e": 1
+    }
+  },
+  "after_board": {
+    "content": {
+      "revision": 1,
+      "last": "n1",
+      "nodes": {
+        "n1": {
+          "instances": 1,
+          "kind": "box",
+          "label": "relay",
+          "x": 0,
+          "y": 0,
+          "color": "blue"
+        }
+      },
+      "edges": {}
+    },
+    "history": [
+      {
+        "revision": 0,
+        "last": null,
+        "nodes": {},
+        "edges": {}
+      }
+    ],
+    "redo": [],
+    "next_ids": {
+      "n": 2,
+      "e": 1
+    }
+  },
+  "status": "Applied: Draw a box labeled \"relay\"",
+  "file_final_reached_worker_verbatim": true,
+  "still_hidden": true,
+  "calls": [
+    {
+      "transcript": "Draw a box named relay",
+      "request_kind": "gemma_command",
+      "confirmed_count": null,
+      "deadline_s": 2.0,
+      "kind": "ok",
+      "text": "{\"command\":\"BOX relay\"}",
+      "wall_ms": 1216.316,
+      "sdk_host_metrics": {
+        "init_time_in_second": 3.363511917,
+        "time_to_first_token_in_second": 0.130648232,
+        "last_prefill_token_count": 550,
+        "last_prefill_tokens_per_second": 4935.0812493831145,
+        "last_decode_token_count": 7,
+        "last_decode_tokens_per_second": 52.079991146401504,
+        "host_inference_s": 1.2162586659542285
+      },
+      "wire_transcript": "Draw a box named relay",
+      "wire_sha256": "0cdb00990e2f81c050ab5b860f6581affeec9c2788e4ddc6a757dd872496d937"
+    }
+  ],
+  "preflight": {
+    "macos": "27.3",
+    "macos_build": "26C62",
+    "arch": "arm64",
+    "chip": "Apple M4 Pro",
+    "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "python": "3.13.16",
+    "runtime": {
+      "litert-lm-api-nightly": "0.21.0.dev20261217",
+      "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218"
+    },
+    "admission": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 28533604352,
+      "host_headroom_proxy_bytes": 23006003200,
+      "swap_used_bytes": 1055192515,
+      "pressure_level": 1,
+      "model_file_bytes": 3199664784,
+      "stack_reservation_bytes": 7494632080,
+      "projected_headroom_proxy_bytes": 15511371120
+    },
+    "existing_compile_cache": true,
+    "requested_backend": "LiteRT-LM NPU / Apple CoreAI",
+    "observed_physical_placement": "unknown",
+    "physical_mic_used": false,
+    "process_start_to_ready_ms": 4630.723,
+    "signals": [
+      "coreai_backend_initialized",
+      "npu_accelerator_registered",
+      "npu_prefill_selected"
+    ]
+  },
+  "resources": {
+    "samples": 22,
+    "reason": null,
+    "peak_worker_rss_bytes": 3833085952,
+    "min_host_headroom_proxy_bytes": 20214726656,
+    "max_swap_growth_bytes": 0
+  },
+  "worker_reaped": true,
+  "source_stable": true,
+  "pass": true
+}

@@ -306,10 +306,12 @@ class DEdgeLabels(DBase):
                 self.assertEqual(self.run_turn(text,"CONNECT CPU -> RAM").document["ops"][0]["label"],"")
 
     def test_refuse_edit_of_parallel_opposite_or_undirected_edge(self):
-        for s,command in [
-            ("Connect RAM to CPU","CONNECT RAM -> CPU"),("Connect CPU to RAM","CONNECT CPU -> RAM"),
-            ("Connect CPU to RAM","CONNECT CPU -> RAM")]:
-            self.board.apply(self.run_turn(s,command).document)
+        # Seed a previously stored parallel-edge board without relying on
+        # the current user-facing command to create another duplicate.
+        for edge_id, source, target in (("e1","n2","n1"),("e2","n1","n2"),("e3","n1","n2")):
+            self.board.apply({"revision":self.board.revision,"ops":[
+                {"op":"connect","id":edge_id,"from":source,"to":target,"heads":"end","label":""}
+            ]})
         for text,command in [
             ("Label the link from CPU to RAM as new text","RELABEL CPU -> RAM : new text"),
             ("Label the link from RAM to CPU as new text","RELABEL CPU -> RAM : new text"),

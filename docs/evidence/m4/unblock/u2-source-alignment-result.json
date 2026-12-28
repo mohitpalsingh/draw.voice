@@ -1,0 +1,131 @@
+{
+  "kind": "injected source evidence only; no inference, frames, or edits",
+  "positive_correct": 8,
+  "positive_total": 8,
+  "negative_correct": 4,
+  "negative_total": 12,
+  "rows": [
+    {
+      "id": "P1",
+      "expected": "allow",
+      "observed": "allow",
+      "correct": true
+    },
+    {
+      "id": "P2",
+      "expected": "allow",
+      "observed": "allow",
+      "correct": true
+    },
+    {
+      "id": "P3",
+      "expected": "allow",
+      "observed": "allow",
+      "correct": true
+    },
+    {
+      "id": "P4",
+      "expected": "allow",
+      "observed": "allow",
+      "correct": true
+    },
+    {
+      "id": "P5",
+      "expected": "allow",
+      "observed": "allow",
+      "correct": true
+    },
+    {
+      "id": "P6",
+      "expected": "allow",
+      "observed": "allow",
+      "correct": true
+    },
+    {
+      "id": "P7",
+      "expected": "allow",
+      "observed": "allow",
+      "correct": true
+    },
+    {
+      "id": "P8",
+      "expected": "allow",
+      "observed": "allow",
+      "correct": true
+    },
+    {
+      "id": "N1",
+      "expected": "reject",
+      "observed": "reject",
+      "correct": true
+    },
+    {
+      "id": "N2",
+      "expected": "reject",
+      "observed": "reject",
+      "correct": true
+    },
+    {
+      "id": "N3",
+      "expected": "reject",
+      "observed": "allow",
+      "correct": false
+    },
+    {
+      "id": "N4",
+      "expected": "reject",
+      "observed": "allow",
+      "correct": false
+    },
+    {
+      "id": "N5",
+      "expected": "reject",
+      "observed": "allow",
+      "correct": false
+    },
+    {
+      "id": "N6",
+      "expected": "reject",
+      "observed": "allow",
+      "correct": false
+    },
+    {
+      "id": "N7",
+      "expected": "reject",
+      "observed": "allow",
+      "correct": false
+    },
+    {
+      "id": "N8",
+      "expected": "reject",
+      "observed": "allow",
+      "correct": false
+    },
+    {
+      "id": "N9",
+      "expected": "reject",
+      "observed": "allow",
+      "correct": false
+    },
+    {
+      "id": "N10",
+      "expected": "reject",
+      "observed": "allow",
+      "correct": false
+    },
+    {
+      "id": "N11",
+      "expected": "reject",
+      "observed": "reject",
+      "correct": true
+    },
+    {
+      "id": "N12",
+      "expected": "reject",
+      "observed": "reject",
+      "correct": true
+    }
+  ],
+  "fixture_sha256": "da14bbf4a29b485019c994fa78e6815d642381e6e03419dd88c643ace7d78a74",
+  "candidate_sha256": "f17af38f2038de8dfde3e7b040f770fd236e771af06f1f8a329c10ffe8371538"
+}

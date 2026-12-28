@@ -27,14 +27,16 @@ Gemma translates each complete drawing request into a predictable command. The a
 
 Unclear requests leave the board unchanged. The glossary gives Gemma technical vocabulary but does not rewrite names or invent extra objects. For other supported actions and limitations, see [Commands](docs/COMMANDS.md).
 
-## Trying the M2 meeting board
+<a id="trying-the-m2-meeting-board"></a>
+
+## Editing and sharing the board
 
 These controls work on the same board. Drag boxes to reposition them; arrows stay attached. Scroll to zoom, Command-0 to fit, and Command-Shift-P to toggle presentation mode. Command-Z undoes an edit; Command-Shift-Z redoes it. Delete and Clear require confirmation. Command-S saves a local editable board, Command-O reopens it, and Command-E exports SVG.
 
 ## Evidence and current status
 
-The single Gemma-first app is a working-tree candidate, not a promoted release. The current software suite passed **264 tests**, and the [public native smoke check](docs/evidence/m3/runtime/single-launch-native-public.json) passed **16/16** with real Gemma. The earlier sealed evaluation still stands at **16/20** and was not rerun. The live checks used typed input and injected finalized English transcripts, not the physical microphone. The earlier microphone pilot was qualitative; current acoustic and formal meeting acceptance remain separate.
+The M3 checkpoint (`e647d3c`) ships one Gemma-first drawing path. At that checkpoint, **264 software tests** passed, and the [public native smoke check](docs/evidence/m3/runtime/single-launch-native-public.json) passed **16/16** with real Gemma. The [earlier sealed native evaluation](docs/evidence/m3/runtime/experiment-d-semantic-matrix-native-v3.json) still stands at **16/20** with no wrong edits; the public smoke did not rerun or replace it. Both runs used typed input and injected finalized English transcripts, not the physical microphone. The earlier microphone pilot was qualitative; [formal acoustic and meeting acceptance](docs/M2-ACCEPTANCE.md) remains separate.
 
-See [Milestones](docs/MILESTONES.md), [Build log](docs/BUILD-LOG.md), [M3 changelog](docs/M3-CHANGELOG.md) and [M2 acceptance](docs/M2-ACCEPTANCE.md).
+[M4](docs/MILESTONES.md#m4--make-explicit-model-first-edits-reliable) focuses on reliably interpreting the existing drawing actions, before [M5](docs/MILESTONES.md#m5--draw-and-revise-a-system-from-connected-speech) expands to connected speech and [M6](docs/MILESTONES.md#m6--reproducible-local-release) validates a reproducible offline install. These are planned gates, not claims of completion. See the [delivery roadmap](docs/MILESTONES.md#delivery-order), [build log](docs/BUILD-LOG.md), [decision log](docs/DECISION-LOG.md) and [M3 changelog](docs/M3-CHANGELOG.md).
 
 MIT for project-authored code; third-party dependencies and model weights retain their own terms.

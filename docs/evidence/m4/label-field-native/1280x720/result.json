@@ -1,0 +1,178 @@
+{
+  "schema": "drawvoice-m4-exact-label-native-fixture-v1",
+  "manifest_sha": "495ad39e200b51df16ebe09f2af5b5ee7318746e6bd1eedab8926fa880b15544",
+  "size": "1280x720",
+  "physical_mic": false,
+  "real_model": false,
+  "holdout": false,
+  "frames": {
+    "01-visible-type-label": {
+      "dimension": [
+        1280,
+        720
+      ],
+      "sha256": "de6fd68bf824cabcd501fdcdfa4cbe8680aae03735098d5fc9ab6cc51c1646f9"
+    },
+    "02-exact-label-draft": {
+      "dimension": [
+        1280,
+        720
+      ],
+      "sha256": "59042472a9d73ae0c01e0a8520e5a3ebf5b6903f5292dd4830bdd9497f356ad8"
+    },
+    "03-exact-label-committed": {
+      "dimension": [
+        1280,
+        720
+      ],
+      "sha256": "a008775bcae443b90e31a4c9c5d23053cd93bc22df1dd9c802e36b6c869d3548"
+    },
+    "04-undo-restores-canvas": {
+      "dimension": [
+        1280,
+        720
+      ],
+      "sha256": "4dac21f48fb072d6bf24e712f2bba143f5d61d4161896e92dd7b9c0493fc8848"
+    },
+    "05-inactive-closed-notice": {
+      "dimension": [
+        1280,
+        720
+      ],
+      "sha256": "a6c4d846830370caf60bb51a4166cb12f059de5a099e49c05a7e0dbc1f5d99d2"
+    }
+  },
+  "checks": [
+    "Visible Type label, exact multiword text, one native frame ACK, one undo; no model call for field",
+    "Commands click cancels the isolated draft without touching board or worker",
+    "Expiry clears text and quarantines late input; Return does not call model or draw",
+    "Blur + reactivation quarantines pre-paint Return and delayed editor text until deliberate return",
+    "Inactive frame does not end quarantine before reactivation notice",
+    "A fresh unrelated typed command returns to the ordinary model-first pipeline",
+    "New simulated finalized utterance supersedes a stack label field, draws own box only and retires stale draft"
+  ],
+  "acks": [
+    {
+      "before": 0,
+      "after": 1,
+      "labels": [
+        "Event Archive"
+      ],
+      "presented_revision": 1
+    },
+    {
+      "before": 1,
+      "after": 2,
+      "labels": [],
+      "presented_revision": 2
+    },
+    {
+      "before": 2,
+      "after": 3,
+      "labels": [
+        "Recovery"
+      ],
+      "presented_revision": 3
+    },
+    {
+      "before": 3,
+      "after": 4,
+      "labels": [
+        "Recovery",
+        "Gateway"
+      ],
+      "presented_revision": 4
+    }
+  ],
+  "background_blur_contrast": {
+    "actual_inactive_GL_frame": true,
+    "activation_os_event": false,
+    "guard_after_inactive_GL": true,
+    "guard_at_activation": true,
+    "late_text_reached_command_draft": false,
+    "leaked_text": ""
+  },
+  "fake_worker_calls": [
+    {
+      "kind": "gemma_command",
+      "transcript": "Draw a box",
+      "wire": {
+        "transcript": "Draw a box",
+        "visible_labels": []
+      },
+      "timeout": 2.0
+    },
+    {
+      "kind": "gemma_command",
+      "transcript": "Draw a box",
+      "wire": {
+        "transcript": "Draw a box",
+        "visible_labels": []
+      },
+      "timeout": 2.0
+    },
+    {
+      "kind": "gemma_command",
+      "transcript": "Draw a box",
+      "wire": {
+        "transcript": "Draw a box",
+        "visible_labels": []
+      },
+      "timeout": 2.0
+    },
+    {
+      "kind": "gemma_command",
+      "transcript": "Draw a box",
+      "wire": {
+        "transcript": "Draw a box",
+        "visible_labels": []
+      },
+      "timeout": 2.0
+    },
+    {
+      "kind": "gemma_command",
+      "transcript": "Draw a box",
+      "wire": {
+        "transcript": "Draw a box",
+        "visible_labels": []
+      },
+      "timeout": 2.0
+    },
+    {
+      "kind": "gemma_command",
+      "transcript": "Draw a box named Recovery",
+      "wire": {
+        "transcript": "Draw a box named Recovery",
+        "visible_labels": []
+      },
+      "timeout": 2.0
+    },
+    {
+      "kind": "gemma_command",
+      "transcript": "Draw a stack of three boxes",
+      "wire": {
+        "transcript": "Draw a stack of three boxes",
+        "visible_labels": [
+          "Recovery"
+        ]
+      },
+      "timeout": 2.0
+    },
+    {
+      "kind": "gemma_command",
+      "transcript": "Draw a box named Gateway",
+      "wire": {
+        "transcript": "Draw a box named Gateway",
+        "visible_labels": [
+          "Recovery"
+        ]
+      },
+      "timeout": 2.0
+    }
+  ],
+  "fake_microphone_starts": 1,
+  "worker_closed": true,
+  "source_stable": true,
+  "elapsed_s": 2.833,
+  "pass": true
+}

@@ -1,0 +1,35 @@
+docs/evidence/m4/unblock/context.md
+  s_8d5db0c2791d43::t_be5b2fe4dac32d 3,5,11,46
+  s_404550e41eddb0::t_91d53b66a2938f 1-2,4,6-9
+  s_404550e41eddb0::t_9336413f6460af 10,12-45
+docs/MILESTONES.md
+  s_8d5db0c2791d43::t_be5b2fe4dac32d 333
+tests/test_m4_semantic_sentence.py
+  s_404550e41eddb0::t_77dbcf41034e00 1-77
+scripts/m4_eval/context_probe.py
+  s_404550e41eddb0::t_ca47701d47eea3 1-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "2bd5ea6f157e4486a024349f9c061fa3ce4f9013",
+  "prompts": {},
+  "sessions": {
+    "s_404550e41eddb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc0b-4d01-72e2-94f0-a7ed8caaeb38",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_8d5db0c2791d43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbba-77ff-7f62-963a-2c5a2ad9f0de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

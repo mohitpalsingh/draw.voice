@@ -124,3 +124,11 @@ unsafe approvals. This is a failed candidate. Full discovery ran 370 tests
 with four historical compact errors. Keep the candidate offline.
 Next compare the installed English embeddings against this baseline,
 with casing variants and zero unsafe approvals required for promotion.
+
+### Factory comparison · 28 December 2026
+
+[Classifier results](embedding.md) · [Run chart](classifier-factory.svg)
+
+Astra planned and reviewed two classifier iterations. The separate routine comparison used the Sol writer. Independent review reproduced the failed promotion and passed the evaluation code, fingerprint 0997e09f20e9aec29c8c65154868cf225b0c633390361636235df52153cec087. Fourteen semantic tests passed. Full discovery passed 370 of 374 with the four historical errors. No production integration. The strict comparison is the promotion check, distinct from the evaluator tests.
+
+Next test role-aware classification. Separate already resolved object references from novel free-text names. Measure which valid labels were lost to missing vectors versus incorrect class scores. Freeze new source-disjoint probes before changing the design. Keep the strict veto and literal coverage requirements, with no exceptions for familiar names.

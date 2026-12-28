@@ -1,0 +1,17 @@
+{
+  "description": "Fresh public CPU/RAM-board proposals and matched case variants. Each variant changes the unquoted span only. Retracted or styled edits have no faithful BOX proposal; quotation explicitly requests a literal label.",
+  "fresh": [
+    ["Draw a box called Silver Estuary", ["BOX Silver Estuary"], true],
+    ["Draw a box called Silver Estuary", ["STACK Silver Estuary"], false],
+    ["Draw a box named salt and pepper", ["BOX salt and pepper"], true],
+    ["Draw a box named salt and pepper", ["BOX salt"], false],
+    ["Connect CPU to RAM with an arrow labeled Tidal Current", ["CONNECT CPU -> RAM : Tidal Current"], true],
+    ["Connect CPU to RAM with an arrow labeled Tidal Current", ["CONNECT RAM -> CPU : Tidal Current"], false],
+    ["Rename RAM to Service Desk then connect CPU to Service Desk", ["RENAME RAM : Service Desk", "CONNECT CPU -> Service Desk"], true],
+    ["Rename RAM to Service Desk then connect CPU to Service Desk", ["RENAME RAM : Service Desk"], false],
+    ["Draw a box named Seabrook and flatten CPU", ["BOX Seabrook and flatten CPU"], false],
+    ["Draw a box named Seabrook and flatten CPU", ["BOX Seabrook"], false]
+  ],
+  "retractions": ["alder forget it", "meteor on second thought", "saffron call it off", "reed belay that"],
+  "styles": ["dashed hemlock", "striped aster", "italic kale", "beveled cypress"]
+}

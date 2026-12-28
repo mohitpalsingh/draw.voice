@@ -1,0 +1,23 @@
+docs/evidence/m4/unblock/u2-context-public.json
+  s_7eca257842b6b2::t_15bb03766ba5ff 24-25
+  s_7eca257842b6b2::t_9b92d961267321 1-12,15-23,26-35
+  s_7eca257842b6b2::t_82800e84c9fc60 13-14
+tests/test_m4_semantic_context_fixture.py
+  s_7eca257842b6b2::t_15bb03766ba5ff 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "d906e9bba8045891b3ea15e0f0457f8bf3300864",
+  "prompts": {},
+  "sessions": {
+    "s_7eca257842b6b2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bc08-ad32-73d1-9555-d1127bcc1d44",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

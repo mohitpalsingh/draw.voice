@@ -1,0 +1,48 @@
+docs/evidence/m4/unblock/factory.svg
+  s_8d5db0c2791d43::t_0158240e383d49 1
+docs/evidence/m4/unblock/README.md
+  s_c62f3a58dee436::t_664557eeb48077 7,20-34,38
+  s_8d5db0c2791d43::t_0158240e383d49 6,8,41-49
+  s_26e45db60140a5::t_28060405dcec18 35-37
+docs/MILESTONES.md
+  s_8d5db0c2791d43::t_0158240e383d49 27,333
+tests/test_m4_semantic_veto.py
+  s_c62f3a58dee436::t_1d16ba0441e71f 1-26
+docs/evidence/m4/unblock/u2-pairs.json
+  s_c62f3a58dee436::t_f2105a832aafd2 1-37
+scripts/m4_eval/semantic_veto.py
+  s_c62f3a58dee436::t_4dbf6f9c63ea8a 132-137
+  s_c62f3a58dee436::t_2ca96d812c3989 1-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "2ddc333e2ccff16c9e299a2321dc602b80d33822",
+  "prompts": {},
+  "sessions": {
+    "s_26e45db60140a5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbbf-c145-7b41-b124-49a4fc2b69d1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_8d5db0c2791d43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbba-77ff-7f62-963a-2c5a2ad9f0de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_c62f3a58dee436": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbbd-90fc-7722-a7e5-a639ffb60629",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

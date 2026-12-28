@@ -1,0 +1,57 @@
+docs/evidence/m4/unblock/u2-role-reviewed-result.json
+  s_bb98dd289ec225::t_04ff86f8642223 1-989
+docs/evidence/m4/unblock/u2-role-result.json
+  s_82305cca466cc3::t_76d357a36d7ffa 1-977
+scripts/m4_eval/role_probe.py
+  s_bb98dd289ec225::t_897750264d630c 129-131,133,177-179,185,243,252-256,262
+  s_82305cca466cc3::t_2b934c81d85fa0 23-24
+  s_82305cca466cc3::t_fa65b6ca8af7f6 209-210
+  s_82305cca466cc3::t_4706bf8893dee8 1-22,25-28,30-128,132,134-176,180-184,186-208,211-242,244-251,257-261,263-279
+  s_82305cca466cc3::t_76d357a36d7ffa 29
+docs/MILESTONES.md
+  s_8d5db0c2791d43::t_0660a845de6c4f 333
+docs/evidence/m4/unblock/u2-role-public.json
+  s_82305cca466cc3::t_06022c055379ff 1-32
+docs/evidence/m4/unblock/role.md
+  s_82305cca466cc3::t_fa65b6ca8af7f6 1-56,73-74,79-83
+  s_bb98dd289ec225::t_cc4fbdae8b756e 57-72,75-78
+  s_8d5db0c2791d43::t_0660a845de6c4f 84-99
+tests/test_m4_semantic_roles.py
+  s_bb98dd289ec225::t_1026814110d225 88-89
+  s_82305cca466cc3::t_2b934c81d85fa0 1-2,4-73,86-87,90-91,94,96,99-138
+  s_bb98dd289ec225::t_cc3dbeee63e700 74-85,148-163
+  s_82305cca466cc3::t_2641358d5a07f0 92-93,95,97-98
+  s_82305cca466cc3::t_fa65b6ca8af7f6 3,139-147,164-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "47f9c2ef83c533746cb17b04a962144955c31b83",
+  "prompts": {},
+  "sessions": {
+    "s_82305cca466cc3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbed-5d6c-7031-90e6-d15d490e44dc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_8d5db0c2791d43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbba-77ff-7f62-963a-2c5a2ad9f0de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_bb98dd289ec225": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbf3-033c-7b30-baf3-51f5ad2ddd10",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

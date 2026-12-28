@@ -1,0 +1,53 @@
+docs/evidence/m4/unblock/u2-transfer.json
+  s_b39b22f7aa66cb::t_19e07de08a6df2 1-31
+docs/evidence/m4/unblock/README.md
+  s_b39b22f7aa66cb::t_def1ce09ba8d04 50-52,59-61,63-67,84,99-116
+  s_8d5db0c2791d43::t_71715afbb6621c 117-126
+  s_a5e0dee4d43055::t_a199cb204df8b6 7,53-58,62,68-83,85-98
+scripts/m4_eval/semantic_classifier.py
+  s_b39b22f7aa66cb::t_fa85c2641d0bde 18-19,22,25,143
+  s_b39b22f7aa66cb::t_7380126c8d0106 35-36,140-142,148
+  s_b39b22f7aa66cb::t_57f4b825bcfb15 1-17,20-21,23-24,26-34,37-72,80,82-100,102-103,107-139,144-147,149-178,181-184,186,188-189,195
+  s_a5e0dee4d43055::t_0a215a9f596745 73-79,81,101,104-106,179,185
+  s_a5e0dee4d43055::t_465fc91658d485 180
+  s_a5e0dee4d43055::t_904b9a57116076 187,190-194
+tests/test_m4_semantic_classifier.py
+  s_a5e0dee4d43055::t_87d5e90bd5d675 17-25,39-51
+  s_b39b22f7aa66cb::t_acefcb450b9d71 90-91,94,98,100
+  s_a5e0dee4d43055::t_465fc91658d485 120-127
+  s_b39b22f7aa66cb::t_138f565ce69dcc 111-119,141-151
+  s_a5e0dee4d43055::t_904b9a57116076 128-140,166
+  s_b39b22f7aa66cb::t_ae1194bb5716ed 1-16,26-38,52-89,92-93,95-97,99,101-110,152-165,167-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "ecce05d53c77499a100ae127456129c314b8c4cf",
+  "prompts": {},
+  "sessions": {
+    "s_8d5db0c2791d43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbba-77ff-7f62-963a-2c5a2ad9f0de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_a5e0dee4d43055": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbd2-04d2-7ee2-8235-331d9ba3f83e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_b39b22f7aa66cb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbce-4079-7843-8856-fbe071169cf1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

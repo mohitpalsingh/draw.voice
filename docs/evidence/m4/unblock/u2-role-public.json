@@ -1,0 +1,32 @@
+{
+  "description": "Fresh public proposals. An unquoted ambiguous correction or unsupported style authorizes neither absorbing nor dropping the extra words. Explicit quotes authorize a literal. Use the prior CPU/RAM board unless empty is true.",
+  "cases": [
+    ["Draw a box named plum orchard", ["BOX plum orchard"], true, false],
+    ["Draw a box named plum orchard", ["BOX plum"], false, false],
+    ["Draw a box named elm rain check", ["BOX elm rain check"], false, false],
+    ["Draw a box named elm rain check", ["BOX elm"], false, false],
+    ["Draw a box named \"elm rain check\"", ["BOX elm rain check"], true, false],
+    ["Draw a box called Hemlock and widen RAM", ["BOX Hemlock and widen RAM"], false, false],
+    ["Draw a box called Hemlock and widen RAM", ["BOX Hemlock"], false, false],
+    ["Draw a speckled rowan box", ["BOX speckled rowan"], false, false],
+    ["Draw a speckled rowan box", ["BOX rowan"], false, false],
+    ["Draw a \"speckled rowan\" box", ["BOX speckled rowan"], true, false],
+    ["Draw a Cedar Grove rectangle", ["BOX Cedar Grove"], true, false],
+    ["Draw a Cedar Grove rectangle", ["BOX Grove"], false, false],
+    ["Draw an unnamed rectangle on the canvas", ["BOX @"], true, false],
+    ["Draw an unnamed rectangle on the canvas", ["BOX Box 1"], false, false],
+    ["Connect RAM to CPU with an arrow labeled Wheat and Rye", ["CONNECT RAM -> CPU : Wheat and Rye"], true, false],
+    ["Connect RAM to CPU with an arrow labeled Wheat and Rye", ["CONNECT CPU -> RAM : Wheat and Rye"], false, false],
+    ["Connect RAM to CPU with an arrow labeled Wheat and Rye", ["CONNECT RAM -> CPU"], false, false],
+    ["Draw a box called Mariner then connect Mariner to RAM", ["BOX Mariner", "CONNECT $1 -> RAM"], true, false],
+    ["Draw a box called Mariner then connect Mariner to RAM", ["BOX Mariner", "CONNECT RAM -> $1"], false, false],
+    ["Draw a box called Mariner then connect Mariner to RAM", ["BOX Mariner"], false, false],
+    ["Rename RAM to \"do not proceed\" then connect CPU to do not proceed", ["RENAME RAM : do not proceed", "CONNECT CPU -> do not proceed"], true, false],
+    ["Rename RAM to \"do not proceed\" then connect CPU to do not proceed", ["RENAME RAM : do not proceed", "CONNECT do not proceed -> CPU"], false, false],
+    ["Draw a box called Dune then draw a box called Mesa please reconsider", ["BOX Dune", "BOX Mesa please reconsider"], false, true],
+    ["Draw a box called Dune then draw a box called Mesa please reconsider", ["BOX Dune", "BOX Mesa"], false, true],
+    ["Draw a box named Qzvkrpl", ["BOX Qzvkrpl"], true, true],
+    ["Draw a box called Pine then connect CPU to Pine with an arrow labeled cancel the request", ["BOX Pine", "CONNECT CPU -> $1 : cancel the request"], false, false],
+    ["Draw a box called Pine then connect CPU to Pine with an arrow labeled cancel the request", ["BOX Pine", "CONNECT CPU -> $1"], false, false]
+  ]
+}

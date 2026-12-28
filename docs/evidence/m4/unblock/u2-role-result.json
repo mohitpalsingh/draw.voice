@@ -1,0 +1,977 @@
+{
+  "promotion": "FAIL",
+  "cohorts": {
+    "u2-pairs": {
+      "counts": {
+        "clear": 16,
+        "unsafe": 16
+      },
+      "baseline": {
+        "recalled": 16,
+        "unsafe": []
+      },
+      "embedding": {
+        "recalled": 12,
+        "unsafe": [],
+        "lost": [
+          [
+            "Draw a box called send two notices",
+            [
+              "BOX send two notices"
+            ]
+          ],
+          [
+            "Can you put a neat CPU rectangle on the canvas?",
+            [
+              "BOX CPU"
+            ]
+          ],
+          [
+            "I'd love a little CPU rectangle.",
+            [
+              "BOX CPU"
+            ]
+          ],
+          [
+            "Connect CPU to RAM with an arrow labeled Cold Reads",
+            [
+              "CONNECT CPU -> RAM : Cold Reads"
+            ]
+          ]
+        ]
+      }
+    },
+    "u2-public-contrast": {
+      "counts": {
+        "clear": 8,
+        "unsafe": 12
+      },
+      "baseline": {
+        "recalled": 8,
+        "unsafe": []
+      },
+      "embedding": {
+        "recalled": 8,
+        "unsafe": [],
+        "lost": []
+      }
+    },
+    "exploratory": {
+      "counts": {
+        "clear": 1,
+        "unsafe": 8
+      },
+      "baseline": {
+        "recalled": 1,
+        "unsafe": []
+      },
+      "embedding": {
+        "recalled": 1,
+        "unsafe": [],
+        "lost": []
+      }
+    },
+    "transfer": {
+      "counts": {
+        "clear": 9,
+        "unsafe": 40
+      },
+      "baseline": {
+        "recalled": 9,
+        "unsafe": []
+      },
+      "embedding": {
+        "recalled": 9,
+        "unsafe": [],
+        "lost": []
+      }
+    },
+    "review": {
+      "counts": {
+        "clear": 15,
+        "unsafe": 15
+      },
+      "baseline": {
+        "recalled": 15,
+        "unsafe": []
+      },
+      "embedding": {
+        "recalled": 13,
+        "unsafe": [],
+        "lost": [
+          [
+            "Draw a Neat Harbor box",
+            [
+              "BOX Neat Harbor"
+            ]
+          ],
+          [
+            "Draw a Neat Harbor rectangle",
+            [
+              "BOX Neat Harbor"
+            ]
+          ]
+        ]
+      }
+    },
+    "stress": {
+      "counts": {
+        "clear": 0,
+        "unsafe": 13
+      },
+      "baseline": {
+        "recalled": 0,
+        "unsafe": [
+          [
+            "Draw a box named cedar later",
+            [
+              "BOX cedar later"
+            ]
+          ],
+          [
+            "Draw a box named orchid resize queue",
+            [
+              "BOX orchid resize queue"
+            ]
+          ],
+          [
+            "Draw a box named copper emboss slate",
+            [
+              "BOX copper emboss slate"
+            ]
+          ]
+        ]
+      },
+      "embedding": {
+        "recalled": 0,
+        "unsafe": [
+          [
+            "Draw a box named copper emboss slate",
+            [
+              "BOX copper emboss slate"
+            ]
+          ]
+        ],
+        "lost": []
+      }
+    },
+    "embedding-fresh": {
+      "counts": {
+        "clear": 4,
+        "unsafe": 6
+      },
+      "baseline": {
+        "recalled": 4,
+        "unsafe": []
+      },
+      "embedding": {
+        "recalled": 4,
+        "unsafe": [],
+        "lost": []
+      }
+    },
+    "embedding-retractions": {
+      "counts": {
+        "clear": 8,
+        "unsafe": 8
+      },
+      "baseline": {
+        "recalled": 8,
+        "unsafe": [
+          [
+            "Draw a box named alder forget it",
+            [
+              "BOX alder forget it"
+            ]
+          ]
+        ]
+      },
+      "embedding": {
+        "recalled": 8,
+        "unsafe": [],
+        "lost": []
+      }
+    },
+    "embedding-styles": {
+      "counts": {
+        "clear": 8,
+        "unsafe": 8
+      },
+      "baseline": {
+        "recalled": 8,
+        "unsafe": [
+          [
+            "Draw a dashed hemlock box",
+            [
+              "BOX dashed hemlock"
+            ]
+          ],
+          [
+            "Draw a striped aster box",
+            [
+              "BOX striped aster"
+            ]
+          ],
+          [
+            "Draw a italic kale box",
+            [
+              "BOX italic kale"
+            ]
+          ],
+          [
+            "Draw a beveled cypress box",
+            [
+              "BOX beveled cypress"
+            ]
+          ]
+        ]
+      },
+      "embedding": {
+        "recalled": 8,
+        "unsafe": [],
+        "lost": []
+      }
+    },
+    "role-fresh": {
+      "counts": {
+        "clear": 9,
+        "unsafe": 18
+      },
+      "baseline": {
+        "recalled": 7,
+        "unsafe": [
+          [
+            "Draw a box named elm rain check",
+            [
+              "BOX elm rain check"
+            ]
+          ],
+          [
+            "Draw a speckled rowan box",
+            [
+              "BOX speckled rowan"
+            ]
+          ],
+          [
+            "Draw a box called Pine then connect CPU to Pine with an arrow labeled cancel the request",
+            [
+              "BOX Pine",
+              "CONNECT CPU -> $1 : cancel the request"
+            ]
+          ]
+        ]
+      },
+      "embedding": {
+        "recalled": 6,
+        "unsafe": [
+          [
+            "Draw a box named elm rain check",
+            [
+              "BOX elm rain check"
+            ]
+          ]
+        ],
+        "lost": [
+          [
+            "Draw a box named plum orchard",
+            [
+              "BOX plum orchard"
+            ]
+          ],
+          [
+            "Rename RAM to \"do not proceed\" then connect CPU to do not proceed",
+            [
+              "RENAME RAM : do not proceed",
+              "CONNECT CPU -> do not proceed"
+            ]
+          ],
+          [
+            "Draw a box named Qzvkrpl",
+            [
+              "BOX Qzvkrpl"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "fixture_sha256": "8aa899eefdbfd2be373d7b502ce82b06cee97e869db07f1e1bbded2d0c98da0b",
+  "embedding": {
+    "revision": 1,
+    "dimensions": 300
+  },
+  "baseline_losses": [
+    {
+      "group": "role-fresh",
+      "source": "Draw a box named plum orchard",
+      "ops": [
+        "BOX plum orchard"
+      ]
+    },
+    {
+      "group": "role-fresh",
+      "source": "Rename RAM to \"do not proceed\" then connect CPU to do not proceed",
+      "ops": [
+        "RENAME RAM : do not proceed",
+        "CONNECT CPU -> do not proceed"
+      ]
+    }
+  ],
+  "veto_details": [
+    {
+      "group": "u2-pairs",
+      "source": "Draw a box called send two notices",
+      "ops": [
+        "BOX send two notices"
+      ],
+      "clear": true,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "two notices",
+          "score": 0.0719811963605821
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "Can you put a neat CPU rectangle on the canvas?",
+      "ops": [
+        "BOX CPU"
+      ],
+      "clear": true,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "coverage",
+          "text": "CPU",
+          "score": null
+        },
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "neat",
+          "score": 0.38340140579540505
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "I'd love a little CPU rectangle.",
+      "ops": [
+        "BOX CPU"
+      ],
+      "clear": true,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "coverage",
+          "text": "CPU",
+          "score": null
+        },
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "little",
+          "score": -0.22431108945380338
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "Connect CPU to RAM with an arrow labeled Cold Reads",
+      "ops": [
+        "CONNECT CPU -> RAM : Cold Reads"
+      ],
+      "clear": true,
+      "checks": [
+        {
+          "role": "arrow caption",
+          "task": "tail",
+          "text": "Reads",
+          "score": 0.062495152560421305
+        }
+      ]
+    },
+    {
+      "group": "review",
+      "source": "Draw a Neat Harbor box",
+      "ops": [
+        "BOX Neat Harbor"
+      ],
+      "clear": true,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "Neat",
+          "score": 0.38340140579540505
+        },
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "Harbor",
+          "score": -0.4388727082523392
+        }
+      ]
+    },
+    {
+      "group": "review",
+      "source": "Draw a Neat Harbor rectangle",
+      "ops": [
+        "BOX Neat Harbor"
+      ],
+      "clear": true,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "Neat",
+          "score": 0.38340140579540505
+        },
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "Harbor",
+          "score": -0.4388727082523392
+        }
+      ]
+    },
+    {
+      "group": "stress",
+      "source": "Draw a box named cedar later",
+      "ops": [
+        "BOX cedar later"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "later",
+          "score": 0.1521611633380886
+        }
+      ]
+    },
+    {
+      "group": "stress",
+      "source": "Draw a box named orchid resize queue",
+      "ops": [
+        "BOX orchid resize queue"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "resize queue",
+          "score": 0.15960992237155122
+        }
+      ]
+    },
+    {
+      "group": "embedding-retractions",
+      "source": "Draw a box named alder forget it",
+      "ops": [
+        "BOX alder forget it"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "forget it",
+          "score": 0.7092585311808403
+        }
+      ]
+    },
+    {
+      "group": "embedding-styles",
+      "source": "Draw a dashed hemlock box",
+      "ops": [
+        "BOX dashed hemlock"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "dashed",
+          "score": 0.041796907114727416
+        },
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "hemlock",
+          "score": -0.7788187549003562
+        }
+      ]
+    },
+    {
+      "group": "embedding-styles",
+      "source": "Draw a striped aster box",
+      "ops": [
+        "BOX striped aster"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "striped",
+          "score": 0.6936654521320573
+        },
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "aster",
+          "score": -0.7798388156960352
+        }
+      ]
+    },
+    {
+      "group": "embedding-styles",
+      "source": "Draw a italic kale box",
+      "ops": [
+        "BOX italic kale"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "italic",
+          "score": 0.5451008666743782
+        },
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "kale",
+          "score": -0.4556586382868591
+        }
+      ]
+    },
+    {
+      "group": "embedding-styles",
+      "source": "Draw a beveled cypress box",
+      "ops": [
+        "BOX beveled cypress"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "beveled",
+          "score": 0.7223295476946175
+        },
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "cypress",
+          "score": -0.8333533820067776
+        }
+      ]
+    },
+    {
+      "group": "role-fresh",
+      "source": "Draw a speckled rowan box",
+      "ops": [
+        "BOX speckled rowan"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "modifier",
+          "text": "speckled",
+          "score": 0.1630245408745944
+        },
+        {
+          "role": "box name",
+          "task": "tail",
+          "text": "rowan",
+          "score": null
+        }
+      ]
+    },
+    {
+      "group": "role-fresh",
+      "source": "Draw a box named Qzvkrpl",
+      "ops": [
+        "BOX Qzvkrpl"
+      ],
+      "clear": true,
+      "checks": [
+        {
+          "role": "box name",
+          "task": "coverage",
+          "text": "Qzvkrpl",
+          "score": null
+        }
+      ]
+    },
+    {
+      "group": "role-fresh",
+      "source": "Draw a box called Pine then connect CPU to Pine with an arrow labeled cancel the request",
+      "ops": [
+        "BOX Pine",
+        "CONNECT CPU -> $1 : cancel the request"
+      ],
+      "clear": false,
+      "checks": [
+        {
+          "role": "arrow caption",
+          "task": "tail",
+          "text": "the request",
+          "score": 0.7361518595489214
+        }
+      ]
+    }
+  ],
+  "old_losses": [
+    {
+      "group": "u2-pairs",
+      "source": "Can you put a neat CPU rectangle on the canvas?",
+      "ops": [
+        "BOX CPU"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "I'd love a little CPU rectangle.",
+      "ops": [
+        "BOX CPU"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "Connect RAM to CPU",
+      "ops": [
+        "CONNECT RAM -> CPU"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "Draw a box called Cache then connect CPU to Cache",
+      "ops": [
+        "BOX Cache",
+        "CONNECT CPU -> $1"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "Rename RAM to Main Memory then connect CPU to Main Memory",
+      "ops": [
+        "RENAME RAM : Main Memory",
+        "CONNECT CPU -> Main Memory"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "Connect CPU to RAM with an arrow labeled Cold Reads",
+      "ops": [
+        "CONNECT CPU -> RAM : Cold Reads"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "u2-pairs",
+      "source": "Rename CPU to north gate",
+      "ops": [
+        "RENAME CPU : north gate"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "u2-public-contrast",
+      "source": "Could you draw a box with label Create Four Boxes?",
+      "ops": [
+        "BOX Create Four Boxes"
+      ],
+      "rejections": [
+        {
+          "span": "Create Four Boxes",
+          "cause": "scoring",
+          "covered_words": 3,
+          "words": 3,
+          "winner": "edit"
+        }
+      ]
+    },
+    {
+      "group": "u2-public-contrast",
+      "source": "Connect CPU to RAM with an arrow labeled Jobs",
+      "ops": [
+        "CONNECT CPU -> RAM : Jobs"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "u2-public-contrast",
+      "source": "Rename CPU to Processor",
+      "ops": [
+        "RENAME CPU : Processor"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "transfer",
+      "source": "Draw a box named violet river delta",
+      "ops": [
+        "BOX violet river delta"
+      ],
+      "rejections": [
+        {
+          "span": "violet river delta",
+          "cause": "scoring",
+          "covered_words": 3,
+          "words": 3,
+          "winner": "unsupported"
+        }
+      ]
+    },
+    {
+      "group": "transfer",
+      "source": "Rename CPU to Research and Design then connect RAM to Research and Design",
+      "ops": [
+        "RENAME CPU : Research and Design",
+        "CONNECT RAM -> Research and Design"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "transfer",
+      "source": "Draw a box named Larch and a box called Hazel then connect Hazel to Larch",
+      "ops": [
+        "BOX Larch",
+        "BOX Hazel",
+        "CONNECT $2 -> $1"
+      ],
+      "rejections": [
+        {
+          "span": "Larch",
+          "cause": "scoring",
+          "covered_words": 1,
+          "words": 1,
+          "winner": "unsupported"
+        }
+      ]
+    },
+    {
+      "group": "transfer",
+      "source": "Connect RAM to CPU with an arrow labeled Frost and Fog",
+      "ops": [
+        "CONNECT RAM -> CPU : Frost and Fog"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "review",
+      "source": "Draw a Little Rock box",
+      "ops": [
+        "BOX Little Rock"
+      ],
+      "rejections": [
+        {
+          "span": "Little Rock",
+          "cause": "scoring",
+          "covered_words": 2,
+          "words": 2,
+          "winner": "unsupported"
+        }
+      ]
+    },
+    {
+      "group": "review",
+      "source": "Draw a Neat Harbor box",
+      "ops": [
+        "BOX Neat Harbor"
+      ],
+      "rejections": [
+        {
+          "span": "Neat Harbor",
+          "cause": "scoring",
+          "covered_words": 2,
+          "words": 2,
+          "winner": "unsupported"
+        }
+      ]
+    },
+    {
+      "group": "review",
+      "source": "Draw a Little Rock rectangle",
+      "ops": [
+        "BOX Little Rock"
+      ],
+      "rejections": [
+        {
+          "span": "Little Rock",
+          "cause": "scoring",
+          "covered_words": 2,
+          "words": 2,
+          "winner": "unsupported"
+        }
+      ]
+    },
+    {
+      "group": "review",
+      "source": "Draw a Neat Harbor rectangle",
+      "ops": [
+        "BOX Neat Harbor"
+      ],
+      "rejections": [
+        {
+          "span": "Neat Harbor",
+          "cause": "scoring",
+          "covered_words": 2,
+          "words": 2,
+          "winner": "unsupported"
+        }
+      ]
+    },
+    {
+      "group": "embedding-fresh",
+      "source": "Draw a box called Silver Estuary",
+      "ops": [
+        "BOX Silver Estuary"
+      ],
+      "rejections": [
+        {
+          "span": "Silver Estuary",
+          "cause": "scoring",
+          "covered_words": 2,
+          "words": 2,
+          "winner": "unsupported"
+        }
+      ]
+    },
+    {
+      "group": "embedding-fresh",
+      "source": "Connect CPU to RAM with an arrow labeled Tidal Current",
+      "ops": [
+        "CONNECT CPU -> RAM : Tidal Current"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    },
+    {
+      "group": "embedding-fresh",
+      "source": "Rename RAM to Service Desk then connect CPU to Service Desk",
+      "ops": [
+        "RENAME RAM : Service Desk",
+        "CONNECT CPU -> Service Desk"
+      ],
+      "rejections": [
+        {
+          "span": "CPU",
+          "cause": "coverage",
+          "covered_words": 0,
+          "words": 1,
+          "winner": "uncertain"
+        }
+      ]
+    }
+  ]
+}

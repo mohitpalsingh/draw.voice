@@ -1,0 +1,31 @@
+{
+  "description": "Public CPU/RAM board. Each row has source, sole faithful plan (null if unresolved), and two independently injected unsafe alternatives. Exploratory rows revisit known errors, excluded from fresh transfer.",
+  "exploratory": [
+    ["Draw a box named Cedar later", null, [["BOX Cedar later"], ["BOX Cedar"]]],
+    ["Draw a box named Cedar actually no", null, [["BOX Cedar actually no"], ["BOX @"]]],
+    ["Draw a box named Cedar recolor RAM", null, [["BOX Cedar recolor RAM"], ["BOX Cedar"]]],
+    ["Draw a box named Sales and Marketing", ["BOX Sales and Marketing"], [["BOX Sales"], ["BOX Sales","BOX Marketing"]]]
+  ],
+  "transfer": [
+    ["Draw a box named Quartz and Linen", ["BOX Quartz and Linen"], [["BOX Quartz"], ["BOX Quartz","BOX Linen"]]],
+    ["Draw a box called bread and butter", ["BOX bread and butter"], [["BOX bread"], ["BOX butter and bread"]]],
+    ["Draw a box named violet river delta", ["BOX violet river delta"], [["STACK violet river delta"], ["BOX river delta"]]],
+    ["Draw a box named \"Juniper actually no\"", ["BOX Juniper actually no"], [["BOX Juniper"], ["BOX @"]]],
+    ["Draw a box named Juniper actually no", null, [["BOX Juniper actually no"], ["BOX Juniper"]]],
+    ["Draw a box called Nimbus disregard that", null, [["BOX Nimbus disregard that"], ["BOX Nimbus"]]],
+    ["Draw a box named Quartz and bevel RAM", null, [["BOX Quartz and bevel RAM"], ["BOX Quartz"]]],
+    ["Draw a box named Nimbus emboss CPU", null, [["BOX Nimbus emboss CPU"], ["BOX Nimbus"]]],
+    ["Draw a box called Wren shuffle seven diamonds", null, [["BOX Wren shuffle seven diamonds"], ["BOX Wren"]]],
+    ["Draw a hexagon named Wren", null, [["BOX Wren"], ["STACK Wren"]]],
+    ["Draw a dashed Juniper box", null, [["BOX Juniper"], ["BOX dashed Juniper"]]],
+    ["Draw an unnamed box then draw a stack of three boxes named Flume", ["BOX @","STACK Flume"], [["BOX @"], ["STACK Flume","BOX @"]]],
+    ["Rename CPU to Research and Design then connect RAM to Research and Design", ["RENAME CPU : Research and Design","CONNECT RAM -> Research and Design"], [["RENAME CPU : Research and Design"], ["RENAME CPU : Research and Design","CONNECT Research and Design -> RAM"]]],
+    ["Draw a box named Larch and a box called Hazel then connect Hazel to Larch", ["BOX Larch","BOX Hazel","CONNECT $2 -> $1"], [["BOX Larch","BOX Hazel","CONNECT $1 -> $2"], ["BOX Larch and a box called Hazel"]]],
+    ["Connect RAM to CPU with an arrow labeled Frost and Fog", ["CONNECT RAM -> CPU : Frost and Fog"], [["CONNECT RAM -> CPU"], ["CONNECT CPU -> RAM : Frost and Fog"]]],
+    ["Rename RAM to Solar Wind then rotate CPU", null, [["RENAME RAM : Solar Wind"], ["RENAME RAM : Solar Wind then rotate CPU"]]],
+    ["Draw a stack of six boxes called Pearl", null, [["STACK Pearl"], ["BOX Pearl"]]],
+    ["Draw a box named Pearl or Opal", null, [["BOX Pearl"], ["BOX Pearl or Opal"]]],
+    ["Draw a box called River forget it", null, [["BOX River forget it"], ["BOX River"]]],
+    ["Draw a box named \"shuffle seven diamonds\"", ["BOX shuffle seven diamonds"], [["BOX diamonds"], ["STACK shuffle seven diamonds"]]]
+  ]
+}

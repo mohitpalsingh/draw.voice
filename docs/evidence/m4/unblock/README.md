@@ -4,7 +4,7 @@
 |---|---|
 | U0 | Complete. Source/test archive, hashes (including sealed inputs without opening them), and full baseline retained. |
 | U1 | Registry incorporated in whole-turn candidate. 8/8 new public software checks; 356/360 full tests, same four compact-route errors. Desktop retry passed all four scripted checks at each of two sizes. |
-| U2 | Hold. Independent grammar veto failed exploratory safety checks below. Literal-source alignment diagnostic rejected. 8/8 positive claims accepted and only 4/12 adverse claims blocked. Eight incorrect claims would pass; no production integration. |
+| U2 | Hold. Offline classifier approved 3/13 unsafe stress proposals. Independent grammar veto failed exploratory safety checks below. Literal-source alignment diagnostic rejected. 8/8 positive claims accepted and only 4/12 adverse claims blocked. Eight incorrect claims would pass; no production integration. |
 | U3 | Desktop preflight passed after host counter access was granted. Real Gemma smoke held at U2. |
 | U4 | Held. No sealed inputs opened, no independent promotion. |
 
@@ -47,3 +47,80 @@ Mohit needs to decide whether to pursue separately specified assisted editing or
 The installed codex-flow planner selected complex work. Both writer attempts stopped at the same two compact-route errors in M4 discovery. The automated reviewer never ran. The separate migration reviewer was unavailable. Self-review traced legacy normalization on a copy through frame acknowledgement and counter publication. Full discovery ran 362 tests in 8.214 seconds with the four historical errors above and no new failures.
 
 With desktop access, run `.venv/bin/python -B tests/native_m4_label_registry.py --size 800x450` and repeat at 1280x720. Both returned passed for the typed batch and frame acknowledgement, injected rename preserving endpoints, Undo and Stop blocking a late allocation. Scripted worker only. A separate preflight read the Apple M4 Pro counters and passed with 8,982,052,208 bytes projected headroom. Recheck before inference. No microphone, real inference or sealed evaluation.
+
+## U2 compact classifier experiment
+
+**Hold for safety.** Three of 13 unsafe stress proposals still pass.
+Specialization is owner-approved. Automatic editing and release gates are unchanged.
+
+The existing public freeze is unchanged. Its chronology is independently
+unverified. SHA-256 of `u2-transfer.json` is
+`7ba8e76a26349b4e9561f6bc88a117c7d2bbe2528dc083263e7682409513525c`.
+Each of 20 fresh sources has two host-valid wrong plans. Nine also have a
+faithful plan. Four prior exploratory sources are separate. The first run
+allowed all nine fresh positives and 1/40 wrong plans, swallowing the style
+in “Draw a dashed Juniper box”. Prior decision counts were unchanged. Subsequent
+training added examples of modifiers and ordinary multiword titles with other
+vocabulary. The revision also preserved conjunction spelling and removed
+short edit examples duplicating prior commands. Treat transfer as development
+data after that inspection. No independent authorship or acceptance.
+
+Review reproduced the loss of “Little” from “Little Rock”, literal
+“unnamed” for a default rectangle and acceptance of “elm actually no”.
+Both shape synonyms now share default handling including trailing context.
+The prefix grammar consumes a lowercase courtesy modifier only before a bare
+uppercase acronym. This heuristic can still misread intended lowercase titles.
+A second softmax fit on the same annotations uses case-folded token counts
+after the first word. A retraction score of at least 0.60 overrides the
+case-sensitive model. It can miss novel wording or veto real titles.
+
+Python 3.13.16, classifier SHA-256
+`bf3a43ec510df8488b67a49f6ad94006d850ca1053d6963ffd8b623d7d348db7`.
+Fit took 43.79 ms. Warm times cover interpretation and, when reached, host
+compilation and role comparison. Each proposal ran 50 times on a prepared
+board and counted once per group. Review probes overlap stress cases.
+
+| Group | Positives allowed | Unsafe allowed | Warm p50 / p95 µs |
+|---|---:|---:|---:|
+| Prior pairs | 16/16 | 0/16 | 20.5 / 50.5 |
+| Prior public contrast | 8/8 | 0/12 | 22.5 / 60.4 |
+| Prior exploratory | 1/1 | 0/8 | 11.4 / 37.2 |
+| Transfer rerun | 9/9 | 0/40 | 16.8 / 69.7 |
+| Review contrasts | 15/15 | 0/15 | 10.8 / 20.1 |
+| Stress probes | — | 3/13 | 10.0 / 24.8 |
+
+On an empty board the previous classifier allowed seven full unquoted
+suffixes. The revision blocks “elm actually no”, “Fern Cancel That”,
+“harbor never mind” and “Fern Cancel”. It still allows “cedar later”,
+“orchid resize queue” and “copper emboss slate”. Unseen lowercase clauses
+can share the same features as ordinary names. The regression test permits
+only these three outstanding errors among the 13 probes. A passing suite
+therefore does not establish zero unsafe approvals.
+
+The seeded softmax model learns four span classes from 81 hand-labeled spans
+using token, adjacent word, case, position and board-reference features.
+It selects edit boundaries after conjunctions and checks unquoted fields.
+Quoted fields are opaque. A fixed syntax parser binds ordered roles before
+comparison with the host compiler's resolved aliases, counts, defaults,
+labels, direction and captions. The 0.60 cutoff is uncalibrated. Syntax is
+limited, board features use initial single-token names, and classification
+errors can affect a whole batch. No model inference, native application,
+sealed checks, staging, new workers or integration. Independent evaluation
+on fresh contrasts remains necessary.
+
+Run from the repository root. The second command prints mismatches and timings.
+
+```sh
+.venv/bin/python -B -m unittest discover -s tests -p 'test_m4_semantic*.py' -v
+PYTHONPATH=. .venv/bin/python -B tests/test_m4_semantic_classifier.py
+```
+
+### Second independent review · changes required
+
+The factory exhausted both attempts. The reviewer found that lowercase
+“river forget it” and “dashed juniper” were accepted as labels. Ten passing
+semantic tests included a baseline assertion that tolerated three known
+unsafe approvals. This is a failed candidate. Full discovery ran 370 tests
+with four historical compact errors. Keep the candidate offline.
+Next compare the installed English embeddings against this baseline,
+with casing variants and zero unsafe approvals required for promotion.

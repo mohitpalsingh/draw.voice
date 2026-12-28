@@ -28,3 +28,9 @@ The test runner used a 45 GB ceiling on its sampled whole-Mac non-file memory me
 **M5: connected system descriptions.** Use the 67 box requests as the baseline, not a general voice-authority claim. Start with a scratch system-design session: repeat an entity by name, propose exactly one directed link, review it, accept it, then Undo once. Specify the expected graph and the “nothing committed before review” assertion before implementation. Before depending on captioned arrows, establish that an arrow's assigned handle and caption are distinct, and that labels and directions survive rename and Undo. Keep connected speech opt-in.
 
 **M6: reproducible local installation.** Use this scoped single-box workflow as the first offline smoke from a clean install. It must be possible to start muted and exercise typed input without microphone permission. Keep any broader M5 workflow and independent-machine evidence separate. This local decision is not a public distribution or packaging signoff.
+
+## Renderer memory fix included in M4
+
+The stock renderer kept removed objects in a strong-reference registry. The Canvas now holds a weak index and drains discarded graphics resources on its owned, current native context. In the matched diagnostic, post-warm-up app-footprint growth over 60 edits fell from **948 MB to 13 MB**. In the separate full 268-case box suite, app-process peak RSS fell from **5.12 GB to 0.63 GB** and all cases still passed with Undo. Gemma ran in a separate process. See the [measured memory follow-up](evidence/m4/render-memory.md) for the workload, exact results, and limits.
+
+This release does not include M5 or change the technical-box acceptance scope above.

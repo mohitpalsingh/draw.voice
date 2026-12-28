@@ -1,0 +1,40 @@
+docs/evidence/m4/unblock/README.md
+  s_8d5db0c2791d43::t_2b1cf7dd526608 127-134
+docs/MILESTONES.md
+  s_8d5db0c2791d43::t_2b1cf7dd526608 333
+docs/evidence/m4/unblock/embedding.md
+  s_dcc98b891a2327::t_bb10a642c4a7d7 1-68
+docs/evidence/m4/unblock/u2-embedding-public.json
+  s_dcc98b891a2327::t_06576680278085 1-17
+docs/evidence/m4/unblock/classifier-factory.svg
+  s_8d5db0c2791d43::t_2b1cf7dd526608 1
+scripts/m4_eval/embedding_probe.py
+  s_dcc98b891a2327::t_cf58d3a47eb073 1-173
+tests/test_m4_semantic_embeddings.py
+  s_dcc98b891a2327::t_9b1110e99b647f 63,65,72-73
+  s_dcc98b891a2327::t_cfa903081ff0f3 1-62,64,66-71,74-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "669f58590bded68fa48d761510a905d05efe3733",
+  "prompts": {},
+  "sessions": {
+    "s_8d5db0c2791d43": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbba-77ff-7f62-963a-2c5a2ad9f0de",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    },
+    "s_dcc98b891a2327": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bbd5-15ef-7630-94bd-9bd41cb57422",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

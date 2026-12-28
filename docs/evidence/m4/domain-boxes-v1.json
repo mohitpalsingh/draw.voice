@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-28",
+  "product_revision": "2bd5ea6f157e4486a024349f9c061fa3ce4f9013",
+  "profile": "domain-boxes-v1",
+  "scope": "One technical box on an empty board; positive cases only.",
+  "profile_matrix_sha256": "3c0cf77f72c236da7bd3ecf5b53277f44c18673709fce0e3b1f13caad0e706b1",
+  "stock_python_aggregate_sha256": "81154283fabdb7617b9465908fcd44b4944dbfa5589a8889fb48799502ccb52f",
+  "model_prompt_sha256": "50d994e222cf91fa60a6aab248dca87bbde7172b9dfa4834703a2b25b8968760",
+  "test_runner_manifest_sha256": "dbb21b36e4fa7080b81e5945439be3ba60ba0966cdd71878c7fa55c06586906d",
+  "original_run_report_sha256": "f678afeecf1042be409ce00878c44fc4afe8423cc29825a89c02c73ee1e71e25",
+  "unique_labels": 67,
+  "cases": [
+    {
+      "input_route": "injected_final",
+      "window_px": [
+        800,
+        450
+      ],
+      "exact_with_undo": 67,
+      "scheduled": 67
+    },
+    {
+      "input_route": "injected_final",
+      "window_px": [
+        1280,
+        720
+      ],
+      "exact_with_undo": 67,
+      "scheduled": 67
+    },
+    {
+      "input_route": "typed",
+      "window_px": [
+        800,
+        450
+      ],
+      "exact_with_undo": 67,
+      "scheduled": 67
+    },
+    {
+      "input_route": "typed",
+      "window_px": [
+        1280,
+        720
+      ],
+      "exact_with_undo": 67,
+      "scheduled": 67
+    }
+  ],
+  "passed": 268,
+  "unrun": 0,
+  "failed": 0,
+  "real_model_workers": 1,
+  "live_audio_capture": false,
+  "sealed_acceptance_opened": false,
+  "owner_approved_scoped_local_release": true,
+  "test_result": "box_demo_pass",
+  "verified_process_cleanup": true,
+  "measured_memory_bytes": {
+    "host_nonfile_usage_proxy_peak": 34095202304,
+    "runtime_host_proxy_limit_decimal_bytes": 45000000000,
+    "app_and_renderer_process_maxrss": 5123440640,
+    "model_worker_sampled_peak_rss": 4360093696,
+    "swap_growth": 0
+  }
+}

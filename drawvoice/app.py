@@ -9,6 +9,7 @@ import tempfile
 import threading
 import textwrap
 import time
+from weakref import WeakValueDictionary
 
 from .controller import Controller, MAX_CHARS
 from .planner import LocalPlanner
@@ -221,6 +222,8 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
     import numpy as np
     from manimlib import Scene, VGroup, Text, Line, RoundedRectangle, Rectangle
     from manimlib.window import Window
+    from moderngl import InvalidObject
+    from pyglet import gl
     from pyglet.window import key, mouse
     from .render import scene_group
 
@@ -237,8 +240,12 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             return "draw.voice"
 
         def setup(self):
+            # Scene.add indexes each descendant by Python id. A lookup table must not
+            # own discarded geometry; visible groups and pending frames own live objects.
+            self.id_to_mobject_map = WeakValueDictionary(self.id_to_mobject_map)
             self.controller = ctl
             self.drawn, self.chrome = VGroup(), VGroup()
+            self._start_render_resource_reclamation()
             self.chrome_key, self.review_turn = None, None
             self.worker_notice, self.inflight = startup_notice, None
             self.inflight_admission = None
@@ -285,15 +292,77 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 self.get_image().save(fixture_png)
                 self.quit_interaction = True
 
+        def _same_current_drawable(self, native_wnd, native_ctx):
+            # Pyglet's current_context is bookkeeping, not Cocoa's current context.
+            if sys.platform != "darwin" or gl.current_context is not native_ctx:
+                return False
+            from ctypes import c_void_p
+            from pyglet.libs.darwin import cocoapy
+
+            def ptr(obj):
+                value = getattr(obj, "ptr", obj)
+                return value.value if isinstance(value, c_void_p) else value
+
+            cocoa_ctx = native_ctx._nscontext
+            current = cocoapy.send_message("NSOpenGLContext", "currentContext", restype=c_void_p)
+            if not ptr(cocoa_ctx) or ptr(cocoa_ctx) != ptr(current):
+                return False
+            view = cocoa_ctx.view()
+            window = native_wnd._nswindow
+            return (bool(ptr(view)) and bool(ptr(window)) and
+                    ptr(view) == ptr(native_wnd._nsview) == ptr(window.contentView()) and
+                    ptr(view.window()) == ptr(window))
+
+        def _start_render_resource_reclamation(self):
+            # Enable deferred finalization only on the app-owned display context.
+            self._render_gc_binding = None
+            wnd, ctx = self.window, self.camera.ctx
+            if (threading.current_thread() is threading.main_thread() and wnd is not None
+                    and not wnd.is_closing and wnd.ctx is ctx):
+                native_wnd = wnd._window
+                native_ctx = native_wnd.context
+                if (native_ctx is not None and native_ctx.canvas is not None
+                        and self._same_current_drawable(native_wnd, native_ctx)):
+                    self._render_gc_binding = (wnd, ctx, native_wnd, native_ctx)
+                    ctx.gc_mode = "context_gc"
+
+        def _reclaim_render_resources(self, limit=256):
+            binding = self._render_gc_binding
+            if binding is None or threading.current_thread() is not threading.main_thread():
+                return
+            wnd, ctx, native_wnd, native_ctx = binding
+            # Empty queues skip native context queries entirely.
+            if ctx.gc_mode != "context_gc" or not ctx.objects:
+                return
+            if (self.window is not wnd or self.camera.ctx is not ctx or wnd.ctx is not ctx
+                    or wnd.is_closing or wnd._window is not native_wnd
+                    or native_wnd.context is not native_ctx or native_ctx.canvas is None
+                    or not self._same_current_drawable(native_wnd, native_ctx)):
+                return
+            # ModernGL 5.13 may enqueue InvalidObject after explicit release.
+            # Its all-at-once ctx.gc() tries to release that sentinel too.
+            pending = ctx.objects
+            count = len(pending)
+            for _ in range(count if limit is None else min(count, limit)):
+                item = pending.popleft()
+                if type(item) is not InvalidObject:
+                    item.release()
+
         def interact(self):
-            while not self.quit_interaction and not self.window.is_closing:
-                self.window._window.dispatch_events()
-                if self.quit_interaction or self.window.is_closing:
-                    break
-                self.tick()
-                if after_frame is not None:
-                    after_frame(self)
-                time.sleep(1/60)
+            try:
+                while not self.quit_interaction and not self.window.is_closing:
+                    self.window._window.dispatch_events()
+                    if self.quit_interaction or self.window.is_closing:
+                        break
+                    self.tick()
+                    # Draw, swap, ACK and any rollback have finished.
+                    self._reclaim_render_resources()
+                    if after_frame is not None:
+                        after_frame(self)
+                    time.sleep(1/60)
+            finally:
+                # Drain only queued dead resources while still attached.
+                self._reclaim_render_resources(limit=None)
 
         def toggle_mic(self, *, ptt=False):
             if self.ptt_finishing:

@@ -41,7 +41,7 @@ class StatelessCaptionRestatementTests(unittest.TestCase):
         return q
 
     def test_fresh_typed_caption_selects_unique_edge_and_leaves_reverse_twin(self):
-        c=Controller(self.b)
+        c=Controller(self.b, whole_turn=False)
         b=self.capture(c)
         q=self.question(c,"Label the arrow from Origin Rack to Capture Queue.")
         for failure in ("yes","apply","call it next shipment","next shipment"):
@@ -74,7 +74,7 @@ class StatelessCaptionRestatementTests(unittest.TestCase):
         self.assertEqual(c.board.history,b[1]+[b[0]])
 
     def test_voice_direction_is_grounded_and_old_reply_cannot_follow_stop(self):
-        c=Controller(self.b)
+        c=Controller(self.b, whole_turn=False)
         c.begin(53)
         c.receive(VoiceEvent(53,"ready"))
         b=self.capture(c)
@@ -84,7 +84,7 @@ class StatelessCaptionRestatementTests(unittest.TestCase):
         self.assertEqual(self.capture(c),b)
 
     def test_no_new_question_for_unsupported_or_different_missing_content(self):
-        c=Controller(self.b)
+        c=Controller(self.b, whole_turn=False)
         for text in (
             "Label the arrow from Origin Rack to Capture Queue as.",
             "Is the arrow from Origin Rack to Capture Queue labeled?",

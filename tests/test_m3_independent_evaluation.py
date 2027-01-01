@@ -57,7 +57,7 @@ class FrozenProtocol(unittest.TestCase):
 
 class RealFinalTranscripts(unittest.TestCase):
     def setUp(self):
-        self.c=Controller(); self.c.begin(17);self.c.receive(VoiceEvent(17,'ready'));self.n=0
+        self.c=Controller(whole_turn=False); self.c.begin(17);self.c.receive(VoiceEvent(17,'ready'));self.n=0
         self.say('Draw a box labeled RAM');self.say('Draw a box labeled CPU')
         self.seed=transport.snap(self.c.board)
     def say(self,text):

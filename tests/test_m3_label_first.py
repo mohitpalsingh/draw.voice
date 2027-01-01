@@ -50,7 +50,7 @@ class LabelFirstBox(unittest.TestCase):
             "Draw a RAM labeled box; rotate it",
         ):
             with self.subTest(command=command):
-                c = Controller()
+                c = Controller(whole_turn=False)
                 before = deepcopy(c.board.snapshot())
                 c.submit(command)
                 self.assertIsNone(resolve_grammar_fixture(c))
@@ -58,7 +58,7 @@ class LabelFirstBox(unittest.TestCase):
                 self.assertEqual(c.board.snapshot(), before)
 
     def test_continuous_final_reaches_rules_and_acknowledges_once(self):
-        c = Controller()
+        c = Controller(whole_turn=False)
         c.begin(41)
         c.receive(VoiceEvent(41, "ready"))
         c.receive(VoiceEvent(41, "final", 1, "I'm not sure what I want"))

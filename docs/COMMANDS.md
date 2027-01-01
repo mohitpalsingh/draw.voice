@@ -6,7 +6,17 @@ Open draw.voice using the [launch steps](../README.md#try-it). The app starts mu
 
 The whole finalized instruction goes to Gemma as typed or transcribed. Gemma returns one small drawing command. The app checks it against the current drawing before applying it. The examples below explain what the app is meant to do, not a word order you have to memorize.
 
-### M4 development contract
+### M5 sequential edits
+
+Start with the [five-step example](../README.md#draw-a-connected-diagram). **Commands** can automatically add one supported technical box at a time. **Describe** shows the connection Gemma proposed. Read the sender and receiver before clicking **Approve**. Starting another request, stopping capture or changing modes invalidates the previous proposal. Switching modes ends the current microphone session.
+
+Use exact visible names. If the request is unclear, repeat it as a single statement. A partial transcript cannot add a box or an arrow. Use Command-Z to undo the last accepted change, Command-S to save, Command-O to reopen and Command-E to export SVG.
+
+The local candidate retires the rules-based CLI. It exits without reading input or writing an SVG. Use the native app for drawing and export. Automatic batches, arbitrary labels, captions and general meeting speech remain unverified.
+
+### Historical M4 development contract
+
+The following examples and normalization steps describe the earlier experiment. They are not instructions for the M5 app.
 
 These examples target the locally developed ordered transaction candidate. They have not passed independent live-model acceptance yet. The published M3 checkpoint retains its earlier command contract.
 
@@ -21,4 +31,4 @@ A requested duplicate or ambiguous label must be clarified. Use the current visi
 
 Use Undo or Redo to correct an acknowledged transaction. Stop and the mic controls remain host actions. Delete, Clear, unsupported geometry and unverified conversational interpretation are outside the new model transaction contract. A model-authored destructive operation cannot run.
 
-**Current scope:** one or more supported plain boxes, three-card stacks, directed connections and renames, with automatic default labels. The eight-statement structural cap is subject to context, output and time limits. Structurally valid plans can still be semantically wrong; this candidate is not release-approved. Physical microphone and meeting acceptance remain open.
+**Earlier scope** one or more supported plain boxes, three-card stacks, directed connections and renames, with automatic default labels. The eight-statement structural cap is subject to context, output and time limits. Structurally valid plans can still be semantically wrong; this candidate is not release-approved. Physical microphone and meeting acceptance remain open.

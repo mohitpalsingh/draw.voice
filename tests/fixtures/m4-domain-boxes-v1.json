@@ -1,0 +1,3826 @@
+{
+ "profile": "domain-boxes-v1",
+ "scope": "positive-only single named boxes; not release acceptance",
+ "base_matrix_sha256": "e330ab1d2ef64ccfaa49024a92c90892c1bd8db8ca7c923a2f75cd5a26edf2e0",
+ "rows": [
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled CPU",
+   "ops": [
+    "BOX CPU"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "CPU",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named RAM",
+   "ops": [
+    "BOX RAM"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "RAM",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled API Gateway",
+   "ops": [
+    "BOX API Gateway"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "API Gateway",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named Load Balancer",
+   "ops": [
+    "BOX Load Balancer"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Load Balancer",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Reverse Proxy",
+   "ops": [
+    "BOX Reverse Proxy"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Reverse Proxy",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled Web Server",
+   "ops": [
+    "BOX Web Server"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Web Server",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named Cache",
+   "ops": [
+    "BOX Cache"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Cache",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled Database",
+   "ops": [
+    "BOX Database"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Database",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named Event Bus",
+   "ops": [
+    "BOX Event Bus"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Event Bus",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Message Queue",
+   "ops": [
+    "BOX Message Queue"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Message Queue",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled Worker Pool",
+   "ops": [
+    "BOX Worker Pool"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Worker Pool",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named Scheduler",
+   "ops": [
+    "BOX Scheduler"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Scheduler",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled Job Queue",
+   "ops": [
+    "BOX Job Queue"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Job Queue",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named Event Archive",
+   "ops": [
+    "BOX Event Archive"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Event Archive",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Identity Service",
+   "ops": [
+    "BOX Identity Service"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Identity Service",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled Read Replica",
+   "ops": [
+    "BOX Read Replica"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Read Replica",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named Primary Database",
+   "ops": [
+    "BOX Primary Database"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Primary Database",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled Object Storage",
+   "ops": [
+    "BOX Object Storage"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Object Storage",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named File System",
+   "ops": [
+    "BOX File System"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "File System",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Rate Limiter",
+   "ops": [
+    "BOX Rate Limiter"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Rate Limiter",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled Circuit Breaker",
+   "ops": [
+    "BOX Circuit Breaker"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Circuit Breaker",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named Service Registry",
+   "ops": [
+    "BOX Service Registry"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Service Registry",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled DNS Resolver",
+   "ops": [
+    "BOX DNS Resolver"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "DNS Resolver",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named Edge Router",
+   "ops": [
+    "BOX Edge Router"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Edge Router",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Network Switch",
+   "ops": [
+    "BOX Network Switch"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Network Switch",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled Firewall",
+   "ops": [
+    "BOX Firewall"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Firewall",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named Container",
+   "ops": [
+    "BOX Container"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Container",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled Pod",
+   "ops": [
+    "BOX Pod"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Pod",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named Virtual Machine",
+   "ops": [
+    "BOX Virtual Machine"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Virtual Machine",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Thread Pool",
+   "ops": [
+    "BOX Thread Pool"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Thread Pool",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled Request Handler",
+   "ops": [
+    "BOX Request Handler"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Request Handler",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named Transaction Log",
+   "ops": [
+    "BOX Transaction Log"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Transaction Log",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled Data Pipeline",
+   "ops": [
+    "BOX Data Pipeline"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Data Pipeline",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named Stream Processor",
+   "ops": [
+    "BOX Stream Processor"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Stream Processor",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Search Index",
+   "ops": [
+    "BOX Search Index"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Search Index",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled Metrics Collector",
+   "ops": [
+    "BOX Metrics Collector"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Metrics Collector",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named Trace Collector",
+   "ops": [
+    "BOX Trace Collector"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Trace Collector",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled Parser",
+   "ops": [
+    "BOX Parser"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Parser",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named Compiler",
+   "ops": [
+    "BOX Compiler"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Compiler",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Hash Map",
+   "ops": [
+    "BOX Hash Map"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Hash Map",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box labeled Binary Tree",
+   "ops": [
+    "BOX Binary Tree"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Binary Tree",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box named Graph",
+   "ops": [
+    "BOX Graph"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Graph",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Create a box labeled Stack",
+   "ops": [
+    "BOX Stack"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 1,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Stack",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Add a box named Heap",
+   "ops": [
+    "BOX Heap"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Heap",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "systems-cs"
+   ],
+   "text": "Draw a box called Memory Allocator",
+   "ops": [
+    "BOX Memory Allocator"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Memory Allocator",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Draw a box labeled Vector",
+   "ops": [
+    "BOX Vector"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Vector",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Draw a box named Matrix",
+   "ops": [
+    "BOX Matrix"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Matrix",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Create a box labeled Scalar",
+   "ops": [
+    "BOX Scalar"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Scalar",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Add a box named Derivative",
+   "ops": [
+    "BOX Derivative"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Derivative",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Draw a box called Integral",
+   "ops": [
+    "BOX Integral"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Integral",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Draw a box labeled Gradient",
+   "ops": [
+    "BOX Gradient"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Gradient",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Draw a box named Tensor",
+   "ops": [
+    "BOX Tensor"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Tensor",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Create a box labeled Probability",
+   "ops": [
+    "BOX Probability"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Probability",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Add a box named Mean",
+   "ops": [
+    "BOX Mean"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Mean",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Draw a box called Variance",
+   "ops": [
+    "BOX Variance"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Variance",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "math"
+   ],
+   "text": "Draw a box labeled Eigenvalue",
+   "ops": [
+    "BOX Eigenvalue"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Eigenvalue",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Draw a box named Force",
+   "ops": [
+    "BOX Force"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Force",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Create a box labeled Mass",
+   "ops": [
+    "BOX Mass"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Mass",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Add a box named Velocity",
+   "ops": [
+    "BOX Velocity"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Velocity",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Draw a box called Acceleration",
+   "ops": [
+    "BOX Acceleration"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Acceleration",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Draw a box labeled Momentum",
+   "ops": [
+    "BOX Momentum"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Momentum",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Draw a box named Energy",
+   "ops": [
+    "BOX Energy"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Energy",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Create a box labeled Gravity",
+   "ops": [
+    "BOX Gravity"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Gravity",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Add a box named Electric Field",
+   "ops": [
+    "BOX Electric Field"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Electric Field",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Draw a box called Magnetic Field",
+   "ops": [
+    "BOX Magnetic Field"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Magnetic Field",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Draw a box labeled Frequency",
+   "ops": [
+    "BOX Frequency"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Frequency",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  },
+  {
+   "groups": [
+    "supported-box-demonstration",
+    "physics"
+   ],
+   "text": "Draw a box named Wavelength",
+   "ops": [
+    "BOX Wavelength"
+   ],
+   "seed": {
+    "format": "draw.voice",
+    "version": 2,
+    "revision": 0,
+    "last": null,
+    "next_ids": {
+     "n": 1,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [],
+    "edges": []
+   },
+   "expected": {
+    "format": "draw.voice",
+    "version": 2,
+    "last": "n1",
+    "next_ids": {
+     "n": 2,
+     "e": 1
+    },
+    "next_labels": {
+     "Box": 0,
+     "Stack": 0,
+     "Arrow": 0,
+     "Circle": 0,
+     "Text": 0
+    },
+    "nodes": [
+     {
+      "id": "n1",
+      "kind": "box",
+      "label": "Wavelength",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+     }
+    ],
+    "edges": []
+   }
+  }
+ ]
+}

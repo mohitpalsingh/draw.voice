@@ -300,6 +300,10 @@ Mohit accepted the unchanged app for single-box technical drawing after [268/268
 
 ## M5 | Draw and revise a system from connected speech
 
+**Owner scope update (29 December): sequential statements.** The live M5 acceptance journey builds a connected diagram from separate finalized user statements, one logical edit per turn, against the last acknowledged graph. Gemma interprets each statement; the host only validates and applies an authorized result. Keep the existing automatic technical-box and explicit review rules. Do not require Gemma to extract an entire diagram from a paragraph or complete a multi-link chain in one response. The older paragraph example and one-shot experiments below remain historical, not release gates. Verify exact directed links, stable node identity, no speculative edits, correction, Undo of the last accepted edit, and export/reopen on the completed diagram.
+
+**Priority 1: [Editorial frontend refresh](M5-FRONTEND-THEME.md).** Match the approved M4 benchmark chart’s typography, palette and restrained graphics on the existing native canvas. This priority is UI-only; all connected-speech milestones and their acceptance gates below remain in place.
+
 **Recalibrated dependency (28 December).** The owner-approved local M4 checkpoint lets M5 start with a bounded proposal-and-review fixture. The 67 single-box requests are the verified baseline. Do not treat the earlier broad U4 gate as passed or rely on unverified captioned arrows or label migrations. Close those prerequisites in the relevant M5 slice, using the existing board and frame-ACK contracts. Do not build a second graph or resolve targets by positional guesses.
 
 - M5.0: replay accepted label-addressed M4 sessions, including renamed and default-named arrows. Freeze a fresh connected-speech corpus with a separate no-commit control set.
@@ -317,6 +321,8 @@ Mohit accepted the unchanged app for single-box technical drawing after [268/268
 **M5 gate.** Score exact completed user journeys as well as node and directed-edge precision/recall **before human repair** (targets ≥90% precision and ≥80% recall on unambiguous facts). Report denominators and clarify-vs-reject misses; require no unauthorized mutations, speculative commits or duplicate entities. Confirm one Undo restores the entire prior graph after accepting a proposal. Check screen-share-sized native frames and exported SVG for detached leads, unreadable labels and misleading crossings. Use the app from a blank board through edit, correction, export and reopen with real local Gemma; run M4 regressions again. Do not claim arbitrary English or meeting readiness from a finite benchmark.
 
 ## M6 | Reproducible local release
+
+See the [offline installation acceptance plan](M6-OFFLINE-ACCEPTANCE.md) for prerequisites, clean-machine gates, and what can be prepared before M5 acceptance.
 
 **Recalibrated dependency (28 December).** Start the packaging acceptance plan with the verified single-box flow from a clean, muted local launch. Keep the following broader workflow distinct from that smoke. Packaging design can be reviewed without changing product behavior. Full release validation depends on the accepted M5 scope; do not advertise conversational understanding if M5 fails. A smaller explicit-command release would need Mohit's separate decision. Include the versioned label namespace and numbering policy in the published format/migration contract. Test old boards with blank or duplicate labels and confirm safe repair, stable IDs, SVG labels, and numbering after restart. Installation smoke must include an unnamed node, unnamed arrow, rename by label, correction, undo, reopen and export using actual local inference. Retain M1/M2 physical acceptance as a separate gate and document the actual verified macOS/runtime and hardware requirements.
 

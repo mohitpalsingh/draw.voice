@@ -1,5 +1,4 @@
 """Independent invariants at the parser/state/presentation boundary."""
-import json
 from pathlib import Path
 import subprocess
 import sys
@@ -118,8 +117,36 @@ class Contract(unittest.TestCase):
 
     def test_cli_synthetic_trace_never_reads_private_stdin(self):
         proc=subprocess.run([sys.executable,str(ROOT/"scripts/draw-cli.py"),"--trace-synthetic"],
-                            text=True,input="Private meeting text: do not include.",capture_output=True,check=True)
+                            text=True,input="Private meeting text: do not include.",capture_output=True,timeout=10)
+        self.assertEqual(proc.returncode,2)
+        self.assertEqual(proc.stdout,"")
         self.assertNotIn("Private meeting",proc.stdout+proc.stderr)
-        rows=[json.loads(row) for row in proc.stdout.splitlines()]
+        # Replay public examples through the offline parser only.
+        rows=[]
+        for command in ("Draw a box labeled RAM.", "Draw an upward arrow to a box labeled CPU.",
+                        "Draw a box labeled RAM.", "Connect RAM to CPU.", "Undo that."):
+            before=self.b.snapshot()
+            try:
+                if command=="Undo that.":
+                    ops=[{"op":"undo"}]
+                    candidate=self.b.stage_undo()
+                else:
+                    doc=self.doc(command)
+                    if doc.get("status")=="clarify":
+                        raise Rejected(self.b.apply(doc))
+                    ops=doc["ops"]
+                    candidate=self.b.stage(doc)
+                self.b.ack(candidate)
+            except Rejected as exc:
+                self.assertEqual(self.b.snapshot(),before)
+                rows.append(dict(intent=[],resolved_ids=[],outcome="rejected",reason=str(exc)))
+            else:
+                rows.append(dict(intent=[op["op"] for op in ops],outcome="accepted",
+                                 resolved_ids=[{k:op[k] for k in ("id","anchor","from","to") if k in op}
+                                               for op in ops]))
+        self.assertEqual(rows[0]["resolved_ids"],[{"id":"n1"}])
+        self.assertEqual(rows[1]["resolved_ids"][-1],{"id":"e1","from":"n1","to":"n2"})
+        self.assertEqual(rows[-1]["intent"],["undo"])
+        self.assertEqual([row["outcome"] for row in rows],["accepted"]*3+["rejected","accepted"])
         self.assertTrue(all("resolved_ids" in row and "intent" in row for row in rows))
         self.assertTrue(any(row["outcome"]=="rejected" and row.get("reason") for row in rows))

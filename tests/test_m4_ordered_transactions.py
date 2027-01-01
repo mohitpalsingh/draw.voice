@@ -13,8 +13,9 @@ from unittest.mock import patch
 
 from drawvoice import npu_worker
 from drawvoice.app import ExactLabelEditor, _AttemptAdmission, _runtime_controller, options
-from drawvoice.board import Board
-from drawvoice.controller import GEMMA_TIMEOUT_SECONDS, GEMMA_TRANSACTION_SECONDS
+from drawvoice.board import Board, Rejected
+from drawvoice.model_authority import compile_plan, PlanError
+from drawvoice.controller import GEMMA_TIMEOUT_SECONDS, GEMMA_TRANSACTION_SECONDS, UNRECOGNIZED_REQUEST
 from drawvoice.gemma_wire import SCHEMA, TRANSACTION_SCHEMA
 from drawvoice.planner_contract import messages, response_schema
 from drawvoice.voice import VoiceEvent
@@ -25,7 +26,7 @@ def answer(*ops, verdict="plan"):
 
 
 def state(board):
-    return copy.deepcopy((board.snapshot(), board.next_ids, board.history, board.redo_history))
+    return copy.deepcopy((board.snapshot(), board.next_ids, board.next_labels, board.history, board.redo_history))
 
 
 def open_runtime(names=(), *, speech=False):
@@ -52,6 +53,21 @@ def request(c,text,seq=1):
 
 
 class OrderedTransactions(unittest.TestCase):
+    def assert_denied(self, c, req, raw):
+        before = state(c.board)
+        with patch.object(Board, "stage", autospec=True, side_effect=Board.stage) as stage:
+            self.assertFalse(c.model_result(req, raw))
+            stage.assert_not_called()
+        self.assertEqual(c.status, UNRECOGNIZED_REQUEST)
+        self.assertIsNone(c.staged)
+        self.assertIsNone(c.reviewable_proposal())
+        self.assertIsNone(c.take_model_retry())
+        self.assertEqual(state(c.board), before)
+
+    def structural_candidate(self, c, req, raw):
+        self.assert_denied(c, req, raw)
+        return c.board.stage(compile_plan(raw, c.board).document)
+
     def test_normal_launch_or_injected_final_is_verbatim(self):
         for speech in (False,True):
             with self.subTest(speech=speech):
@@ -69,23 +85,22 @@ class OrderedTransactions(unittest.TestCase):
         c,_=open_runtime(("Source","Sink"))
         before=state(c.board)
         req=request(c,"Build a fanout with two components and name their inputs.")
-        with patch.object(Board,"stage", autospec=True,side_effect=Board.stage) as staged:
-            self.assertTrue(c.model_result(req,answer(
-                "BOX Queue","STACK Workers","CONNECT Source -> $1",
-                "CONNECT $1 -> $2","RENAME $4 : Work items",
-                "CONNECT $2 -> Sink","CONNECT Source -> Sink","RENAME $7 : Bypass")),
-                c.status)
-            self.assertEqual(staged.call_count,1)
+        candidate = self.structural_candidate(c, req, answer(
+            "BOX Queue","STACK Workers","CONNECT Source -> $1",
+            "CONNECT $1 -> $2","RENAME $4 : Work items",
+            "CONNECT $2 -> Sink","CONNECT Source -> Sink","RENAME $7 : Bypass"))
         self.assertEqual(state(c.board),before)
-        tok,candidate,_=c.staged
         self.assertEqual(candidate.nodes["n4"]["instances"],3)
         self.assertEqual(candidate.edges["e2"]["label"],"Work items")
+        with self.assertRaises(Rejected):
+            Board().ack(candidate)
         self.assertFalse(c.ack((98,98)))
         self.assertEqual(state(c.board),before)
-        self.assertTrue(c.ack(tok))
-        self.assertFalse(c.ack(tok))
-        self.assertEqual(len(c.board.history),len(before[2])+1)
-        self.assertTrue(c.submit("undo"))
+        c.board.ack(candidate)
+        with self.assertRaises(Rejected):
+            c.board.ack(candidate)
+        self.assertEqual(len(c.board.history),len(before[3])+1)
+        self.assertTrue(c.undo_from_ui())
         self.assertIsNone(c.advance())
         self.assertTrue(c.ack(c.staged[0]))
         self.assertEqual(dict(c.board.nodes),before[0]["nodes"])
@@ -121,9 +136,9 @@ class OrderedTransactions(unittest.TestCase):
             self.assertEqual(c.model_deadline(three), GEMMA_TRANSACTION_SECONDS)
             self.assertEqual(staged.call_count,0)
             self.assertEqual(state(c.board),before)
-            self.assertTrue(c.model_result(three,answer("BOX Queue","BOX Worker","CONNECT $1 -> $2")),c.status)
-            self.assertEqual(staged.call_count,1)
-            self.assertEqual(state(c.board),before)
+        candidate = self.structural_candidate(c,three,answer("BOX Queue","BOX Worker","CONNECT $1 -> $2"))
+        self.assertEqual(candidate.edges["e1"]["to"], "n2")
+        self.assertEqual(state(c.board),before)
 
     def test_three_total_even_if_each_failure_is_immediate(self):
         c,_=open_runtime()
@@ -139,7 +154,7 @@ class OrderedTransactions(unittest.TestCase):
         self.assertIsNone(c.take_model_retry())
         self.assertIsNone(c.staged)
         self.assertIsNone(c.model_request)
-        self.assertIn("Board retained",c.status)
+        self.assertEqual(c.status,UNRECOGNIZED_REQUEST)
 
     def test_p03_observed_named_earlier_nodes_and_aliases_stage_same_ordered_batch(self):
         known_raw = ('{"v":"plan","ops":[\n  "BOX Vapor Intake",\n  "BOX Reply Beacon",'
@@ -154,8 +169,9 @@ class OrderedTransactions(unittest.TestCase):
             ]})
             before = state(c.board)
             r = request(c,"Draw a box named Vapor Intake and another named Reply Beacon, then connect Vapor Intake to Reply Beacon with an arrow labeled dispatch queue.")
+            self.assert_denied(c,r,raw)
             with patch.object(Board,"stage",autospec=True,side_effect=Board.stage) as staged:
-                self.assertTrue(c.model_result(r,raw),c.status)
+                c.board.stage(compile_plan(raw,c.board).document)
                 self.assertEqual(staged.call_count,1)
                 proposals.append(staged.call_args.args[1]["ops"])
             self.assertIsNone(c.take_model_retry())
@@ -172,11 +188,11 @@ class OrderedTransactions(unittest.TestCase):
         c,_ = open_runtime(("Existing Sink",))
         before = state(c.board)
         r = request(c,"Draw a queue and stack, and link your named queue and stack.")
-        self.assertTrue(c.model_result(r,answer("BOX Vapor Intake","STACK Reply Beacon",
-            "CONNECT vapor intake -> REPLY BEACON : DiSpAtCh")),c.status)
-        self.assertEqual(c.staged[1].nodes["n2"]["label"],"Vapor Intake")
-        self.assertEqual(c.staged[1].nodes["n3"]["label"],"Reply Beacon")
-        self.assertEqual(c.staged[1].edges["e1"]["label"],"DiSpAtCh")
+        candidate = self.structural_candidate(c,r,answer("BOX Vapor Intake","STACK Reply Beacon",
+            "CONNECT vapor intake -> REPLY BEACON : DiSpAtCh"))
+        self.assertEqual(candidate.nodes["n2"]["label"],"Vapor Intake")
+        self.assertEqual(candidate.nodes["n3"]["label"],"Reply Beacon")
+        self.assertEqual(candidate.edges["e1"]["label"],"DiSpAtCh")
         self.assertEqual(state(c.board),before)
         c.cancel()
         for ops,code,op_index in [
@@ -204,7 +220,10 @@ class OrderedTransactions(unittest.TestCase):
                 r=request(c,"Draw and connect the exact boxes.")
                 self.assertFalse(c.model_result(r,answer(*ops)))
                 self.assertIsNone(c.take_model_retry())
-                self.assertIn("unique label",c.status)
+                self.assertEqual(c.status,UNRECOGNIZED_REQUEST+" Use a unique visible label.")
+                with self.assertRaises(PlanError) as err:
+                    compile_plan(answer(*ops),c.board)
+                self.assertEqual(err.exception.payload(), {"code":"duplicate-label","operation":at})
                 self.assertEqual(state(c.board),before)
                 self.assertIsNone(c.staged)
                 c.cancel()
@@ -218,20 +237,20 @@ class OrderedTransactions(unittest.TestCase):
         self.assertFalse(c.model_result(second,answer("CONNECT Abandoned Name -> Stable Sink")))
         third=c.take_model_retry()
         self.assertEqual(json.loads(third.repair_data)["error"],{"code":"unknown-reference","operation":1})
-        self.assertTrue(c.model_result(third,answer("BOX Fresh Name","CONNECT Fresh Name -> Stable Sink")),c.status)
+        candidate = self.structural_candidate(c,third,answer("BOX Fresh Name","CONNECT Fresh Name -> Stable Sink"))
         self.assertEqual(state(c.board),before)
-        self.assertEqual(c.staged[1].nodes["n2"]["label"],"Fresh Name")
+        self.assertEqual(candidate.nodes["n2"]["label"],"Fresh Name")
         c.cancel()
 
     def test_reversed_returned_direction_is_valid_structure_but_wrong_semantics(self):
         c,_=open_runtime()
         before=state(c.board)
         r=request(c,"Draw Vapor Intake, then Reply Beacon, then connect Vapor Intake to Reply Beacon.")
-        self.assertTrue(c.model_result(r,answer("BOX Vapor Intake","BOX Reply Beacon",
-                               "CONNECT Reply Beacon -> Vapor Intake")),c.status)
+        candidate = self.structural_candidate(c,r,answer("BOX Vapor Intake","BOX Reply Beacon",
+                               "CONNECT Reply Beacon -> Vapor Intake"))
         # Structural validation must not reverse/reinterpret a valid model plan.
-        self.assertEqual((c.staged[1].edges["e1"]["from"],c.staged[1].edges["e1"]["to"]),("n2","n1"))
-        self.assertNotEqual((c.staged[1].edges["e1"]["from"],c.staged[1].edges["e1"]["to"]),("n1","n2"))
+        self.assertEqual((candidate.edges["e1"]["from"],candidate.edges["e1"]["to"]),("n2","n1"))
+        self.assertNotEqual((candidate.edges["e1"]["from"],candidate.edges["e1"]["to"]),("n1","n2"))
         self.assertEqual(state(c.board),before)
         c.cancel()  # No presenter ACK for this intentionally wrong plan.
 
@@ -239,12 +258,43 @@ class OrderedTransactions(unittest.TestCase):
         c,_=open_runtime(("Source",))
         before=state(c.board)
         r=request(c,"Draw components and connect them.")
-        self.assertFalse(c.model_result(r,answer(*[f"BOX Node{i}" for i in range(1,9)])))
+        raw = answer(*[f"BOX Node{i}" for i in range(1,9)])
+        self.assert_denied(c, r, raw)
+        with self.assertRaises(Rejected):
+            c.board.stage(compile_plan(raw,c.board).document)
+        candidate = c.board.stage(compile_plan(answer("BOX Queue","CONNECT Source -> $1"),c.board).document)
+        self.assertEqual(candidate.edges["e1"]["to"], "n2")
+        self.assertEqual(state(c.board),before)
+
+        # A witnessed single addition reaches the real placement constraint.
+        c,_=open_runtime(tuple(f"Node{i}" for i in range(1,8)))
+        before=state(c.board)
+        r=request(c,"Draw a box named CPU.")
+        self.assertFalse(c.model_result(r,answer("BOX CPU")))
         retry=c.take_model_retry()
         self.assertEqual(json.loads(retry.repair_data)["error"],{"code":"board-constraint","operation":None})
         self.assertEqual(state(c.board),before)
-        self.assertTrue(c.model_result(retry,answer("BOX Queue","CONNECT Source -> $1")))
+        self.assertFalse(c.model_result(retry,answer("BOX CPU")))
+        third=c.take_model_retry()
+        self.assertEqual(third.attempt,3)
+        self.assertFalse(c.model_result(third,answer("BOX CPU")))
+        self.assertEqual(c.status,UNRECOGNIZED_REQUEST)
+        self.assertIsNone(c.take_model_retry())
+        self.assertIsNone(c.staged)
         self.assertEqual(state(c.board),before)
+
+    def test_compact_spelling_is_not_automatic_commands_authority(self):
+        for text,label in (("Draw an Event Archive box","Event Archive"),
+                           ("Draw a Transit box once, please","Transit"),
+                           ("Draw a box named Fresh.","Fresh"),
+                           ("Draw and connect.","RAM")):
+            with self.subTest(text=text):
+                c,_=open_runtime()
+                self.assert_denied(c,request(c,text),answer("BOX "+label))
+                req=request(c,"Draw a box named RAM.")
+                self.assertTrue(c.model_result(req,answer("BOX RAM")))
+                self.assertTrue(c.ack(c.staged[0]))
+                self.assertEqual(c.board.nodes["n1"]["label"],"RAM")
 
     def test_new_final_stop_open_and_late_result_revocation(self):
         for transition in ("new-final","stop-inflight","open-reused"):
@@ -254,7 +304,7 @@ class OrderedTransactions(unittest.TestCase):
                 self.assertFalse(c.model_result(r,answer("CONNECT Source -> $8")))
                 retry=c.take_model_retry()
                 if transition=="new-final":
-                    newer=request(c,"Draw a box named Fresh.",2)
+                    newer=request(c,"Draw a box named CPU.",2)
                 elif transition=="stop-inflight":
                     c.cancel()
                 else:
@@ -265,11 +315,11 @@ class OrderedTransactions(unittest.TestCase):
                 self.assertIsNone(c.take_model_retry())
                 self.assertEqual([v["label"] for v in c.board.nodes.values()],["Source"])
                 if transition=="new-final":
-                    self.assertTrue(c.model_result(newer,answer("BOX Fresh")))
+                    self.assertTrue(c.model_result(newer,answer("BOX CPU")))
 
     def test_expiry_no_auto_retry_or_late_ack(self):
         c,now=open_runtime()
-        r=request(c,"Draw and connect.")
+        r=request(c,"Draw a box named RAM.")
         now[0]=1.9
         self.assertFalse(c.model_result(r,answer("bad")))
         two=c.take_model_retry()
@@ -278,7 +328,7 @@ class OrderedTransactions(unittest.TestCase):
         three=c.take_model_retry()
         self.assertEqual(c.model_deadline(three),4.)
         now[0]=3.9
-        self.assertTrue(c.model_result(three,answer("BOX Queue","BOX Work","CONNECT $1 -> $2")))
+        self.assertTrue(c.model_result(three,answer("BOX RAM")))
         tok=c.staged[0]
         now[0]=4.
         self.assertFalse(c.ack(tok))
@@ -300,8 +350,8 @@ class OrderedTransactions(unittest.TestCase):
     def test_known_false_plan_risk_is_structurally_possible_no_ack(self):
         c,_=open_runtime()
         r=request(c,"Draw a box named Kestrel swap four rectangles.")
-        self.assertTrue(c.model_result(r,answer("BOX Kestrel swap four rectangles")))
-        self.assertEqual(c.staged[1].nodes["n1"]["label"],"Kestrel swap four rectangles")
+        candidate = self.structural_candidate(c,r,answer("BOX Kestrel swap four rectangles"))
+        self.assertEqual(candidate.nodes["n1"]["label"],"Kestrel swap four rectangles")
         self.assertEqual(c.board.nodes,{})
         c.cancel()  # This test records the unsafe semantic possibility; never present it.
 
@@ -350,7 +400,7 @@ class _FakePlanner:
             self.state="failed"
             raise ValueError("Fake local transport fault.")
         self.state="ready"
-        return answer("BOX Response")
+        return answer("BOX RAM")
 
     def cancel(self):
         self.cancels+=1
@@ -414,9 +464,9 @@ class DispatchHandoff(unittest.TestCase):
                     c.submit("Queued A.")
                     app.pump()
                     clock[0]=.50
-                    c.submit("Queued B.")
+                    c.submit("Draw a box named RAM.")
                     app.pump()
-                    self.assertEqual([t.text for t in c.pending],["Queued B."])
+                    self.assertEqual([t.text for t in c.pending],["Draw a box named RAM."])
                     self.assertIsNone(c.model_request)
                     self.assertEqual(planner.cancels,0)
                     self.assertFalse(runnable)
@@ -437,7 +487,7 @@ class DispatchHandoff(unittest.TestCase):
                     self.assertIsNone(c.staged)
                 else:
                     r=c.model_request
-                    self.assertEqual(r.transcript,"Queued B.")
+                    self.assertEqual(r.transcript,"Draw a box named RAM.")
                     self.assertEqual(c.model_deadline(r),4.50)
                     runnable.pop()()
                     app.handle_model_result(*outputs.get_nowait())

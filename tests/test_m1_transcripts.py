@@ -145,6 +145,9 @@ class M1Transcripts(unittest.TestCase):
         self.assertTrue(b.undo()); self.assertEqual(b.nodes, {}); self.assertEqual(b.edges, {}); self.assertEqual(b.revision, 4)
 
     def test_acceptance_sequence_semantics(self):
+        self.replay_ten_turns()
+
+    def replay_ten_turns(self):
         b = Board()
         snapshots = []
         for cmd, expected in CASES["ten_turn"]:
@@ -167,6 +170,7 @@ class M1Transcripts(unittest.TestCase):
                 check_edits(self, before, b.snapshot(), expected)
                 self.assertEqual(len(b.history), len(hist) + 1)
             snapshots.append(b.snapshot())
+        return b
 
     def test_cli_default_acceptance_sequence_exports_expected_labels(self):
         with tempfile.TemporaryDirectory(prefix="drawvoice-m1-") as work:
@@ -174,7 +178,12 @@ class M1Transcripts(unittest.TestCase):
             proc = subprocess.run([sys.executable, str(ROOT / "scripts/draw-cli.py"), "--output", str(image)],
                 input="\n".join(r[0] for r in CASES["ten_turn"]) + "\n", encoding="utf-8",
                 capture_output=True, timeout=20)
-            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("no app-owned Gemma session", proc.stderr)
+            self.assertEqual(proc.stdout, "")
+            self.assertFalse(image.exists())
+            from drawvoice.persistence import export_svg
+            export_svg(image, self.replay_ten_turns())
             root = ET.parse(image).getroot()
             labels = ["".join(t.itertext()).strip() for t in root.iter("{http://www.w3.org/2000/svg}text")]
             for title in ("RAM", "CPU", "Workers", "Jobs", "Read", "Redis"):

@@ -17,7 +17,7 @@ def resolve_grammar_fixture(c):
 
 class ContinuousController(unittest.TestCase):
     def setUp(self):
-        self.c = Controller()
+        self.c = Controller(whole_turn=False)
         self.c.begin(10)
         self.send("ready", 0)
         self.n = 0

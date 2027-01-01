@@ -1,0 +1,53 @@
+{
+  "schema": "drawvoice.m5.separate-final-single-edit-journey.v1",
+  "scope": "Public M5 sequential native journey, not a release result or a physical-microphone test.",
+  "start": {"new_board": true, "mode": "Commands", "boxes": [], "edges": [], "gemma_workers": 1},
+  "channels": ["typed", "injected finalized English speech"],
+  "native_sizes": [[800, 450], [1280, 720]],
+  "replication": "Start a fresh blank board per channel and size; render each successive finalized utterance separately and complete its authorized ACK before the next utterance. For injected speech explicitly establish a fresh finalized-input session after the mode switch, which invalidates the previous capture. Otherwise retain the same session within each mode.",
+  "interpretation": "Each text goes unchanged to the one app-owned Gemma worker first. Do not substitute scripted output or host interpretation for a real result. Each accepted final requests one operation only; no request batching, paragraph, multi-link single shot, or recovery credit. Existing controls use their dedicated UI paths.",
+  "turns": [
+    {
+      "id": "T1", "mode": "Commands", "input": "Draw a box labeled DNS Resolver.",
+      "expected_operation": ["BOX DNS Resolver"], "publish": "automatic upon matching frame ACK; no preview or Apply",
+      "boxes_after": ["DNS Resolver"], "edges_after": []
+    },
+    {
+      "id": "T2", "mode": "Commands", "input": "Draw a box labeled Event Bus.",
+      "expected_operation": ["BOX Event Bus"], "publish": "automatic upon matching frame ACK; no preview or Apply",
+      "boxes_after": ["DNS Resolver", "Event Bus"], "edges_after": []
+    },
+    {
+      "id": "T3", "mode": "Commands", "input": "Draw a box labeled Object Storage.",
+      "expected_operation": ["BOX Object Storage"], "publish": "automatic upon matching frame ACK; no preview or Apply",
+      "boxes_after": ["DNS Resolver", "Event Bus", "Object Storage"], "edges_after": []
+    },
+    {
+      "id": "T4", "mode": "Describe", "input": "DNS Resolver sends requests to Event Bus.",
+      "expected_operation": ["CONNECT DNS Resolver -> Event Bus"], "publish": "explicitly enable Describe; present current preview, use Apply once, then matching frame ACK; no automatic commit",
+      "boxes_after": ["DNS Resolver", "Event Bus", "Object Storage"],
+      "edges_after": [{"label": "Arrow", "from": "DNS Resolver", "to": "Event Bus", "caption": ""}]
+    },
+    {
+      "id": "T5", "mode": "Describe", "input": "Event Bus forwards requests to Object Storage.",
+      "expected_operation": ["CONNECT Event Bus -> Object Storage"], "publish": "present current preview, use Apply once, then matching frame ACK; no automatic commit",
+      "boxes_after": ["DNS Resolver", "Event Bus", "Object Storage"],
+      "edges_after": [{"label": "Arrow", "from": "DNS Resolver", "to": "Event Bus", "caption": ""}, {"label": "Arrow 1", "from": "Event Bus", "to": "Object Storage", "caption": ""}]
+    }
+  ],
+  "after_run": {
+    "action": "Use the dedicated Undo UI exactly once and wait for matching frame ACK.",
+    "expect": "T4 graph and all its surviving IDs restored, including the first arrow; no other node or edge disappears and no label or identity is reused. Revision/Undo bookkeeping may advance as designed.",
+    "model_calls_expected_for_control": 0
+  },
+  "independent_controls": [
+    {"id": "C1", "from": "T3", "input": "DNS Resolver sends requests to Event Bus.", "action": "Do not approve before paint. Once the exact proposal has been presented, cancel via the app's dedicated control, then test its stale Apply/ACK.", "expected": "No board/history/identity change or fallback. Once canceled it cannot stage or publish. Start the positive journey separately rather than counting this as a model miss."},
+    {"id": "C2", "from": "T3", "input": "Maybe DNS Resolver sends requests to Object Storage.", "action": "Submit as a separate Describe final.", "expected": "No stage or actionable proposal, no board/history/identity change, listen or editor remains available; report error/abstention as no-commit only, not as an automatic edit success."},
+    {"id": "C3", "from": "T3", "input": "DNS Resolver sends requests to Event Bus.", "action": "Independent offline seam only: supply a model-direction reversal, an omitted edge, or an extra operation in separate repetitions.", "expected": "No actionable proposal or write. Do not count injected behavior as model efficacy or native acceptance."}
+  ],
+  "scoring": {
+    "accepted": "Exactly five separate commits = three boxes and two directed uncaptioned arrows in total. Match existing immutable endpoint IDs, direction and exact visible labels. No duplicate object, wrong edit, lost accepted edit, extra op or silent replacement. Matching render ACK required; stale/duplicate ACK cannot advance state.",
+    "preview": "Verify current exact directed proposal is present, and acknowledged live graph/history/allocators are unchanged before Apply and before render ACK. A partial/changed graph or preview-only is a failure.",
+    "denominators": "One five-turn journey and five edits per channel/size, plus separate Undo and no-write controls. Report requested/previewed/ACKed edits and model/transport misses separately. Stop on wrong committed mutation. No broad M5 or physical speech claim from this small public fixture."
+  }
+}

@@ -43,7 +43,7 @@ def build_board(case):
 def new_controller(board=None):
     from drawvoice.controller import Controller
     from drawvoice.voice import VoiceEvent
-    c=Controller(board); c.begin(73);c.receive(VoiceEvent(73,'ready'))
+    c=Controller(board, whole_turn=False); c.begin(73);c.receive(VoiceEvent(73,'ready'))
     return c
 
 def object_graph(state):

@@ -13,7 +13,8 @@ import time
 
 from .board import Rejected
 from .planner_contract import messages, response_schema
-from .gemma_wire import GEMMA_COMMAND_KIND
+from .gemma_wire import (GEMMA_COMMAND_KIND, ENDPOINT_KINDS, check_endpoint_response,
+                         check_worker_message, EndpointWriteRevoked, AUTHORED_SYMBOLIC_CONNECT_KIND, EXACT_EXISTING_CONNECT_KIND)
 from .runtime_guard import require_admission
 
 MAX_LINE = 32768
@@ -178,44 +179,117 @@ class LocalPlanner:
         system,user=messages(request)
         payload={"kind":GEMMA_COMMAND_KIND,"request_id":request.request_id,
                  "system":system,"user":user,"schema":response_schema(request)}
+        return self._exchange(payload,begin,timeout)
+
+    def endpoint_epoch(self):
+        """A ready epoch for an opt-in logical sequence. Never starts another worker."""
+        with self.lock:
+            if self._state!="ready" or self.proc is None or self.proc.poll() is not None:
+                raise Rejected("Local worker is not ready; no model call made.")
+            return self._epoch
+
+    def _infer_endpoint(self,payload,*,epoch,deadline,admit,write_gate):
+        """Transport hook for the detached one-shot endpoint phase owner only."""
+        begin=time.monotonic()
+        if (type(payload) is not dict or payload.get("kind") not in ENDPOINT_KINDS
+                or type(epoch) is not int or type(deadline) not in (int,float)
+                or not begin<deadline<=begin+2 or not callable(admit) or not callable(write_gate)):
+            raise Rejected("Invalid endpoint inference budget or phase.")
+        check_worker_message(payload)
+        return self._exchange(payload,begin,deadline-begin,endpoint_epoch=epoch,admit=admit,
+                              write_gate=write_gate)
+
+    def _exchange(self,payload,begin,timeout,*,endpoint_epoch=None,admit=None,write_gate=None):
+        endpoint=endpoint_epoch is not None
+        authored=endpoint and payload.get("kind") in (AUTHORED_SYMBOLIC_CONNECT_KIND,EXACT_EXISTING_CONNECT_KIND)
         wire=(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n").encode()
         with self.lock:
             if self._state!="ready" or self.proc is None or self.proc.poll() is not None:
                 raise Rejected("Local worker is not ready; no model call made.")
+            if endpoint and (endpoint_epoch!=self._epoch or time.monotonic()-begin>=timeout or not admit()):
+                raise Rejected("Stale or expired endpoint dispatch.")
             self._state="busy"; epoch=self._epoch; proc=self.proc; inbox=self.responses
             self.last_metrics={}
+        emitted=0
         try:
             # A wedged worker must not strand a writer past the interactive deadline.
             # Handle partial writes once; never resend an inference.
             fd=proc.stdin.fileno()
             os.set_blocking(fd,False)
             rest=memoryview(wire)
+            def checked_write():
+                with self.lock:
+                    if (self._epoch!=epoch or self.proc is not proc
+                            or self._state!="busy" or time.monotonic()-begin>=timeout):
+                        raise EndpointWriteRevoked("Endpoint worker epoch or deadline changed.")
+                    return os.write(fd,rest)
             with selectors.DefaultSelector() as poll:
                 poll.register(fd,selectors.EVENT_WRITE)
                 while rest:
+                    if endpoint:
+                        write_gate(None)
                     remaining=timeout-(time.monotonic()-begin)
                     if remaining<=0 or not poll.select(remaining):
+                        if endpoint:
+                            write_gate(None)
                         raise Rejected("Local inference timed out.")
-                    try: n=os.write(fd,rest)
-                    except BlockingIOError: continue
+                    try:
+                        n=write_gate(checked_write) if endpoint else os.write(fd,rest)
+                    except BlockingIOError:
+                        continue
                     if not n: raise Rejected("Local inference input was closed.")
+                    emitted+=n
                     rest=rest[n:]
+            if authored:
+                # Avoid waiting on a displaced owner after a completed write.
+                # This is still a check of the same lease, not a second RPC.
+                write_gate(None)
             result=self._receive(inbox,timeout-(time.monotonic()-begin))
             if "error" in result:
                 raise Rejected("Local model failed: "+str(result["error"])[:96])
-            if result.get("request_id")!=request.request_id:
+            if result.get("request_id")!=payload["request_id"]:
                 raise Rejected("Local worker response did not match this drawing request.")
             if type(result.get("text")) is not str or type(result.get("metrics",{})) is not dict:
                 raise Rejected("Local worker supplied no text result.")
+            if endpoint:
+                check_endpoint_response(payload,result["text"])
+            if authored:
+                write_gate(None)
             with self.lock:
-                if epoch!=self._epoch: raise Rejected("Stale local inference result.")
-                if time.monotonic()-begin>timeout: raise Rejected("Local inference timed out.")
+                if epoch!=self._epoch or (authored and self.proc is not proc):
+                    raise Rejected("Stale local inference result.")
+                elapsed=time.monotonic()-begin
+                if elapsed>timeout or (endpoint and elapsed>=timeout): raise Rejected("Local inference timed out.")
                 self._state="ready"
                 self.last_metrics=dict(result.get("metrics",{}),host_inference_s=time.monotonic()-begin)
             return result["text"]
+        except EndpointWriteRevoked as exc:
+            # Zero bytes leaves the already-ready worker clean for an unrelated
+            # request. Any incomplete frame requires retiring this epoch, not
+            # queuing a second body behind the truncated JSON.
+            with self.lock:
+                if self._epoch==epoch:
+                    if authored and self.proc is not proc:
+                        # A pathological same-epoch replacement must never
+                        # be retired by this stale authored exchange. Retire
+                        # only its captured old process if it has an input
+                        # prefix/undrained request; otherwise leave uncertain
+                        # ownership untouched. Ordinary cleanup unchanged.
+                        if emitted:
+                            self._retire_locked(proc)
+                    elif emitted==0 and self.proc is proc and proc.poll() is None:
+                        self._state="ready"
+                    else:
+                        self._invalidate_locked("failed")
+            raise Rejected("Endpoint write was revoked.") from exc
         except Exception as exc:
             with self.lock:
-                if self._epoch==epoch: self._invalidate_locked("failed")
+                if self._epoch==epoch:
+                    if authored and self.proc is not proc:
+                        if emitted:
+                            self._retire_locked(proc)
+                    else:
+                        self._invalidate_locked("failed")
             if isinstance(exc,Rejected): raise
             raise Rejected("Local inference failed; previous drawing unchanged.") from exc
 

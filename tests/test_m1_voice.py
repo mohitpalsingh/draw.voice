@@ -13,7 +13,7 @@ from drawvoice.voice import Voice, VoiceEvent
 
 class ModelFreeSession(unittest.TestCase):
     def setUp(self):
-        self.c = Controller()
+        self.c = Controller(whole_turn=False)
         self.c.begin(7)
         self.c.receive(VoiceEvent(7, "ready"))
         self.i = 0
@@ -124,7 +124,7 @@ class ModelFreeSession(unittest.TestCase):
         self.assertEqual(self.c.board.revision, 0)
 
     def test_review_has_to_confirm_not_partial_or_auto_apply(self):
-        c = Controller(review_voice=True)
+        c = Controller(review_voice=True, whole_turn=False)
         c.begin(3)
         c.receive(VoiceEvent(3,"partial",1,"Draw a box")); self.assertIsNone(c.advance())
         c.receive(VoiceEvent(3,"final",1,"Draw a box labeled Retry"))

@@ -71,7 +71,7 @@ def public_repro():
     ]
     rows=[]
     for i,script in enumerate(scripts):
-        c=Controller(); c.begin(73); c.receive(VoiceEvent(73,"ready"))
+        c=Controller(whole_turn=False); c.begin(73); c.receive(VoiceEvent(73,"ready"))
         for j,text in enumerate(("Draw a box labeled RAM","Draw a box labeled CPU"),1):
             deliver(c,text,j,propose)
         assert [n["label"] for n in c.board.nodes.values()]==["RAM","CPU"]

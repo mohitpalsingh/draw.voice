@@ -13,7 +13,7 @@ from drawvoice.voice import VoiceEvent
 class ClarificationControllerTests(unittest.TestCase):
     def setUp(self):
         self.now = 0.
-        self.c = Controller(clock=lambda: self.now)
+        self.c = Controller(clock=lambda: self.now, whole_turn=False)
         self.calls = []
 
     def route(self):

@@ -17,6 +17,10 @@ POSITION_LIMIT = 4096
 class Rejected(ValueError):
     pass
 
+
+class LayoutRejected(Rejected):
+    """A valid scratch graph could not satisfy the shared pure layout."""
+
 def require(ok, msg):
     if not ok:
         raise Rejected(msg)
@@ -93,6 +97,20 @@ class Board:
         candidate = deepcopy(self)
         candidate.apply(doc)
         return self._candidate(candidate)
+
+    def validate_transaction(self, doc):
+        """Prove board constraints on scratch; never stage, acknowledge or publish."""
+        if not isinstance(doc, dict) or doc.get("status") == "clarify":
+            raise Rejected("A clarification is not a board edit.")
+        scratch = deepcopy(self)
+        scratch.apply(doc)
+        from .geometry import build_geometry
+        try:
+            build_geometry(scratch)
+        except Rejected as exc:
+            # Same canonical layout as the scene_group renderer, not a second
+            # placement algorithm or a native-frame/legibility claim.
+            raise LayoutRejected("The proposed drawing cannot fit this board clearly.") from exc
 
     def stage_undo(self):
         if not self.history:

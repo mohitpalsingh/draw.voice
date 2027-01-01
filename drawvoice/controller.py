@@ -5,8 +5,9 @@ from time import monotonic
 from uuid import uuid4
 import re
 from .baseline import classify, interpret, SPOKEN_ID_NUMBERS, STACK_SIZE
-from .board import Board, Rejected
+from .board import Board, LayoutRejected, Rejected
 
+UNRECOGNIZED_REQUEST = "Please repeat that. I didn’t recognize the last request."
 MAX_CHARS = 500
 CLEAR = {"clear", "clear canvas", "clear the canvas", "clear board", "clear the board"}
 CONFIRM_CLEAR = {"confirm clear", "confirm clear canvas", "confirm clear the canvas"}
@@ -65,6 +66,8 @@ class Turn:
     original: str | None = None  # preserve untrimmed model input
     label_question: LabelQuestion | None = None
     accepted_at: float | None = None
+    draft_generation: int = 0
+    reviewed_through: int | None = None
 
 
 @dataclass(frozen=True)
@@ -98,12 +101,25 @@ class InferenceTurn:
     serial: int
     deadline: float
     turn_deadline: float | None = None
+    review_bound: bool = False
+    partial_epoch: int = 0
+    generation: int = 0
+    endpoint_binding: object = None  # immutable model-op/human ref binding, opt-in only
+
+
+@dataclass(frozen=True)
+class ModelDiagnostic:
+    """Last local attempt outcome, without transcript, prompt, reply or exception text."""
+    mode: str
+    attempt: int
+    reason: str
 
 
 class Controller:
-    def __init__(self, board=None, *, review_voice=False, clock=monotonic, whole_turn=False):
+    def __init__(self, board=None, *, review_voice=False, clock=monotonic, whole_turn=True):
         self.clock = clock
         self.whole_turn = whole_turn
+        self.reserve_repair_window = False
         self.selected = None
         self._released_session = None
         self._choice = None
@@ -116,6 +132,7 @@ class Controller:
         self.partial = ""
         self.last_transcript = ""
         self.pending = deque()
+        self._review_held = None
         self.active = None
         self.staged = None
         self.review = None
@@ -130,23 +147,42 @@ class Controller:
         self._ptt = False
         self._voice_gap = None
         self.request_export = False
+        self._approved_export = None
         self._document_owner = self.board
         self._document_id = uuid4().hex
         self._selection_generation = 0
+        self._draft_generation = 0
+        self._partial_epoch = 0
         self._inference = self._model_stage = None
         self._repair_ready = None
         self._label_question = None
         self._label_field = self._label_field_stage = None
         self.route_reason = None
+        self.last_model_diagnostic = None
+        self.architecture = False
+        self.proposal = self._presented_proposal = None
+
+    _endpoint_revoker = None  # one optional dispatcher owner
+    _endpoint_capture_end = None
+
+    def _route_endpoint_confirmation(self, previous, *, worker_ready):
+        """New action budget for an already-owned painted endpoint selection."""
+        if not isinstance(previous, InferenceTurn) or not self._owns_refusal(previous):
+            return None
+        self._serial += 1
+        return self._route_gemma(replace(previous.turn, accepted_at=self.clock()), self._serial,
+                                 worker_ready=worker_ready)
 
     def _pending_discard(self):
-        count = len(self.pending)
+        count = len(self.pending) + int(self._review_held is not None)
         self.pending.clear()
+        self._review_held = None
         return f" Repeat {count} queued command{'s' if count != 1 else ''}." if count else ""
 
     def cancel(self, reason="Cancelled; listening stopped.", *, error=False):
         self._discard_model()
         self._generation += 1
+        self.architecture = False
         self._released_session = None
         discarded = self._pending_discard()
         self.session = None
@@ -161,6 +197,7 @@ class Controller:
         self._ptt = False
         self._voice_gap = None
         self.request_export = False
+        self._approved_export = None
         self.phase = "error" if error else "ready"
         self.status = reason + discarded
 
@@ -180,7 +217,10 @@ class Controller:
 
     def begin(self, session, *, continue_choice=False, ptt=False):
         saved_choice = self._choice if continue_choice and self.can_continue_choice else None
+        # Starting a fresh capture may preserve deliberate opt-in, never a ticket.
+        mode = self.architecture
         self.cancel()
+        self.architecture = mode
         self._choice = saved_choice
         self._ptt = bool(ptt or continue_choice)
         self.session = session
@@ -191,7 +231,13 @@ class Controller:
         """Clean PTT release after terminal final delivery, not cancellation."""
         if session is None or self.session != session:
             return False
-        # Never transfer a conversational label slot to a different recording.
+        # Dedicated chooser authority does not survive capture release. An
+        # ordinary admitted stock turn may still finish under its existing
+        # released-session binding, not be canceled as if it were Stop.
+        if self._endpoint_capture_end is not None:
+            self._endpoint_capture_end()
+        elif self._endpoint_revoker is not None:
+            self._endpoint_revoker()
         self._label_question = self._label_field = None
         self.session = None
         self._released_session = session
@@ -201,6 +247,8 @@ class Controller:
             self.clear_request = replace(self.clear_request, source="typed", session=None)
             self.phase = "review"
             self._notice(f"Mic off. Type “confirm {self.clear_request.action}” to confirm that edit.")
+        elif self.showing_repeat_notice:
+            self.phase = "ready"  # Keep the current turn’s repeat notice through key-up.
         elif self.phase == "review":
             # Keep the original refusal visible, but never advise speaking after key-up.
             if PTT_RETRY not in self.status and not self._choice:
@@ -272,6 +320,8 @@ class Controller:
         return True
 
     def choose(self, number):
+        if self.whole_turn:
+            return False  # Historical numbered choices cannot interpret a model-first turn.
         request = self._choice
         if not request or self.active or self.pending or self.review:
             return False
@@ -338,7 +388,8 @@ class Controller:
         if event.kind == "capture_stopped":
             self._ptt = True
             self.partial = ""
-            if not self.active and not self.review and self.phase not in {"error", "review"}:
+            if (not self.active and not self.review and self.phase not in {"error", "review"}
+                    and not self.showing_repeat_notice):
                 self.phase, self.status = "processing", "Microphone stopped; finishing the local transcript."
             return
         if event.kind == "ptt_done":
@@ -360,11 +411,20 @@ class Controller:
             self._discard_model()
             self._choice = self.clear_request = None
             self._missed(event.turn)
+            if self.whole_turn:
+                self.pending.clear()
+                self._review_held = None
             if not (self.active or self.review or self.pending):
                 self.phase = "listening"
-            self._notice("Skipped that utterance. Still listening.")
+            if not (self.whole_turn and self.review):
+                self._notice("Skipped that utterance. Still listening.")
             return
         if event.kind == "partial":
+            if isinstance(event.text, str) and event.text:
+                self._partial_epoch += 1  # Do not revive an older notice when a partial is erased.
+            if event.text and (self.architecture or self.proposal or self._approved_review
+                               or self._review_inflight):
+                self._discard_model()
             if isinstance(event.text, str):
                 self.partial = event.text[:MAX_CHARS]
             return
@@ -383,6 +443,24 @@ class Controller:
         # even an invalid reply or a local control spends it. No word matching
         # here; Gemma still receives every drawing turn before interpretation.
         accepted_at = self.clock() if self.whole_turn else None
+        if self.whole_turn:
+            # Typed text, ASR, and literal words such as "undo", "stop" and "apply"
+            # are data only. No local action can be inferred from their spelling.
+            if source not in ("typed", "voice"):
+                return False
+            if source == "voice" and (self.session is None or turn != self.last_final):
+                return False
+            self._discard_model()
+            self.pending.clear()
+            self._review_held = None
+            self._choice = self.clear_request = None
+            if type(text) is not str or not text.strip() or len(text) > MAX_CHARS:
+                if self.review is None:
+                    self._notice(UNRECOGNIZED_REQUEST)
+                return False
+            self.pending.append(Turn(text.strip(),source,self.session if source=="voice" else None,
+                                     turn,text,None,accepted_at,self._draft_generation))
+            return True
         slot, self._label_question = self._label_question, None
         if self.whole_turn:
             # Keep at most the latest queued final while the owned worker is
@@ -412,7 +490,7 @@ class Controller:
         original = text if text != text.strip() else None
         text = text.strip()
         ctl = control_text(text)
-        if ctl == "apply":
+        if ctl == "apply" and not self.architecture:
             self._notice("There is no pending edit to apply.")
             return False
         if ctl in STOP_LISTENING:
@@ -464,18 +542,29 @@ class Controller:
             self.overload = False
             self.rejected_input = None
         self.pending.append(Turn(text, source, self.session if source == "voice" else None,
-                                 turn, original, slot, accepted_at))
+                                 turn, original, slot, accepted_at, self._draft_generation))
         return True
 
     def advance(self):
         """Prepare a finalized turn; the normal drawing path is route()."""
-        if self.active or self.review or not self.pending:
+        if self.active or self.review or (self.whole_turn and self.request_export):
+            return None
+        carry_repeat = False
+        if self.whole_turn and self._review_held is not None:
+            # Let the already reviewed request complete before revealing retained speech.
+            if self._inference or self.staged or self.reviewable_proposal():
+                return None
+            carry_repeat = self.showing_repeat_notice
+            self.pending.append(self._review_held)
+            self._review_held = None
+        if not self.pending:
             return None
         turn = self.pending.popleft()
         if turn.source == "voice" and self.review_voice:
             self.review = turn
             self.phase = "review"
-            self._notice("Review this transcript, then press Return.")
+            notice = "Review this transcript, then press Return."
+            self._notice(f"{UNRECOGNIZED_REQUEST} {notice}" if carry_repeat else notice)
             return None
         return self._start(turn)
 
@@ -484,9 +573,12 @@ class Controller:
         if turn is None:
             return None
         if not isinstance(text, str) or not text.strip() or len(text) > MAX_CHARS:
-            self._failure("Invalid transcript. Repeat the command.")
+            if self.whole_turn:
+                self._notice(UNRECOGNIZED_REQUEST)
+            else:
+                self._failure("Invalid transcript. Repeat the command.")
             return None
-        if self._choice:
+        if not self.whole_turn and self._choice:
             ctl = control_text(text)
             confirm_delete = ctl.startswith("confirm delete ")
             number = choice_number(ctl.removeprefix("confirm delete ") if confirm_delete else ctl)
@@ -499,8 +591,14 @@ class Controller:
             self._choice = None
         # Review mode has not accepted a drawing yet. The user's editing
         # time ends at explicit Return, which accepts the exact revised turn.
+        reviewed_through = None
+        if self.whole_turn:
+            reviewed_through = self.last_final
+            self._review_held = self.pending.pop() if self.pending else None
+            self.pending.clear()
         return self._start(replace(turn, text=text.strip(), original=text if text != text.strip() else None,
-                                   accepted_at=self.clock() if self.whole_turn else turn.accepted_at))
+                                   accepted_at=self.clock() if self.whole_turn else turn.accepted_at,
+                                   draft_generation=self._draft_generation, reviewed_through=reviewed_through))
 
     def _start(self, turn):
         self._answers = ()
@@ -509,13 +607,18 @@ class Controller:
         self.active = (token, turn)
         self.phase = "applying"
         self._notice("Applying drawing command…")
+        if self.whole_turn: return token, turn.text, self._context()
         ctl = control_text(turn.text)
-        if ctl == "apply":
+        if ctl == "apply" and not self.architecture:
             self._failure("There is no pending edit to apply.", advise=False)
             return None
         if ctl in STOP_LISTENING:
             self.cancel()
             return None
+        if self.architecture:
+            # In Describe, English (even "undo", a quotation, etc.) cannot be
+            # a host edit. Dedicated controls remain available; Stop is universal.
+            return token, turn.text, self._context()
         if ctl in {"export", "export svg"}:
             self.clear_request = self.active = None
             self.request_export = True
@@ -588,6 +691,8 @@ class Controller:
 
     def _current(self, inference):
         turn, req = inference.turn, inference.request
+        if inference.review_bound and self._draft_generation != turn.draft_generation:
+            return False
         slot = turn.label_question
         binding = self._binding(turn, inference.serial)
         if not req.whole_turn:
@@ -596,7 +701,8 @@ class Controller:
         if turn.source == "voice":
             active_session = self.session == turn.session
             clean_release = self._ptt and self.session is None and self._released_session == turn.session
-            if turn.session is None or self.last_final != turn.turn or not (active_session or clean_release):
+            boundary = turn.turn if turn.reviewed_through is None else turn.reviewed_through
+            if turn.session is None or self.last_final != boundary or not (active_session or clean_release):
                 return False
         return current_board(req, self.board, binding)
 
@@ -622,7 +728,7 @@ class Controller:
 
     def open_exact_label_field(self, shown_prompt):
         """The optional explicit field is blank and bound to this visible question only."""
-        if (shown_prompt is None or shown_prompt is not self.exact_label_prompt
+        if (self.whole_turn or shown_prompt is None or shown_prompt is not self.exact_label_prompt
                 or self.active or self.staged or self.pending
                 or self.review or self._inference or self.partial):
             return None
@@ -652,7 +758,7 @@ class Controller:
 
     def submit_exact_label(self, field, text):
         """Only a user submission from the separate field can fill this literal slot."""
-        if field is None or self._label_field is not field:
+        if self.whole_turn or field is None or self._label_field is not field:
             return False
         question, self._label_question, self._label_field = self._label_question, None, None
         if (question is not field.question or question.serial != self._serial
@@ -681,6 +787,13 @@ class Controller:
 
     def _discard_model(self):
         """Invalidate model work without discarding an unrelated staged host edit."""
+        if self._endpoint_revoker is not None:
+            self._endpoint_revoker()
+        self.proposal = self._presented_proposal = None
+        if self._approved_export is not None:
+            self._approved_export = None
+            self.request_export = False
+        self.last_model_diagnostic = None
         self._inference = self._label_question = self._label_field = None
         self._repair_ready = None
         if self._model_stage or self._label_field_stage:
@@ -712,9 +825,12 @@ class Controller:
         token, text, context = job
         if not self.active or self.active[0] != token:
             return None
-        ctl = control_text(text)
         turn = self.active[1]
-        if ctl in START_LISTENING:
+        if self.whole_turn:
+            self.route_reason = "model_first"
+            return self._route_gemma(turn, token[1], worker_ready=worker_ready)
+        ctl = control_text(text)
+        if not self.whole_turn and not self.architecture and ctl in START_LISTENING:
             self.route_reason = "host_control"
             self.active = None
             self.phase = "listening" if self.session is not None else "ready"
@@ -729,7 +845,7 @@ class Controller:
 
     def _route_gemma(self, turn, serial, *, worker_ready):
         from .planner_contract import make_gemma_request
-        if self.pending or self._prompt_superseded(turn):
+        if self.pending or (turn.reviewed_through is None and self._prompt_superseded(turn)):
             # Never ask Gemma to publish an already superseded turn, and never
             # discard the newer pending command merely because both were typed.
             self.active = None
@@ -754,7 +870,7 @@ class Controller:
             request = make_gemma_request(turn.original if turn.original is not None else turn.text,
                                          self.board, self._binding(turn, serial),
                                          missing_label_kind=slot.kind if slot else None,
-                                         whole_turn=self.whole_turn)
+                                         whole_turn=self.whole_turn, architecture=self.architecture)
         except (ValueError, TypeError):
             self._failure("Gemma could not receive this instruction. Board retained.")
             return None
@@ -766,7 +882,7 @@ class Controller:
         deadline = now + GEMMA_TIMEOUT_SECONDS
         if turn_deadline is not None:
             deadline = min(deadline, turn_deadline)
-        self._inference = InferenceTurn(request, turn, serial, deadline, turn_deadline)
+        self._inference = InferenceTurn(request, turn, serial, deadline, turn_deadline, partial_epoch=self._partial_epoch, generation=self._generation)
         if turn.source == "voice":
             self._missed(turn.turn)
         self.phase = "listening" if self.session is not None else "ready"
@@ -828,25 +944,63 @@ class Controller:
                 return False
         return True
 
+    @property
+    def showing_repeat_notice(self):
+        return self.whole_turn and self.status.startswith(UNRECOGNIZED_REQUEST)
+
+    def _owns_refusal(self, item):
+        return (self._generation == item.generation and self._serial == item.serial
+                and not self.partial and self._partial_epoch == item.partial_epoch
+                and self._draft_generation == item.turn.draft_generation
+                and self.architecture == item.request.architecture
+                and not (self.active or self.staged or self.review or self.pending or self._inference)
+                and self._current(item))
+
+    def _notice_unrecognized(self, item, hint=None):
+        """Only this live turn owns the repeat notice; never overwrite a newer draft."""
+        if not self._owns_refusal(item):
+            return
+        if self.clock() >= item.deadline:
+            self._report_model(item, "deadline")
+            self._notice("Gemma translation timed out. Board retained.")
+            return
+        if self.session is None and item.turn.source == "voice":
+            self.phase = "ready"
+        self._notice(f"{UNRECOGNIZED_REQUEST} {hint}" if hint else UNRECOGNIZED_REQUEST)
+
     def _queue_model_repair(self, item, raw, error):
         from .model_authority import MAX_ATTEMPTS
-        from .planner_contract import make_repair_request
+        from .planner_contract import CAPTION_REPAIR_CODE, make_repair_request
         now = self.clock()
-        if (not item.request.whole_turn or item.request.attempt >= MAX_ATTEMPTS
-                or item.turn_deadline is None or now >= item.turn_deadline
+        if item.request.whole_turn and not self._owns_refusal(item):
+            return False
+        if (not item.request.whole_turn or item.turn_deadline is None or now >= item.turn_deadline
                 or self.active or self.staged or self.review or self.pending or not self._current(item)):
-            self._notice("Could not draw the complete command. Board retained.")
+            self._notice("The drawing request expired or changed. Board retained.")
+            return False
+        fit_hint = "The proposed drawing could not fit this board clearly." if error.code == "layout-fit" else None
+        # A shortened RPC can retire the desktop worker even on a valid
+        # rejection. Admit optional repairs only with a full attempt window.
+        if (item.request.attempt >= MAX_ATTEMPTS or
+                (self.reserve_repair_window and item.turn_deadline - now < GEMMA_TIMEOUT_SECONDS)):
+            self._notice_unrecognized(item, fit_hint)
             return False
         try:
             retry = make_repair_request(item.request, raw, error)
         except (ValueError, TypeError, UnicodeError):
-            self._notice("Could not repair the complete command. Board retained.")
+            self._notice_unrecognized(item, fit_hint)
             return False
-        self._inference = replace(item, request=retry, deadline=min(now + GEMMA_TIMEOUT_SECONDS,
-                                                                  item.turn_deadline))
+        self._inference = replace(item, request=retry,
+                                  deadline=min(now + GEMMA_TIMEOUT_SECONDS, item.turn_deadline),
+                                  review_bound=item.review_bound or error.code == CAPTION_REPAIR_CODE)
         self._repair_ready = retry
-        self._notice("Gemma is correcting the complete drawing command.")
+        self._notice("The proposed drawing did not fit the board. Gemma is correcting it."
+                     if fit_hint else "Gemma is correcting the complete drawing command.")
         return False
+
+    def _report_model(self, item, reason):
+        self.last_model_diagnostic = ModelDiagnostic(
+            "describe" if item.request.architecture else "commands", item.request.attempt, reason)
 
     def expire_model(self):
         if self._label_question and not self.awaiting_label:
@@ -864,26 +1018,42 @@ class Controller:
         current = self._current(inference)
         if current and self.clock() < inference.deadline:
             return False
+        if self._endpoint_revoker is not None:
+            self._endpoint_revoker()
         self._inference = self._repair_ready = None
+        self._report_model(inference, "deadline" if current else "stale-turn")
         self._notice("Gemma translation timed out. Board retained." if current else
                      "Local request expired or changed. Board retained.")
         return True
 
     def model_result(self, request, raw=None, error=None):
         """Stage one grounded edit. Stale, stopped and superseded results cannot publish."""
+        if self._inference is None or self._inference.request is not request:
+            return False  # A late callback must not expire a newer request.
         self.expire_model()
         item = self._inference
         if not item or item.request is not request:
             return False
         self._inference = self._repair_ready = None
         if error is not None:
+            self._report_model(item, "worker-unavailable")
             self._notice("Gemma translation unavailable. No drawing command ran; board retained.")
             return False
         from .model_authority import PlanError
-        from .planner_contract import GEMMA_COMMAND_KIND, resolve_response
+        from .planner_contract import CAPTION_REPAIR_CODE, GEMMA_COMMAND_KIND, resolve_response
         try:
             decision = resolve_response(request, raw, self.board, self._binding(item.turn, item.serial))
+            if decision.status == "control":
+                # Full closed control emitted by Gemma, not interpreted by host.
+                from .entry_controls import control_payload
+                payload=control_payload(decision.canonical_text, request.transcript, item.turn.source, self.board)
+                return self._offer_proposal(item,payload)
             if decision.status == "clarify":
+                self._report_model(item, "clarify")
+                if request.whole_turn:
+                    self._label_question = self._label_field = None
+                    self._notice_unrecognized(item)
+                    return False
                 kind = decision.missing_label_kind
                 if (kind not in ("box", "stack") or decision.document is not None
                         or decision.canonical_text is not None or item.turn.label_question
@@ -899,7 +1069,11 @@ class Controller:
                 self._notice(decision.message)
                 return False  # no proposal, no staged frame, no undo entry
             if decision.status != "proposal":
-                self._notice(decision.message or "No edit proposed. Repeat the drawing instruction.")
+                self._report_model(item, "clarify" if decision.status == "restatement" else "abstain")
+                if request.whole_turn:
+                    self._notice_unrecognized(item)
+                else:
+                    self._notice(decision.message or "No edit proposed. Repeat the drawing instruction.")
                 return False
             technical = (self._model_supported_transaction if request.whole_turn else self._model_supported_edit)
             if (request.kind != GEMMA_COMMAND_KIND or not decision.canonical_text
@@ -908,10 +1082,36 @@ class Controller:
                     raise PlanError("unsupported-transaction")
                 self._notice("Gemma did not return one supported drawing instruction. Board retained.")
                 return False
+            if not request.whole_turn:
+                from .experiment_d import unverified_component_title
+                if unverified_component_title(request.transcript, decision.document):
+                    self._notice("Repeat the full request with an explicit box name.")
+                    return False
             if request.whole_turn and (item.turn_deadline is None or self.clock() >= item.turn_deadline
                     or not self._current(item) or self.active or self.staged or self.review or self.pending):
-                self._notice("The complete drawing command expired or changed. Board retained.")
+                if self._owns_refusal(item):
+                    self._report_model(item, "deadline")
+                    self._notice("Gemma translation timed out. Board retained.")
                 return False
+            if request.architecture:
+                from .architecture import review_payload
+                payload = review_payload(decision, self.board, request.transcript)
+                return self._offer_checked_drawing(item, payload, decision.document)
+            if request.whole_turn:
+                from .commands_authority import (
+                    check_authority, plain_link_has_unrequested_caption, review_explicit_link,
+                    review_explicit_node_rename, review_spoken_box)
+                if not check_authority(request.transcript, decision.document, decision.canonical_text,
+                                       source=item.turn.source):
+                    if (self._draft_generation == item.turn.draft_generation and not self.partial
+                            and plain_link_has_unrequested_caption(decision, self.board, request.transcript)):
+                        # Reject this packet in full. Only Gemma can produce a new
+                        # answer, with the same input/binding and deadline.
+                        raise PlanError(CAPTION_REPAIR_CODE, 1)
+                    preview = (review_spoken_box(decision, request.transcript, source=item.turn.source)
+                               or review_explicit_link(decision, self.board, request.transcript)
+                               or review_explicit_node_rename(decision, self.board, request.transcript))
+                    return self._offer_checked_drawing(item, preview, decision.document)
             try:
                 candidate = self.board.stage(decision.document)
             except Rejected:
@@ -920,15 +1120,24 @@ class Controller:
                 raise
         except PlanError as exc:
             if exc.code in {"duplicate-label", "ambiguous-reference"}:
-                self._notice("Label is already in use or ambiguous. Repeat the full command with a unique label.")
+                self._report_model(item, "reference-conflict")
+                self._notice_unrecognized(item, None if request.architecture else "Use a unique visible label.")
                 return False
+            reason = (exc.code if exc.code in ("invalid-json", "invalid-envelope", CAPTION_REPAIR_CODE)
+                      else "invalid-plan")
+            self._report_model(item, reason)
             return self._queue_model_repair(item, raw, exc)
-        except (ValueError, TypeError, KeyError) as exc:
-            self._notice(f"Drawing not applied: {exc}")
+        except (ValueError, TypeError, KeyError):
+            self._report_model(item, "validation-error")
+            if request.whole_turn:
+                self._notice_unrecognized(item)
+            else:
+                self._notice("Drawing validation failed. Board retained.")
             return False
         publish_deadline = item.turn_deadline if item.turn_deadline is not None else item.deadline
         if (self.active or self.staged or self.review or self.pending or not self._current(item)
                 or self.clock() >= publish_deadline):
+            self._report_model(item, "stale-turn")
             self._notice("Translation expired or the board changed. Board retained.")
             return False
         self._serial += 1
@@ -938,7 +1147,269 @@ class Controller:
         self.staged = token, candidate, message
         self.phase = "applying"
         self._notice(f"Drawing: {decision.canonical_text}" if not request.whole_turn else "Drawing complete transaction.")
+        self._report_model(item, "automatic-stage")
         return True
+
+    def set_architecture(self, enabled):
+        """Deliberate UI switch; no board change. Invalidate old captures/work."""
+        if not self.whole_turn or type(enabled) is not bool:
+            return False
+        self.cancel("Describe: review one directed request before drawing." if enabled else
+                    "Commands: technical boxes draw automatically; links and box renames require approval.")
+        self.architecture = enabled
+        return True
+
+    def _offer_checked_drawing(self, item, payload, document):
+        if payload is not None and self.clock() < item.deadline and self._owns_refusal(item):
+            from .model_authority import PlanError
+            try:
+                self.board.validate_transaction(document)
+            except LayoutRejected:
+                raise PlanError("layout-fit") from None
+            except Rejected:
+                raise PlanError("board-constraint") from None
+        return self._offer_proposal(item, payload)
+
+    def _offer_exact_endpoint_drawing(self,item,payload,document,*,binding):
+        """Initial exact existing model op, no picker or human choice lease."""
+        from choice_protocol import ExactExistingBinding
+        if (self._endpoint_revoker is None or type(binding) is not ExactExistingBinding
+                or not isinstance(item,InferenceTurn) or item.endpoint_binding is not None
+                or item.turn.source!="voice" or not item.request.architecture or not item.request.whole_turn
+                or not self._owns_refusal(item) or payload is None or self.clock()>=item.deadline
+                or binding.operation.request_id!=item.request.request_id
+                or binding.operation.original!=item.request.transcript
+                or (binding.scope.document,binding.scope.revision,binding.scope.session,
+                    binding.scope.turn,binding.scope.generation,binding.scope.selection_epoch,
+                    binding.scope.draft_epoch)!=(self._document(),self.board.revision,self.session,
+                    item.request.binding.turn,self._generation,self._selection_generation,self._draft_generation)
+                or not binding.matches_document(document,binding.canonical()) or not binding.worker_current()):
+            return False
+        from .board import decode
+        edge=document["ops"][0]
+        rows=(f"Existing box: {binding.source[1]}",f"Existing box: {binding.target[1]}",
+              f"{edge['label']}: {binding.source[1]} → {binding.target[1]}")
+        if (type(payload) is not tuple or len(payload)!=2 or payload[1]!=rows or decode(payload[0])!=document):
+            return False
+        # Same original inference deadline and separate actual arrow approval.
+        # Provenance survives into stage/ACK; no synthetic picker is allowed.
+        return self._offer_checked_drawing(replace(item,endpoint_binding=binding),payload,document)
+
+    def _offer_bound_endpoint_drawing(self,item,payload,document,*,binding,selection_expires):
+        """One already-completed authored RPC, separately timed human selection.
+
+        No new inference, serial, request or deadline. The original inference
+        receipt stays on the review. Only this exact consumed reference-choice
+        binding supplies the distinct human selection window.
+        """
+        from choice_protocol import BoundAuthoredConnect
+        if (self._endpoint_revoker is None or type(binding) is not BoundAuthoredConnect
+                or not isinstance(item,InferenceTurn) or item.endpoint_binding is not None
+                or not item.request.architecture or not item.request.whole_turn
+                or not self._owns_refusal(item) or payload is None
+                or type(selection_expires) not in (float,int)
+                or not self.clock()<selection_expires<=self.clock()+CONFIRM_SECONDS
+                or binding.operation.request_id!=item.request.request_id
+                or binding.operation.original!=item.request.transcript
+                or (binding.scope.document,binding.scope.revision,binding.scope.session,
+                    binding.scope.turn,binding.scope.generation,binding.scope.selection_epoch,
+                    binding.scope.draft_epoch)!=(self._document(),self.board.revision,self.session,
+                    item.request.binding.turn,self._generation,self._selection_generation,self._draft_generation)
+                or not binding.matches_document(document,binding.canonical())
+                or not binding.worker_current()):
+            return False
+        # The reviewed display and actual checked transaction must be one
+        # immutable effect, not a separate draft loosely tied to the binding.
+        from .board import decode
+        edge=document["ops"][0]
+        rows=(f"Existing box: {binding.source[1]}",f"Existing box: {binding.target[1]}",
+              f"{edge['label']}: {binding.source[1]} → {binding.target[1]}")
+        if (type(payload) is not tuple or len(payload)!=2 or payload[1]!=rows
+                or decode(payload[0])!=document):
+            return False
+        from .model_authority import PlanError
+        try:
+            self.board.validate_transaction(document)
+        except LayoutRejected:
+            raise PlanError("layout-fit") from None
+        except Rejected:
+            raise PlanError("board-constraint") from None
+        # This is only a review deadline for the consumed click, never the
+        # model inference clock. The request and original inference budget
+        # stay unchanged in the review/stage record.
+        return self._offer_proposal(replace(item,endpoint_binding=binding),payload,
+                                    _selection_until=selection_expires)
+
+    def _offer_proposal(self, item, payload, *, _selection_until=None):
+        from .architecture import Proposal
+        if not self._owns_refusal(item):
+            return False  # Never overwrite Stop, the next request, or a newer draft.
+        if _selection_until is not None and item.endpoint_binding is None:
+            return False
+        if not self._bound_worker_current(item):
+            self._notice(UNRECOGNIZED_REQUEST)
+            return False
+        until=item.deadline if _selection_until is None else _selection_until
+        if payload is None or self.clock() >= until:
+            if _selection_until is not None and self.clock() >= until:
+                # The authored RPC finished successfully. Human choice
+                # processing expired; never attribute it to model latency.
+                self._report_model(item, "human-choice-expired")
+                self._notice(UNRECOGNIZED_REQUEST)
+            else:
+                self._report_model(item, "proposal-unwitnessed")
+                self._notice_unrecognized(item)  # Distinguish current but late inference.
+            return False
+        self._report_model(item, "preview-offered")
+        self.proposal = Proposal(item, self.clock() + CONFIRM_SECONDS, *payload)
+        self.phase = "review"
+        self._notice("Review the proposed changes. Nothing drawn.")
+        return False
+
+    @property
+    def _review_inflight(self):
+        return bool(self._inference and self._inference.review_bound)
+
+    @property
+    def _approved_review(self):
+        return bool(self._model_stage and self._model_stage.review_bound)
+
+    @staticmethod
+    def _bound_worker_current(item):
+        binding=item.endpoint_binding
+        return binding is None or binding.worker_current()
+
+    def reviewable_proposal(self):
+        p = self.proposal
+        if p and not self._bound_worker_current(p.inference):
+            self.proposal=self._presented_proposal=None
+            self._notice(UNRECOGNIZED_REQUEST)
+            return None
+        if p and (self.architecture != p.inference.request.architecture
+                  or self.clock() >= p.expires or self.partial
+                  or self._draft_generation != p.inference.turn.draft_generation
+                  or self.pending or self.active or self._serial != p.inference.serial
+                  or not self._current(p.inference)):
+            self.proposal = self._presented_proposal = None
+            self._notice("Proposal expired or changed. Nothing drawn.")
+        return self.proposal
+
+    def proposal_presented(self, shown):
+        """Native adapter calls only after a successful foreground frame swap."""
+        self._presented_proposal = shown if self.reviewable_proposal() is shown else None
+
+    def description_draft_started(self):
+        # A correction may begin and be erased before an in-flight model
+        # returns. Fence proposal authority even if no proposal exists yet.
+        # The separately authorized direct M4 box path does not use this epoch.
+        self._draft_generation += 1
+        if self.architecture or self.proposal or self._approved_review or self._review_inflight:
+            self._discard_model()
+
+    def approve_proposal(self, shown, *, endpoint_binding=None):
+        """Only an explicit UI click on this presented ticket can stage the proposal."""
+        p = self.reviewable_proposal()
+        if shown is None or p is not shown or self._presented_proposal is not shown:
+            return False
+        if p.inference.endpoint_binding is not endpoint_binding:
+            return False  # bound arrow requires its own painted endpoint approval
+        self.proposal = self._presented_proposal = None
+        from .entry_controls import approved_control
+        if p.document.startswith("control:"):
+            self.clear_request=None
+            return approved_control(self,p)
+        import json
+        try:
+            candidate = self.board.stage(json.loads(p.document))
+        except Rejected:
+            self._notice("The whole proposal could not fit. Board unchanged.")
+            return False
+        if not self._bound_worker_current(p.inference):
+            # Scratch validation may outlive the worker that authored the
+            # bound operation. Discard the candidate before any stage.
+            self._notice(UNRECOGNIZED_REQUEST)
+            return False
+        self._serial += 1
+        token = self._generation, self._serial
+        self.active = token, p.inference.turn
+        # Human reading time is not inference time. Approved edits still check
+        # document/session/revision/selection and their review deadline at ACK.
+        self._model_stage = replace(p.inference, turn_deadline=p.expires, review_bound=True)
+        self.staged = token, candidate, "Applied reviewed proposal."
+        self.phase = "applying"
+        return True
+
+    def queue_approved_export(self, proposal):
+        # Called only by the approved model-control transaction.
+        self._approved_export = proposal
+        self.request_export = True
+        return True
+
+    def export_still_current(self, proposal):
+        item = proposal.inference
+        return (proposal.document == "control:EXPORT" and self.clock() < proposal.expires
+                and self.architecture == item.request.architecture
+                and self._generation == item.generation and self._serial == item.serial
+                and self._draft_generation == item.turn.draft_generation and not self.partial
+                and not (self.active or self.staged or self.review or self.pending or self._inference)
+                and self._current(item))
+
+    def take_export_request(self):
+        # A legacy internal export can still request the normal user file panel.
+        if not self.request_export:
+            return False, None
+        self.request_export = False
+        approval, self._approved_export = self._approved_export, None
+        if approval is not None and not self.export_still_current(approval):
+            self._notice("Export approval expired or changed. No file was written.")
+            return False, None
+        return True, approval
+
+    def detach_export_review(self, approval):
+        if approval is None or not self.export_still_current(approval):
+            return None
+        turn, self._review_held = self._review_held, None
+        if not (self.review_voice and turn and turn.source == "voice" and turn.session is not None
+                and turn.turn == self.last_final):
+            return None
+        return turn
+
+    def restore_export_review(self, turn, generation, board, revision):
+        # Stop revokes captured/model work. This handed-back text only owns an
+        # unconfirmed review, never an automatic resume or authority to apply.
+        if (turn is None or generation != self._generation or self.board is not board
+                or self.board.revision != revision or self.session is not None
+                or self.active or self.staged or self.review or self.pending or self._inference):
+            return False
+        self._released_session, self._ptt, self.last_final = turn.session, True, turn.turn
+        self.review = turn
+        self.phase = "review"
+        self._notice(self.status + " Review the queued transcript, then press Return.")
+        return True
+
+    def undo_from_ui(self):
+        if not self.whole_turn and not self.architecture:
+            return self.submit("undo")  # Explicit archival mode only.
+        return self._direct_history(False)
+
+    def redo_from_ui(self):
+        if not self.whole_turn and not self.architecture:
+            return self.submit("redo")
+        return self._direct_history(True)
+
+    def _direct_history(self, redo):
+        if self.active or self.staged or self.review:
+            return False
+        candidate = self.board.stage_redo() if redo else self.board.stage_undo()
+        if candidate is None:
+            if not (self._inference or self.reviewable_proposal() or self.pending or self._review_held):
+                self.phase = "listening" if self.session is not None else "ready"
+                self._notice("Nothing to redo." if redo else "Nothing to undo.")
+            return False
+        self._discard_model()
+        self.pending.clear()
+        self._review_held = None
+        return self.stage_host(candidate, "Redone." if redo else "Undone.")
 
     def _ask_destructive(self, turn, action, target=None):
         if self._prompt_superseded(turn):
@@ -963,7 +1434,7 @@ class Controller:
 
     def resolved(self, token, doc=None, error=None):
         """Resolve trusted host work, including target choice and confirmation."""
-        if not self.active or self.active[0] != token:
+        if self.whole_turn or not self.active or self.active[0] != token:
             return
         if error:
             self._failure(str(error))
@@ -1045,11 +1516,24 @@ class Controller:
                 and self.clock() >= self._model_stage.turn_deadline):
             self._failure("The complete drawing command expired before presentation. Board retained.")
             return False
+        if self._approved_review and (self.partial or
+                self.architecture != self._model_stage.request.architecture
+                or self._draft_generation != self._model_stage.turn.draft_generation
+                or self.pending or self._serial != self._model_stage.serial + 1):
+            self._failure("Proposal changed before presentation. Board retained.")
+            return False
         if self._model_stage and not self._current(self._model_stage):
             message = ("Label reply expired or changed. Repeat the full drawing instruction."
                        if self._model_stage.turn.label_question else
                        "Board or selection changed; proposed edit discarded.")
             self._failure(message)
+            return False
+        if self._model_stage and not self._bound_worker_current(self._model_stage):
+            # Native preflight happens before entering the staged frame, and
+            # ACK repeats it after swap. Both gates retain the authored worker.
+            # A stale stage is cleared, never published; Canvas rolls back a
+            # candidate already entered for which ACK now fails.
+            self._failure(UNRECOGNIZED_REQUEST)
             return False
         return True
 

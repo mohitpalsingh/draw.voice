@@ -10,7 +10,7 @@ class DInputChannels(unittest.TestCase):
         phrase = 'Would you draw a box called "TLS Session Manager"?'
         for channel in ("typed", "final"):
             with self.subTest(channel=channel):
-                c = Controller()
+                c = Controller(whole_turn=False)
                 if channel == "typed":
                     c.submit(phrase)
                 else:
@@ -31,7 +31,7 @@ class DInputChannels(unittest.TestCase):
                 self.assertIsNone(c.advance())
 
     def test_none_continues_listening_and_does_not_reach_the_board(self):
-        c = Controller()
+        c = Controller(whole_turn=False)
         c.begin(51)
         c.receive(VoiceEvent(51, "ready"))
         c.receive(VoiceEvent(51, "final", 1, "Maybe we could sketch this later"))
@@ -49,7 +49,7 @@ class DInputChannels(unittest.TestCase):
         self.assertEqual(c.board.revision, 1)
 
     def test_deictic_here_does_not_become_part_of_the_label(self):
-        c = Controller()
+        c = Controller(whole_turn=False)
         c.submit("Put a box named Metric Stream here")
         req = c.route(c.advance(), worker_ready=True)
         self.assertTrue(c.model_result(req, '{"command":"BOX Metric Stream"}'))

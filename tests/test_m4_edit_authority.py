@@ -136,6 +136,36 @@ class EditAuthority(unittest.TestCase):
             self.single(text,"BOX Event Archive",label="Event Archive")
         self.single('Draw a box labeled "Elm and Oak"',"BOX Elm and Oak",label="Elm and Oak")
 
+    def test_finish_or_size_is_not_an_implicit_label(self):
+        for name in ("Glossy", "Matte", "Transparent", "Shadowed", "Large", "Tiny"):
+            self.rejects(f"Draw a {name} box once, please", "BOX "+name)
+            self.single(f"Draw a box labeled {name}", "BOX "+name, label=name)
+
+    def test_compact_component_boundaries(self):
+        for name in ("Event Archive", "Object Storage", "Circuit Breaker", "Cedar Grove", "Harbor Signal"):
+            article = "an" if name[0] in "EO" else "a"
+            text = f"Draw {article} {name} box"
+            self.single(text, "BOX "+name, label=name)
+            for part in name.split():
+                self.rejects(text, "BOX "+part)
+            self.rejects(text+" in purple", "BOX "+name)
+        for name in ("Transit", "Harbor", "Orchard"):
+            article = "an" if name.startswith("O") else "a"
+            text = f"Sketch {article} {name} rectangle once, please"
+            self.single(text, "BOX "+name, label=name)
+            self.rejects(text+" and clear it", "BOX "+name)
+            self.rejects(text, "STACK "+name)
+
+    def test_compact_premodifiers_cannot_absorb_instructions(self):
+        for name in ("Blue", "Striped", "Small", "Four", "Move", "Stack",
+                     "Blue Archive", "Dashed Red", "Four Nodes", "Event  Archive"):
+            self.rejects(f"Draw a {name} box once, please", "BOX "+name)
+        for text in ("Can you put a striped CPU rectangle on the canvas?",
+                     "I'd love a little CPU rectangle. Never mind.",
+                     "I'd love a little blue CPU rectangle.",
+                     "Draw a neat CPU rectangle.", "Please draw a little CPU rectangle."):
+            self.rejects(text,"BOX CPU")
+
     def test_quantity_witness_is_not_a_label_or_an_option(self):
         for quantity in ("a hundred","fifty","twenty one","four"):
             self.rejects(f"Create a stack of {quantity} boxes named Finch","STACK Finch")

@@ -15,7 +15,7 @@ class DFlow(unittest.TestCase):
     def test_equivalent_final_transcripts_require_model_and_one_frame_ack(self):
         for text in self.phrases:
             with self.subTest(text=text):
-                c = Controller()
+                c = Controller(whole_turn=False)
                 c.begin(7)
                 c.receive(VoiceEvent(7, "ready"))
                 c.receive(VoiceEvent(7, "partial", 1, text))
@@ -36,7 +36,7 @@ class DFlow(unittest.TestCase):
                 self.assertFalse(c.model_result(req, '{"command":"BOX CPU"}'))
 
     def test_stop_discards_late_reply(self):
-        c = Controller()
+        c = Controller(whole_turn=False)
         c.submit("draw a CPU labeled box")
         req = c.route(c.advance(),worker_ready=True)
         self.assertIsNotNone(req)
@@ -53,7 +53,7 @@ class DFlow(unittest.TestCase):
                               ("Draw a box labeled CPU", "BOX GPU"),
                               ("Draw a box labeled CPU or RAM", "BOX CPU")):
             with self.subTest(text=text):
-                c = Controller()
+                c = Controller(whole_turn=False)
                 c.submit(text)
                 req = c.route(c.advance(), worker_ready=True)
                 self.assertIsNotNone(req)

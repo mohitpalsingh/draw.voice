@@ -7,7 +7,7 @@ from drawvoice.voice import VoiceEvent
 
 class Corrections(unittest.TestCase):
     def setUp(self):
-        self.c = Controller()
+        self.c = Controller(whole_turn=False)
         self.n = 0
         for line in ("draw a box labeled RAM", "draw a box labeled CPU", "draw a box labeled RAM"):
             self.turn(line)

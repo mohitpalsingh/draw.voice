@@ -8,7 +8,7 @@ from drawvoice.voice import VoiceEvent
 class Safeguards(unittest.TestCase):
     def setUp(self):
         self.t = 100.
-        self.c = Controller(clock=lambda: self.t)
+        self.c = Controller(clock=lambda: self.t, whole_turn=False)
         self.turn = 0
         self.run_turn("Draw a box labeled RAM then a forward arrow to a box labeled CPU")
 

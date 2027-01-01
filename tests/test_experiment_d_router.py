@@ -12,7 +12,7 @@ from drawvoice.voice import VoiceEvent
 class ModelFirstRouting(unittest.TestCase):
     def setUp(self):
         self.now = 0.
-        self.c = Controller(clock=lambda: self.now)
+        self.c = Controller(clock=lambda: self.now, whole_turn=False)
         self.n = 0
 
     def route(self, ready=True):
@@ -41,6 +41,31 @@ class ModelFirstRouting(unittest.TestCase):
         self.assertTrue(self.c.ack(token))
         self.assertEqual(self.c.board.revision, before + 1)
         self.assertFalse(self.c.ack(token))
+
+    def test_capitalized_inline_marker_binds_name(self):
+        for marker in ("Labeled", "Labelled", "Named", "Titled"):
+            with self.subTest(marker=marker):
+                self.setUp()
+                self.assertTrue(self.answer(self.typed(f"Draw a Cache {marker} box"), "BOX Cache"))
+                self.present()
+                self.assertEqual(self.c.board.nodes["n1"]["label"], "Cache")
+
+    def test_unverified_titles_require_explicit_naming_before_publication(self):
+        for name in ("Glossy", "Shadowed", "Large", "Tiny", "Transparent",
+                     "Empty", "Existing", "Current", "Another", "Named", "Extra",
+                     "Transit", "Glossy Finish", "Cedar Grove"):
+            with self.subTest(name=name):
+                self.assertFalse(self.answer(self.typed(f"Draw a {name} box once, please"),
+                                             "BOX "+name))
+                self.assertIsNone(self.c.staged)
+                self.assertFalse(self.c.awaiting_label)
+                self.assertFalse(self.c.board.nodes)
+                self.assertFalse(self.c.board.history)
+        self.assertTrue(self.answer(self.typed("Draw a box named Transit."),"BOX Transit"))
+        self.present()
+        self.assertTrue(self.answer(self.typed("Draw an Event Archive box"),"BOX Event Archive"))
+        self.present()
+        self.assertEqual([n["label"] for n in self.c.board.nodes.values()], ["Transit","Event Archive"])
 
     def test_rules_never_consulted_before_model_for_paraphrase_or_canonical(self):
         self.begin()
@@ -201,7 +226,7 @@ class ModelFirstRouting(unittest.TestCase):
     def test_model_cannot_publish_across_document_selection_or_revision(self):
         for dimension in ("doc","selection","revision"):
             with self.subTest(dimension=dimension):
-                self.c = Controller()
+                self.c = Controller(whole_turn=False)
                 self.assertTrue(self.answer(self.typed("Draw a CPU labeled box"),"BOX CPU"))
                 self.present()
                 req=self.typed("Draw a DB labeled box")

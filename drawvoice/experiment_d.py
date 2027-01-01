@@ -52,6 +52,7 @@ _CORNER = re.compile(r"\b(?:upper|lower|top|bottom)[ -]+(?:left|right)\b|"
 _MODIFIER = re.compile(r"\b(?:circle|diamond|triangle|ellipse|hexagon|trapezoid|parallelogram|pentagon|"
                        r"oval|cylinder|sphere|capsule|star|cloud(?: shape| icon)?|icon|"
                        r"bidirectional|dashed|dotted|shaped|filled|unfilled|striped|"
+                       r"glossy|matte|transparent|opaque|shadowed|large|tiny|huge|oversized|"
                        r"red|blue|green|teal|gold|gr[ea]y|white|purple|yellow|orange|pink|brown|black|"
                        r"above|below|beside|under(?:neath)?|next to|left of|right of|on top of|"
                        r"in front of|behind|adjacent(?: to)?|rounded|recolou?r|move|swap|reposition|duplicate|clone|merge|rearrange)\b"
@@ -359,7 +360,8 @@ _STACK_FRAME = (
     r"(?:stacked|grouped|replicated|layered)\s+"+_CARD+r"|"
     r"(?:"+_THREE+r"\s+)?"+_STACK_UNITS+r"|(?:trio|triplet))"
 )
-_BOX_QUALIFIER = r"(?:little |small |neat |new |plain ){0,2}"
+_SOFT_QUALIFIER = r"(?:little |neat )"
+_BOX_QUALIFIER = r"(?:"+_SOFT_QUALIFIER+r"|small |new |plain ){0,2}"
 _LABEL_MARKER = (r"(?:with\s+(?:(?:the|a)\s+)?(?:label|name)(?:\s+of)?|"
                  r"labeled|labelled|named|called|titled|for|that\s+says|saying)")
 _POST_ARTIFACT_LABEL = r"(?:"+_LABEL_MARKER+r"\s+)"
@@ -389,29 +391,74 @@ def _node_request_body(layout):
     return body,bool(_ARTIFACT_LEAD.search(head[0]))
 
 
-# CPU and RAM are established by the shipped command and milestone examples.
-# The shipped M3 systems vocabulary establishes the exact compound name
-# API Gateway as one box, distinct from Gateway and Gateway-2. Speech hints,
-# board labels and the rest of the glossary do not establish other roles.
-# This is only the plain, singular artifact frame; do not borrow the current
-# modifier slots, aliases, context, or a model-provided label as new authority.
+# Inspect the original object before masking any possible modifier as ink.
 _FIXED_COMPONENT_END = r"(?:\s*,?\s*(?:please|on (?:the )?(?:board|canvas)|for me|once)){0,3}[.?!]*"
 _FIXED_COMPONENT_BOX = re.compile(
     r"(?:(?:an?|one)\s+)?(?P<name>CPU|RAM|API Gateway)\s+"+_BOX_FRAME+_FIXED_COMPONENT_END,re.I | re.ASCII)
+_QUALIFIED_HARDWARE = re.compile(
+    r"an? "+_SOFT_QUALIFIER+r"(?P<name>CPU|RAM) "+_BOX_FRAME+_FIXED_COMPONENT_END)
+_COMPONENT_TITLE = re.compile(
+    r"an? (?P<name>[A-Z][a-z]+(?: [A-Z][a-z]+)?) "+_BOX_FRAME+
+    r"(?P<once> once)?(?:, please)?[.?!]?")
 
 
-def _fixed_component_box(text, witnessed, proposed):
-    # Only recognized intact request wrappers. Unlike the old explicit-name
-    # path, no clipped restart, synthetic verb, or ownership/placement token
-    # can disappear inside this special independent literal witness.
+def _component_title(obj):
+    # Parse the complete title from the untouched object, independently of
+    # Gemma. A single word has no internal title boundary, so require the
+    # explicit count adverb outside the artifact. This identifies a possible
+    # spelling only. It cannot authorize publication of an unknown title.
+    match=_COMPONENT_TITLE.fullmatch(obj)
+    if not match:
+        return None
+    name=match["name"]
+    if " " not in name and not match["once"]:
+        return None
+    if not _creating(obj) or _MODIFIER.search(name) or _GROUP.search(name):
+        return None
+    for word in name.split():
+        if (word.lower() in SPOKEN_ID_NUMBERS or _ACTION.match(word)
+                or re.fullmatch(_BOX_QUALIFIER,word.lower()+" ")
+                or re.fullmatch(_ARTIFACT_WORD,word,re.I)
+                or re.fullmatch(_LABEL_MARKER,word,re.I)
+                or _ROLE_ARGUMENT.fullmatch(word)):
+            return None
+    return match
+
+
+def _component_parts(text):
+    # No clipped restart, synthetic verb or ownership/placement token can
+    # disappear inside this independent witness.
     lead=_LEAD.match(text)
     obj=text[lead.end():].strip()
     action=_NODE_ACTION.match(obj)
-    if action:
-        obj=obj[action.end():]
-    elif not _ARTIFACT_LEAD.search(lead[0]):
+    return lead[0],action,obj[action.end():] if action else obj
+
+
+def unverified_component_title(text, document):
+    """Veto automatic compact edits when a modifier could be literal ink."""
+    from .commands_authority import M4_LABELS
+    _,action,obj=_component_parts(text)
+    if not action or _FIXED_COMPONENT_BOX.fullmatch(obj):
+        return False
+    title=_COMPONENT_TITLE.fullmatch(obj)
+    # Only veto a title used as the entire proposed label. An explicit
+    # marker in "Cache Labeled" is syntax, not part of the label Cache.
+    op = document["ops"][0]
+    return bool(title and op.get("kind") == "box" and op.get("label", "").casefold() == title["name"].casefold()
+                and (" " not in title["name"] or title["name"] not in M4_LABELS))
+
+
+def _fixed_component_box(text, witnessed, proposed):
+    lead,action,obj=_component_parts(text)
+    if not action and not _ARTIFACT_LEAD.search(lead):
         return False
     verified=_FIXED_COMPONENT_BOX.fullmatch(obj)
+    # In indirect requests a single soft qualifier can modify a known
+    # hardware role. Keep direct imperatives and compound names strict.
+    if not verified and (_ARTIFACT_LEAD.search(lead) or re.search(r"you (?:please )?$",lead,re.I)):
+        verified=_QUALIFIED_HARDWARE.fullmatch(obj)
+    if not verified and action:
+        verified=_component_title(obj)
     # Read the *whole independent* frame in the untouched request; agreement
     # with Gemma is a separate requirement and never supplies the role itself.
     return bool(verified and witnessed==verified["name"] and proposed.isascii()

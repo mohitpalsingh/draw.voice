@@ -32,7 +32,7 @@ def pump(c, tc, *, fail_frame=False):
 
 class TranscriptDelivery(unittest.TestCase):
     def exercise(self, voice):
-        c = Controller()
+        c = Controller(whole_turn=False)
         if voice:
             c.begin(7)
             c.receive(VoiceEvent(7, "ready"))
@@ -73,7 +73,7 @@ class TranscriptDelivery(unittest.TestCase):
         self.exercise(True)
 
     def test_failed_first_frame_cannot_be_targeted_by_next_turn(self):
-        c = Controller()
+        c = Controller(whole_turn=False)
         c.submit("Draw a box labeled Database.")
         c.submit("Rename Database to Ghost.")
         pump(c, self, fail_frame=True)
@@ -86,7 +86,7 @@ class TranscriptDelivery(unittest.TestCase):
         self.assertFalse(c.board.nodes); self.assertFalse(c.board.history)
 
     def test_cancel_discards_staged_frame_and_expired_session(self):
-        c = Controller()
+        c = Controller(whole_turn=False)
         c.begin(5); c.receive(VoiceEvent(5, "ready"))
         c.receive(VoiceEvent(5, "final", 1, "Draw a box labeled Store."))
         token, cmd, ctx = c.advance()

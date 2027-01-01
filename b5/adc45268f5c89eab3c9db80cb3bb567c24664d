@@ -1,0 +1,140 @@
+drawvoice/commands_authority.py
+  s_62d4da03f113f0::t_a28cb110949c1f 76,79-235,242,253,255,258,261,271
+  s_62d4da03f113f0::t_5c49f3c71fecd6 1-75,77-78,236-241,243-252,254,256-257,259-260,262-270,272-290
+choice_protocol.py
+  s_62d4da03f113f0::t_a28cb110949c1f 1-335
+endpoint_dispatch.py
+  s_62d4da03f113f0::t_a28cb110949c1f 1-384
+tests/test_m4_label_registry.py
+  s_62d4da03f113f0::t_879e67721cb69b 110-117,119,121-146
+drawvoice/experiment_d.py
+  s_62d4da03f113f0::t_879e67721cb69b 55,363-364,394,398-425,428-430,434-453,456-461
+tests/test_experiment_d_router.py
+  s_62d4da03f113f0::t_879e67721cb69b 45-69
+  s_62d4da03f113f0::t_d8c8cacb4f5ef5 15,229
+tests/test_m5_sequential.py
+  s_62d4da03f113f0::t_879e67721cb69b 158-172,183,185-191,196-197
+  s_62d4da03f113f0::t_bc97781aae50d3 1-157,173-182,184,192-195,198-245
+drawvoice/gemma_wire.py
+  s_62d4da03f113f0::t_a28cb110949c1f 25,27-408
+tests/test_m1_transcripts.py
+  s_62d4da03f113f0::t_879e67721cb69b 148-150,173,181-186
+README.md
+  s_62d4da03f113f0::t_aa265e46a44632 3,20,22,24-26,28-30,36,42
+drawvoice/npu_worker.py
+  s_62d4da03f113f0::t_a28cb110949c1f 11,13,16-53,57-90,96-97,100-102,104,110,112-114,128-138,142-153,169-171
+drawvoice/planner_contract.py
+  s_62d4da03f113f0::t_a28cb110949c1f 134-147,175,179
+  s_62d4da03f113f0::t_e869464d001315 14-29,54,75,83-84,99,128,132-133,148-152,176-178,180-184
+drawvoice/architecture.py
+  s_62d4da03f113f0::t_a28cb110949c1f 20-190,210,215,223,231,233,237,240,244,248,275,290
+  s_62d4da03f113f0::t_d2b02374d2f676 1-19,191-209,211-214,216-222,224-230,232,234-236,238-239,241-243,245-247,249-274,276-289,291-390
+tests/test_m4_ordered_transactions.py
+  s_62d4da03f113f0::t_879e67721cb69b 16-18,29,56-70,88-91,95-96,99-103,139-141,157,172,174,191-195,223-226,240,242,249-250,252-253,261-273,277-283,286-298,307,318,322,331,353-354,403,467,469,490
+endpoint_entry.py
+  s_62d4da03f113f0::t_a28cb110949c1f 1-421
+drawvoice/controller.py
+  s_62d4da03f113f0::t_879e67721cb69b 1056,1085-1089
+  s_62d4da03f113f0::t_a28cb110949c1f 107-115,119,122,135,150,154-155,161-174,177,179,185,200,220-221,223,234-240,250-251,323-324,391-392,414-416,419-420,423-427,446-463,493,545,550-560,566-567,576-579,581,594-598,600-601,610,612,618-621,694-695,704-705,731,761,790-796,829-833,848,873,885,947-970,973,975-977,979-986,991,993-995,997-998,1001-1004,1021-1022,1103-1114,1123-1124,1126-1128,1130-1135,1140,1150-1159,1162-1413,1437,1519-1524,1531-1537
+  s_62d4da03f113f0::t_7c63f7be039dfe 8,10,69-70,104-106,1024,1031-1032,1039,1043,1046-1050,1052-1055,1072-1076,1092-1094,1096-1102
+tests/test_m1_contract.py
+  s_62d4da03f113f0::t_879e67721cb69b 120-122,124-150
+docs/BUILD-LOG.md
+  s_62d4da03f113f0::t_afc08c6f849395 576-584
+  s_62d4da03f113f0::t_ac2dceff90595c 585-592
+  s_62d4da03f113f0::t_520587c61324ef 473-575
+docs/COMMANDS.md
+  s_62d4da03f113f0::t_aa265e46a44632 9-19,34
+drawvoice/app.py
+  s_62d4da03f113f0::t_a28cb110949c1f 178-180,182-185,189,202-212,240,247-250,269,276-280,416-418,436-437,450-451,464-467,505,514,516-518,522-523,525-526,549-552,556-558,621-622,656,715-726,728,731-732,751-766,769-771,846-886,888-889,901-909,924-925,955-962,980,982-984,986-991,1005-1016,1018-1022,1028-1029,1034-1042,1059-1060,1141-1160,1165-1167,1180-1194,1196-1201,1203,1206,1208-1216,1219-1227,1231,1234-1238,1240-1243,1247,1252,1255-1256,1259,1264-1272
+drawvoice/endpoint_canvas.py
+  s_62d4da03f113f0::t_a28cb110949c1f 1-170
+drawvoice/endpoint_transport.py
+  s_62d4da03f113f0::t_a28cb110949c1f 1-382
+drawvoice/model_authority.py
+  s_62d4da03f113f0::t_a28cb110949c1f 13-19,26-55
+tests/test_m4_edit_authority.py
+  s_62d4da03f113f0::t_879e67721cb69b 139-168
+drawvoice/planner.py
+  s_62d4da03f113f0::t_a28cb110949c1f 16-17,182-204,209-210,213,220-225,229-230,233-234,236-239,241,243-246,250,254-257,259-262,266-284,287-292
+drawvoice/board.py
+  s_62d4da03f113f0::t_e7b13af888c49e 20-23,101-114
+drawvoice/entry_controls.py
+  s_62d4da03f113f0::t_6eda59b8d941fa 1-95
+drawvoice/render.py
+  s_62d4da03f113f0::t_8585552303e8aa 2-6,41,49,57,86,91,111,113
+drawvoice/ui_theme.py
+  s_62d4da03f113f0::t_bbb9bdb302cab7 1-62
+scripts/draw-cli.py
+  s_62d4da03f113f0::t_b7174f5fe3c7b4 1,4,8-13
+scripts/m3_eval/run.py
+  s_62d4da03f113f0::t_f77786fee7d262 46
+scripts/m3_eval/score.py
+  s_62d4da03f113f0::t_147a1374d2d159 74
+tests/fixtures/m4-domain-boxes-v1.json
+  s_62d4da03f113f0::t_d9767812edccc8 1-3826
+tests/fixtures/public-sequential-m5-v1.json
+  s_62d4da03f113f0::t_6ae8386f76269f 1-53
+tests/offline_cli_draft.py
+  s_62d4da03f113f0::t_7d5486e39d157c 1-92
+tests/test_d_independent_channels.py
+  s_62d4da03f113f0::t_2671f097de4ef0 13,34,52
+tests/test_d_independent_flow.py
+  s_62d4da03f113f0::t_4e2f13c5cda7b3 18,39,56
+tests/test_entry_cli_drafts.py
+  s_62d4da03f113f0::t_069dd1784deb1d 1-65
+tests/test_entry_contract_replay.py
+  s_62d4da03f113f0::t_423d8b97e1de3f 1-173
+tests/test_entry_review_budget.py
+  s_62d4da03f113f0::t_197de62c1529bf 1-187
+tests/test_exact_preflight_geometry.py
+  s_62d4da03f113f0::t_4778c9c2462d75 1-79
+tests/test_m1_transcript_delivery.py
+  s_62d4da03f113f0::t_11e2a2a646400e 35,76,89
+tests/test_m1_voice.py
+  s_62d4da03f113f0::t_e25eb1410184d1 16,127
+tests/test_m2_corrections.py
+  s_62d4da03f113f0::t_82b60e3278e8b8 10
+tests/test_m2_safeguards.py
+  s_62d4da03f113f0::t_6ea2e7923d4635 11
+tests/test_m3_cont_controller.py
+  s_62d4da03f113f0::t_c0e867a37787e1 20
+tests/test_m3_independent_evaluation.py
+  s_62d4da03f113f0::t_4dfca9b1ea834b 60
+tests/test_m3_label_first.py
+  s_62d4da03f113f0::t_0ccc924758d6f7 53,61
+tests/test_m4_clarification_controller.py
+  s_62d4da03f113f0::t_6fdc397951df45 16
+tests/test_m4_exact_label_field.py
+  s_62d4da03f113f0::t_68f13466a9debd 20
+tests/test_m4_semantic_pair.py
+  s_62d4da03f113f0::t_8345bae2118817 1-112
+tests/test_m4_stateless_caption_restatement.py
+  s_62d4da03f113f0::t_3471261fcfc00c 44,77,87
+tests/test_m5_architecture.py
+  s_62d4da03f113f0::t_1916c9a0a07849 1-296
+tests/test_m5_chrome_spacing.py
+  s_62d4da03f113f0::t_e6e311e0cb39ad 1-179
+tests/test_m5_editorial_theme.py
+  s_62d4da03f113f0::t_f6836e1985deee 1-51
+tests/test_m5_symbolic_chain_wire.py
+  s_62d4da03f113f0::t_396aa2b11c96aa 1-180
+tests/test_repeat_contract.py
+  s_62d4da03f113f0::t_7142b7afc2a2f4 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "b5adc45268f5c89eab3c9db80cb3bb567c24664d",
+  "prompts": {},
+  "sessions": {
+    "s_62d4da03f113f0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c220-34da-7880-9c85-1dd167fab188",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Mohit Pal Singh <29220154+mohitpalsingh@users.noreply.github.com>"
+    }
+  }
+}

@@ -49,6 +49,9 @@ class Proposal:
     expires: float
     document: str
     rows: tuple[str, ...]
+    reflow: object | None = None  # immutable host-only approved-placement plan
+    present_by: float | None = None  # first actual paint, inside the original turn budget
+    reflow_base_state_sha: str | None = None  # exact full state when the plan was made
 
 
 def _literal_name(name):

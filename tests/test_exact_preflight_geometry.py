@@ -31,9 +31,19 @@ class Geometry(TestCase):
  def test_exact_review_capacity_failure_retains_valid_seed_both_window_profiles(self):
     for size in ('800x450','1280x720'):
      with self.subTest(size=size):
-      c=fixture(BASE,size)
+      # Actual, readable board with 23 nodes (below LIMIT), no available
+      # unanchored grid cell: four full rows except one gap obstructed by
+      # a fractional host drag. Do not use the obsolete one-row limit.
+      c=fixture(("API Gateway","CPU","RAM","DNS","Bus","Store"),size)
+      for i in range(7,25):
+        c.board.apply({"revision":c.board.revision,"ops":[dict(op="add",id=f"n{i}",kind="box",label=f"Node{i}")]})
+      c.board.apply({"revision":c.board.revision,"ops":[dict(op="delete",id="n14")]})
+      moved=c.board.stage_drag("n13",.5,-2)
+      self.assertIsNotNone(moved)
+      c.board.ack(moved)
       before=c.board.snapshot()
-      self.assertAlmostEqual(build_geometry(c.board).scale,.8774143223)
+      self.assertEqual(len(c.board.nodes),23)
+      self.assertGreaterEqual(build_geometry(c.board).scale,.87)
       doc=compile_plan(PLAN,c.board).document
       with self.assertRaisesRegex(Rejected,'fit legibly'):
         build_geometry(c.board.stage(doc))

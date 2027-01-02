@@ -18,25 +18,28 @@ def packet(*ops,v='plan'):return json.dumps({'v':v,'ops':ops})
 
 def view(c):
     f=Path(__file__).resolve().parents[1]/'drawvoice/app.py'
-    names=('busy_for_host','file_action','handle_model_result','on_deactivate','pump','stop',
-           'submit','sync_mic','tick')
+    names=('_clear_approval','busy_for_host','fence_unseen_draft','file_action','on_deactivate','pump','stop',
+           'submit','sync_mic','take_endpoint_results','tick')
     canvas=next(n for n in ast.walk(ast.parse(f.read_text())) if isinstance(n,ast.ClassDef) and n.name=="Canvas")
     methods=[node for node in canvas.body if isinstance(node,ast.FunctionDef)
              and node.name in names and node.args.args[0].arg=='self']
     assert sorted(m.name for m in methods)==list(names)
-    s=SimpleNamespace(draft='',inflight=None,input_rejected=False,review_turn=None,
-                      label_editor=SimpleNamespace(ticket=None,clear=lambda:None,preserve_on_blur=lambda c:None),
-                      retire_stale_request=lambda:None,owned_export_panel=False,focus_generation=0,
+    s=SimpleNamespace(draft='',endpoint_job=None,worker_notice=None,input_rejected=False,review_turn=None,
+                      owned_export_panel=False,focus_generation=0,
                       focused=True,capture=True,ptt_finishing=False,ptt_deadline=None,gesture=None)
     s.voice_events=[]
-    s.result=queue.SimpleQueue()
+    s.endpoint_result=queue.SimpleQueue()
     def poll():
         pending=s.voice_events[:];s.voice_events.clear();return pending
-    ns={'ctl':c,'voice':SimpleNamespace(poll=poll,stop=lambda:None),'result':s.result,
-        'queue':queue,'planner':None,'Path':Path}
+    def fake_pump():
+        s.results.append(c.route(c.advance(),worker_ready=True))
+    endpoint=SimpleNamespace(pump=fake_pump,deliver=lambda receipt,frame:c.model_result(*receipt),
+                             receive_while_busy=c.receive,voice=lambda event,frame:c.receive(event))
+    ns={'ctl':c,'voice':SimpleNamespace(poll=poll,stop=lambda:None),'endpoint':endpoint,
+        'endpoint_result':s.endpoint_result,'result':queue.SimpleQueue(),'observe_frame':lambda _:None,'queue':queue,'planner':None,'Path':Path}
     exec(compile(ast.Module(body=methods,type_ignores=[]),str(f),'exec'),ns)
     for name in names:setattr(s,name,MethodType(ns[name],s))
-    s.results=[];s.painted=[]
+    s.results=[];s.painted=[];s.enqueue_endpoint=lambda _:None
     s.dispatch=lambda job:s.results.append(c.route(job,worker_ready=True))
     s.refresh_strip=lambda:None
     s.refresh_selection=lambda:None
@@ -144,7 +147,8 @@ class Entrypoint(unittest.TestCase):
  def test_terminal_repeat_paints_alongside_held_review_and_does_not_leak(self):
     c,v=make_review();final(c,v,1,'Draw a box labeled CPU.');final(c,v,2,'Draw a box labeled RAM.')
     v.submit();q=v.results[-1]
-    v.result.put((q,packet(v='none'),None))
+    job=SimpleNamespace(request=q);v.endpoint_job=job
+    v.endpoint_result.put((job,(q,packet(v='none'),None),False))
     v.tick()
     status,draft=v.painted[-1]
     self.assertIn('Please repeat that.',status)
@@ -155,7 +159,7 @@ class Entrypoint(unittest.TestCase):
     self.assertEqual(q.transcript,'Draw a box labeled RAM.')
  def test_default_gemma_only_and_history_noop(self):
     for describe in (False,True):
-     c=Controller(clock=lambda:1.);self.assertTrue(c.whole_turn)
+     c=Controller(clock=lambda:1.)
      c.set_architecture(describe)
      self.assertTrue(c.submit('Undo'));q=c.route(c.advance(),worker_ready=True)
      self.assertIsNotNone(q);self.assertEqual(q.transcript,'Undo')
@@ -172,8 +176,11 @@ class Entrypoint(unittest.TestCase):
      self.assertFalse(c.redo_from_ui());self.assertEqual(c.status,'Nothing to redo.')
      self.assertFalse(c.model_result(q,packet('BOX Cache')))
  def test_cjk_previously_valid_and_exact_admission_edge(self):
-    b=Board();b.apply({'revision':0,'ops':[{'op':'add','kind':'box','id':f'n{i+1}','label':x*80}
-                                            for i,x in enumerate('一二三四')]})
+    # A legal serialized context can contain 80-character Unicode labels.
+    # This is a prompt byte-budget test, not a request to render those labels.
+    b=Board();b.apply({'revision':0,'ops':[dict(op='add',kind='box',id=f'n{i+1}',label=f'Box {i+1}')
+                                            for i in range(4)]})
+    for i,x in enumerate('一二三四'): b.nodes[f'n{i+1}']['label']=x*80
     c=Controller(board=b,clock=lambda:1.)
     self.assertTrue(c.submit('Draw a box labeled CPU.'));q=c.route(c.advance(),worker_ready=True)
     self.assertIsNotNone(q);system,user=messages(q)

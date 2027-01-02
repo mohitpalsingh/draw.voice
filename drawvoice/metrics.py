@@ -38,7 +38,13 @@ def _core_text():
     width = bind(core, "CTLineGetTypographicBounds", [ptr, ptr, ptr, ptr], num)
     ink = bind(core, "CTLineGetBoundsWithOptions", [ptr, ct.c_ulong], _CGRect)
     key = ptr.in_dll(core, "kCTFontAttributeName")
-    return string, release, font, dictionary, attr, line, width, ink, key
+    # CF dictionaries must retain their CF objects when CoreText copies the
+    # attributes. These are addresses of the exported callback structs, not
+    # pointers stored inside them.
+    key_callbacks = ct.addressof(ct.c_byte.in_dll(cf, "kCFTypeDictionaryKeyCallBacks"))
+    value_callbacks = ct.addressof(ct.c_byte.in_dll(cf, "kCFTypeDictionaryValueCallBacks"))
+    return (string, release, font, dictionary, attr, line, width, ink, key,
+            key_callbacks, value_callbacks)
 
 
 @lru_cache(maxsize=4096)
@@ -48,7 +54,8 @@ def _measure(text, size):
         # W: fullwidth characters and emoji. Wider than a typical system sans.
         return sum((1.13 if unicodedata.east_asian_width(c) in "WF" or c in "MW@"
                     else .32 if c in " il.,;:'!" else .74) * size for c in text), .32*size
-    string, release, font, dictionary, attr, line, width, ink, key = api
+    (string, release, font, dictionary, attr, line, width, ink, key,
+     key_callbacks, value_callbacks) = api
     owned = []
 
     def own(ref):
@@ -61,7 +68,7 @@ def _measure(text, size):
         family = own(string(None, b"Chalkboard", 0x08000100))
         face = own(font(family, size, None))
         keys, values = (ct.c_void_p * 1)(key), (ct.c_void_p * 1)(face)
-        attributes = own(dictionary(None, keys, values, 1, None, None))
+        attributes = own(dictionary(None, keys, values, 1, key_callbacks, value_callbacks))
         literal = own(string(None, text.encode("utf-8"), 0x08000100))
         attributed = own(attr(None, literal, attributes))
         shaped = own(line(attributed))

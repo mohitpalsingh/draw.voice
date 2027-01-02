@@ -1,7 +1,6 @@
 """One local window for Gemma-first drawing commands. Starts muted."""
 import argparse
 import json
-import os
 from pathlib import Path
 import queue
 import sys
@@ -13,136 +12,19 @@ from weakref import WeakValueDictionary
 
 from .controller import Controller, MAX_CHARS
 from .planner import LocalPlanner
+from .ui_chrome import BUTTON_HEIGHT as _BUTTON_HEIGHT
+from .ui_chrome import FOOTER_TARGETS as _FOOTER_TARGETS
+from .ui_chrome import FOOTER_Y as _FOOTER_Y
+from .ui_chrome import button_bounds as _button_bounds
 from .voice import Voice
 
-_MODEL_NAME = "gemma-4-E2B-it_coreai_4k_32k.litertlm"
 _REOPEN = "Gemma unavailable. Board retained. Reopen to retry."
-_BUTTON_HEIGHT = .52
-_FOOTER_Y = -3.25
-_FOOTER_TARGETS = {"label_field": (1.03, 1.90), "fit": (2.78, 1.10),
-                   "undo": (4.22, 1.32), "stop": (6.05, 1.44)}
-
-
-def _button_bounds(x, y, w):
-    return x-w/2, x+w/2, y-_BUTTON_HEIGHT/2, y+_BUTTON_HEIGHT/2
-
-
-class ExactLabelEditor:
-    """An explicit literal field, separate from the normal command draft."""
-    def __init__(self):
-        self.clear()
-
-    def clear(self):
-        self.ticket = None
-        self.text = ""
-        self.message = None
-        self.awaiting_blur_paint = False
-
-    def open(self, controller, shown_prompt):
-        if self.ticket is None:
-            self.ticket = controller.open_exact_label_field(shown_prompt)
-        return self.ticket is not None
-
-    def sync(self, controller):
-        if self.ticket and not controller.exact_label_field_live(self.ticket):
-            # Keep routing keys to this field until a deliberate Return or
-            # Commands click. A stale name must never leak into command input.
-            self.text = ""
-            if self.message is None:
-                self.message = "Label field closed. Return to commands."
-
-    def type_text(self, controller, value):
-        # Cocoa emits on_text("\r") before the actual Return key event.
-        if isinstance(value, str) and value.isprintable():
-            self.paste(controller, value)
-
-    def paste(self, controller, value):
-        self.sync(controller)
-        if self.ticket and self.message is None and isinstance(value, str):
-            if not value.isprintable() or len(self.text) + len(value) > 80:
-                controller.cancel_exact_label_field(self.ticket)
-                self.text = ""
-                self.message = "Use one line of up to 80 characters. Return to commands."
-            else:
-                self.text += value
-
-    def backspace(self, controller):
-        self.sync(controller)
-        self.text = self.text[:-1]
-
-    def preserve_on_blur(self, controller):
-        # The previous frame may still show the editable field on refocus.
-        # Hold even Return until the closed-field notice has been presented.
-        self.sync(controller)
-        self.awaiting_blur_paint = self.ticket is not None
-
-    def await_focused_notice(self):
-        if self.ticket is not None and self.message:
-            self.awaiting_blur_paint = True
-
-    def notice_presented(self, *, focused, shown_ticket):
-        if focused and self.message and self.ticket is shown_ticket:
-            self.awaiting_blur_paint = False
-
-    def cancel(self, controller):
-        controller.cancel_exact_label_field(self.ticket)
-        self.clear()
-
-    def submit(self, controller):
-        self.sync(controller)
-        if self.ticket is None:
-            return False
-        if self.message:
-            if not self.awaiting_blur_paint:
-                self.cancel(controller)
-            return False
-        ticket, value = self.ticket, self.text
-        self.clear()
-        return controller.submit_exact_label(ticket, value)
-
-
-def model_paths(a):
-    """Resolve existing local files only. The worker still verifies the model checksum."""
-    home = Path.home()
-    app_cache = home / "Library/Caches/draw.voice"
-    installs = ((app_cache, "npu-venv"), (home / ".cache/ai-pr-review", "litert-venv"))
-    def candidate(path):
-        try:
-            return Path(path).expanduser() if path else None
-        except RuntimeError:
-            raise ValueError("Configured local path cannot be resolved.") from None
-
-    python, model = candidate(a.npu_python), candidate(a.model)
-    # A supplied path is authoritative, even when wrong; never silently use other weights.
-    if python is not None and not _usable_worker(python):
-        raise ValueError("Configured Gemma runtime is missing or not executable.")
-    if model is not None and not model.is_file():
-        raise ValueError("Configured Gemma model is missing.")
-    if python is None or model is None:
-        for base, env_dir in installs:
-            py = python or base / env_dir / "bin/python"
-            weights = model or base / "models" / _MODEL_NAME
-            if _usable_worker(py) and weights.is_file():
-                python, model = py, weights
-                break
-    if python is None or model is None:
-        raise ValueError("Local Gemma setup was not found.")
-    repo_cache = Path(__file__).resolve().parents[1] / ".local/npu-cache"
-    cache = candidate(a.cache) or (repo_cache if repo_cache.is_dir() else app_cache)
-    return python, model, cache
-
-
-def _usable_worker(p):
-    return p.is_file() and os.access(p, os.X_OK)
 
 
 def options(argv=None):
     p = argparse.ArgumentParser(
         description="draw.voice. Local Gemma interprets spoken and typed drawing commands. Starts muted.",
         allow_abbrev=False)
-    p.add_argument("--model", default=os.environ.get("DRAWVOICE_MODEL"))
-    p.add_argument("--npu-python", default=os.environ.get("DRAWVOICE_NPU_PYTHON"))
-    p.add_argument("--cache")
     p.add_argument("--review-voice", action="store_true", help="Edit each final transcript before applying.")
     p.add_argument("--ptt", action="store_true", help="Enable hold-F8 push-to-talk. Starts muted; release to finish.")
     p.add_argument("--reveal", action="store_true", help="Briefly highlight new nodes unless Reduce Motion is on.")
@@ -150,70 +32,32 @@ def options(argv=None):
     return p.parse_args(argv)
 
 
-class _AttemptAdmission:
-    """Single-use handoff: a revoked queued request must not enter inference."""
-
-    def __init__(self):
-        self.lock = threading.Lock()
-        self.revoked = self.claimed = False
-
-    def revoke(self):
-        with self.lock:
-            self.revoked = True
-
-    def admit(self, still_current):
-        with self.lock:
-            if self.revoked or self.claimed or not still_current():
-                return False
-            self.claimed = True
-            return True
-
-
 def _runtime_controller(a):
-    # Normal launch owns the whole-turn Gemma transaction contract. The
-    # historical compact seam is not a desktop fallback.
-    return Controller(review_voice=a.review_voice, whole_turn=True)
+    return Controller(review_voice=a.review_voice)
 
 
-def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixture_png=None,
-            endpoint_profile=None):
-    """One Gemma dispatcher in ordinary use; explicit public profiles stay isolated."""
-    from .controller import GEMMA_TIMEOUT_SECONDS
-    from .endpoint_canvas import require_public_profile, observe_frame, panel_for, FrontendChoices, SYMBOLIC_PROFILE, SYMBOLIC_CONFIRMED_V2_PROFILE, AUTHORED_SYMBOLIC_PROFILE, EXACT_EXISTING_PROFILE
+def run_app(a):
+    """Launch the single local Gemma desktop application."""
+    from .endpoint_canvas import observe_frame, panel_for, FrontendChoices
+    from .build_info import capture_build_identity
+    from .diagnostic_receipt import diagnostic_receipt
     from endpoint_dispatch import EndpointDispatch, Dispatch
-    if endpoint_profile is not None:
-        require_public_profile(endpoint_profile,voice=voice,observer=after_frame,hidden=hidden,fixture=fixture_png)
-    if fixture_png is not None and (planner is not None or after_frame is not None):
-        raise ValueError("A static fixture cannot run a planner or interactive observer.")
+    identity = capture_build_identity()
     ctl = _runtime_controller(a)
     ctl.reserve_repair_window = True
     startup_notice = None
-    if fixture_png is None and planner is None:
-        try:
-            args = model_paths(a)
-        except (OSError, ValueError) as exc:
-            # Only our own sanitized ValueError messages may appear in chrome.
-            problem = str(exc) if isinstance(exc, ValueError) else "Local Gemma files could not be read."
-            startup_notice = f"{problem} Check the installation, then reopen draw.voice."
-            ctl.status = startup_notice
-        else:
-            planner = LocalPlanner(*args)
-    voice = Voice() if voice is None else voice
-    if endpoint_profile is not None and planner is None:
-        raise ValueError("Endpoint proof requires the existing E2B planner.")
-    # Default desktop uses the approved one-plan lanes with the very same
-    # existing LocalPlanner. Observer/profile admission is test-only, not
-    # authority to interpret, select, paint, approve or publish an edit.
-    endpoint = EndpointDispatch(ctl,planner,
-        symbolic_voice=endpoint_profile in (None,SYMBOLIC_PROFILE,SYMBOLIC_CONFIRMED_V2_PROFILE,AUTHORED_SYMBOLIC_PROFILE,EXACT_EXISTING_PROFILE),
-        confirmed_edge=endpoint_profile==SYMBOLIC_CONFIRMED_V2_PROFILE,
-        single_authored=endpoint_profile in (None,AUTHORED_SYMBOLIC_PROFILE,EXACT_EXISTING_PROFILE),
-        exact_existing=endpoint_profile in (None,EXACT_EXISTING_PROFILE)) if planner is not None else None
-    endpoint_result = queue.SimpleQueue() if endpoint is not None else None
+    planner = None
+    try:
+        planner = LocalPlanner()
+    except (OSError, ValueError) as exc:
+        problem = str(exc) if isinstance(exc, ValueError) else "Local Gemma files could not be read."
+        startup_notice = f"{problem} Check the installation, then reopen draw.voice."
+        ctl.status = startup_notice
+    voice = Voice()
+    endpoint = EndpointDispatch(ctl, planner)
+    endpoint_result = queue.SimpleQueue()
     result = queue.SimpleQueue()
     width, height = map(int, a.size.split("x"))
-    # Bound per-session work: one model thread at a time even across cancellations.
-    model_slot = threading.BoundedSemaphore(1)
     def prewarm():
         try:
             planner.start()
@@ -226,16 +70,6 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
     config.write_text("directories:\n  base: " + json.dumps(temp.name) +
                       "\n  cache: " + json.dumps(temp.name + "/glyphs") + "\n")
     original_argv, sys.argv = sys.argv, ["manimgl", "--config_file", str(config)]
-    import moderngl_window.context.pyglet.window as backend
-    original_wrapper = backend.PygletWrapper
-    if fixture_png is not None or hidden:
-        class Hidden(original_wrapper):
-            def __init__(self, *args, **kwargs):
-                kwargs["visible"] = False
-                super().__init__(*args, **kwargs)
-                if self.visible:
-                    raise RuntimeError("Test window is not hidden.")
-        backend.PygletWrapper = Hidden
     import numpy as np
     from manimlib import Scene, VGroup, Text, Line, Rectangle, RoundedRectangle
     from manimlib.window import Window
@@ -247,10 +81,14 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
     # A native skin only: canonical diagram geometry, exports and fitted bounds stay unchanged.
     from .geometry import build_geometry, FRAME
     from . import ui_theme as ui
+    from .ui_chrome import (ChromeSnapshot, FIELD_BOUNDS, build_chrome, build_reflow_sheet,
+                            chrome_signature, manim_primitives, mic_badge_text)
+    from .ui_state import SHORTCUTS_TEXT, UIState, zoom_percent
     from .ui_theme import CHROME_PAPER as PAPER, CHROME_INK as INK
     from .viewport import Viewport, from_scene
     from .render import apply_view, selection_group
     from .reveal import Reveal
+    from .grid import DotGrid
 
     class Canvas(Scene):
         default_camera_config = {"background_color": PAPER, "fps": 30}
@@ -263,25 +101,27 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             # own discarded geometry; visible groups and pending frames own live objects.
             self.id_to_mobject_map = WeakValueDictionary(self.id_to_mobject_map)
             self.controller = ctl
+            self.build_identity = identity
             self.drawn, self.chrome = VGroup(), VGroup()
             self._start_render_resource_reclamation()
+            self.ui_state = UIState()
+            self._cursor_applied = None
+            self._chrome_primitives = manim_primitives()
             self.chrome_key, self.review_turn = None, None
             self.owned_export_panel = False
-            self.worker_notice, self.inflight = startup_notice, None
-            self.inflight_admission = None
+            self.worker_notice = startup_notice
             self.draft, self.focused, self.quit_interaction = "", True, False
-            self.label_editor = ExactLabelEditor()
-            self.shown_label_prompt = None
-            self.shown_closed_label_ticket = None
             self.shown_proposal = None
             self.shown_endpoint_panel = None
+            self._clear_approval()
             self.endpoint_dispatch = endpoint
-            self.endpoint_front = FrontendChoices(endpoint) if endpoint is not None else None
+            self.endpoint_front = FrontendChoices(endpoint)
             self.endpoint_job = None
             self.focus_generation = 0
             self.capture = self.capture_ready = self.input_rejected = False
             self.buttons = {}
             self.view = Viewport()
+            self.grid = DotGrid()
             self.layout = build_geometry(ctl.board)
             self.base_group = VGroup()  # immutable automatic-view drawing for inexpensive camera transforms
             self.selection, self.selection_key = VGroup(), None
@@ -300,22 +140,21 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             if planner is not None:
                 threading.Thread(target=prewarm, daemon=True).start()
 
-        def construct(self):
-            if fixture_png is not None:
-                doc = {"revision": 0, "ops": [
-                    {"op": "add", "id": "ram", "kind": "box", "label": "RAM"},
-                    {"op": "add", "id": "cpu", "kind": "box", "label": "CPU", "anchor": "ram", "direction": "up"},
-                    {"op": "connect", "id": "bus", "from": "ram", "to": "cpu", "heads": "both", "label": "Memory bus"}]}
-                b = ctl.board.stage(doc)
-                g = scene_group(b)
-                self.remove(self.drawn)
-                self.drawn = g
-                self.add(g)
-                self.refresh_strip()
-                self.update_frame(0, force_draw=True)
-                ctl.board.ack(b)
-                self.get_image().save(fixture_png)
-                self.quit_interaction = True
+
+        def update_frame(self, *args, grid_view=None, **kwargs):
+            # A staged frame can use a new fit before the controller ACKs it.
+            # On rejection, the next frame uses the still-current view/layout.
+            if hasattr(self, "grid"):
+                view, layout = grid_view or (self.view, self.layout)
+                self.grid.sync(self, view, layout, tuple(self.window.size), self.presenting)
+            return super().update_frame(*args, **kwargs)
+
+        def toggle_grid(self):
+            if self.focused and not self.presenting:
+                self.grid.enabled = not self.grid.enabled
+                ui_state = getattr(self, "ui_state", None)
+                if ui_state is not None:
+                    ui_state.show_toast("Grid on." if self.grid.enabled else "Grid off.", "info", now=time.monotonic())
 
         def _same_current_drawable(self, native_wnd, native_ctx):
             # Pyglet's current_context is bookkeeping, not Cocoa's current context.
@@ -382,8 +221,6 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                     self.tick()
                     # Draw, swap, ACK and any rollback have finished.
                     self._reclaim_render_resources()
-                    if after_frame is not None:
-                        after_frame(self)
                     time.sleep(1/60)
             finally:
                 # Drain only queued dead resources while still attached.
@@ -398,75 +235,68 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 return
             if not self.focused:
                 return
-            continuing = bool(ptt and ctl.can_continue_choice)
-            if ctl.active or ctl.pending or ctl.staged or ctl.review or (ctl.choice_ids and not continuing) or self.draft:
+            if ctl.active or ctl.pending or ctl.staged or ctl.review or self.draft:
                 ctl.status = "Finish or cancel the current edit before enabling the mic."
                 return
             try:
-                ctl.begin(voice.start_ptt() if ptt else voice.start(), continue_choice=continuing, ptt=ptt)
+                ctl.begin(voice.start_ptt() if ptt else voice.start(), ptt=ptt)
                 self.capture = True
                 self.capture_ready = False
                 self.draft = ""
             except (RuntimeError, OSError) as exc:
                 self.stop(str(exc), error=True)
 
-        def stop(self, reason="Cancelled; listening stopped.", *, error=False, preserve_field=False):
+        def stop(self, reason="Cancelled; listening stopped.", *, error=False):
+            self._clear_approval()
             voice.stop()
             ctl.cancel(reason, error=error)
             front=getattr(self,"endpoint_front",None)
             if front is not None:
                 front.paint = None
-            self.retire_stale_request()
             self.capture = self.capture_ready = self.input_rejected = False
             self.ptt_held = self.ptt_finishing = False
             self.ptt_deadline = self.drag_candidate = None
             self.gesture = self.open_pending = self.drag_point = None
             self.selection_key = None
             self.draft = ""
-            if preserve_field:
-                self.label_editor.preserve_on_blur(ctl)
-            else:
-                self.label_editor.clear()
+            ui_state = getattr(self, "ui_state", None)
+            if ui_state is not None:
+                ui_state.clear_pointer()
+                ui_state.clear_focus()
+                ui_state.dismiss_toast()
 
         def paste_text(self, value):
-            if self.label_editor.ticket is not None:
-                if self.focused:
-                    self.label_editor.paste(ctl, value)
-                return
             if value:
                 ctl.description_draft_started()
             stray = "\n" in value or "\r" in value
             if stray:
                 self.draft = ""
                 self.input_rejected = True
-                ctl.dismiss_label_question()
                 ctl.status = "Multiline paste rejected. Press Return, then paste one command."
                 return
             self.on_text(value)
 
         def on_deactivate(self):
+            self._clear_approval()
             self.focused = False
             self.focus_generation += 1
+            ui_state = getattr(self, "ui_state", None)
+            if ui_state is not None:
+                ui_state.clear_pointer()
+                ui_state.clear_focus()
+                ui_state.dismiss_toast()
             if not getattr(self, "owned_export_panel", False):
-                self.stop("Window inactive; listening stopped. Board retained.", preserve_field=True)
+                self.stop("Window inactive; listening stopped. Board retained.")
 
         def on_activate(self):
+            self._clear_approval()
             self.focused = True
             self.focus_generation += 1
-            self.label_editor.await_focused_notice()
 
         def on_text(self, value):
-            if self.label_editor.ticket is not None:
-                if self.focused:
-                    self.label_editor.type_text(ctl, value)
-                return
             if self.focused and not self.input_rejected and isinstance(value, str) and value.isprintable():
                 if value:
                     ctl.description_draft_started()
-                if (not ctl.whole_turn and not self.draft and 0 < len(ctl.choice_ids) < 10
-                        and len(value)==1 and value in "123456789"):
-                    ctl.choose(int(value))
-                    return
                 if self.presenting:
                     ctl.status = "Switch to Edit to type. Voice and Stop are still available."
                     return
@@ -474,15 +304,11 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 if len(self.draft) + len(value) > MAX_CHARS:
                     self.draft = ""
                     self.input_rejected = True
-                    ctl.dismiss_label_question()
                     ctl.status = "Input too long. Press Return and enter a shorter command."
                 else:
                     self.draft += value
 
         def submit(self):
-            if self.label_editor.ticket is not None:
-                self.label_editor.submit(ctl)
-                return
             if self.input_rejected:
                 self.input_rejected = False
                 ctl.status = "Rejected draft discarded. Enter one new command."
@@ -498,7 +324,6 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 self.pump()
 
         def undo(self):
-            self.label_editor.cancel(ctl)
             if ctl.review:
                 self.stop("Transcript discarded; listening stopped.")
             self.draft = ""
@@ -559,22 +384,107 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
 
         def file_chosen(self, action, path):
             from .persistence import save_board, load_board, export_svg
+            ui_state = getattr(self, "ui_state", None)
             try:
                 if action == "save":
                     save_board(path, ctl.board)
                     self.saved_revision = ctl.board.revision
                     ctl.status = "Saved this diagram locally."
+                    if ui_state is not None:
+                        ui_state.show_toast(ctl.status, "success", now=time.monotonic())
                 elif action == "export":
                     export_svg(path, ctl.board)
                     ctl.status = "Exported the diagram as SVG."
+                    if ui_state is not None:
+                        ui_state.show_toast(ctl.status, "success", now=time.monotonic())
                 elif action == "open":
                     candidate = ctl.board.stage_open(load_board(path))
                     if ctl.stage_host(candidate, "Opened the local diagram.", replacing=True):
                         self.open_pending = candidate
+                        if ui_state is not None:
+                            ui_state.show_toast("Opened the local diagram.", "success", now=time.monotonic())
                 else:
                     raise ValueError("Unknown file action.")
             except (ValueError, OSError) as exc:
                 ctl.status = f"File operation failed; board unchanged. {exc}"[:180]
+                if ui_state is not None:
+                    ui_state.show_toast("File operation failed; board unchanged.", "error", now=time.monotonic())
+
+        def show_about(self):
+            # A modal must never dismiss or approve a pending drawing. Capture
+            # the last diagnostic before stopping an active microphone.
+            if (self.busy_for_host() or self.gesture or self.draft or self.input_rejected
+                    or ctl.proposal or self.endpoint_job):
+                ctl.status = "Finish or cancel the active edit before opening About."
+                return
+            mode = "describe" if ctl.architecture else "commands"
+            state = planner.state if planner is not None else "unavailable"
+            if state in {"ready", "busy"} and planner.pid is None:
+                state = "failed"
+            receipt = diagnostic_receipt(identity, ctl.last_diagnostic,
+                                         mode=mode, model_state=state)
+            if self.capture:
+                self.stop("Microphone off. About is open.")
+                ctl.architecture = mode == "describe"
+            self.owned_export_panel = True
+            try:
+                from AppKit import (NSAlert, NSAlertSecondButtonReturn, NSAlertThirdButtonReturn,
+                                    NSPasteboard, NSPasteboardTypeString)
+                alert = NSAlert.alloc().init()
+                alert.setMessageText_("About draw.voice")
+                alert.setInformativeText_(
+                    f"Build\n"
+                    f"  Build ID: {identity.build_id}\n"
+                    f"  Commit: {receipt['git_commit']}\n"
+                    f"  Source SHA-256: {receipt['source_sha256']}\n"
+                    f"  Artifact inventory: {'complete' if receipt['artifact_inventory_complete'] else 'incomplete'}\n\n"
+                    f"Runtime\n"
+                    f"  Gemma: {state}\n"
+                    f"  Mode: {mode}\n\n"
+                    "Copy Receipt includes local build and diagnostic metadata, not commands or diagrams.")
+                for title in ("Done", "Copy Build ID", "Copy Receipt"):
+                    alert.addButtonWithTitle_(title)
+                choice = alert.runModal()
+                value = (identity.build_id if choice == NSAlertSecondButtonReturn else
+                         json.dumps(receipt, indent=2, sort_keys=True) if choice == NSAlertThirdButtonReturn
+                         else None)
+                if value is not None:
+                    pasteboard = NSPasteboard.generalPasteboard()
+                    pasteboard.clearContents()
+                    if not pasteboard.setString_forType_(value, NSPasteboardTypeString):
+                        ctl.status = "Could not copy build information."
+                    else:
+                        ctl.status = "Copied build information."
+                        ui_state = getattr(self, "ui_state", None)
+                        if ui_state is not None:
+                            ui_state.show_toast("Copied build information.", "success", now=time.monotonic())
+            except Exception:
+                ctl.status = "About was unavailable. The board is unchanged."
+            finally:
+                self.owned_export_panel = False
+
+        def show_shortcuts(self):
+            """Read-only native keyboard shortcuts sheet (same safety guard as About)."""
+            if (self.busy_for_host() or self.gesture or self.draft or self.input_rejected
+                    or ctl.proposal or self.endpoint_job):
+                ctl.status = "Finish or cancel the active edit before opening Shortcuts."
+                return
+            mode = ctl.architecture
+            if self.capture:
+                self.stop("Microphone off. Shortcuts sheet is open.")
+                ctl.architecture = mode
+            self.owned_export_panel = True
+            try:
+                from AppKit import NSAlert
+                alert = NSAlert.alloc().init()
+                alert.setMessageText_("Keyboard Shortcuts")
+                alert.setInformativeText_(SHORTCUTS_TEXT)
+                alert.addButtonWithTitle_("Done")
+                alert.runModal()
+            except Exception:
+                ctl.status = "Shortcuts sheet was unavailable. The board is unchanged."
+            finally:
+                self.owned_export_panel = False
 
         def request_close(self):
             # Never let the native window close handler discard an edited board
@@ -627,6 +537,42 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             self.on_key_press(symbol, modifiers)
             return True
 
+        def _sync_cursor(self):
+            ui_state = getattr(self, "ui_state", None)
+            wnd = getattr(self, "window", None)
+            native = getattr(wnd, "_window", None)
+            if ui_state is None or native is None:
+                return
+            kind = ui_state.cursor_kind
+            if kind == getattr(self, "_cursor_applied", None):
+                return
+            try:
+                cursor_map = {
+                    "default": native.CURSOR_DEFAULT,
+                    "pointer": native.CURSOR_HAND,
+                    "text": native.CURSOR_TEXT,
+                    "grab": native.CURSOR_HAND,
+                    "grabbing": native.CURSOR_SIZE,
+                }
+                native.set_mouse_cursor(native.get_system_mouse_cursor(cursor_map.get(kind, native.CURSOR_DEFAULT)))
+                self._cursor_applied = kind
+            except Exception:
+                pass
+
+        def _invoke_control(self, name):
+            action = {
+                "mic": self.toggle_mic,
+                "undo": self.undo,
+                "stop": self.stop,
+                "fit": lambda: self.change_view(self.view.fit()),
+                "present": self.toggle_present,
+                "describe": self.toggle_describe,
+                "grid": self.toggle_grid,
+                "about": self.show_about,
+            }.get(name)
+            if action is not None:
+                action()
+
         def on_key_press(self, symbol, modifiers):
             if symbol == key.ESCAPE:
                 self.stop()
@@ -634,6 +580,11 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             if not self.focused:
                 return
             cmd = bool(modifiers & key.MOD_COMMAND)
+            ui_state = getattr(self, "ui_state", None)
+            if symbol == key.TAB and not cmd and not self.draft:
+                if ui_state is not None:
+                    ui_state.focus_cycle(self.buttons, reverse=bool(modifiers & key.MOD_SHIFT))
+                return
             if symbol == key.Q and cmd:
                 self.request_close()
             elif symbol == key.F8 and a.ptt:
@@ -643,16 +594,24 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             elif symbol == key.V and modifiers & key.MOD_CTRL:
                 self.toggle_mic()
             elif symbol in (key.ENTER, key.NUM_ENTER):
+                if ui_state is not None and ui_state.focused_control and not self.draft and not self.input_rejected:
+                    target = ui_state.focused_control
+                    if target != "approve":
+                        self._invoke_control(target)
+                        return
                 self.submit()
+            elif symbol == key.SPACE and not cmd and ui_state is not None and ui_state.focused_control and not self.draft:
+                target = ui_state.focused_control
+                if target != "approve":
+                    self._invoke_control(target)
+                    return
             elif symbol == key.BACKSPACE:
-                if self.label_editor.ticket is not None:
-                    self.label_editor.backspace(ctl)
-                else:
-                    self.input_rejected = False
-                    self.draft = self.draft[:-1]
+                if ui_state is not None:
+                    ui_state.clear_focus()
+                self.input_rejected = False
+                self.draft = self.draft[:-1]
             elif symbol == key.Z and cmd:
                 if modifiers & key.MOD_SHIFT:
-                    self.label_editor.cancel(ctl)
                     if ctl.redo_from_ui():
                         self.pump()
                 else:
@@ -661,8 +620,15 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 self.file_action({key.S: "save", key.O: "open", key.E: "export"}[symbol])
             elif cmd and symbol == key._0:
                 self.change_view(self.view.fit())
+            elif cmd and symbol == key._1:
+                self.change_view(Viewport())
+            elif cmd and symbol == key.G:
+                self.toggle_grid()
+            elif cmd and symbol == key.SLASH:
+                self.show_shortcuts()
             elif cmd and symbol in (key.EQUAL, key.MINUS):
-                self.change_view(self.view.zoom_at(self.layout, 1.25 if symbol == key.EQUAL else .8, (640,335)))
+                self.change_view(self.view.zoom_at(self.layout, 1.25 if symbol == key.EQUAL else .8, (640,335),
+                                                   allow_empty=self.grid.enabled and not self.presenting))
             elif cmd and symbol == key.P and modifiers & key.MOD_SHIFT:
                 self.toggle_present()
                 ctl.status = "Presentation view." if self.presenting else "Editing view."
@@ -705,9 +671,32 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
 
         def on_mouse_motion(self, point, d_point):
             # Do not let the engine's own camera shortcuts move fixed hit targets.
-            pass
+            # Track hover + native cursor only; never disturb an in-flight approval gesture.
+            ui_state = getattr(self, "ui_state", None)
+            if ui_state is None or not self.focused:
+                return
+            if getattr(self, "approval_press", None) is not None or getattr(self, "approval_swap", None) is not None:
+                return
+            x, y = float(point[0]), float(point[1])
+            p = from_scene(point)
+            in_draw = self.in_drawing(p)
+            entity = self.view.hit(self.layout, p) if (in_draw and not self.gesture and not self.presenting) else None
+            show_field = not (self.presenting or self.shown_proposal is not None or self.shown_endpoint_panel is not None)
+            ui_state.pointer_move(
+                x,
+                y,
+                buttons=self.buttons,
+                field_bounds=FIELD_BOUNDS if show_field else None,
+                entity=entity,
+                in_drawing=in_draw,
+                gesture_kind=self.gesture[0] if self.gesture else None,
+                now=time.monotonic(),
+            )
+            self._sync_cursor()
 
         def on_mouse_press(self, point, button, modifiers):
+            # A new press never carries authority from an earlier gesture.
+            self.approval_press = self.approval_deferred_press = self.approval_deferred_release = None
             if not self.focused:
                 return
             x, y = point[:2]
@@ -726,27 +715,45 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                         self.shown_endpoint_panel=None
                 for name, (left, right, bottom, top) in self.buttons.items():
                     if not name.startswith("endpoint_") and left <= x <= right and bottom <= y <= top:
-                        {"mic": self.toggle_mic, "undo": self.undo, "stop": self.stop,
-                         "fit": lambda: self.change_view(self.view.fit()),
-                         "present": self.toggle_present, "describe": self.toggle_describe,
-                         "approve": self.approve_description,
-                         "label_field": self.toggle_exact_label_field}[name]()
+                        if name == "approve":
+                            # Do not stage on mouse-down. Bind this human
+                            # gesture to the exact already-painted proposal.
+                            if getattr(self,"approval_swap",None) is not None:
+                                event=self._approval_at(point,swapping=True)
+                                if event is not None:
+                                    self.approval_deferred_press=(event,tuple(point[:2]))
+                            else:
+                                self.approval_press=self._approval_at(point)
+                            return
+                        ui_state = getattr(self, "ui_state", None)
+                        if ui_state is not None:
+                            ui_state.pointer_press(name)
+                        self._invoke_control(name)
+                        if hasattr(self, "_sync_cursor"):
+                            self._sync_cursor()
                         return
             p = from_scene(point)
             if not self.in_drawing(p):
                 return
+            ui_state = getattr(self, "ui_state", None)
             if button in (mouse.RIGHT, mouse.MIDDLE) or (button == mouse.LEFT and modifiers & key.MOD_ALT):
                 self.gesture = ("pan", p, self.view)
+                if ui_state is not None:
+                    ui_state.pointer_press(None, gesture_kind="pan")
+                if hasattr(self, "_sync_cursor"):
+                    self._sync_cursor()
                 return
             if button != mouse.LEFT or self.busy_for_host():
                 return
-            self.label_editor.cancel(ctl)
-            target = self.view.hit(self.layout,p,ctl.choice_ids)
-            choosing = bool(ctl.choice_ids)
+            target = self.view.hit(self.layout,p)
             ctl.select(target)
-            if not choosing and target in ctl.board.nodes:
+            if target in ctl.board.nodes:
                 n = ctl.board.nodes[target]
                 self.gesture = ("drag", p, target, ctl.board.revision, n["x"], n["y"])
+                if ui_state is not None:
+                    ui_state.pointer_press(None, gesture_kind="drag")
+                if hasattr(self, "_sync_cursor"):
+                    self._sync_cursor()
 
         def toggle_describe(self):
             if not self.focused or self.presenting or self.draft or self.gesture:
@@ -755,28 +762,72 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             self.stop("Switching input mode; any earlier turn discarded.")
             ctl.set_architecture(enabled)
 
-        def approve_description(self):
-            if self.focused and not (self.presenting or self.draft or self.input_rejected):
-                p=self.shown_proposal
-                dispatch=getattr(self,"endpoint_dispatch",None)
-                if dispatch is not None and p is not None and p is dispatch.entry.arrow:
-                    dispatch.entry.approve_arrow(p,observe_frame(self))
-                else:
-                    ctl.approve_proposal(p)
+        def _clear_approval(self):
+            self.approval_press = self.approval_paint = self.approval_swap = self.approval_swap_prior = None
+            self.approval_deferred_press = self.approval_deferred_release = None
+
+        @staticmethod
+        def _same_approval(a,b):
+            return (a is not None and b is not None and a[0] is b[0]
+                    and a[1]==b[1] and a[2]==b[2] and a[3] is b[3])
+
+        def _approval_at(self, point, *, swapping=False):
+            """Unique hit on an owned frame; in-swap events are receipts only."""
+            paint=getattr(self,"approval_swap" if swapping else "approval_paint",None)
+            if (paint is None or not self.focused or self.presenting or self.draft
+                    or self.input_rejected or self.gesture is not None):
+                return None
+            proposal, frame, bounds, owner=paint
+            if (proposal is not self.shown_proposal or proposal is not ctl.reviewable_proposal()
+                    or proposal is not ctl._presented_proposal
+                    or frame.focus_epoch!=self.focus_generation or self.buttons.get("approve")!=bounds):
+                return None
+            x,y=point[:2]
+            if [name for name,(l,r,b,t) in self.buttons.items() if l<=x<=r and b<=y<=t]!=["approve"]:
+                return None
+            dispatch=getattr(self,"endpoint_dispatch",None)
+            entry=dispatch.entry if dispatch is not None and proposal is dispatch.entry.arrow else None
+            observed=observe_frame(self)
+            if entry is not owner:
+                return None
+            if swapping:
+                # Native events are queued before flip and drained after it.
+                # Accept only a repaint of the exact previously confirmed
+                # proposal/owner/bounds and pre-swap drawable/frame. A click
+                # queued over an old proposal is not authority for a newly
+                # presented replacement. Never first-paint approve in swap.
+                if (not self._same_approval(getattr(self,"approval_swap_prior",None),paint)
+                        or observed is None or not frame.same_owned_focus(observed)
+                        or observed.sequence<=frame.sequence):
+                    return None
+            elif observed!=frame:
+                return None
+            return (proposal,observed,bounds,owner)
+
+        def approve_description(self, point):
+            """Consume one mouse-down only on a matching, focused mouse-up."""
+            pressed,self.approval_press=getattr(self,"approval_press",None),None
+            if pressed is None:
+                return False
+            current=self._approval_at(point)
+            if (current is None or current[0] is not pressed[0] or current[2]!=pressed[2]
+                    or current[3] is not pressed[3] or not pressed[1].same_owned_focus(current[1])):
+                return False
+            proposal,frame,_,owner=current
+            # Never downgrade a dedicated endpoint gesture to stock approval.
+            # Both routes still run their original controller/owner vetoes.
+            return owner.approve_arrow(proposal,frame) if owner is not None else ctl.approve_proposal(proposal)
 
         def toggle_present(self):
-            self.label_editor.cancel(ctl)
+            self._clear_approval()
             front=getattr(self,"endpoint_front",None)
             if front is not None:
                 front.invalidate_owned()
             self.presenting = not self.presenting
+            ui_state = getattr(self, "ui_state", None)
+            if ui_state is not None:
+                ui_state.show_toast("Presentation view." if self.presenting else "Editing view.", "info", now=time.monotonic())
 
-        def toggle_exact_label_field(self):
-            if self.label_editor.ticket is not None:
-                self.label_editor.cancel(ctl)
-                return
-            if self.focused and not (self.presenting or self.draft or self.input_rejected):
-                self.label_editor.open(ctl, self.shown_label_prompt)
 
         def moved_target(self,p):
             _, origin, target, rev, x, y = self.gesture
@@ -790,7 +841,8 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             p = from_scene(point)
             kind, origin = self.gesture[:2]
             if kind == "pan":
-                self.change_view(self.gesture[2].pan(self.layout,p[0]-origin[0],p[1]-origin[1]))
+                self.change_view(self.gesture[2].pan(self.layout,p[0]-origin[0],p[1]-origin[1],
+                                                     allow_empty=self.grid.enabled and not self.presenting))
                 return
             if ctl.board.revision != self.gesture[3] or ctl.active:
                 self.gesture = None
@@ -801,7 +853,29 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             self.refresh_selection()
 
         def on_mouse_release(self, point, button, modifiers):
+            ui_state = getattr(self, "ui_state", None)
+            if (getattr(self,"approval_press",None) is not None
+                    or getattr(self,"approval_deferred_press",None) is not None):
+                if button!=mouse.LEFT:
+                    self.approval_press=self.approval_deferred_press=self.approval_deferred_release=None
+                elif getattr(self,"approval_swap",None) is not None:
+                    event=self._approval_at(point,swapping=True)
+                    if event is None:
+                        self.approval_press=self.approval_deferred_press=self.approval_deferred_release=None
+                    else:
+                        self.approval_deferred_release=(event,tuple(point[:2]))
+                else:
+                    self.approve_description(point)
+                if ui_state is not None:
+                    ui_state.pointer_release()
+                if hasattr(self, "_sync_cursor"):
+                    self._sync_cursor()
+                return
             if not self.gesture:
+                if ui_state is not None:
+                    ui_state.pointer_release()
+                if hasattr(self, "_sync_cursor"):
+                    self._sync_cursor()
                 return
             try:
                 p = from_scene(point)
@@ -823,19 +897,28 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             finally:
                 self.gesture = self.drag_point = None
                 self.selection_key = None
+                if ui_state is not None:
+                    ui_state.pointer_release()
+                if hasattr(self, "_sync_cursor"):
+                    self._sync_cursor()
 
         def on_mouse_scroll(self, point, offset, x_offset, y_offset):
             p = from_scene(point)
             if self.focused and not self.gesture and self.in_drawing(p) and y_offset:
-                factor = 1.12 ** max(-5, min(5, y_offset))
-                self.change_view(self.view.zoom_at(self.layout,factor,p))
+                factor = 1.08 ** max(-5, min(5, y_offset))
+                self.change_view(self.view.zoom_at(self.layout,factor,p,
+                                                   allow_empty=self.grid.enabled and not self.presenting))
 
         def refresh_selection(self):
-            sig = (ctl.board.revision, self.view, ctl.selected, tuple(ctl.choice_ids), self.drag_point)
+            ui_state = getattr(self, "ui_state", None)
+            hovered = ui_state.hovered_entity if (ui_state is not None and not self.presenting) else None
+            dragging = bool(self.drag_point and self.gesture and self.gesture[0] == "drag")
+            sig = (ctl.board.revision, self.view, ctl.selected, hovered, self.drag_point, dragging)
             if self.selection_key != sig:
                 self.remove(self.selection)
-                self.selection = selection_group(self.layout,self.view,ctl.selected,ctl.choice_ids)
-                if self.drag_point and self.gesture and self.gesture[0] == "drag":
+                self.selection = selection_group(self.layout, self.view, ctl.selected,
+                                                 hovered=hovered, dragging=dragging)
+                if dragging:
                     p, origin = self.drag_point, self.gesture[1]
                     self.selection.shift(np.array([(p[0]-origin[0])/90, -(p[1]-origin[1])/90, 0.]))
                 self.selection_key = sig
@@ -845,13 +928,13 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
 
         def enqueue_endpoint(self, job):
             """Only an already handed-off dispatch job enters the shared planner."""
-            if endpoint is None or not isinstance(job, Dispatch):
+            if not isinstance(job, Dispatch):
                 return
             if self.endpoint_job is not None or ctl.model_request is not job.request:
                 if ctl.model_request is job.request:
                     ctl.cancel("Endpoint dispatch was not owned; board retained.")
                 return
-            self.endpoint_job,self.inflight=job,job.request
+            self.endpoint_job=job
             def work():
                 try:
                     receipt=endpoint.execute(job)
@@ -866,8 +949,6 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 endpoint_result.put((job,None,True))
 
         def take_endpoint_results(self):
-            if endpoint is None:
-                return
             while True:
                 try:
                     job,receipt,fault=endpoint_result.get_nowait()
@@ -875,7 +956,7 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                     return
                 if self.endpoint_job is not job:
                     continue
-                self.endpoint_job=self.inflight=None
+                self.endpoint_job=None
                 if fault and ctl.model_request is job.request:
                     ctl.cancel("Local endpoint dispatch failed; board retained.")
                 elif receipt is not None:
@@ -884,87 +965,26 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 # Pump after popping every owned completion, including None.
                 self.pump()
 
-        def retire_stale_request(self):
-            if getattr(self,"endpoint_dispatch",None) is not None:
-                return  # the common dispatcher owns all requests in this profile
-            # Controller invalidation is authoritative even if cancellation races
-            # an already computed reply. Never auto-restart or reissue that turn.
-            if self.inflight is not None and ctl.model_request is not self.inflight:
-                self.inflight_admission.revoke()
-                if not ctl.whole_turn:
-                    self.inflight = self.inflight_admission = None
-                    planner.cancel()
                 # An admitted request in the normal path may finish its bounded
                 # call. Drain its result before advancing the latest queued turn.
 
-        def dispatch(self, job):
-            dispatch=getattr(self,"endpoint_dispatch",None)
-            if dispatch is not None:
-                # Return from transcript review supplies an already accepted
-                # active turn, not another queued or raw input.
-                self.enqueue_endpoint(dispatch.accepted(job,native_busy=self.endpoint_job is not None))
-                if ctl.status.startswith("Gemma is not ready"):
-                    if self.worker_notice or planner.state in {"cold", "failed"}:
-                        ctl.status = self.worker_notice or _REOPEN
-                return
-            self.retire_stale_request()
-            if job is None:
-                return
-            # Routing passes the original drawing instruction. The model never
-            # runs on the UI thread.
-            req = ctl.route(job, worker_ready=bool(planner and planner.ready))
-            if req is None:
-                if ctl.status.startswith("Gemma is not ready"):
-                    if self.worker_notice or planner and planner.state in {"cold", "failed"}:
-                        ctl.status = self.worker_notice or _REOPEN
-                return
-            self.dispatch_request(req)
+        def dispatch(self,job):
+            self.enqueue_endpoint(endpoint.accepted(job,native_busy=self.endpoint_job is not None))
+            if ctl.status.startswith("Gemma is not ready") and (self.worker_notice or planner is None
+                                                                 or planner.state in {"cold","failed"}):
+                ctl.status=self.worker_notice or _REOPEN
 
-        def dispatch_request(self, req):
-            if getattr(self,"endpoint_dispatch",None) is not None:
-                raise ValueError("Legacy worker admission cannot enter the endpoint profile.")
-            self.retire_stale_request()
-            deadline = ctl.model_deadline(req)
-            if deadline is None:
-                return
-            if planner is None or not model_slot.acquire(blocking=False):
-                ctl.model_result(req, None, "Local worker is busy. No change made.")
-                return
-
-            self.inflight = req
-            admission = self.inflight_admission = _AttemptAdmission()
-            def work():
-                try:
-                    if not admission.admit(lambda: ctl.model_request is req and ctl.clock() < deadline):
-                        raise TimeoutError("The drawing attempt was revoked before dispatch.")
-                    remaining = min(GEMMA_TIMEOUT_SECONDS, deadline - ctl.clock())
-                    if remaining <= 0:
-                        raise TimeoutError("The drawing attempt expired before dispatch.")
-                    output = (req, planner.infer(req, timeout=remaining), None)
-                except Exception:
-                    output = (req, None, "Local worker failed or timed out.")
-                finally:
-                    model_slot.release()
-                # The UI may schedule the next attempt immediately after
-                # receipt; release the single worker slot before queuing it.
-                result.put(output)
-            threading.Thread(target=work, daemon=True).start()
 
         def pump(self):
-            self.retire_stale_request()
-            dispatch=getattr(self,"endpoint_dispatch",None)
-            if dispatch is not None:
-                if self.endpoint_job is None:
-                    self.enqueue_endpoint(dispatch.pump())
-                    if ctl.status.startswith("Gemma is not ready"):
-                        if self.worker_notice or planner.state in {"cold", "failed"}:
-                            ctl.status = self.worker_notice or _REOPEN
-            elif not (ctl.whole_turn and self.inflight is not None):
-                self.dispatch(ctl.advance())
+            if self.endpoint_job is None:
+                self.enqueue_endpoint(endpoint.pump())
+                if ctl.status.startswith("Gemma is not ready") and (self.worker_notice or planner is None
+                                                                     or planner.state in {"cold","failed"}):
+                    ctl.status=self.worker_notice or _REOPEN
             if ctl.review is not self.review_turn:
-                self.review_turn = ctl.review
+                self.review_turn=ctl.review
                 if ctl.review:
-                    self.draft = ctl.review.text
+                    self.draft=ctl.review.text
 
         def sync_mic(self):
             if (self.capture or self.ptt_finishing) and ctl.session is None:
@@ -976,31 +996,66 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
         def draw_idle_frame(self):
             # A background repaint may update the view without the user
             # seeing it. Match the shown ticket and this focused interval.
-            shown_ticket = self.shown_closed_label_ticket
             shown_proposal = self.shown_proposal if ctl.proposal else None
             focus_generation, focused = self.focus_generation, self.focused
             front=getattr(self,"endpoint_front",None)
             dispatch=getattr(self,"endpoint_dispatch",None)
-            before=observe_frame(self) if front is not None else None
-            self.update_frame(0, force_draw=True)
+            before=observe_frame(self)
+            bounds=self.buttons.get("approve")
+            owner=dispatch.entry if dispatch is not None and shown_proposal is dispatch.entry.arrow else None
+            swap=((shown_proposal,before,bounds,owner) if
+                  shown_proposal is not None and before is not None and bounds is not None and focused else None)
+            prior=getattr(self,"approval_paint",None)
+            self.approval_swap=swap
+            self.approval_swap_prior=prior if self._same_approval(prior,swap) else None
+            self.approval_paint=self.approval_deferred_press=self.approval_deferred_release=None
+            try:
+                self.update_frame(0, force_draw=True)
+            except BaseException:
+                self._clear_approval()
+                raise
+            after=observe_frame(self)
+            # An event that stops, changes focus or presents another mode
+            # cleared this exact swap context. Never resurrect its receipts.
+            owned_swap=swap is not None and self.approval_swap is swap
+            deferred_press=self.approval_deferred_press if owned_swap else None
+            deferred_release=self.approval_deferred_release if owned_swap else None
+            self.approval_swap=self.approval_swap_prior=self.approval_deferred_press=self.approval_deferred_release=None
             if front is not None:
-                after=observe_frame(self)
                 front.paint_after_swap(before,after,self.shown_endpoint_panel,shown_proposal)
+            current_owner=dispatch.entry if dispatch is not None and shown_proposal is dispatch.entry.arrow else None
+            confirmed_swap=(owned_swap and shown_proposal is not None
+                            and self.shown_proposal is shown_proposal and focused and self.focused
+                            and self.focus_generation==focus_generation and after is not None
+                            and before.same_owned_focus(after) and after.sequence>before.sequence
+                            and self.buttons.get("approve")==bounds and owner is current_owner
+                            and not (self.presenting or self.draft or self.input_rejected or self.gesture is not None))
             if dispatch is None or shown_proposal is None or shown_proposal is not dispatch.entry.arrow:
-                ctl.proposal_presented(shown_proposal if focused and self.focused
-                                       and self.focus_generation == focus_generation else None)
-            self.label_editor.notice_presented(
-                focused=focused and self.focused and self.focus_generation == focus_generation,
-                shown_ticket=shown_ticket,
-            )
+                # Bind controller presentation (including a strict first-paint
+                # deadline) to this actual owned native foreground swap.
+                ctl.proposal_presented(shown_proposal if confirmed_swap else None)
+            if confirmed_swap and ctl._presented_proposal is shown_proposal:
+                self.approval_paint=(shown_proposal,after,bounds,owner)
+            pressed=getattr(self,"approval_press",None)
+            paint=self.approval_paint
+            if pressed is not None and (paint is None or paint[0] is not pressed[0] or paint[2]!=pressed[2]
+                    or paint[3] is not pressed[3] or not pressed[1].same_owned_focus(paint[1])):
+                self.approval_press=None
+            # Complete a native click that arrived during swap only against
+            # the identical just-verified paint (or reject it). Re-observe
+            # the owned drawable and unique hit; the controller/endpoint
+            # still authorizes only the consumed, exact proposal ticket.
+            if deferred_press is not None:
+                expected,point=deferred_press
+                current=self._approval_at(point)
+                self.approval_press=current if self._same_approval(expected,current) else None
+            if deferred_release is not None:
+                expected,point=deferred_release
+                if self._same_approval(expected,self._approval_at(point)):
+                    self.approve_description(point)
+                else:
+                    self.approval_press=None
 
-        def handle_model_result(self, req, raw, error):
-            if self.inflight is req:
-                self.inflight = self.inflight_admission = None
-            ctl.model_result(req, raw, error)
-            retry = ctl.take_model_retry()
-            if retry is not None:
-                self.dispatch_request(retry)
 
         def fence_unseen_draft(self):
             if ctl.proposal and (self.draft or self.input_rejected):
@@ -1008,11 +1063,6 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 # Clearing the draft later cannot resurrect the old offer.
                 ctl.description_draft_started()
                 ctl.status = "Older proposal discarded. Finish your new request."
-            if ctl.awaiting_label and (self.draft or self.input_rejected):
-                # Editing started before this question was shown. Its answer
-                # must not inherit authority from an unseen question.
-                ctl.dismiss_label_question()
-                ctl.status = "Finish the new drawing request and include its label."
 
         def tick(self):
             # Service an already-clicked export before promoting held speech or
@@ -1031,11 +1081,11 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                     ctl.end_capture(e.session)
                     self.capture = self.capture_ready = self.ptt_finishing = False
                     self.ptt_deadline = None
-                elif (endpoint is not None and self.endpoint_job is None and e.kind=="final"
+                elif (self.endpoint_job is None and e.kind=="final"
                       and self.capture and not (self.presenting or self.draft or self.input_rejected
                                                 or self.ptt_held or self.ptt_finishing)):
                     self.enqueue_endpoint(endpoint.voice(e,observe_frame(self)))
-                elif endpoint is not None and e.kind=="final":
+                elif e.kind=="final":
                     # If dedicated ingress is unavailable (including native
                     # ownership outliving the worker lock), refuse known
                     # ambiguous finals instead of draining them as stock.
@@ -1055,11 +1105,9 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                     self.worker_notice = error
                     ctl.status = error
                 else:
-                    self.handle_model_result(req, raw, error)
-                    self.fence_unseen_draft()
+                    raise RuntimeError("Unexpected worker result outside the dispatcher.")
             self.take_endpoint_results()
             ctl.expire_model()
-            self.retire_stale_request()
             if (planner and planner.state in {"cold", "failed"}
                     and ctl.status.startswith(("Gemma translation", "Gemma timed out"))):
                 ctl.status = _REOPEN
@@ -1076,8 +1124,9 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             old_ids = tuple(ctl.board.nodes)
             committed = entered_frame = False
             try:
-                base = scene_group(candidate)
-                layout = build_geometry(candidate)
+                reviewed=getattr(candidate,"_reviewed_reflow_geometry",None)
+                layout = reviewed.drawing() if reviewed is not None else build_geometry(candidate)
+                base = scene_group(candidate, layout=layout)
                 view = Viewport() if self.open_pending is candidate else self.view
                 if self.drag_candidate is candidate:
                     view = Viewport(manual=self.view.transform(self.layout))
@@ -1089,7 +1138,7 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                     self.remove(previous, self.selection, self.reveal_group)
                     self.add(group)
                     self.bring_to_front(self.chrome)
-                    self.update_frame(0, force_draw=True)  # real GL draw + swap
+                    self.update_frame(0, force_draw=True, grid_view=(view, layout))  # real GL draw + swap
                     committed = ctl.ack(token)
             except Exception as exc:
                 ctl.ack(token, error=str(exc)[:210] or "Could not present this diagram.")
@@ -1120,159 +1169,91 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
                 self.bring_to_front(self.chrome)
 
         def refresh_strip(self):
-            self.label_editor.sync(ctl)
-            editor = self.label_editor
-            prompt_token = (ctl.exact_label_prompt if not (self.presenting or self.draft
-                                                           or self.input_rejected or editor.ticket) else None)
-            state = "unavailable" if self.worker_notice or planner is None else planner.state
-            if state in {"cold", "failed"}:
-                state = "reopen to retry"
-            kind = f"Gemma · {state}" if fixture_png is None else "Static render check"
-            # Microphone state is independent of the editing/clarification status.
-            badge = ("MIC OFF" if self.ptt_finishing and not self.capture else "MIC CLOSING" if self.ptt_finishing else "MIC STARTING" if self.capture and not self.capture_ready
-                     else "MIC ON · HELD" if self.ptt_held else "MIC ON" if self.capture else "MIC OFF")
-            self.mic_badge = badge
-            # A dropped/no-speech turn leaves no text. Do not ask a speaker to
-            # enable a microphone that is already on or still being authorized.
-            prompt = ("Finishing the spoken command…" if self.ptt_finishing else
-                      "Listening for your next command…" if self.capture and self.capture_ready else
-                      "Waiting for the local microphone…" if self.capture else
-                      "Type a command, or turn on the mic")
-            content = self.draft or ctl.partial or ctl.last_transcript
-            transcript = content or prompt
             proposal = ctl.reviewable_proposal() if not (self.presenting or self.draft or self.input_rejected) else None
-            dispatch=getattr(self,"endpoint_dispatch",None)
-            panel=(panel_for(dispatch.entry,observe_frame(self)) if dispatch is not None and
-                   proposal is None and self.capture and not (self.presenting or self.draft or
-                   self.input_rejected or self.ptt_held or self.ptt_finishing or editor.ticket)
-                   else None)
-            status = ctl.status
-            # Keep the entry instruction once, above its readiness confirmation.
-            # This is display copy only. Never shorten a transcript, error,
-            # listening cue, label question, or presenting-mode message.
-            if (not (content or self.presenting or self.capture or self.ptt_finishing
-                     or self.input_rejected or prompt_token or editor.ticket
-                     or ctl.choice_ids or ctl.awaiting_label)
-                    and ctl.phase == "ready" and status == "Ready. Type a command or enable the microphone."):
-                status = "Ready."
-            sig = (ctl.architecture, id(proposal), transcript if not self.presenting else None,
-                   status, ctl.phase, badge, self.presenting,
-                   kind, tuple(ctl.choice_ids), prompt_token, editor.ticket, editor.text, editor.message, panel)
+            if getattr(self, "approval_press", None) is not None and self.approval_press[0] is not proposal:
+                self._clear_approval()
+            dispatch = getattr(self, "endpoint_dispatch", None)
+            panel = (
+                panel_for(dispatch.entry, observe_frame(self))
+                if dispatch is not None
+                and proposal is None
+                and self.capture
+                and not (self.presenting or self.draft or self.input_rejected or self.ptt_held or self.ptt_finishing)
+                else None
+            )
+            ui_state = getattr(self, "ui_state", None)
+            if ui_state is None:
+                ui_state = UIState()
+                self.ui_state = ui_state
+            board = getattr(ctl, "board", None)
+            board_empty = (not board.nodes) if board is not None else None
+            now = time.monotonic()
+            in_approval = (
+                getattr(self, "approval_press", None) is not None
+                or getattr(self, "approval_swap", None) is not None
+            )
+            active_tooltip = None if in_approval else ui_state.tooltip_control(now)
+            active_toast = None if (proposal is not None or panel is not None) else ui_state.active_toast(now)
+            snap = ChromeSnapshot(
+                architecture=ctl.architecture,
+                presenting=self.presenting,
+                grid_enabled=self.grid.enabled,
+                focused=getattr(self, "focused", True),
+                capture=self.capture,
+                capture_ready=self.capture_ready,
+                ptt_held=self.ptt_held,
+                ptt_finishing=self.ptt_finishing,
+                draft=self.draft,
+                partial=ctl.partial,
+                last_transcript=ctl.last_transcript,
+                input_rejected=self.input_rejected,
+                in_review=bool(getattr(ctl, "review", None)),
+                status=ctl.status,
+                phase=ctl.phase,
+                planner_state=planner.state if planner is not None else "",
+                worker_notice=self.worker_notice,
+                proposal=proposal,
+                panel=panel,
+                board_empty=board_empty,
+                zoom_pct=zoom_percent(getattr(self, "view", None), getattr(self, "layout", None)),
+                ui_state=ui_state,
+                active_tooltip=active_tooltip,
+                active_toast=active_toast,
+            )
+            self.mic_badge = mic_badge_text(snap)
+            sig = chrome_signature(snap)
             if sig == self.chrome_key:
                 return
+            # New chrome has not yet swapped into the front buffer.
+            self.approval_paint = self.approval_swap = self.approval_swap_prior = None
+            self.approval_deferred_press = self.approval_deferred_release = None
             self.remove(self.chrome)
-
-            def label(s, x, y, size, max_width, color=INK, align_left=False, role="body", **style):
-                t = Text(s, font=ui.face(role), font_size=size, disable_ligatures=True,
-                         fill_color=color, **style)
-                if t.get_width() > max_width:
-                    t.set_width(max_width)
-                t.move_to(np.array([x + (t.get_width() / 2 if align_left else 0), y, 0.]))
-                return t
-
-            # Opaque margins keep text and actions readable when a manual pan crosses chrome.
-            g = VGroup()
-            def mask(w,h,x,y):
-                return Rectangle(width=w,height=h,fill_color=PAPER,fill_opacity=1,
-                                 stroke_width=0).move_to(np.array([x,y,0.]))
-            g.add(mask(14.25, 80/90, 0, 4-40/90), mask(14.25,130/90,0,-4+65/90),
-                  mask(26/90,5.69,-(640-13)/90,.28), mask(26/90,5.69,(640-13)/90,.28))
-            left = ui.CHROME_TEXT_LEFT
-            mic_x, mic_w = 5.85, 2.08
-            stop_x, stop_w = _FOOTER_TARGETS["stop"]
-            # Both strips start on the text rail and end flush with the actual
-            # outer control on their row. Do not reposition actionable controls.
-            for y, right in ((3.14, mic_x+mic_w/2), (-2.70, stop_x+stop_w/2)):
-                g.add(Line(np.array([left,y,0]),np.array([right,y,0]),
-                           stroke_color=ui.RULE,stroke_width=ui.DIVIDER_STROKE))
-            title_size = 34
-            g.add(label("draw.voice",left,3.58,title_size,2.02,INK,True,"headline",
-                        weight="ultrabold", t2c={".": ui.PERIOD},
-                        global_config={"letter_spacing": str(round(-.07 * title_size * 1024))}))
-            meta = "Presenting" if self.presenting else kind
-            meta_ink = ui.RUST if not self.presenting and state in {"unavailable","reopen to retry"} and fixture_png is None else ui.SECONDARY
-            g.add(label(meta,-4.43,3.57,21,5.10,meta_ink,True,"meta"))
-            self.buttons.clear()
-            def button(name,x,y,title,w,fill=ui.CONTROL_FILL,ink=INK,edge=ui.CONTROL_RULE,layer=None):
-                group=g if layer is None else layer
-                group.add(RoundedRectangle(width=w,height=_BUTTON_HEIGHT,corner_radius=ui.CONTROL_RADIUS,
-                                       stroke_width=ui.CONTROL_STROKE,stroke_color=edge,
-                                       fill_color=fill,fill_opacity=1).move_to(np.array([x,y,0.])))
-                group.add(label(title,x,y,21,w-2*ui.CONTROL_LABEL_PAD,ink,weight="semibold"))
-                self.buttons[name] = _button_bounds(x,y,w)
-                return self.buttons[name]
-            def footer(name,title):
-                x,w = _FOOTER_TARGETS[name]
-                button(name,x,_FOOTER_Y,title,w,ink=ui.RUST if name=="stop" else INK)
-            active = self.capture
-            button("mic",mic_x,3.61,badge,mic_w,ui.MIC_WASH if active else ui.CONTROL_FILL,
-                   ui.FOREST if active else ui.SECONDARY,ui.FOREST if active else ui.CONTROL_RULE)
-            button("present",3.66,3.61,"Edit" if self.presenting else "Present",1.50,
-                   ui.PRIMARY_FILL,ui.CONTROL_FILL,ui.PRIMARY_FILL)
-            if not self.presenting and fixture_png is None:
-                button("describe",1.63,3.61,"Commands" if ctl.architecture else "Describe",1.86)
             self.shown_proposal = proposal
             self.shown_endpoint_panel = None
-            choice_layer = None
-            self.shown_label_prompt = prompt_token
-            self.shown_closed_label_ticket = editor.ticket if editor.message else None
-            if proposal is not None:
-                button("approve",1.03,_FOOTER_Y,"Approve",1.90,ui.FOREST,ui.CONTROL_FILL,ui.FOREST)
-                for i,line in enumerate(("Proposed only",) + proposal.rows):
-                    g.add(label(line,left,-2.89-i*.29,22,6.55,INK,True))
-            elif panel is not None:
-                choice_layer=VGroup()
-                panel.render(lambda name,x,y,title,w: button(name,x,y,title,w,layer=choice_layer),
-                             lambda title: choice_layer.add(label(title,left,-2.87,22,9.5,INK,True)))
-            elif editor.ticket is not None:
-                footer("label_field","Commands")
-                if editor.message:
-                    for i,line in enumerate(textwrap.wrap(editor.message,width=44)[:3]):
-                        g.add(label(line,left,-2.93-i*.30,24,6.70,INK,True))
-                else:
-                    target = "three-box stack" if editor.ticket.question.kind == "stack" else "box"
-                    g.add(label(f"Label for new {target}",left,-2.93,21,6.70,INK,True))
-                    g.add(RoundedRectangle(width=ui.FIELD_WIDTH,height=.48,corner_radius=ui.CONTROL_RADIUS,
-                                           stroke_width=ui.FIELD_STROKE,stroke_color=ui.SLATE,
-                                           fill_color=ui.FIELD_WASH,fill_opacity=1)
-                          .move_to(np.array([left+ui.FIELD_WIDTH/2,-3.30,0.])))
-                    # The placeholder is visible only; it is never a draft or a label.
-                    g.add(label(editor.text or "Type the exact label",left+ui.FIELD_TEXT_PAD,-3.30,23,
-                                ui.FIELD_WIDTH-2*ui.FIELD_TEXT_PAD,
-                                INK if editor.text else ui.SECONDARY,True))
-                    g.add(label("Return draws · Commands discards",left,-3.71,17,6.70,ui.SECONDARY,True))
-            elif prompt_token is not None:
-                footer("label_field","Type label")
-                for i,line in enumerate(textwrap.wrap(ctl.status,width=44)[:3]):
-                    g.add(label(line,left,-2.93-i*.30,24,6.70,INK,True))
-            elif (ctl.choice_ids or ctl.awaiting_label) and not self.draft:
-                # The question is the primary action, not fine-print status
-                # beneath a duplicate transcript. Preserve tap targets at 800px.
-                for i,line in enumerate(textwrap.wrap(ctl.status,width=53)[:4]):
-                    g.add(label(line,left,-2.93-i*.30,24,8.62,INK,True))
-            else:
-                if not self.presenting:
-                    g.add(label(transcript,left,-3.04,26,8.3,INK,True))
-                lines = textwrap.wrap(status or "Ready.",width=74)
-                for i,line in enumerate(lines[:3]):
-                    y = (-3.40 if not self.presenting else -3.05)-i*.22
-                    g.add(label(line,left,y,18,8.75,ui.RUST if ctl.phase=="error" else ui.SECONDARY,True))
-            footer("fit","Fit")
-            if not self.presenting:
-                footer("undo","Undo")
-            footer("stop","Stop")
-            if panel is not None:
-                if panel.check_controls(self.buttons):
-                    self.shown_endpoint_panel=panel
-                    g.add(choice_layer)
-                else:
-                    for j in range(len(panel.hits)):
-                        self.buttons.pop(f"endpoint_{j}",None)
-                    self.endpoint_front.invalidate_owned()
-
-            # A separate render batch is essential: ManimGL otherwise paints all
-            # VGroup fills together, then diagram strokes over the toolbar mask.
-            g.set_z_index(20)
+            prim = getattr(self, "_chrome_primitives", None) or manim_primitives()
+            try:
+                g, buttons, shown_panel = build_chrome(
+                    snap,
+                    prim,
+                    render_reflow=lambda prop: build_reflow_sheet(
+                        prop, board=ctl.board, ctl=ctl, prim=prim, scene_group_fn=scene_group
+                    ),
+                )
+            except Exception:
+                # No incomplete, clipped, expired, or unrenderable move list may
+                # earn the existing click authority.
+                ctl.description_draft_started()
+                ctl.status = "Complete re-layout preview unavailable. Board retained."
+                self.shown_proposal = self.shown_endpoint_panel = None
+                self.chrome_key = None
+                self.refresh_strip()
+                return
+            self.buttons.clear()
+            self.buttons.update(buttons)
+            ui_state.sync_visible_buttons(self.buttons)
+            if panel is not None and shown_panel is None:
+                self.endpoint_front.invalidate_owned()
+            self.shown_endpoint_panel = shown_panel
             self.chrome, self.chrome_key = g, sig
             self.add(g)
 
@@ -1299,7 +1280,6 @@ def run_app(a, *, voice=None, planner=None, after_frame=None, hidden=False, fixt
             except Exception:
                 pass
         sys.argv = original_argv
-        backend.PygletWrapper = original_wrapper
         tempfile.tempdir = previous_tempdir
         temp.cleanup()
 

@@ -1,0 +1,1494 @@
+{
+  "status": "pre-fetch snapshot; all 48 resolved — see wheelhouse-fetch.json",
+  "target": "draw.voice M6, CPython 3.13, macOS 27 arm64",
+  "purpose": "local, original archive availability only; not an installation receipt",
+  "lock_sha256": {
+    "renderer": "516aeb5908fd39c9f1f8e3398ef36e8d3379d105825d268bf690ad861fe734a0",
+    "worker": "a60937c6d29bfa82f9d71fde9237c59c57aa2afcf8ff3f06421338493048221d"
+  },
+  "scope": {
+    "description": "Read-only checks in pip modern and legacy HTTP caches, named wheel caches, uv caches and bundled wheels, project wheel/build directories, package-specific scratch, Homebrew downloads and Python distributions. Not a system-wide or backup search.",
+    "candidate_files": 405,
+    "zip_streams_inspected": 150,
+    "scan_errors": 0,
+    "network": false,
+    "installer_run": false,
+    "wheel_reconstruction": false,
+    "model_or_mic_used": false
+  },
+  "hash_notes": "target_archive_sha256 lists only digest(s) explicitly tied to the named wheel and present in the lock. If absent, the local lock permits multiple artifact digests for a version and no local metadata bound any one of them to the host wheel; use the complete allowed set, never accept a source tarball or incompatible tag. Normalized target filenames reflect installed wheel tags and pinned version; their spelling is not archive proof.",
+  "components": {
+    "renderer": {
+      "required": 65,
+      "verified_original_archive_count": 20,
+      "missing_count": 45,
+      "verified_original_archives": [
+        {
+          "requirement": "markdown-it-py==4.4.0",
+          "filename": "markdown_it_py-4.4.0-py3-none-any.whl",
+          "sha256": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad"
+        },
+        {
+          "requirement": "mdurl==0.1.2",
+          "filename": "mdurl-0.1.2-py3-none-any.whl",
+          "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+        },
+        {
+          "requirement": "mpmath==1.3.0",
+          "filename": "mpmath-1.3.0-py3-none-any.whl",
+          "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+        },
+        {
+          "requirement": "numpy==2.5.5",
+          "filename": "numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl",
+          "sha256": "e0cf407a83118faf0463ade48a4533982f1737c7c58aac29e08855f7d9ad2977"
+        },
+        {
+          "requirement": "packaging==26.4",
+          "filename": "packaging-26.4-py3-none-any.whl",
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+        },
+        {
+          "requirement": "pillow==13.0.0",
+          "filename": "pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "f11a3c1358bb3c68012a7b1f41b223c3db9f7bfde90b481df028cfe1c3363313"
+        },
+        {
+          "requirement": "psutil==7.2.2",
+          "filename": "psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl",
+          "sha256": "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979"
+        },
+        {
+          "requirement": "pygments==2.21.1",
+          "filename": "pygments-2.21.1-py3-none-any.whl",
+          "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6"
+        },
+        {
+          "requirement": "python-dateutil==4.0.0",
+          "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+          "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+        },
+        {
+          "requirement": "pyyaml==6.0.5",
+          "filename": "pyyaml-6.0.5-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "a4b16f83777eef76db37cc56ff6a00db7a9fd140e3b3eac8e3c10ba8bde7fe9b"
+        },
+        {
+          "requirement": "rich==15.0.0",
+          "filename": "rich-15.0.0-py3-none-any.whl",
+          "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+        },
+        {
+          "requirement": "scipy==1.18.1",
+          "filename": "scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl",
+          "sha256": "ea324d9dd34c38bfb9bec8ca4d1b407db97dbb74029f566b8e322b1b6fe56fe6"
+        },
+        {
+          "requirement": "sympy==1.14.0",
+          "filename": "sympy-1.14.0-py3-none-any.whl",
+          "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+        },
+        {
+          "requirement": "tqdm==4.70.2",
+          "filename": "tqdm-4.70.2-py3-none-any.whl",
+          "sha256": "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e"
+        },
+        {
+          "requirement": "tzdata==2026.6",
+          "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+          "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+        },
+        {
+          "requirement": "attrs==26.1.0",
+          "filename": "attrs-26.1.0-py3-none-any.whl",
+          "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+        },
+        {
+          "requirement": "jsonschema==4.26.0",
+          "filename": "jsonschema-4.26.0-py3-none-any.whl",
+          "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+        },
+        {
+          "requirement": "jsonschema-specifications==2025.9.1",
+          "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+          "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+        },
+        {
+          "requirement": "referencing==0.37.0",
+          "filename": "referencing-0.37.0-py3-none-any.whl",
+          "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+        },
+        {
+          "requirement": "rpds-py==2026.9.1",
+          "filename": "rpds_py-2026.9.1-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "eba5d173f7d5708b22a93815017a4611873ed54db9f268077c0dd1ed99cfc858"
+        }
+      ],
+      "missing_original_archives": [
+        {
+          "requirement": "addict==2.4.0",
+          "target_filenames": [
+            "addict-2.4.0-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "249bb56bbfd3cdc2a004ea0ff4c2b6ddc84d53bc2194761636eb314d5cfa5dfc",
+            "b3b2210e0e067a281f5646c8c5db92e99b7231ea8b0eb5f74dbdf9e259d4e494"
+          ]
+        },
+        {
+          "requirement": "appdirs==1.4.4",
+          "target_filenames": [
+            "appdirs-1.4.4-py2.py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "7d5d0167b2b1ba821647616af46a749d1c653740dd0d2415100fe26e27afdf41",
+            "a841dacd6b99318a741b166adb07e19ee71a274450e68237b4650ca1055ab128"
+          ]
+        },
+        {
+          "requirement": "asttokens==3.0.2",
+          "target_filenames": [
+            "asttokens-3.0.2-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "3ecdbd8f2cc195f53ccada3a613538bb5f9ef6f6869129f13e03c30a677b8fe2",
+            "9da13157f5b28becde0bd374fc677dcd3c290614264eff096f167c469cd9f933"
+          ]
+        },
+        {
+          "requirement": "audioop-lts==0.2.2",
+          "target_filenames": [
+            "audioop_lts-0.2.2-cp313-abi3-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "0337d658f9b81f4cd0fdb1f47635070cc084871a3d4646d9de74fdf4e7c3d24a",
+            "03f061a1915538fd96272bac9551841859dbb2e3bf73ebe4a23ef043766f5449",
+            "068aa17a38b4e0e7de771c62c60bbca2455924b67a8814f3b0dee92b5820c0b3",
+            "088327f00488cdeed296edd9215ca159f3a5a5034741465789cad403fcf4bec0",
+            "0d9385e96f9f6da847f4d571ce3cb15b5091140edf3db97276872647ce37efd7",
+            "106753a83a25ee4d6f473f2be6b0966fc1c9af7e0017192f5531a3e7463dce58",
+            "143fad0311e8209ece30a8dbddab3b65ab419cbe8c0dde6e8828da25999be911",
+            "15ab25dd3e620790f40e9ead897f91e79c0d3ce65fe193c8ed6c26cffdd24be7",
+            "167d3b62586faef8b6b2275c3218796b12621a60e43f7e9d5845d627b9c9b80e",
+            "2b267b70747d82125f1a021506565bdc5609a2b24bcb4773c16d79d2bb260bbd",
+            "3bcddaaf6cc5935a300a8387c99f7a7fbbe212a11568ec6cf6e4bc458c048636",
+            "3fc38008969796f0f689f1453722a0f463da1b8a6fbee11987830bfbb664f623",
+            "47eba38322370347b1c47024defbd36374a211e8dd5b0dcbce7b34fdb6f8847b",
+            "48159d96962674eccdca9a3df280e864e8ac75e40a577cc97c5c42667ffabfc5",
+            "49ee1a41738a23e98d98b937a0638357a2477bc99e61b0f768a8f654f45d9b7a",
+            "4a53aa7c16a60a6857e6b0b165261436396ef7293f8b5c9c828a3a203147ed4a",
+            "4b4cd51a57b698b2d06cb9993b7ac8dfe89a3b2878e96bc7948e9f19ff51dba6",
+            "51c916108c56aa6e426ce611946f901badac950ee2ddaf302b7ed35d9958970d",
+            "550c114a8df0aafe9a05442a1162dfc8fec37e9af1d625ae6060fed6e756f303",
+            "58cf54380c3884fb49fdd37dfb7a772632b6701d28edd3e2904743c5e1773602",
+            "5b00be98ccd0fc123dcfad31d50030d25fcf31488cde9e61692029cd7394733b",
+            "5f93a5db13927a37d2d09637ccca4b2b6b48c19cd9eda7b17a2e9f77edee6a6f",
+            "64d0c62d88e67b98a1a5e71987b7aa7b5bcffc7dcee65b635823dbdd0a8dbbd0",
+            "73f80bf4cd5d2ca7814da30a120de1f9408ee0619cc75da87d0641273d202a09",
+            "752d76472d9804ac60f0078c79cdae8b956f293177acd2316cd1e15149aee132",
+            "83c381767e2cc10e93e40281a04852facc4cd9334550e0f392f72d1c0a9c5753",
+            "8fefe5868cd082db1186f2837d64cfbfa78b548ea0d0543e9b28935ccce81ce9",
+            "9191d68659eda01e448188f60364c7763a7ca6653ed3f87ebb165822153a8547",
+            "96f19de485a2925314f5020e85911fb447ff5fbef56e8c7c6927851b95533a1c",
+            "9a13dc409f2564de15dd68be65b462ba0dde01b19663720c68c1140c782d1d75",
+            "a2c2a947fae7d1062ef08c4e369e0ba2086049a5e598fda41122535557012e9e",
+            "a2d4f1513d63c795e82948e1305f31a6d530626e5f9f2605408b300ae6095093",
+            "a5bf613e96f49712073de86f20dbdd4014ca18efd4d34ed18c75bd808337851b",
+            "a6d2e0f9f7a69403e388894d4ca5ada5c47230716a03f2847cfc7bd1ecb589d6",
+            "b492c3b040153e68b9fdaff5913305aaaba5bb433d8a7f73d5cf6a64ed3cc1dd",
+            "ba7c3a7e5f23e215cb271516197030c32aef2e754252c4c70a50aaff7031a2c8",
+            "c0022283e9556e0f3643b7c3c03f05063ca72b3063291834cca43234f20c60bb",
+            "c174e322bb5783c099aaf87faeb240c8d210686b04bd61dfd05a8e5a83d88969",
+            "c9c8e68d8b4a56fda8c025e538e639f8c5953f5073886b596c93ec9b620055e7",
+            "cfcac6aa6f42397471e4943e0feb2244549db5c5d01efcd02725b96af417f3fe",
+            "d5e73fa573e273e4f2e5ff96f9043858a5e9311e94ffefd88a3186a910c70917",
+            "def246fe9e180626731b26e89816e79aae2276f825420a07b4a647abaa84becc",
+            "dfbbc74ec68a0fd08cfec1f4b5e8cca3d3cd7de5501b01c4b5d209995033cde9",
+            "e160bf9df356d841bb6c180eeeea1834085464626dc1b68fa4e1d59070affdc3",
+            "e541c3ef484852ef36545f66209444c48b28661e864ccadb29daddb6a4b8e5f5",
+            "f9b0b8a03ef474f56d1a842af1a2e01398b8f7654009823c6d9e0ecff4d5cfbf",
+            "f9ee9b52f5f857fbaf9d605a360884f034c92c1c23021fb90b2e39b8e64bede6",
+            "fbdd522624141e40948ab3e8cdae6e04c748d78710e9f0f8d4dae2750831de19",
+            "fd3d4602dc64914d462924a08c1a9816435a2155d74f325853c1f1ac3b2d9800"
+          ]
+        },
+        {
+          "requirement": "colour==0.1.5",
+          "target_filenames": [
+            "colour-0.1.5-py2.py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "33f6db9d564fadc16e59921a56999b79571160ce09916303d35346dddc17978c",
+            "af20120fefd2afede8b001fbef2ea9da70ad7d49fafdb6489025dae8745c3aee"
+          ]
+        },
+        {
+          "requirement": "contourpy==1.4.0",
+          "target_filenames": [
+            "contourpy-1.4.0-cp313-cp313-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "018227e134b73090b06f911e773a526c77c9af426be29065500ce096a5accd4c",
+            "072a702e2e178f4fcf96f04775d0c059e4c917925abf0d3208ebb6865df3c23d",
+            "0c7a4c2716a4e98342221954416a836cca77c996c14ddbf22b5f01d5d93ca09c",
+            "107ec46f7aa1664266d69b1181aadc953d58d39f7d8d648fa5b795d4a060b0de",
+            "181bea01bc742734ae672fa00c717d855dd35e1f029536406538c52e7b0cd73d",
+            "186ba929df36d61b6127da2e89cd1357e4cb79aca647381ab1a6feb0b152877b",
+            "196759a3e4db60e1546167e361090ebb6d199aa3aafc9e34ea17a5ac3b23e814",
+            "20156f5a1ac4f8ce02656e39a61e82164a3d359796dc8026f75b062783d500e1",
+            "20da2f86bfaed60dbba729fe738c8241b1dd22b6cf7e8cbbf30df290bd04ba28",
+            "2deb580178ca19437a84bd77e4bc2cd91a8ccad212413a83c273900868b5978c",
+            "2e741a39dfc96babe1722561e81351aeec104526c57dbe91c167c1db606c2d55",
+            "3863ef2e2b13fe93f8c0ebb08ee400cb07153b8b0e91c5acb26e4537f283634f",
+            "3e0a2392533e5e2abdf277c951047516acc8d2f3c42b2dd9dc34c907c9ebabf2",
+            "404dbcd9233513dfd1323b66ea593fef90e899f658f6b8a9ed8e93bd0ca669db",
+            "417be048f7e122cefbe2a34c51a1f2b0410f8eb35796f794d45475ddb7872d9d",
+            "423bd5f4b3f11d54a8c597234e513382e3454bb106b8ec7ae32ba4ed63f8d99b",
+            "432e89f835cf01f8d2123a130a3126b17ee6e0348e4d62c0973872b30aa873bf",
+            "43c3ccbb32c6294b183dcc8e8c46dacf5ecef809497e3d48a5be298eef185ad0",
+            "43d80072a32299bf945de0a6dd4e034ea0162e832261de2e07a274a5adbba9c9",
+            "4bffcb2e8cc5c0e837631acab59dd04265fdac376550e7c3e310523877c68cb7",
+            "510f7d93d94cf6ebf4e2cd0640bea16ab8affac7547230175b6745b596ce0599",
+            "5450f091ac1be0be3ad3a2a3b3f23b5e443e78c670ced4fd347d626f92a28fd2",
+            "5545ff38229c15d11d822fc6f7415b932da9f4975f53e305b7b96ebfb01f889c",
+            "5a4c89c7f38a0d7a94356d74e3391073c4325c4d47ad2fd065c3fe7dbae16c0c",
+            "61624f6722480aa7e168fd746164e7bfdf48f8ccb6542f1613741200dc37e2b1",
+            "618137ec5778fb76d494c9ec854b104a377fddba0d128bef7136cce2c3bf0df8",
+            "630d32f06cedf37b7f1dd2b6a12e4492826bd477a4c9c7b2e2fee6ce3a2cea76",
+            "64039341e2d8804f1a13bda8c69083eab935167bbd7e856cf096241f17d5bd45",
+            "6507a016976a75a15aee47809a34605de6244ccc056e6164bf9fb14b27eecad4",
+            "6ced1670fafee703b8277ab1645072a226e74f167166eae146fb743916119b67",
+            "6e697d94e69f499ff6bebb899cae97a58d5d14f0e1fe9568b43a0248d2f9af8c",
+            "6f963ea9f0d68d2b6a02d861e3c0aae09ae25ba21f243fcf281e9fed468b078d",
+            "738c44fa71735a617f36da58e32810512407d283d5d1bb5b1cecb00d7eeba7cf",
+            "758e7496cec3195fc28a28945eab3ceef348c47fb95c7afc2eca2f3901209c8c",
+            "78ed5c5f962b3e156109f0531b174a65ba80d13cc681a70227b12524c162e184",
+            "79b06c60d5e569ce12c5da8f0c51217cdc484386e2349fa717c30fafb56d2871",
+            "7f861af508fca2384eef392bc1d8377cfa349b2b854cb11b45d89c75780e2561",
+            "80c7fc8e7ac217777ce7ba2db3cf8478652b5a4b335283111012ff9eaac9d842",
+            "86d05cec773c9507a3950122e0e40ce77c23c75ceeb2fc189514e71893cbb34b",
+            "875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591",
+            "90feb8da006803a95ba573fddc9536357d0c3faddc3a4c9e22816ca49af52878",
+            "912c6afaa106e2f74ba22b30416b77ef7eb94e3bdc5a4df51ab147845dba9b6d",
+            "96019f059bcb3774acc0104be3360a57b36d33eaaa2e1d7f77c800ca8e07618b",
+            "9c0e07c691f3b3321913ed9b8161c50ea5f77fadd006f52f5e755359b0dcbfc5",
+            "a03b32c2e7eda8b17757c022162c13c86f5c3d6f937dddf9ba3c3ff7b513953b",
+            "a1c8a74744fa746eeaa12f0f9ed7f8b4add9d8f1b14d95e3b5e133675eac888f",
+            "a3e67bc1a6a4618a1dac7c3053a9ffece5ddfa2046b2670b342cf430bb0b87d1",
+            "a58b5f130afec61a093d743cdda435cc4047748b6791627e34a68f41ec3a9b07",
+            "a5e2bb871b90cd7a52bdee63bf80ef7acb46398d27efc66d7679240016efc5aa",
+            "abd0f7e51ecc52bf8c95713bd80b1c17c516a71fa391c54475308a4377903c2b",
+            "b7794ea07cab575633daad8d6e963b662053391022294d3aacc1d9ba9ef54114",
+            "b9dc493e7924e5aa32d89d0b8e50986280f3d4b284968a792787bd7bcffd3cad",
+            "be85d160e7c795113c2a93254dde2fc7e86b375322570eee78b420969426973c",
+            "bee6ff96653e0807cd0f8eaef00174a031e3a2effa5c20f49a5a8d574b05af23",
+            "c76f3a5318164db7d9401132fc1b5364b784c613c93fa506e3b5e6d1bf353ec8",
+            "c8be3392b84cf43373a488874dc1ebf46f60784a70977f92586e18019d71c7ed",
+            "c927ec747633e68c9920bcaad48b0bcefe648812b822f18c34e2d0e2270a3d2a",
+            "cc87f2ffa84a49a77d76cb792f28a48ff3b05a222aa0b2bddbd839ba78e1d5ca",
+            "dd59df9e2fb0aff8bd7fd1adb9f349b7c835245a9d0f18c2f2deeb537190f2b1",
+            "ddf5a2596d716fd3793434844caf31abc7a40b1e8718431420c89858268fb909",
+            "de503609fdb71f597634ca64fb4bd2f13d27c97f140e912b1e8ed93544840df0",
+            "e21d1d4a9db5b3a793649c7ab0ddb4697f2818929eec871a7b9c45fce7b2a1ea",
+            "e439ab450c93455feb0218532ded3e946ec7a9b5f459069f122cfa44b89229f6",
+            "ea09dc704029930cbd097f75cb0cc1db9852adbcf1a151fac7e9559f7bcbfd19",
+            "ef47fef9a912c77e3d84b014f701e5a9340f25703e9ed3bcebe37f91fb69dc49",
+            "ef9440f6f8506246269a82734f5ff9e2e4c5e775b3996fc883cc491c5257eca6",
+            "f1219a8898523cba821085f2da8a1b962cc696325763f09d7f93538ba43b2d70",
+            "f863c6100bf926cf47d13f3cd75f9bb8ebd98aaab230eeb4468b91f98f39a6b3",
+            "fa1b787362a3856e63dd2b89449f6c384d55ee1beb8f94f4bcc871b40f02462c",
+            "fc9feef8f1f001c5b87decadc67c4a5d1eebb62ca39c4763d1237ff62cf2b707"
+          ]
+        },
+        {
+          "requirement": "cycler==0.12.1",
+          "target_filenames": [
+            "cycler-0.12.1-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [
+            {
+              "filename": "cycler-0.12.1-py3-none-any.whl",
+              "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+            }
+          ],
+          "all_permitted_lock_sha256": [
+            "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+            "88bb128f02ba341da8ef447245a9e138fae777f6a23943da4540077d3601eb1c"
+          ]
+        },
+        {
+          "requirement": "diskcache==5.6.4",
+          "target_filenames": [
+            "diskcache-5.6.4-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "2aef168044f9ca1323b7771423b60f63af912430795f82e868891bf4f2f0a21c",
+            "b7e1a5b62f7a3846abce2e809251c681af45e53f6b1f2ef30d354026cdafb622"
+          ]
+        },
+        {
+          "requirement": "executing==2.3.0",
+          "target_filenames": [
+            "executing-2.3.0-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "15919cb5d667e5cb4e099511971d00d659573fff2dd5c4e6cd8b71636c7858d2",
+            "736e859c9f8701f11fcf516856f26f562e04776387824b43a35a1dfe21c84122"
+          ]
+        },
+        {
+          "requirement": "fonttools==4.69.1",
+          "target_filenames": [
+            "fonttools-4.69.1-cp313-cp313-macosx_10_13_universal2.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "017ef6361db599dd1f16c6508cc929607d690abdb66824997582819a21457b9d",
+            "02f39e7bafb18cdf77aa918501d8176c7abb085cf5caa8c6700daf37f80405a3",
+            "0bac72578753c83e902f44be7c881b8b415569da7ce815a192603729ef30eba8",
+            "0c5bd43871a8b763ed7c3e19320e7293cb758bf0cc3f38dfa9621e45be415f07",
+            "10a0effa186298c2ad6f5e743d85387b7ccee3692d57c5c8a33258177f07fb8e",
+            "16360f39bff8f5180ff6fc5b1db069aeb5a5ad34f310e65703a37051974bd92e",
+            "16547febc419641e57d3630c9027db42d1d4d87870c9398d6195a643171b79f6",
+            "168b7389527bae9c585277270714a5c733d8b1905287ab686672351379cee2a0",
+            "1761f85fb01fbea8fee9f7d1addbcef4b4ea145941a7a371f475a62e8aa96cdc",
+            "1a5db60afd86a933a755e62bef2dcdd2156ea0d7b5c501ecfaf1fbf29d733b4a",
+            "1b7a214d39cd38e9904c4302ef3f3987c72c1a36577d91c04efa718cb61252b2",
+            "1cc82d3dc7bbd22f5413f5f106d9bfce90e77d9eca0ae5a73d8f5bdb91476efd",
+            "1de071656a22f564cc1d2a4268120336478948ec361af9d14535fa8cf5a15975",
+            "20df01aebde8c1a7da627f3ece9587d544814c092a4e0beb3e6ec1745f451892",
+            "20e9dfac71694d9eeae48bb53c877bdf43b914794d69a769940728a1929cc835",
+            "267dbdc676f388b241899d3b8475264f41cffa6cf41330b46eabe0242363e37d",
+            "2a77c569b5556ac9222bbec70330bf647f5d63279d70fc6a5b21dd13e36600db",
+            "2c1af38f6865e04303c469db43ede638a75b001103495254e7ad702f1ba43230",
+            "2dbfc4666c94f45c573c9b55b17dca57173e3d872041bf10eed03ae719a6d134",
+            "3c1f2c17f7b6f87abcbb89cb200386bbb48bd106483ad4250e669f5022b2460c",
+            "41130f24b457d09faaa038cb770956146ebef8040b05c17914c97ba0e864be0c",
+            "4197b60631b02a633ce99870a61817db1065e4e000f65d2747833acb0da54ea6",
+            "42d8b7c35023553e4adeaab89266fbcf47871675bea53111c93c030e733c3160",
+            "44d291b5ad3b142d3a10d39b9acb04da1e9e20bcc3732c543f15fd37fd8b413c",
+            "4724852d6b2e613782286f247153f0a77bcb06c2a291b129400de582f208cb4d",
+            "4b2b7fb2fb7003adcab018bca2601bdf4597df782fffe8dcdf2ba9188a1662d0",
+            "56dae8593a36baead9c3aedf8e4f06a3f0a508dfe12eeaeca47bd4f1fa26e1ba",
+            "5fb1d0f41d7b1c1fe5f50586ae72c19d7fc801a58095c45db7eceac50c2d8c5e",
+            "6186fc88e6d2a899bf5dfc4a9f959beb4d19e6e8e1b0d64617909706851a03c9",
+            "62f4c1a2162fb29c615c4eca17de5afda4069baa34ad7ecf679ce0da07cba672",
+            "634d7302bd50476e9d4b880db62e4a97d93a1ff516b37ade75bd12d0284af50a",
+            "67e94b0be5657a62ee5f96fe9eaca69eaac9e7d671574fb5fcb6f6ac3facd35f",
+            "6e57b734b6e53b04995a202bc85bd6b1055c83f501e17abca61ce9ef1b4e9d37",
+            "702578c858ee25a1ddd9b95411a7ce0cf134263e06e230a553ab2b56b96862aa",
+            "845682da756e7d04f194778a9bdde667f34ab12da9d51068fbc752043d125150",
+            "84f2d9610b216bd13d2b9a2a26f0e7d31791f4564a7d5a8bc3048919ec2b678a",
+            "880c714c885d03be2059a1ea514be11f92ee2eb54ab9b641e701a79d72b86348",
+            "922bb6d9c8113f8320d111c1e7d138ce80d32d7aeb290e766a9ff8c3bfb966c1",
+            "9cb69f5a28fc736befee9ee6fc12c23681fcd6fc8b35fe3bde59861adf77dd8d",
+            "a1dedfe496cf57d0ff5f3874aaa87f618a61062e39d9cb6a8b809b87a8fe2ee9",
+            "a489f75c71414a4c845a924a61bfdae6196e7847aa33c62f1d517c8670c3d80a",
+            "a939ef8b4bf65cbb8e7de316700e4dd0d4151c6a18882599a6f13b5c7b071c63",
+            "ad1a471e2bf87980df95671fdf299a2d31aa8a61a44b2e8b577d062de3cd412e",
+            "ae2e9c0d727b2d0a5f8a02318107d49bb7169687f47c123eaaa665d61b5e45e5",
+            "aefc016b617d7e860aeb139656d31382fd5239a8ac714780cdabd1f0a8ca6d96",
+            "b0cb2e51c290ef0b9b997746745d518f611887b688eb7b5356b50cf1ed3b98ed",
+            "b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118",
+            "b8049f31d648732458a4b1c7b2e68b5ce90c7f033961990bf3dbfecfe688343c",
+            "bd0ab3278a88b8da248086236e4babc8b8b7e5a2293b47d2042323d60d7890da",
+            "bdb61f68ab0eec23c7bfd8b21ada1f81a65f0bcb82a7140b3f5b63a293265b2f",
+            "c3b749eb66ee30072e35948cdc1b4653eb7dd8bbc155406acfea65e9579a0e1f",
+            "ccf9f1afad6f0cf485f23322a100ece3c0bf12bd673d5ce9c007a2a0c766729f",
+            "ce2489d42524fecd5880eaf33a845099dfa31cf255a3b409bb0e0fbe24503b38",
+            "d09a2ea8ed4c71ac52e789ba9313da3e26cee3f812400d7e8a8b3a38d0f98dfe",
+            "d1f2c6857c79609d3680efb63f8de06d4604752a8a57f6d684e8651b13d424f5",
+            "d8421685945c228b9e43634a017bec8912ee43408aef5cf0d419333e9aab03d5",
+            "d8867ec31e3e6c35a877317414999243bb9d827fca44c6cc53dcfdffed1ad6d2",
+            "ddd3fe4dbcfad028944eabf123fa848780180bd5c52381a7b448edbe2d98062e",
+            "de09446b2cc483b04b86230f3e1d3733f044372c438a6561b523c128a9939c20",
+            "deb1a0444dc2b460b946a0be91ce917d814ac82d830677475bb8bec9eaddcf3f",
+            "eecfdfc4ebd28fdc8938536516c50ebc241b5520ac4adede6fdd498defe1a829",
+            "ef194c7d1be37b12201b427e6efb58bcb9479c1d1086acd67fccfda5c7a2f05d",
+            "f3e90a720ea5dcfb26fe604aba49250a174620b3fc08d7c0350e6fa999e7d5df",
+            "fc373eed76df520e33cdc37709f0e86c2b519a54faa0e84e7d9f772ce88d063a",
+            "fd54bec546f8aefa27433ede1fa351aa1d659010afba77a4051636ea3ffdb384"
+          ]
+        },
+        {
+          "requirement": "glcontext==3.3.0",
+          "target_filenames": [
+            "glcontext-3.3.0-cp313-cp313-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "044fd31c4d6eb79760964d6d5c69356c71943a8bfaa0b087a4ab343df29f15b5",
+            "0607254f7f805b8f2eaf9bff93e16c7a7e3e53f9440bd351612c81a7d192bdb3",
+            "066fe67af27c8edaecc611f501cedcc4a54be1fc67aa24ff87e281cc94253dcb",
+            "08dabd3b670a13b42dd4ff7cedfea64530b590b229037c5c4be5e2ead9805d49",
+            "0da54a9061a3d5884bdee78713e7f3ff3cd06520bf7bbd406a6aa28f746bd15e",
+            "1312ed539da6f2ca00a17bea20da3cd85437d3117db7f17a700ff586aaf6b656",
+            "13b135ec62db9e7b2d0c687a851f0a41f4dcc524461932a3d0912c93c0a095be",
+            "1466da2498d1e6e6b754ee725947123fcc1eee84a3d64d825e87589beb32fc9d",
+            "14dac4311dbdf92de2a1543b52590a8542eaf322d38784727546f1e5e822a239",
+            "14f63bca751a1fe69245f6d887c414a46cf525317cab145d80b2b544cadcf087",
+            "168c0281ba8102b77fef0714a24b89ff8e782e2b016aeb4f9c2409829b682e90",
+            "18857933e6d9bf9d5456414c3f1cf1261b2010901d6559eddba1a0e12641c487",
+            "1a66154f79bbbd194d70b08770e55b59317f522878a654d5eea71ddc55670dd3",
+            "1a77a8b4b8bd3f3eb01b861bb1ff0580c56f2fcb2476c0339c3fec638b8f613a",
+            "1d97611dcdd38f24674287c4e994cdbde399d19c062c01a3984a0c08242835f5",
+            "1ecc5b576a7fa362353e018ffee2e25e5f21aae431bffa3f1c0e123888e19c32",
+            "22d4d5e11a13b360e7ba2b44253bd37869b094cfd44c55cd2a462e521485e9fa",
+            "24afd9b2618020efb19b1798c841c72b4b707ff9558ad372ececdf6226510882",
+            "27d194783413a7cc9b5f125fe1987d2edfaeb8300e8f9e5cff29e002fea9537e",
+            "2bd4e8dd8dd6f07cdd8f5047430aa13d31af52339d62440982ca5e9000776fb3",
+            "305022a680ac9ea6e98b003ba8d7f074d780178195bc7b20eac762a7f3f72c94",
+            "322c7482864da2ccf97e09c2fdc0f38d7efb92afac3bf74ec8dce2c162be739f",
+            "32a39801c72a4716b20f16c1731c2fcc142645fcfc724a9ff54251dc897370a1",
+            "3750a7bcaa665a40bd2202d7334836c603985c6966ff5d4c8783ae0a9f700882",
+            "3de78c0fee6bc1482c5224c99221b8475f5792d9eadbcf21229fefb837861ef4",
+            "3f1ca5845fa0276b958e5e01122ef7659a3ed63dce0c0fb4dc804b54be50f584",
+            "498f2d9e67c143d9c6e6cf2fc28729360b4e0a869314d64102a5c42018176348",
+            "49fb201a72913cca76db06e4a23df9f4a3dbcbac1d834ff0cbd68ddfb652d862",
+            "4af6f44dd0c6d8597cf7f7802a17025b7326f4e2507966673d2ee898d182ad4d",
+            "4b7b9a03e266b5ced409d7750377487231c053f323d5599177fe30f948a11d0d",
+            "4b9355e9ce178e2132668fd2579d7fd7149783d472d4910d5ad2eb328b86fca7",
+            "4be9e473be0eeb983edd077ffb40adb31d43aa3683a4916221bf43c96f56ac83",
+            "4fab1a6eadaa7be4fdc037e5d2eb335e5b3705aea7c60c7f9cfa99709915f263",
+            "51b399c3dd591e17e034051d64c6d78c9c5b70e1c480a72afd0e33cda179e180",
+            "538489751edcd2a2ba71c24e5719442c86f34b166fdf4e5aa61273c4e5ce9203",
+            "57dba49b762d665530578677ce23f6d459f9309442d2b52d772813b7523c49e8",
+            "588388b67878e097cba18830e673a9e6b31e798bffcf647231f134bf1a04f64b",
+            "5cfd6d760efecc6fb9353eb255f893d45a078558ca68a4da63a4625aa868a7a6",
+            "5cfff050f9c4fa7734c91df83a5ae5f7364ad5b4d742b312a2e2a3f52d465f6e",
+            "66fa487d072ba3c52d8ca809beddfe85a54216293bb2bd74ead644c473cbfe5a",
+            "6c2d930c9a9ba631bc331124a6935ee09b5176a4c398232e94e17c8155722adb",
+            "7cf1a8a0ca1a63fb2cab31e703fd35c637209b423b770f930f5d33dec7157458",
+            "7e43720ec29a389856522013f5a3d55a75d49428e99a26770dcbbf864660928b",
+            "80933ae74919b7e94b2a9bb30a950bb3d1b885e80260971f7cae4cac5c49c973",
+            "80d20f03023e863cfa841cac739b70f9aaddd0431646c157ac4be99b0db2cd6a",
+            "81d1b8fdadfa6478850c6aba86e38e117d860faa244d9d0263c02e9a909e0f41",
+            "846282b4d45fa4bd515612185fbae202d2eb2164050ae9ba381929e543cd9e30",
+            "8674bb7a0e32c0aae7d900ba997582076bb56ff336e3f6cef38e909587cf738a",
+            "86a1a48a116280a68916335f1ee99544d6e3155cc5331688b2a205c8642ca702",
+            "8706b0c7a3098f3c33a2f6036bd4e07d1a5c82be86b62e1d3e477518dc3e3461",
+            "8b04e7d0f10f7963bf19f90665054e5b9fd634bbea13a3f0957c01ea83594264",
+            "8b069a9af36bde9f361eb11ab6dcb69f4bba13c636fac1d51c2cb5985021b953",
+            "8ed84d05ad589bc95115195cd6d75eb4eabfb65e468ed036ef107546e24d0e74",
+            "8faa0e3b4718645b69fd6f7007764b278710d2e2baa3e2e02d87347a4c64ceb5",
+            "8fff4729b3c927d00128ec6c55022d2a23867f74699775a561e5dca002d70332",
+            "91149dc973904f950acdef73ec085496c2631852713fbbe89d5409599dddf176",
+            "9214b8331a422d86ef9ce8565c4b1cfe27b51874c21fe829228bffd73862e1f5",
+            "927ff828732af022051f18752ec7386b680e9293136db1d65ac088eb870b1503",
+            "92b86bb98733ce665f89fb767a1764330c289c1ab723567a45ff9a174ec5b9c9",
+            "94b07d60c5548266078228eeda488e2d7429c2f4eb2574849dac403867adf1ba",
+            "9568221344ee5485429b0d39149b7270281c39d39b631400ca0b025cef13830c",
+            "9684e0076958cb924b1cc4dc347800a72980cf4369305420ef99feca4c2a4aa1",
+            "970f35426f83708babe1e04806c3d39b1ce82d60d124d24b20c994474cde073f",
+            "986c38f07c1612760f8563987c79f8fd083c8d7d3edafb5e80c85d90a2ff1f15",
+            "9cf31208312c5652d70f44e922bfaf108b4871a1e05acbf0818eaf1ebc0bf865",
+            "9facd8ca1c5f5c874867b4c29154344c33336651cf9ac452bc5feeb497f4d9ad",
+            "a0df74116b8ef166dcd292500c17375cbaf80daeeb2cf83c307ac2fc329cc345",
+            "a1af5b9139ef6afa3d72620f57b2ecaa6443d343533503aad5df5f191d323e3e",
+            "a41bef0e50c2c305be88d017a3ecc260aba99a68254214d374a58c9c680dc40f",
+            "a8fe8b995e2128257d4c8e0898b2828b343fe6858fcd8b1c69e746e5d84690d9",
+            "af5cc03c3bde915e6c504ec1fc8fc4e94994629fafe3115ff02a39de9fb8cf71",
+            "b028adc8d9b6e6b049e62683a7865bead957b8b6b152640d5ab36db17f87c042",
+            "b1d4b4c8d89b01edeb6fb011057b7f404ba68a5a7a521927007f9959c581dcf5",
+            "b22f91bb0d6b9d92187cadeee21ca39292b3c6380c10c90374db492ac7100d61",
+            "b42d02a8874f1f682316a6ecaa3407ac1c2f4ff255493208f8ab7bc358f47b8a",
+            "be74d71620607207157525731d805ffc2fb25202bd1d0decf98e42dc561e10ff",
+            "c56505588f64ba7779094f2733924e558bbbaac6fb751ba347ea262eeeef5d93",
+            "c5790ea04a04c733d8c3ecfe01a3ceb0a9c9b819cdf0b74d68f73b97ebb458b0",
+            "c70eb4555d24db782b4bdb7a1ca6d8297bc308bd3769ae479206aa2a2a482e9c",
+            "c72d1e0bc1b7ec5998650f2cb788432e7cfb47669ce95fc56628e7c4405d317c",
+            "c8f3ecc86010590ec4bc8d0bf3017b6de40638e988db5f4a43fdfc7a372376c5",
+            "c9a1df7d0cee8a13d3f6d584487becd222d5f3ab4aa38435c9ca44fcbbbff26c",
+            "cb1180ed6cc7702ea9a6577c5462c173a6cdc650812fd1738f949d918b7c1f2d",
+            "ccc71fd1a3a5b931994af2175eca05e703f7a48ef44fe6327db841848d35659b",
+            "d9939abedf7e9af834efabeb54885c8fcad04f4852f9700902dab7527a322002",
+            "dc874d5ea26f21f33470e8cc30a94755b24c59104366ee1761ec2277cbef4eff",
+            "dcfc5eac4ea865df1062890fd91eaed390658d556b3b9208c9a1b41b70ca4541",
+            "dd3ff78c5d460ae57a8033e84fa5a54a73ef2c767c9b8d95752eda573d5bc898",
+            "de27f568a6f02b5104b3d49559e72b8c62c5e45853a56103d4ec38ecb3b0d77d",
+            "e3c4c9090846bbc31e3e1cb5f73c1f617a5bb7afc73b1cb0605d586af59fb6d4",
+            "e55ba118447be6c72dbe75aeb8fbf7ceb3579cb1e2a68f34d17c7d6916b4a019",
+            "ed5516d44a8606d60af07efb433f80473e23be50f1ee5f029d6a69f2c7c844a3",
+            "eea277b18847d8e3ba28b4632e4ed8504989e1698c50b41738b0d6002606ca52",
+            "ef13583f0b230f13153c024512673f3ddc931916e9d135c0077fde3616a0162b",
+            "efa6acba3940b0025f9d57e999003ead152922ee0fe895c28dcf942d58bc7f90",
+            "fb1173ce234d55f49ec16775a1b206afa6831cc692e55199bd5f487cec4746ce",
+            "fcc7520433888125691c453289e6d64f9f49d8a86c9855d9f153355c428ee8a5",
+            "ff09ce34b77bff6803f8ce27353d95ed947bd2e84567c295605b4ad8a44e5113",
+            "ffa449cd06e07bb0c9876f523490da141f821dea7e39f97974fd443502ee59af"
+          ]
+        },
+        {
+          "requirement": "ipython==9.19.1",
+          "target_filenames": [
+            "ipython-9.19.1-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "06158707d8bb83f0bb0f03cc358de185dcf2fe99187bbce03e9971c22616a7c5",
+            "8d717edbe293adcb1b9fdeaad7ccfb1573f62d91bc10f0ae62604dbf31e6acac"
+          ]
+        },
+        {
+          "requirement": "ipython-pygments-lexers==1.2.0",
+          "target_filenames": [
+            "ipython_pygments_lexers-1.2.0-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "6e3bff09c54a4f39050fcf99b4da5e07442831ba14cd1d1537728adf5222ad1f",
+            "d610f5400a7a0d81db15fb96b0a066d422b574b1f1af7c93910435b5f4a34d68"
+          ]
+        },
+        {
+          "requirement": "isosurfaces==0.1.2",
+          "target_filenames": [
+            "isosurfaces-0.1.2-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "525a49ba93f4dbc35303cd2faf30976af0f99d9274cfa2787aec016b8ef96c64",
+            "fa51ebe864ea9355b26830e27fdd6a41d5a58b419fa8d4b47e3b8b80718d6e21"
+          ]
+        },
+        {
+          "requirement": "jedi==0.20.2",
+          "target_filenames": [
+            "jedi-0.20.2-py2.py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "51e9459f2384f89b4e5cf3da17f542bfaf83ff33291ff06ef675afdcbf2a8301",
+            "cd9f187fc3e25f7ebe0f512b436369db1f9d8b7c242a0b23159a7c0fd012fb1b"
+          ]
+        },
+        {
+          "requirement": "kiwisolver==1.5.1",
+          "target_filenames": [
+            "kiwisolver-1.5.1-cp313-cp313-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "007a5553dfc4f4e8d184f588a0200e2cd4b63a59cc8796df3c39909e679dc7a0",
+            "0324cd2567259b7a095f6cf18a52b0ffc6f3de9e69528ff1bc0e7a37bd43ff1a",
+            "0627b9bceb9c3cdcf12b8a18655eedfed2692b038df27423383c120d0b7dc2d6",
+            "06a6917674de9e0fe3f66f5430787f59a9f2ddb64af9b714eaec547e29ef5c19",
+            "072bdb15a3c19a5b5dbc8f8fb1f4e1884bf4f3507eeb4cc6334401274d37a5c0",
+            "0a4faea5c6db201c6a21391d2ac926ea97acf7dacdbc3c417189e1adb1a00837",
+            "0ba9527afc80ae3d7814ed98b6572d02bf85eaf48065678342c5f0c6dab7a8c7",
+            "0d8924877ce22e17326a99a418c3c82037da078df3c6a260b13eca677444e6e7",
+            "0ebdef3eae5336568147c39a55be6a2036ffde53faa9ca2d978989ae7c2da12c",
+            "1209042a623ddfda5497e4066c7b77651dde8e1d3a9dd97599dc7e97f3b9b78c",
+            "16895f553ee6620a827d2da56b871f835fb70b9216cca5d188e885caf6e3bd23",
+            "17851e5dad4484be0cbccbde3b15331deae036de9aebd45eed964487802b172f",
+            "1798e83840c3f627246104c4d8a9639c60fa068adf9ce92b61791781fa8a68c1",
+            "18170a77ddfecf40ec60d0928268dc95880c881864e015a8f34094ed18b9b9ad",
+            "186884a58486651e3c217b6acea0a53eaa9498fdd472057c46f2f0fb5c25aad5",
+            "18a0cfb124546a4c2e6087c5f3029c7f44b37c85b142e0ced71f73a7599ac208",
+            "1983f0974a750a6f6556f368ba11105d1d8369c735b944747c9f12ae5aea7aae",
+            "1a7587dc335f2c0f5bd577fd0540bd16c66006bdb60f759a1059f025e6c4f071",
+            "1acc7e5b7ef05e9da8bb70cd6c7c4513090213d2e1ad9720f599f0bf6c52aec5",
+            "1d852545c4d0e35a72728d072cbaa59e2fa7dd84bdf01e068d670dd0ceb58eb6",
+            "1ed0f5e49d0ceff8b72190824d9e59c062fbbc02c231b853112c78474b3f5ec2",
+            "1fff05e239575b1481b6ed1a782f6fad616efbf1f0b1f44e6e85c4dfe426e483",
+            "21e46b23a2da695c364124817bc01d970effd5483147f8d66a6a7167e3f6b851",
+            "22d5e5aaad6be121f2515765e3b1c444352cb8eb4c86510801db8f2e50757316",
+            "2551cf9917af48ee7c4b29cc82320489508cf96fd26a51f6fc124de661cd44c7",
+            "255605693a483db7bd5c79f60437f7bf658f7f520d61aa42722e32257c941951",
+            "26e8268480be5061d509e29669d59103c067a26377a56491630ece11762e3858",
+            "27add358abe374ebaa3b8763ef380bc99051b5a4b18d94878366a9e4f59efef0",
+            "2ae70bc59790d2af72a3f76f24b272403e135070340281108b447cb77ea70819",
+            "2e10ae1bba1899188b33557c10d73affcc12033edd18adddb57d209039976a4c",
+            "3221f78211074f561c44ca42eac0619828171bec15a2c4cf6f7747d07df76e8e",
+            "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38",
+            "34ec467940442c9943016fb2d4c81d1ba84351eeca2f1a78f8bc87f1ba0d414c",
+            "37f801b5d7cc0e5a548921308e059fd2b057bb42972b591cfa3049f95423c4ed",
+            "38f6e0deb4d0a4615efe0c4efc5990b06ae450ab50a0b321c0b078b6d238c083",
+            "3c24cd69455e1b00ddf770c13b6e2c33e07d6dc3f2d34add0bf9277c5c6bbd46",
+            "3cc210010fd2f438a3ed430b45f1b501fd13a8618bf984dc2c5ce5b69b78752e",
+            "3fa5855898f6d3d01b72ccd48a2d65cbdee301251603fefe34e2025bddba219c",
+            "416ba7ff9f233b7036689bb5a3783537e838ad483f63558d2a800f75afe738b1",
+            "431dc224a1a92a5c8f582d96e505196a3b5997a7271076678da2dfde67b77e9a",
+            "43844c1a7ad6d723d5b5b4c4fc7f5bd399c40e288120d16257c7c9e8765c6e85",
+            "44b8faef94f1857e77fa0238f3390ff1ac51d2ea20a487e2e452a59fd2b5f5ca",
+            "470d420f98d368d6f010633a20659b544c5fdfa5329e6b70219f2ef08fd4a7ef",
+            "482676e5bd48d70ac99d9fc78863469845421e01184fa83f1f9366dc49f7e974",
+            "4d4ca09bf13cff792b1884f64b98ee6c2467930d632233be25c56b442d99f10e",
+            "5025e36fb4fb275cef0a4e30dbb11cb4ae61d1c83deb90189cb5d7e4cafd6b55",
+            "509735237ae0d849e8a843551d423d2500d2e0a9ac1611a145658b29c0fb9f85",
+            "534f02c1abb31ed6dbd3515545285c330b2f12d00fdb1fdb71658b9ca5a13a6a",
+            "5978c3340f16a35c30f8ab2fa7bcf559973c55f1a5ef6970e1f621acf3c4db13",
+            "5b973887ff782cfd6b67c9904ad8ca542e0bc5e4961503408b423b5a688b4d38",
+            "5c490db2168a508088f59140dd392556a54b8bd1048fc6383c8baff13c359673",
+            "5d142e352eb13facc7dd047489aebdff6ba78576c239f1ea04931979caaf0567",
+            "5daa1f19e097050b9c4d9a78fcc9263cb96c9dfae08037ddc1b7c4ad1889f2a2",
+            "61e9a64c7635095a6bfe483e2ff055d437c59bd45f3617a228b37277f0185d62",
+            "63fb7294b768f444eb4b068965f2662f28c2fd4161e23bd60fcf3ff27b74c046",
+            "685929988b208a911f1285e2f8ed54210b0d681a3dc0f03e00d599d291986e7e",
+            "6a797a1cefc8b9c93170db580337e1fe3d011ad18b1299943231279406342048",
+            "6b92f60017dda7d877fdc546438b5e28f31c523264f49cf5a48c1d0ce1a0dfbc",
+            "70ed9a45c7484d2b30cdacf60d220f494a1763b9fec1ad03285c6553fa0889f2",
+            "719a35fa1156db3640555f95ebb94f60a444e64d1c69626b0edef5df78eba225",
+            "74ad5c3dad54a4641b4c28cd15ded70899d04459c6c7aeacafea716be97cce6d",
+            "74ea337e0ec3f6f342a36a4f1b5cd94dd9affddcd28ba9aae2905af932ee8c6b",
+            "75d9b1cf8258462dbdc1eeda718c96ea7f079324c09067f6daabfcf37712b7fe",
+            "77a4c8187a5948d7f8795adb765a3c7b553d07d86d88e43038fc32fc1fb9a3f3",
+            "7824b5e8bdbf0bccb4ccd37bbb115849a1dc45437fb4de8351385ed07c437ee0",
+            "7d38b0c279c3032e8c9cc013b405c6df8e1668dbf15465779aa7f15f61201812",
+            "7e9c01d3dd7ceba4d1d436cc021d40d592466e40b9bc7f5d83dc4e98a5c9cd8c",
+            "7fd82debf43c6acd0a94359d232f6bb516ee13f269a7993736a9ac9f988bb5d9",
+            "824c3d763a05ea9e9003610145186b0e9848c7584a5575c79bac5a8e7cd80bad",
+            "828f75af2b0080c8a972e75f649ab46af008e92c6104a57a759157200b835b75",
+            "83f78128fa28705fa85d01c59771c72fe81c11bd0e6155edbb9f818983a7d761",
+            "876bbfd276473d3daffe30e8c975df4ed9429967b41a6cb362dbb5155b6f13ad",
+            "886fc26012f0e8b5f69d1cfe6d711f6b11f194621539bf8e6bb1c25c5dc82724",
+            "8a34616dc2521cc8dc1d7d081734da63539f021ac0450ce950908340c6e7aa2f",
+            "8a708a47ade1fe19e8371d5da076bac0dd4b0a5a7985ad6c637f7f7e361b6baa",
+            "8af9b142ad719ae3a911ebf616bc4b78b32bbab84d6a40d3ad2f129670509957",
+            "8bf4df63592c2a66b4f8edc5df2544998c288aa02f96ce0acd880cd1de8c8127",
+            "8de6f2a4ce7e7bd27d23dd94abf0ccafe0e0e5cc9c764b0577191f2c25f08f26",
+            "8f8fddb8e323bd6eee4e54e69a39243beab22689070f4c66b472c4cc88bb89d8",
+            "8fca690b00c4c48f6c2a547b0160ed511357093a4e4c9b47e0fadf3128066d89",
+            "9506e892bcc3b409831d363c6f53e5985e1c8d1f6f6b0256d00358684ff85378",
+            "958254518717542d02d0688d0d20cbf771da5e415e6f49543f92481c850a4540",
+            "95a02752aa032eef4aed01cda6d9b687c669bd0396bf4519eef8bba22a286720",
+            "96c30002424670b5e1e46495c2b8cbffef39cf77c1d79e76462029d50339785b",
+            "98b208a7cc42c803445ef551d6753cc42a5ea13e9cab1ee66cd8b9cb70195330",
+            "9b3092d8992a1d69b7a59c3e39f35e1b9be327a17f68a7c35fc17329e337d6f2",
+            "9e51c119992ea8820706871c30a4642ec76de20ae82f9b50b9a45517d8e9f810",
+            "a5716a33bfabb2c6ce27b6cf03253467b3804f83e215f4d202685cf93c6c9874",
+            "a5a00665d1a0e26763a7338d7e911d4598fbc1d50dd0d6b7919b7dc6c5d6569f",
+            "a5ca5aebae78a0bc13c1943af4af615d4966c5b650b05d5aa83b50e427196fee",
+            "a7b85b2cc6ea45e5f7e8c9a30bc9fabd47cda09106cbb4b967335c3e6c43b69d",
+            "a83ee7107df13abe42a54a6654670eef9bb39425cf2e27f65e0007465e1286ab",
+            "aa7d00b1700966d2917e54d278aba86897890ca9276dd8b76cf6446b6c181b92",
+            "ab620eb663952455271ac37f9aaad86b73c969c02f11f53cea405b38e96a4300",
+            "ad8b9671348d7c8716715652ae11f85ed0eb99e265a2df2ca490577d69860b2c",
+            "aefe930d113798330e9462f7874542977869c0613cba3262e2de3a8d5dee8f3a",
+            "b03af77d77e50edba2030fd5f7c352ff209314b09030a3cba7c14edf9a09a444",
+            "b390aec180a7c054919c04898835e1c77bced23ea8383eb2c570213bf25d1a86",
+            "b3d78f7bb2b9d9a30345be1474b9aaa8685430b54afb51ba3639b5c6c11e9ed6",
+            "b5664603a253efd3a75716d793d1d3a6a82723b61dc6db767b2460bbbeec4c0f",
+            "b69602970994a2ed8bbfa78c2f0394a7435226c6040489702d9f0a0ad0c07052",
+            "b6ae6a0328f0bc035741820fdeecdcd67bf4694eee03972e843663107122f450",
+            "bad20d4c69c851c982a1e3606f4c293edfd5a87885786c50082412240c4b1ffd",
+            "bb7c99f0673c03017a3ee01e54a5c2617a05468b11eabe513b0080e063ed95b1",
+            "bebb89489b279b2f5661bbbb2abcc87bcd4a46607bb4a5c966f04f1db6b8df9a",
+            "bfd1de989b3330420e29de39352f5c049905c9e3ee67233a50d550e3d652c148",
+            "c2306e8bb53601979fcb3fa09cc65e031876d9ae01eff2fcbcd7a84ef94d5bc1",
+            "c3a4e41e3096bf1f0f1b76e2ffd6d828d6547f574f702d59bdbef7acfa59db9c",
+            "c6834b92dd2428e2dd85ef3d85f723d3c12f20aaf43a2ddd4f944ca25d833408",
+            "c90d3022d8a94778939cda8638c6c8da8fa757b8958dad7ec868ce29c87681b8",
+            "ca307d6c259e5c98d3cb9ade55342b47a6839762caf2536f3d7b46ee660cc82e",
+            "ca7f6fe0f37ca978a1e5eb7a3a68e6413f417e78e838324947ffd420202b198b",
+            "cb6fae641357ed2f6e533c0d3c6504a4a5703621a50c89459e46051d56b61140",
+            "cdaeeb6c350106df6bf9d873395973e5f066a9713200b72cd64f55d0a3eafab6",
+            "cea20da04494e662b83c872683bf4ff2345206043d036315ed0e924b652e7294",
+            "cea90547bfd93807e0013a004dc76552be44fad3bc1cc2b38610a9e889ed098f",
+            "d09037ca068d784ebc4aec290ef952ca27ac15dd9c0b5801a88c6e1096b83e6b",
+            "d27c2123977cb9269c30a49ba45f03a4323017ef693e19db4ec9dbe1299a3002",
+            "d50de98e8d807dc31822fff96f50293163a62418eb65487a21b42713d72ed0b7",
+            "d66a64dd5dec136040ec2ae94aa026a912ee60fdd45bc28d3db30037fd809e88",
+            "d79308fa689fac89cbcfbd4dbfc80b5f95c54c5a7fd4d194be221f9d33d026e6",
+            "da3275833be0edbaf4830fae08bae3dc7219f40ce0c37eaa6c25825957e06612",
+            "dc1a26b8e53395a01c2c611e58602fa47461f136fba7cd5542e6db6d64be1839",
+            "dc23390afe9f4ef9ac3bcc72a03a56eebbde03f4c571a32cb38f859cff9a6524",
+            "e05c2f7925f1d88778e53cb44f14e0223204a3bdd09a41664750363acfb1f2ef",
+            "e12dfea7f5fc2a34a9080efbf79c4c44eb380ec5b9c6fea09407e08f0d1e941d",
+            "e4e4523d6f336708d732516e6cfca7796cf3d96c9474eb5aecf6165f2f1fefc3",
+            "e4e49f7e1a4e7191bdf9dc67a974db714501b1fc52c24324103d06a86abd5c08",
+            "e68e151428b5384f766cd25739bf77c7e4a3dc93b5ded7a12118d9fbfdf78ab6",
+            "e8e4d953faaded9ec7ede36824e9814082d22d4c7b1eafbfa079ecba8cd0d076",
+            "ee9df1f0d77b9c6e94f4ac0fec533fbddd5ea3a327807f18d7b069ae019ded80",
+            "f0a887b6565bbfe80efde2b7f6e8890d7d9bbdb11bdb17028a3690c32fe0621f",
+            "f0f4a42db92d6ec7677ab9d12830a2a8ec145a9c6d15db2b593466bc875c78d7",
+            "f1303ef2eec81262a4b708c3e858afe58d7c75ad91c1c05266eda7673369859a",
+            "f1d56ec54d257d05e0b50f5780d967540cd07beeaf9e5f645b26d50cce79f4d8",
+            "f4167e87b397f273dc2356fcf1eaf50a6bac51e6105f45103ef7129c8efb0255",
+            "f76fc85bd054c806960f917ec0f329e24e436f1712267d90588e4c39890caa63",
+            "f942903fde7363d1d879057ec5de01310efda2597161784d752fa9953a01a71a",
+            "f9b1c4900736e489a812c529100de4b8fb617d4db075e931e213c57424b83d9b",
+            "fc271a6f0a2126958f4090e5507b9da5848927dae331f8f763bd4aa642b3d2cd",
+            "febcce10f2bcdbb80b4ea919238a6a4ac13dbc4c7cadbe8d5d75c3682f8b5404"
+          ]
+        },
+        {
+          "requirement": "manimgl==1.7.2",
+          "target_filenames": [
+            "manimgl-1.7.2-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "5a4672ff3834921871c79a083462dea706a57cb5a2e8803a48f5533d0f6d1956",
+            "e2644c93cffd93ea56ddded9c9752b9371f7d2d19e99da5693dd03b2e0d658e4"
+          ]
+        },
+        {
+          "requirement": "manimpango==0.7.1",
+          "target_filenames": [
+            "manimpango-0.7.1-cp313-cp313-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "09d34f69ce08eaa2a4305c574a66d64b32a0822ef76bd2216b80d9fc1d1e2eac",
+            "11ceda733192b090ebe2c0286d5fa7515df9a6c0c417c3cfd8db25d8be838372",
+            "1475a541b8db66734d5f309a4e43fe89f9293f169a8c2e68cf9771b5df2fd75e",
+            "19f562edea1887352ec8c4c5df1e4df24e66bd02da20f6d44d0a732a329dc95e",
+            "1d5e3c799dd5e392b8c3a6b6e7e53c9d071f9634302f730507a19d4fcd289437",
+            "2ace5e529dc1cccaecbe1adf5a19285d99b2858572ba2b8bbeca11465b25276c",
+            "2b1f339c27ed905a1b0641841df2698ca7ea539442418e06b8320e2592c4200c",
+            "30a07ddd679c6111590df70f639aa366b238eabadb18016a2fab25fb91749cb5",
+            "35d55d15f710b3a6f6cf85e28c81aa27848b523a727b8d89bae780fdb87f82fe",
+            "3b6ea6de1ea66e19912d4e6f2b888e6250fff305389a5d440923f2c075e2d2fe",
+            "4b2ef45b37a091ebc6775bcc660a91221f4cbd2c5361c5e872ddeb213a5c88bb",
+            "4cef48d85d9f68e9b1e5ca114af7904a9ad7831a0daa3781e50bbaf23551997b",
+            "50f6cabfc8a470affa8f481a9c2835736f00892045a96d090358d5b6bacc1aa2",
+            "76ffab271a6bf20e023369138e0c47d4c5e5968169891938b9845d22f17d756f",
+            "77ad98fbed3af7c4d0b397dadc8b5ebad719cff87145a71482b4655b600dc0b5",
+            "8cf97643d684358306c0e3fb84b0ed179bb1f94be8fe984ae53f6f5f30bf265e",
+            "9d01890d3072eef4e95767a5fd64ff628a9bb5e7dd9832ceb06a010b7f1abb0c",
+            "acb9dcad9b966c70b03d357380e19a8b63105da654b2b92f16b771783d0212d9",
+            "c46aaa97e24a29b62dca4d728323db22a859c811438a6eb179c375504a6db724",
+            "d0a1c0c1f1510544256161876a2ad743eac72f02addd21002a694ec088791a0e",
+            "d9c01deb26f84034705ff833bbd16e21c6af64e669a25dc7958a4188f846b800",
+            "df7f84496e2abe6ebdf858c62b28ddf57353efa84c5dbb4d3714878323f884d3",
+            "e896f54cd1830a828a982620b4e4c9a9f409652c1a95f6a6209f234aef7832a0",
+            "f98c06ecd30e5a2b2fcfc161725b4448fbceb956271f9aec674d6c3c9e09843d",
+            "fb84766f44a48c9a1dd849806b469f0fb647eee0c4a774cb437fbbbe5bbff6e5"
+          ]
+        },
+        {
+          "requirement": "mapbox-earcut==2.1.0",
+          "target_filenames": [
+            "mapbox_earcut-2.1.0-cp313-cp313-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "010531c21c3ebbe9f52b185e023aa9132a496bd57a6e113bafd7ce4b41d05c7b",
+            "01754511b3b2adf9068a0aec595f6b3c2ef91e101942f0805153a555bfb4226b",
+            "01e1df4c841ebdccce44e07046e6d23f307019957f69751439da744f7b09a262",
+            "01e35034f923d087359a8551ee8546abfcc4d711674859ca41385409d44e993b",
+            "01f158470968293287d4c15ee28cc87bc3d87814d17850441529a665a8e58d82",
+            "0224b889f67b2868b4cf4dc3ba7dd7006122ece2199159147edce80e05df079c",
+            "086cf89caf061da1669add4f92aa76e5e90a232edc7f82445df362334fd4c3f8",
+            "08fe000894fa4e4c5794c0a9c361e1fbb7c7c2baa40398cf6c89bb1327f2a430",
+            "09e7f50cc1de37c11a039ade46e0e8a516b06f84bbc1c4eabbaa924a2cd8c354",
+            "0b300e634ca98f44bd7300d06f177197e5872f63675a4003ea1857d16f364571",
+            "0d6e11e5e722cc29d2da08840802742b0337842bed0c6655b8785874e646cc34",
+            "0e1cd2514e2774c11f988f33af09b3ff30f534c6dd9630d6a0b99694274d4b6a",
+            "1c924fd7f19a1b1a2421306c651b228d36be30c131a1d552c2303214c67cf186",
+            "22c6106c1db9c45a83d20d4eec0133b41d2746f348418440fc5693156901528c",
+            "260814d85d5cb7f02b99d0fb69b4ec83a0cc4aaedb2c7f9c69d9f47a8ad38ff5",
+            "265e2670bad18d86a6a542b09ae6426e8025fcc7bfc7b039027f6af380d2a604",
+            "26e40f410c0b101626111252fd657d310220254434bd240d29503d83c0857d71",
+            "2f5f9e0e7be256393cb872b3af3064bd7eaddda16c0d238588b5c8ba9a8544b7",
+            "32143eff1deb83a78ac03759fe5f87403874fc5915e48ad23e6b948375871364",
+            "3bce59b92603849ef49084cad77dda3da323970ba7a82de3a0a35fc962ab92a1",
+            "3f6181c097afb5de2a7160424cdb0660510bf8689ed4585a3f61f3f52596c18b",
+            "46c75cbf1d10b3e3b88dc2e0047f6f0c715e1bd4d56931727751f776660c0357",
+            "4b11782a4bec5c5b442ebf5421361ea4b8d343ac15fd58d8dee39c0affc81a4f",
+            "4e392807f3e25f268826ece0f32739f0410ac46eebf70f06e701950297292d7c",
+            "52f75cca40240f33fe18de005ee1ecb1c13af6ecc45d108400ac6489b54562ca",
+            "5488bdd616a4ab9b8ec2b177f9d94ca33243020209fb5025ca0c6d19fd043a76",
+            "5592b56bf6ba66c1d360edf019c7708c8ec9ab6b71b336e457f4660a077676ed",
+            "5613a5947aebe42557dfc09a545469db34876a5c6d06c1b341b11a0e5dcaea95",
+            "5d28efcc3448f524ad45f52db9046b3296de32a0406f62ba203b360e3492d7fa",
+            "611a6fc362c6a24cd7fc230e2740300e60bc5360e6085e36b40c5776eaf156a5",
+            "6318a6fc346d94d8fe7703b75d7436c02609b4707fe27ea7fcff9877f1e620a3",
+            "66439a181c1416907607b97f3f749ad22cb8b5d410a37da3a7d3f4914739a19d",
+            "691825b5b93171b1725491fada1ddae70c37330360f70592bf07c1b770a2b437",
+            "6cccc1efbfbc989ed178f91d1e855969fdc4acf26d4396ad404fec011ec69973",
+            "6cecf0ffc9f78b8ec97e6708a97192684a8998291c577b15d4b30c37d7dff9b9",
+            "6da41db4c566a50d2d7ff4a10d0bae85d70fac09382d491bbc2c034da0f45973",
+            "74bea5212c7253f624f771a4bdc5ac661a701ddb3b9f503dc1c0378ea573800c",
+            "7b1c4d2a2d31d0effc350013ea15786c9e96fe57da705e778ab50524196b98ae",
+            "7b3441c188704bd03ca7c320c444378eda529ef494220b9b735389b87765a38e",
+            "7cee9422275dd8700bb04f82eac3410d03c283630a1cc536b1a09cc721a5c0a1",
+            "7cfafd2860a1a6c4625f3fff9776e90f40bad180d2a4bd658f7485380b5c36d7",
+            "87a2c587c93300501d05bbd424a980059339bbb722cea3cea8740032d6309721",
+            "87a6f1df5df5d35e10d8120d1ff4ee35a26007e5aa15435d17124a8c72e385bf",
+            "89c81f3806540c5b7091fc7ac4dcc2336d6410a922ff9fb384835015c7709c1a",
+            "8e2d94b2a5ff27082975c57372fc6c966111482b82f42c322dbae22a11737c78",
+            "942c94de1da6b078969c13383cb7697ec7884ad314c35753b60527590a94c4b8",
+            "9ffd573619606eb4399e6d19ee7e8fb351b11435bf8194dacd8836faed87ca7d",
+            "a17febe0d541fe7cfc9dced37234adda598e0fd303d08b5f56c75b4d5e0ba0d3",
+            "aa18e4bfad11053a49d8ad03e92e63742cf6db71ea6dc6a6dd16e3f260d0e829",
+            "ace5e2f5f53d742fffdb795c66e8387b0cca04ecf11588fbb8ab14150f30f214",
+            "afa1e3c5b9d983b58e88cf5a1ab8d57c7817777a9a9bc13d26356f940fa0bad1",
+            "b1882b28119b0b3816a21619abc5ccbf669446f6d89ebcdc7ccfff3b02f199a2",
+            "b3ee543e87db47e600724fd69eb6e20459da6297f0f02ce293225889d2f60206",
+            "b51988c17538fb98dd18a45656ea1d54c30b4d384eabd20eb8ad0a142116495f",
+            "b67043dd426c6a78a2463730c67657837786710908fe2fba60e226864ee54464",
+            "b7447082d864ac496aa6e0b23e31428bda9ec3ca217c09ea9af405274fb56410",
+            "ba3e72cbe58c564acc4e07458da0da0cbf3e034705a093cdf6213815793cf566",
+            "c0875192aed99a58e438abbcd5c096517c7947002a5f442440e2a7673f20cc0d",
+            "c5b7b07974a3832175fb79bcfba32582cdb04142703d804c40fe1043d4dfca3f",
+            "c87bf3755011fde95713c5b655c67b144e23e218e65efed2b7ec44f0188b3af9",
+            "d0eab4447b73c54b4b73ccc25881a66d533b13ca37d887cf654efc17b8da21f8",
+            "d2d87ecc9a00faafb7a0e6c0179bc61e54f79c23f44c33269605475d5eeceb07",
+            "d40c690598ac45e2c77bf1a7f0c374a9eb21730492c75515234e4754b7cf4660",
+            "d48c8abdf0268903689335f4b609022b588b84d98a455c2a2cb0d6bacd5bad50",
+            "d7dca5e525f54c28160d5515f5aeae135a35cb82408e3bd280b01f208d23f5e0",
+            "d8816d6b4b83d2a3e4b9a2f685a9d16418c680825ac277642c05975a08af073c",
+            "da53538a84bc1bb32d3983710d0014be6f41f2e5dc90fad51dfb53278b0a1698",
+            "db56b69aace164fb82884f9ca36864ea3d6e8ec643defebec83541dddf41be32",
+            "e1b21fd100655ae3c0a2f62e08994228051f9b0b31e081c535c1431361b54614",
+            "e7af33d530c1e11b144c68a7300827156c4ed71a8dd3fe16ea8323bd8ffb827e",
+            "eeea00eeb70873d840290e98471671d02e4ac0536b847b785177a14001e33a95",
+            "ef8e993d04ce5f8e198f55af4f5de0a64164c7d2f914fee29731d2c14da63bcf",
+            "f90df2b36e6008a5993e29c74a9d711fa227600a6f9675cb182f7feef3dcfbd7",
+            "fb0c1e43581a635bbaabf4a5149009014d370c515816c4d5a7d8118477f28d48",
+            "fbaae75dc6c34d94329f55068aa3c0e4285b8f54a84e569f3d7c14be4774295c",
+            "fe652ace9a050b9f6447e9d7a9f2465fab951547e295ba1de7f2404f8bdf326f",
+            "fed97aaa1cd846c1a24867a43fe0a6603e84b25543cec9f58aced65a8c5c723f"
+          ]
+        },
+        {
+          "requirement": "matplotlib==3.11.2",
+          "target_filenames": [
+            "matplotlib-3.11.2-cp313-cp313-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "01dc8eaaab5a9fce9ff615eca82345728f289e4715b186ee10c6d85272fc26bb",
+            "02329432ae5c6af87cf208ee575b701d698bdf0b1a3bb28cc6d53c36e967e575",
+            "07d9b9fa60cd4c393692f50d0bb03123242ddf61c99bb0e95e75feb354e7c1a8",
+            "116cdb0eb0eb5644fc98eb2975d4b4dd4ad35e5c8e6b851c22e6976f371f7ab5",
+            "1944895967f87c84c9b4bad29a707b31f5b36df4a3a2339ea1f8ea3ce5105539",
+            "1a3040b209f3968b4e84161df7b174f07a9fad33b0f2d7e48ea3bbd3075e2863",
+            "1b9a7ad579856284135e401ecc918c5f8a017ee30539298862a109f51b971710",
+            "254d4ddb2fa8df3b4c689c0c306063aee10521df82cfb438185e499c75fe37c1",
+            "2a8285cea8ef4d92aa041d1c33788bcae82248503300f93f1ca2136b9049452f",
+            "30ec15d7eefee71de16b7c689b42ba49715a4644650b76a6c7c70d79daf24e91",
+            "399fef672f7046ef7d6a57572b2a6f9845f3f5afcff04e7b2df7a363a9f42190",
+            "3aa4b8516fd26659e4363abbf317c703d9116496c5db2e9d0609a2866dd39dd2",
+            "3da3bc0cbf7245e7db72cc6d29d12c5abef72cb73059c73b945f14e3545f3eb2",
+            "3e8576f7c47e02fd4f21f44171302d2d1d58d4471d46da3d71fe8899d19539d9",
+            "57b9ea60a835937c2012861923cbb91f47db8565775d326d1c42fc926aa10351",
+            "5e1e923a3fc3326b99ec0a6ff1ab1338ac6c6cc62ad9d8a9c944197c7f8c6221",
+            "643ff850d8e0f5b8319337f87ed3cb59506afb3df3cc48de777d85871233be7b",
+            "75b6d88402770e181b5d06a67dda4129c31da7d05004d63a21c310ec78d1b83c",
+            "79a258f58253dfa025af80a9e9bb228d75fced007f0e93ae7423fefbde81a74d",
+            "7d43ff8cebb50840648cb6429b2228621dbd709010f3117b3740abb20abf21c0",
+            "7e5a90f8a707ebb6004a713b1cff091a40cc5df4c7c1cb165e5a505ebc11c292",
+            "7ef7a53b66780e5d942923724f08577fbc5be1f7322da0f0f3f9dcaa45dd803d",
+            "854df8d7dfe9fdffcbaa6f39e44a6c24b409cb4d7561fbc09213b157d833f6a6",
+            "894a9cbbecbe30ae6787d464df2e8fc7a8d475cfc68f87c3029f7c11152899b3",
+            "8c8255de28f986d935a64c9ca71c0ec2d2f41d355691f5ea684725dc91413f71",
+            "930efb28f59fda124e39265d177bab302625297bb147d2910de725a2fc2aef54",
+            "a24d5fd36e4f0e742c3851dcd20810e56a95633a342e4bf6cb591c678e8fe61f",
+            "a6939df7567114b6bac7f4c5e06c84a67f197c1b2f2e4b234d4eecb3bfec9482",
+            "a8756cc73d9af9a7fe0deb54ea2e75ef73b01d9e575877e72acad5458e660943",
+            "af2661f6ac6bbd1d081996f54fdd9385715c625ace8cec0869055c0cfbf38981",
+            "bbf1062991d826ed27e2144f3afa4461afbb8ff56e8f703043e191a8163b1ee9",
+            "bc067c462a86f0e57bf52fc6e058d90171a5420007dac00c46e90153050c69a7",
+            "bf3fe71fbfb8ec0e310e0bc8537c3405a01f38f25f9394ed2135e6202fed542b",
+            "c0b83f044ce10a98027b105b3931548719a6e8c7ef986b4362651e0b5367c8dc",
+            "c27e577ece613ea12a0790e00b4eb80d901c59a3e16cad474f31d8b1529690b9",
+            "c5c1c68ee401fc98271263410f0e5ce88285abacf7627132914e8adf3d70ff43",
+            "c9721f81275499da1feeb36a2cf8192ea086283b3bd16b7dc4c9d7aedb7396d6",
+            "cc82dde2a0d3e3ad472edce04897ad7146b8d8bfd1df8a32992eebb81af18fdc",
+            "cec596316640f2b394b8f0daa0ea61a8eae82d017b620b9f202befb972a59ea4",
+            "cf41ecd1b0c0b6f7177ed965a54c2afbe888715c7cf6054dc12d53bc1494002c",
+            "d3304eb5a59442a8867f6920d484591c0fa09ffc29e9260be2feec3351e25869",
+            "d480038c83691532ed52ff3147db51fa902fc78cb2d8349993a1cdb684435bff",
+            "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27",
+            "e43b188f0a5b75447bcc197728258166aa64365770ed1caa36595a5e1ca4bbba",
+            "e60cf3047a51edecdc4535a9196bbd6a732936b8e9f8184aabf4d16165884aaf",
+            "eac4b07d4e3743b172451e122ea964f72f152879d4f9adcf3f3d33e518f12ead",
+            "eb3712dc9b464793de0a4e42a7313d50293c751f94bddaf7332a1bc71bccdda9",
+            "ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6",
+            "ef31985c4dedb5f1424e1aec6849a47dd37689cb7fa3c20b1b82187f26806261",
+            "ef752769cd962f39ea0b6ffc82d1ea43a0012c5a6157c7a075212fa509cfcff2",
+            "f25446b2981717dca9786bac841cb3fd7efb568e3e3c755dd980481c5cb9228d",
+            "f2ac30cf5eb5dff1b584627ae0b0e1186551a4f69ae3c75073911da497a29170",
+            "fea03cf56568cc1cba08b470be6a0559e71c3a5b688d54b7179bb35ba23d0821"
+          ]
+        },
+        {
+          "requirement": "matplotlib-inline==0.2.2",
+          "target_filenames": [
+            "matplotlib_inline-0.2.2-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "3c821cf1c209f59fb2d2d64abbf5b23b67bcb2210d663f9918dd851c6da1fcf6",
+            "72f3fe8fce36b70d4a5b612f899090cd0401deddc4ea90e1572b9f4bfb058c79"
+          ]
+        },
+        {
+          "requirement": "moderngl==5.13.0",
+          "target_filenames": [
+            "moderngl-5.13.0-cp313-cp313-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "0ef6c8ec5ffb054344c5728cefc50802cf2431268fae070ab7a1d13e789085d4",
+            "16c403575ef4a654e6b063f8475df693d4e0ec8ae188ce22bfe27ccd1ed84e77",
+            "2145b322dc96b16c9851fbc37aa37570bb1b8576804e0a9253ba5f5bc16b28d5",
+            "21f85f717eea2b7cd19232ffe59b3f1042b61af94aaf897cec20d1cc06278f86",
+            "317010ee5d9f26c32e00c06363032ba79463cf66d9178e5159d0827c159f2f08",
+            "33bdc219d19f8b87a14d67f259d0e8937a0d2499a89f33985ff5830fdbc49357",
+            "36d82c174fa99d565b4872e0c0aee43c19378dbbce41cfed9e74c9fbacb2dedf",
+            "3f3e92773a731a47410d5297ace49059ddde19094fe059739a1ab8856ba815d6",
+            "44393bae5bf2256d56bc2d26b8236acf1fd73c95928bf4fe45fae291fddcccd6",
+            "4672b147e7ce6ceac4e4d50466d1bd9a4e370c3f6536b1821620b6813d3e8001",
+            "4b0e779c33bf3615ec8494373a81c2252961687c5a54f228735ade74c96701fe",
+            "4d715f876b1cd430d76ca12aa2744ff2e120a6ef9e89446777bd8e1cddb96fce",
+            "520700d655fe66bfadfcaeb894de23997b738dafc449968cf50cfd9b776093cb",
+            "534cfb5eac1241bac22da051d22eeacacc7ad88a76c8286e5eb14a21aab8be02",
+            "5db0d434849309182c129630d1624fc15ee447e0fcc998bb27a608afb036ec2e",
+            "63ae9d895e1831808f3123542e4a7e8a6580c97e783b6484c2971a0c189a7e0c",
+            "6c5bd1774dae7e7ae393ba0f68143e04f7ece4fccd4b314d43a189844f1b9561",
+            "6d0ee115934a350029f29df8b63bec91d40dae2d3c5014da9744d0eb11a14e6a",
+            "72dfa490288eceb2400b402e1a853e005a26cfc3643ad630488bf463d9cdfce3",
+            "7cd9a6bf7274c3b3618b7fdffe52175201c194eba0ffd95fcdd7ed8de5d99dbb",
+            "7e8b39e85702e097c4d680f6cc0c51aabf0c1eac741719a159ac405d37c95404",
+            "998b368bc9c0c153b13c5edefd8d42642f5f80b3c07e5cb026984b09066fcb9a",
+            "99a3b90929f11a2311328e6edac08fc70f1d6fe73f0f42ce222e1adfcaebd484",
+            "9d01be9f0442b992d480336e5dd2d8456673b5018ceda86d341cf4ba46b08cc9",
+            "9f9fa53973fa2cc785b6457412422c456dbf2e0eebd86e8a7ed75e1882b2df5a",
+            "9fa18165d2e1d4c2e7587540fb7938b45f576c66cf14dc2ca672dc63dd124d64",
+            "a016b27eadc6b5e928b0bb1f7631bbd9178b94b0584a88eca71fd30c347c3c2c",
+            "a35780a87df76c9db560454762cee72081bdf8877d0646b9c7427af3a7f4dcf2",
+            "a891579f5ed60dfa9f14327a9817e7e29f1ae094f483e93bbe7d3183ecec1957",
+            "ab46afd16a05f3b85e86a6e442a83fb8e923426eee5095718d1ca7fa990c8b4c",
+            "ae2975233100ac0facb6bb413a24844e7199f4c8151f4d0d75ea4e061e2d4060",
+            "b2fbfcddacd291a39efe132de4f3204cafdd7f831f470cdf348083210cdf9628",
+            "b3f85a69442fcbf60d82098f91cdd2e188e90000245be262d99f42c8e7ea16a5",
+            "b761331c16ceee58139ad51f8d5d72bb95803e58daecc8f217b52c8de24c2812",
+            "b8da192d5ab82e11814291c064fc9adc707cb6b365bc7185abcaccc5eb37e4bf",
+            "b9316db67f9d24c5b012566313737f48b13b2611f0a916e6182c7863fdf6b634",
+            "b96defa6493018afecc21d6474bb19381627c4921d752386b07d9a080a80c371",
+            "ba5096819a158dce5460e5ec97c735a807cf1790dd8a3bcb42f334e7fe084877",
+            "bac3293968fe818cc477bda08fa27b952f699e83f5131e0f3fc625f950db4579",
+            "cdb7f7d2f931bd3af1ed8d28cf3c33e0513f20bb92d0dca0f01f4c2f6c2e47cb",
+            "d3a03b3d085b4493707507feb2aa82ce4ef06263223008e1414e13833dd3b02b",
+            "e328b8465635de39e133bd3069a9ce4b0e230845f6b279e5bd9d3392b7bf1575",
+            "e58fd41ce49b52701fec5a08d20733d64527e6efdabaf242b09e7f717734db1a",
+            "f22e3be65e44475a2ed2652477fd23f547d20268744df37e2b46c0c64d2f3b56",
+            "f39bebc12a1a81a43856bf2b1a0f0b27219d2c011d4b3b3b6aa44667987a8518",
+            "f4c5b73e563e19d89ae3c6704079383e175e7982e9000d06854bee06e5cfb3c2"
+          ]
+        },
+        {
+          "requirement": "moderngl-window==3.1.1",
+          "target_filenames": [
+            "moderngl_window-3.1.1-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "29c2827505f87399f3461d480b2778910fddeebe44ea803301215cf212a6c1bc",
+            "e3b3ac2b4e23afcbfdac1971318a4db893bed3ba6a8fbde3367b1226af39b2e5"
+          ]
+        },
+        {
+          "requirement": "parso==0.8.8",
+          "target_filenames": [
+            "parso-0.8.8-py2.py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "240c5454e1bd2bcde472260640c1bd2ca64ca208f9e774296275fe9ee231b98c",
+            "8cc31cc3fce25a75343bfa1bbb4037700fb9f695a6c4c3032b3cc4a53d1b996c"
+          ]
+        },
+        {
+          "requirement": "pexpect==4.9.0",
+          "target_filenames": [
+            "pexpect-4.9.0-py2.py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "7236d1e080e4936be2dc3e326cec0af72acf9212a7e1d060210e70a47e253523",
+            "ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f"
+          ]
+        },
+        {
+          "requirement": "prompt-toolkit==3.0.53",
+          "target_filenames": [
+            "prompt_toolkit-3.0.53-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [
+            {
+              "filename": "prompt_toolkit-3.0.53-py3-none-any.whl",
+              "sha256": "01c0891d7f9237d5e339f7d3e42cdae80b7534abb1c7c0e3352efba6231492f2"
+            }
+          ],
+          "all_permitted_lock_sha256": [
+            "01c0891d7f9237d5e339f7d3e42cdae80b7534abb1c7c0e3352efba6231492f2",
+            "9ec8a0ad96d5c56148b3f914aa79c1564c3fde5d2e6b876e7bc327e353cf8fa6"
+          ]
+        },
+        {
+          "requirement": "ptyprocess==0.7.0",
+          "target_filenames": [
+            "ptyprocess-0.7.0-py2.py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "4b41f3967fce3af57cc7e94b888626c18bf37a083e3651ca8feeb66d492fef35",
+            "5c5d0a3b48ceee0b48485e0c26037c0acd7d29765ca3fbb5cb3831d347423220"
+          ]
+        },
+        {
+          "requirement": "pure-eval==0.2.4",
+          "target_filenames": [
+            "pure_eval-0.2.4-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "260c2774686e651b79f8b8e7fc9d80b3599ea6a66334b47d5f4abb69fc2c0ea1",
+            "96cae060a313cfaad51bb761278bfb0e62dc0248d9315a81173752dc546cd37a"
+          ]
+        },
+        {
+          "requirement": "pydub==0.25.1",
+          "target_filenames": [
+            "pydub-0.25.1-py2.py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "65617e33033874b59d87db603aa1ed450633288aefead953b30bded59cb599a6",
+            "980a33ce9949cab2a569606b65674d748ecbca4f0796887fd6f46173a7b0d30f"
+          ]
+        },
+        {
+          "requirement": "pyglet==2.1.19",
+          "target_filenames": [
+            "pyglet-2.1.19-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "5ba6e8cb0b5ac56a284e43ab411e2bbd504191c32a765abdbd6a6c4b7f1ca317",
+            "77fae024df940c60917ba604bab9b7e26306d66734186634b698c708cdd9f4be"
+          ]
+        },
+        {
+          "requirement": "pyglm==2.8.5",
+          "target_filenames": [
+            "pyglm-2.8.5-cp313-cp313-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "021d92c7c975a3bf638564d911e96a9a1a1a075755bd6e35fcc3c2ad5a8827ad",
+            "06ea002088850b176f84533985c944a562c93b08ecd8e3041c7c80e0f95fb845",
+            "092361ab31deba9b9bf62818c158918e8870481a02a4c8ff2b80279a6194d8a7",
+            "0ac63c4b585fccdc47d02a8475c746a0b2717d33065a418d458055cc5ba3ec84",
+            "0e847f0114282e3c0a65ec3dd522ac9ffc3c3a67f59161618e9c12ef35780836",
+            "118cae475f850cce8842ec89c800c57b0224be22c8aba1c033dfcf274dc9e883",
+            "119b05a307e77b44dc2aa1be0e69f0b44d9bba94dfbadbc304533c8eadc31751",
+            "11c57e27b26619dd62744488548a13687978377812496283f2743115263195b2",
+            "169b4fcf0f64630451b211ea8b87cdd363bf255da1775034780c9f95fc3def52",
+            "188ef1ceed3b39f74f4733f277c767fa76b02f62d4009a3e6fb011f438c97a07",
+            "194d63701c4a7cfef2ffee771088e0a59f3c2cc693a00a9211558c00e65c906e",
+            "19bd24b4140f7ca491114152f293576e80718caf7a9772a9de0e9b13106aea01",
+            "1a1c8d399adc924362815e67d4c4cfc18d55c04b7274e0fba879b87a5104d47e",
+            "1d9228e893fe872ca77494f8fa60a328e73bcb84e06e2c52bc15c85c12b82d42",
+            "274d1c64fa1ed6649217613189badcc9b4ef97069a27b033ea8a8ed40c5731e6",
+            "28d7b852d6447f962505474a8462e90dc3a82320664a31e3487c0ee7cdf336a3",
+            "29500b12e4f4f8b62bd07f0a402869297a0b9ea5ef591582bb8dc16cb9964c96",
+            "2b437cff59dc7b8c6ae1372dbb71c05a3f5a4f55eea3455f1215f04be8de1565",
+            "3236397bad95f6cdf7de6bf047c95ff7a0f29b35647bc667c982b548fe206ed4",
+            "35c0c34a60fc1aea28c0a07abeabf0af22759871b98e7998c6a742cb7ceac7cd",
+            "36215a434504acbe4fd491e5f71249ff68a23074e335982a70a1f6f8d23affe7",
+            "39e1548edb1d335a4c50b639675f941acb2b731bbb8bc47fc1fd5ef12e48018d",
+            "3a9aa20fcdb0ea4b176f8185883a5b547df4981c00bd041f22a44a5a7acfb1c6",
+            "3cc564256bc42dd6b431ff6317be02e02680c07aae29ba3171cf0a673eb5d121",
+            "3ce69c3c7abbb74645134e9c25588232120aa88188ad93a406db9ad4f4188767",
+            "48d4841e72ee5832489a36ea3b8930b4e0f1eb6c38c9adc9c5de1cfb875bf50d",
+            "49b06e1bd5a3c6c7a4360f76b9ca64aec0f233f27483f21d1f89cb3737c0a14b",
+            "4e68f3b802c5519a054e16d2c231aca4b9452eb08ff9e08503c661a7a78fad12",
+            "4f349ee31435f1642638d99872b78b8a03b7498eaab1fb865ff91c6cfc0d67f1",
+            "5186ffba12b12d0366a0c8e87e03a4bbc67edc7f5d5eadaa8aeecac7df98e711",
+            "5631feb91920ff24c62512aa99e7a5373d3a2cbb4717e5931eb4dc4e0980a531",
+            "57dadd7464f010173cdae159d7c8c3c06dd3c476c0f3e1ad0def819bb8274d47",
+            "5cb12232b7265974d15323e232a3b1fd587acfbb371bfea24c76f06830eae86a",
+            "63e8e1712c6a609c8673f913a8cd387d988c69db1f18e32cea16e18f89baf23d",
+            "6427bec13e322b4cfb3563542e9d24ce23e185069fc1703d90a5dd78a83b159e",
+            "65192d85c8dae229682241594df4a50c4e559ba9b8701b325efa097a96f13e92",
+            "687036e8142c6246a2529ebe7b7eb073f34b245f69864ab8b2b7d44aa7262fb6",
+            "6f50cc6116055727763687bd2498130670103ab8c4012415ff6f79863529dc12",
+            "72d3f5c59045344c33e6312cf1418553845f4094bcb19acc36c372bb413366c3",
+            "734f2e30600e061f78ab98887298d0e975ea5e5ff17cf9d737b7380f9193d212",
+            "7a7a66cb341e2974b7fca847119c99b33b71d8954292ffeb7e64b5322ae574e7",
+            "7b1040ce35135cd3ca522a73b753d5643011743a4b6aaf78150872abead70510",
+            "7bd2c0bae4feb17826534f26820ab2064f4c9e3c4c88088b7c04b615288cec74",
+            "7d449faddcc2f579d786e5e270c5335a6ac3f5fa55896845ee4a855e73484c64",
+            "824f64db215b0e577ada2523e02fb55927950cd546e8261d6327e38665705187",
+            "871a96564debecf0937621d14211f5bbaa22740f0f2bdb2c97f1b190a4e40295",
+            "892615ea8b7788bccfa0005485c77f29a0b3d8aa3fdbaead549bea7c77c685c3",
+            "8a9a754abdfb3c1949e8a04509bb675b0a4a3cb35136d7c01ce0c6481072da5c",
+            "8ec587cc2153806027b88949f063949152f8fc09c1d9c95cd5997284f670a317",
+            "90b942a87d359718c783f7ae856bb6878e2e7f080a1138636d22670b92562da6",
+            "93ba12b323c86f2e9d10ff167bedfde854e3cf6b69e99461b84a274d04a698e4",
+            "946e59e600dc14f10c7df2f87401a6630a42829359a546e857a2e07e6e9bffea",
+            "98d62968e6a2c3e5646f3a16e12d630194e8433f5c7e81a20477c3dc0ce5fb8e",
+            "9e5c676179f6a9df498c4d01c635977c0d0f13e1d6a0d58f12a80c7f82fc9ce1",
+            "a010d63b088eec286bf649d90852334b30a0ce6147372e0bd5b97580aa9b8527",
+            "a3a442ebcafd6d72cbb92d4bc998590648dc2b707cd11db6f27f974ecd66ed4e",
+            "a8cda2f02fa8af1d34c341bf31adc09edd116835cde56a02347081a2bd5f7a9b",
+            "aa7fca7bfb41809ce3a970d991656d1ae9ad8b5ed23e5adfb97846414d3e8cda",
+            "ab6c7d92051a54a40c6ee018133bff4461d5e84a7976ae260d3b640e1dc59019",
+            "aca7226a9290834bef0302f7406988ed2a8f05c58d2fe3a01c77add2980ca163",
+            "ae649176038eaaa04920e3f45188ba094d79771ccec50181f13f6f036acde943",
+            "b13f980ba1ecdb15a14084c492d2f503682d75cf8e5a00bce7bbbe9f0f956c6c",
+            "b374890530bceaba0270b397e82d40ea2e184900e67ef7b9a9636c687c059ad7",
+            "b697a2026cd922ba611020bd9cdb1a0beb845f0c2e73351ab2e2fa2a88179a11",
+            "ba8fd63e85a2bd51065759d6ae633846cdcd0756ee9108589f100878970737b5",
+            "baba8c7954fe2f4f2554e0facf6af977072458f2d9b444e0e4c1e490b7b1ec43",
+            "bb6eb607337a0a6139fcb4cba33b6af0290fdefbd409f1cf76e0029cf20ba433",
+            "bf5f85201d9ab0173bbd3b89d5bc954e27d92758019d2ca05fd679e9d2c35b5d",
+            "c05a19ba98b448bf1314562a51e9664a9190034a592a61f601a132a35328eac7",
+            "c0a67564092be01ff565fe741f84af241759341e3de23a3c2471b4d90c8f596e",
+            "c15f693c34ba1e0eb1387fb3f731aa370786ddda0efbfc067701a641c8da16a9",
+            "c1a560149ec3392a9dd3f99167c559948de5f419d7bc05d186ce2eef3ab8df2b",
+            "c3f77e46740186c8dc05c86fd607c5a60ee232294544a0a61cb338984bf8e7e2",
+            "c86bfa9d421c399db048a54d774f6b26456144de8a3d7142b6f523ad04e68970",
+            "cb086a93210571ac81fa091e39d4ea4984dfb91254d145b7fab90d49b588c7f9",
+            "cd2b80edc071ca42afe9a6245975beb31b717e2490b43ab14accae89b4f34b63",
+            "d3c61de9a2bc2dcfbff1fe7b998265b7e9454e50571db975dee2af0b654c6c7f",
+            "d5a0a108204a5f6d185519e194950a0a7d9159fee883981d41d51aeef254af4c",
+            "d9f99e8b1826979642846ae07b35f5fdb50c5d5f8059ef37013be780c52f4f8d",
+            "dc07bab2c5761659cac969a5aaf6ad8e4c61e8bdf3cb25c4c3d8ea3527f2fdc8",
+            "debf8a7b971fd8d7e4dc287e4e7a0a338d469581c72fb9a88d14fdf12e4c4a99",
+            "e1f15e1538440b8b43761e0bc4687ba6fc1bc8aae6bbb02469023006e0d7eda7",
+            "e23d69753c2a225941061e2639de5919212f23ba7a1df329f297eb50728445c8",
+            "e55963993f8a18ba9a14982bca49e8516f44104ff6d1c9d5705650676b794081",
+            "eda96c510878fe3a4d91903070a01ff5e5bfe28ee488ab47dc0c861d638eafa3",
+            "ef7c086e8b430c02c12789fd6d824f349effea722dbb50b3f3fc1ace9770098b",
+            "f022d915d038245990f287cc038d1fc937adec8df923439c721f9c441da3c282",
+            "f3c2cf1c5482e74598dec08dc81a63bc9ca229b61e1d768e9083544433e423ae",
+            "f85f165afab43fdaf341eaad514fe25c46bcb4daeefea86bfc2aeb8c23bd187c",
+            "fac45bccfb6bbfca743faa90d5e9445cb972a521e048a8511124a909333f16bb",
+            "fb87651b9ce2a481e999290da74b26a3a4117ec087688a2920e496f2375fae12",
+            "ff9ddd0d211411384fe1305e0627317d0d3777be64a45dfb1ecb94f3278ff590",
+            "ff9fc9b2ff27353a255bffc93e3a07b98b82116446f86cc9b79dc0d31314ba09",
+            "ffd745f84f66974fe03adb7b9b60bbfdcd822ea7195d6ccc7c5aadb93aab60ae"
+          ]
+        },
+        {
+          "requirement": "pyobjc-core==13.1",
+          "target_filenames": [
+            "pyobjc_core-13.1-cp313-cp313-macosx_10_13_universal2.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "0882594c79adee620a30dcb9ef370dcc2d40c43d5039aa44432b2d36b5af00ff",
+            "1afdf8c1b153c34f21fe1ec55638752bc319e44cc323b56c3ff330e8e2b4b80c",
+            "3eaf6cff348f9237ab6a8052aaae028390283ef9f5832edd3d69ef474b5de73a",
+            "46f7e1cbc9280c2ec6affb8d7ff463912c8f19b4718ae94add0f392340180125",
+            "5ac9595e3025dbcd6a048ea8e96719c0aee409afb16be48ac40e15e8fdabb438",
+            "91dfc1f50fa16753817eeb6b7fbd5de1290e3ebfe1bbfce677fe914de8365122",
+            "b622a421f9a0b8d892dc38209e7ef590d2b4a9661885c7641486c71432df6a50",
+            "cdcabc26fbffa9b2266b52f451e87afff385171a9a164d6c6d7e3ab6390dcd5c",
+            "fd73c9020389c325d2045992134a8d89f8f554b46084c8ff36fe05a54bc9996e"
+          ]
+        },
+        {
+          "requirement": "pyobjc-framework-cocoa==13.1",
+          "target_filenames": [
+            "pyobjc_framework_cocoa-13.1-cp313-cp313-macosx_10_13_universal2.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "1316e2863994355be6d57cf63a7f370484adcfb068610e69d1c3d2640d6c5e66",
+            "18d3e550dcffd708169edc127d781e62957d5f02f6d3dde7759e9fd4ad5c7812",
+            "2f373dedbfffc236ed2f6278b45ea5f053940e621a486b2e9f4d23a06b06ba22",
+            "4af70d588f5b49bec29ee4b5252d14e401289d5d9928821c6fc387a108830f9a",
+            "4c30986901fa658a1160343993520a010dfbc44e35ab53ebb7852379d8c14ff1",
+            "62094842ff8c139d9468b7278c8e49659beffd8b24f7743c542913b5222d45d0",
+            "72f64c1990c424ccaa5ebc3014860220003b28269c41e35b0ad9f104e84baa43",
+            "97c0be3d7142597a7d895fe5e79721e9d2500a472136c017f0cbf27b18d3dda1",
+            "a1c1de3cdb469d66a7514a4c038f41eb8410f8ae1bbaf5fc56a297cd1607bf7a"
+          ]
+        },
+        {
+          "requirement": "pyobjc-framework-quartz==13.1",
+          "target_filenames": [
+            "pyobjc_framework_quartz-13.1-cp313-cp313-macosx_10_13_universal2.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "00c8a1d2b3927b6cdff43af3cbbe1e19cb78c8eefd277f66ec9b35cfd575537a",
+            "08ac31f4193e8f433cadc53d4e3681cc39021c5846de75424a317e51d20885b1",
+            "3c7fc8e00b447f301eb9cd8162e51baaf49c3aa47e70420fed4630eee5812d1f",
+            "41aefcddb9db7c8247c6a71c77d01906b21ca2245fdf1638361b03b3e1df6b1f",
+            "48d197fa1ae5c277c0339a922f35155bf64cffe834892dbdecf724e21e613125",
+            "65dd5606ca56b5b3fec2b5dff88df24fc4cd937da22eb0b3b18df9868e39459e",
+            "9f863103b14b05e59ea6de90b598c71f2c61edf7e8c6cd9160ca109789f6a2bd",
+            "a0cedaea6c500fa991c99153a8e6ff6ac9e5ca74269dbda980c81a6216c6461f",
+            "c7806ed9f79778b2668c79ce8dc1bc540bfc1de0f77a143eea289dcc078ffb77"
+          ]
+        },
+        {
+          "requirement": "pyopengl==4.0.0",
+          "target_filenames": [
+            "pyopengl-4.0.0-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "0defe8fb3b230d6e29e19c0527825d2a49bef2837be0c5a0b41885e14b05624f",
+            "6097b7f7eb48c01821eee11f313e403a7e92ff4010c894279b84429823355a38"
+          ]
+        },
+        {
+          "requirement": "pyparsing==3.3.4",
+          "target_filenames": [
+            "pyparsing-3.3.4-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+            "dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"
+          ]
+        },
+        {
+          "requirement": "pyperclip==1.11.0",
+          "target_filenames": [
+            "pyperclip-1.11.0-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [
+            {
+              "filename": "pyperclip-1.11.0-py3-none-any.whl",
+              "sha256": "299403e9ff44581cb9ba2ffeed69c7aa96a008622ad0c46cb575ca75b5b84273"
+            }
+          ],
+          "all_permitted_lock_sha256": [
+            "244035963e4428530d9e3a6101a1ef97209c6825edab1567beac148ccc1db1b6",
+            "299403e9ff44581cb9ba2ffeed69c7aa96a008622ad0c46cb575ca75b5b84273"
+          ]
+        },
+        {
+          "requirement": "screeninfo==0.9.0",
+          "target_filenames": [
+            "screeninfo-0.9.0-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "067c5b80b46ad51d539a029e173b01aa844c581c3b4f094e77c73fc1f6a72512",
+            "68aaae609b6083e62606efae9dffa3f7d79fe041db3064174c99fbdfb585ff3a"
+          ]
+        },
+        {
+          "requirement": "setuptools==80.9.0",
+          "target_filenames": [
+            "setuptools-80.9.0-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [
+            {
+              "filename": "setuptools-80.9.0-py3-none-any.whl",
+              "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+            }
+          ],
+          "all_permitted_lock_sha256": [
+            "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922",
+            "f36b47402ecde768dbfafc46e8e4207b4360c654f1f3bb84475f0a28628fb19c"
+          ]
+        },
+        {
+          "requirement": "skia-pathops==0.9.2",
+          "target_filenames": [
+            "skia_pathops-0.9.2-cp310-abi3-macosx_10_9_universal2.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "22e99c3a4ed54dd957ffc1e4fa653bab863524fcdc2027ce68131ee293e969b8",
+            "297b174254fd607afba67294de0012f60ca93abfecc22c062d6bc4e83fe81b1b",
+            "3b9ef6629d2c8cb8604a7e22d4d2fe2c0160788b9792145a2cf0f968ec245751",
+            "49f8b0340316f3a43ac8ee797746018d131b70f0b4d3f40f3d2136bfd8b0ecf5",
+            "4b6d8459f6f4a69282cb26fca0c2bb0b321cc58a9bf9cc6579a52a391edc0319",
+            "70b28883f209a0df84da14e980e7a07c55ed93b913955694d90ddef2f29a261b",
+            "8122e50e03472657781c951f3019d9b85d9b1cbc93ebac635b673f99b18895b6",
+            "83b218c84cd04a44f149191076916354413c2071280c49ac717cf3d53ef82319",
+            "9ae72d801b5f4c5dbb937fb25476a12fa2da70860f28dd637da2b529dbd8271c",
+            "c7a925b919c050df1e0545d26a69b64d9c8e1959e4dca73b06df088bf01d30f0",
+            "d94c18a60b1e56910240a65dcc841cca37067f6432a4881d20baff17b6d77915",
+            "e834d60788e112fe53bd9185209ffb7d4e19db2789a40abbd01a25bfc01a5515",
+            "f8c72c70e57dd6655f880ae63642ff26753bb888f4c6411709a12cc10bee005e"
+          ]
+        },
+        {
+          "requirement": "stack-data==0.6.3",
+          "target_filenames": [
+            "stack_data-0.6.3-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "836a778de4fec4dcd1dcd89ed8abff8a221f58308462e1c4aa2a3cf30148f0b9",
+            "d5558e0c25a4cb0853cddad3d77da9891a08cb85dd9f9f91b9f8cd66e511e695"
+          ]
+        },
+        {
+          "requirement": "svgelements==1.9.6",
+          "target_filenames": [
+            "svgelements-1.9.6-py2.py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "7c02ad6404cd3d1771fd50e40fbfc0550b0893933466f86a6eb815f3ba3f37f7",
+            "8a5cf2cc066d98e713d5b875b1d6e5eeb9b92e855e835ebd7caab2713ae1dcad"
+          ]
+        },
+        {
+          "requirement": "traitlets==5.16.1",
+          "target_filenames": [
+            "traitlets-5.16.1-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "ed900c2b631aa3a112811139fa97b8d2c3bad5e989656bba4b7e52c7852c18c1",
+            "f775618166caa0396c8e337099240f2bd3e5e917d203b2e6fbe21a58d3cb1f6b"
+          ]
+        },
+        {
+          "requirement": "validators==0.36.0",
+          "target_filenames": [
+            "validators-0.36.0-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [],
+          "all_permitted_lock_sha256": [
+            "92ad9ed00bbed320b784cec0ea90b213cf08904cf605b3d0852cfa4108e32a2c",
+            "c52ad00435e385b95fa4d6dd3081cb20c0660e7fd07b214523c8584dd2edba34"
+          ]
+        },
+        {
+          "requirement": "wcwidth==0.9.6",
+          "target_filenames": [
+            "wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl"
+          ],
+          "target_archive_sha256": [
+            {
+              "filename": "wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl",
+              "sha256": "588d1eca0332b5032ac36d659a429f6a0ed37e30a9160101d08352568d9f7349"
+            }
+          ],
+          "all_permitted_lock_sha256": [
+            "0b5a38cef327b072e608a27f2bbe6a5110c3ebe5e9afc353122dc8129d788b93",
+            "12b8f1ff92432e94c5089c3a612eaaa1d1637be20409935b1ca19903cccab998",
+            "170328b904118978fcd41503e8d6336db448b23af31805a5d4e9d4c34cb91951",
+            "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c",
+            "184a2d155a4d4a3a751a4313f238fbcade384f8dac318ed3a10ddd8cef65e1de",
+            "282021de86c9a0df4e256368e23fb3051e125a796e3e1c23a127a0f7facfe08c",
+            "31c16847c5eac31d5d3a50236b01a34a4844173cc32d135733306ec8c832c431",
+            "588d1eca0332b5032ac36d659a429f6a0ed37e30a9160101d08352568d9f7349",
+            "651cfec43b0d5ac47a27df78223a669769339e50c2c65611c0372ead38d683d7",
+            "6f7d5697e8bf788c3f1a319ba702d2ed4d954c8c070a5249086e7d54399b4a21",
+            "75c7699f57541e954bf497fbaa81207c733e0c765f5b66c98b304b11ecc5bcd0",
+            "8250f11f3f4bf48fe4bacb076ebea90ccf68bd01e95fc93bf2899e28536f9d56",
+            "8851572a108e44d248e2b5c20d071c450056e66170398fac7b129284b30cb13a",
+            "953708dc8962586891e3215843b153d2dd48d7ff661a6c87c3d0a937a9d4793e",
+            "989db87979f31b8939a22e7cc97a2a6c022e1fd337edaf434503e0418459e37f",
+            "a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c",
+            "a848982eaa43024f13ca2a44f63cf9d56df272ebdebd4b70ac1214a7bcd47434",
+            "ace2d1ec80464ae5bd0e4413da13e2abc8ed170dbc0fc1c08455bfc6be12d6e4",
+            "b5ed974aa361ba250d70d00aa03d6d5ba3badfb3c966c9243cc10c3ef7e0621d",
+            "c5e4449bd63103afe44692665091b286ad9527a49d29d0cf83804c44135de22f",
+            "d4493dd567eb04b8475cd61c8ec0bbc1594de859250d5f1a5aae5bb4f19d0d89",
+            "d71521ccee1bf117a6cc7d1fed8c8d926e908e5b8cda9bc6f84fef386be7233b",
+            "e673703e345d569ba3eca824db26387ce8d5ffeabc86fb702cbf1f508cb79242",
+            "e9dd836195f96d88671ca00e6ae1df2023c86017210bf6357daebd3ce7f2ebdc",
+            "eab8b5b9a702918a4ecfc9461005020a6fc358df583c4be25fb198455624bd65",
+            "eb5cc04dfb8aaa825148fbad9c1641bc0ab839a9bd451c7c7c4c680a58f68915",
+            "ecc548b03f4746bc1d9a58e2f2905a8a2f466a1de3750dac49038edf8a5387cd",
+            "f5abf60c3663c16585af59769d54413db6325e74e5bce43708c99cf61e4c85fc",
+            "fa1f2b5e307ddaa6ca2aa2d8ecc035a1770cc7ce50589a27f7eba007748498e2"
+          ]
+        }
+      ]
+    },
+    "worker": {
+      "required": 9,
+      "verified_original_archive_count": 6,
+      "missing_count": 3,
+      "verified_original_archives": [
+        {
+          "requirement": "ai-edge-litert-sdk-apple-coreai-nightly==2.6.0.dev20261218",
+          "filename": "ai_edge_litert_sdk_apple_coreai_nightly-2.6.0.dev20261218-cp313-cp313-macosx_27_0_arm64.whl",
+          "sha256": "a6296bf6ef533a581d35509ca67b6f4c67986c21265d6d8df861e5db8ee1bfd3"
+        },
+        {
+          "requirement": "litert-lm-api-nightly==0.21.0.dev20261217",
+          "filename": "litert_lm_api_nightly-0.21.0.dev20261217-py3-none-macosx_12_0_arm64.whl",
+          "sha256": "7f857609007c86bdaa64dbf00c51f046297a26746ef905ed0e8e3cde076ac575"
+        },
+        {
+          "requirement": "numpy==2.5.5",
+          "filename": "numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl",
+          "sha256": "e0cf407a83118faf0463ade48a4533982f1737c7c58aac29e08855f7d9ad2977"
+        },
+        {
+          "requirement": "pillow==13.0.0",
+          "filename": "pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "f11a3c1358bb3c68012a7b1f41b223c3db9f7bfde90b481df028cfe1c3363313"
+        },
+        {
+          "requirement": "psutil==7.2.2",
+          "filename": "psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl",
+          "sha256": "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979"
+        },
+        {
+          "requirement": "typing-extensions==4.16.0",
+          "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        }
+      ],
+      "missing_original_archives": [
+        {
+          "requirement": "coreai-core==1.0.0",
+          "target_filenames": [
+            "coreai_core-1.0.0-cp313-cp313-macosx_26_0_arm64.whl"
+          ],
+          "target_archive_sha256": [
+            {
+              "filename": "coreai_core-1.0.0-cp313-cp313-macosx_26_0_arm64.whl",
+              "sha256": "c195cad2a9017352023aef1904957a1aa3c47c02f91a95e0133af98b8b1ccc8e"
+            }
+          ],
+          "all_permitted_lock_sha256": [
+            "c195cad2a9017352023aef1904957a1aa3c47c02f91a95e0133af98b8b1ccc8e"
+          ]
+        },
+        {
+          "requirement": "ml-dtypes==0.6.0",
+          "target_filenames": [
+            "ml_dtypes-0.6.0-cp313-cp313-macosx_10_13_universal2.whl"
+          ],
+          "target_archive_sha256": [
+            {
+              "filename": "ml_dtypes-0.6.0-cp313-cp313-macosx_10_13_universal2.whl",
+              "sha256": "084dfe51a7ad58b171f05115f8226ed4233a454a1611371947e806e76f0c638d"
+            }
+          ],
+          "all_permitted_lock_sha256": [
+            "084dfe51a7ad58b171f05115f8226ed4233a454a1611371947e806e76f0c638d"
+          ]
+        },
+        {
+          "requirement": "yuvio==1.6",
+          "target_filenames": [
+            "yuvio-1.6-py3-none-any.whl"
+          ],
+          "target_archive_sha256": [
+            {
+              "filename": "yuvio-1.6-py3-none-any.whl",
+              "sha256": "ed31718a24ef3f4510fd0721262ccd7154d9e075302a001bc671ab64edb7bf55"
+            }
+          ],
+          "all_permitted_lock_sha256": [
+            "ed31718a24ef3f4510fd0721262ccd7154d9e075302a001bc671ab64edb7bf55"
+          ]
+        }
+      ]
+    }
+  },
+  "next_step": "Supply the original listed wheels from an authorized existing wheelhouse, offline disk, or backup for these two locks, with third-party notices and model terms. Keep the source-built CoreAI SDK wheel already found. Do not repackage installed directories or enable online installation under existing-files-only authorization. Once all bytes and host wheel tags verify, rehearse in a disposable checkout and HOME. A clean second supported physical Mac, offline functional tests, and release review remain separate."
+}

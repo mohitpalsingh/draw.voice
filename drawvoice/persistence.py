@@ -6,14 +6,14 @@ import re
 import stat
 import tempfile
 
-from .board import Board, DIRECTIONS, LIMIT, POSITION_LIMIT, Rejected, check_placement, color, identifier, label, require
+from .board import Board, DIRECTIONS, LIMIT, POSITION_LIMIT, Rejected, check_placement, check_semantic_edges, color, identifier, label, require
 from . import label_registry
 from .export import svg
 from .geometry import build_geometry
 
 
 FORMAT = "draw.voice"
-VERSION = 2
+VERSION = 4
 MAX_BYTES = 128 * 1024
 MAX_COUNTER = 2**53 - 1
 NODE = ("kind", "label", "x", "y", "instances", "color")
@@ -41,9 +41,12 @@ def _nonfinite(value):
 
 
 def _validate(doc):
-    require(type(doc) is dict and type(doc.get("version")) is int and doc["version"] in (1, VERSION), "Unsupported diagram version.")
+    require(type(doc) is dict and type(doc.get("version")) is int and doc["version"] in (1, 2, 3, VERSION), "Unsupported diagram version.")
     common = ("format", "version", "revision", "next_ids", "last", "nodes", "edges")
-    _keys(doc, common if doc["version"] == 1 else (*common, "next_labels"))
+    extra = () if doc["version"] == 1 else ("next_labels",)
+    if doc["version"] == 4:
+        extra += ("auto_nodes",)
+    _keys(doc, (*common, *extra))
     require(doc["format"] == FORMAT, "Not a draw.voice diagram.")
     require(_integer(doc["revision"], 0, MAX_COUNTER), "Invalid document revision.")
     counters = doc["next_ids"]
@@ -56,7 +59,13 @@ def _validate(doc):
         rows = doc[group]
         require(type(rows) is list and len(rows) <= limit, "Invalid or oversized diagram.")
         for row in rows:
-            _keys(row, ("id", *attributes))
+            # The new optional field is valid only in the new format. Legacy
+            # labels (even blank, duplicate or caption-like) are never inferred
+            # or split. Mixed v3 files carry unchanged rows for legacy edges.
+            attrs = attributes
+            if group == "edges" and doc["version"] >= 3 and type(row) is dict and "caption" in row:
+                attrs = (*attributes, "caption")
+            _keys(row, ("id", *attrs))
             key = identifier(row["id"])
             require(key not in board.nodes and key not in board.edges, "Duplicate object ID.")
             numbered = re.fullmatch(r"([ne])([0-9]{1,9})", key)
@@ -75,12 +84,15 @@ def _validate(doc):
                 require(a != b and a in board.nodes and b in board.nodes, "Invalid connector endpoints.")
                 require(row["heads"] in ("none", "end", "both") and
                         row["direction"] in ("auto", *DIRECTIONS), "Invalid connector style.")
-            target[key] = {a: row[a] for a in attributes}
+                if "caption" in attrs:
+                    label(row["caption"])
+                    label(row["label"])
+            target[key] = {a: row[a] for a in attrs}
     latest = doc["last"]
     require((not board.nodes and latest is None) or
             (type(latest) is str and latest in board.nodes), "Invalid last object.")
     board.last = latest
-    if doc["version"] == VERSION:
+    if doc["version"] >= 2:
         seq = doc["next_labels"]
         _keys(seq, label_registry.DEFAULTS)
         require(all(_integer(v, 0, label_registry.MAX_NUMBER + 1) for v in seq.values()), "Invalid label sequence.")
@@ -88,6 +100,15 @@ def _validate(doc):
         require(label_registry.seeded(board) == seq, "Label sequence went backwards.")
     else:
         board.next_labels = label_registry.seeded(board)
+    if doc["version"] == 4:
+        auto = doc["auto_nodes"]
+        require(type(auto) is list and len(auto)<=len(board.nodes)
+                and all(type(i) is str and i in board.nodes and board.nodes[i]["kind"]=="box" for i in auto)
+                and auto==sorted(set(auto)), "Invalid automatic placement provenance.")
+        board.auto_nodes = frozenset(auto)
+    # Older files have no trustworthy placement provenance; hold every
+    # loaded position fixed rather than inferring it from its coordinates.
+    check_semantic_edges(board.nodes, board.edges)
     check_placement(board.nodes, board.edges)
     build_geometry(board)
     return board
@@ -95,13 +116,27 @@ def _validate(doc):
 
 def _document(board):
     require(isinstance(board, Board) and not hasattr(board, "_staged_by"), "Save only the visible board.")
+    board._position_integrity()
     def rows(items, attrs):
         return [{"id": key, **{a: value[a] for a in attrs}} for key, value in items.items()]
     # Ordered rows preserve creation order (including “previous box”) and routing order.
     # Never include command history, UI state, model data or microphone content.
-    return {"format": FORMAT, "version": VERSION, "revision": board.revision,
+    edges = rows(board.edges, EDGE)
+    for row in edges:
+        edge = board.edges[row["id"]]
+        if "caption" in edge:
+            row["caption"] = edge["caption"]
+    # Keep ordinary boards readable by v2 applications until they actually
+    # use the extra field. Never silently downgrade a captioned document.
+    require(type(board.auto_nodes) is frozenset and board.auto_nodes<=board.nodes.keys(),
+            "Invalid automatic placement provenance.")
+    version = VERSION if board.auto_nodes else 3 if any("caption" in row for row in edges) else 2
+    document={"format": FORMAT, "version": version, "revision": board.revision,
             "last": board.last, "next_ids": dict(board.next_ids), "next_labels": label_registry.seeded(board),
-            "nodes": rows(board.nodes, NODE), "edges": rows(board.edges, EDGE)}
+            "nodes": rows(board.nodes, NODE), "edges": edges}
+    if version==VERSION:
+        document["auto_nodes"]=sorted(board.auto_nodes)
+    return document
 
 
 def _atomic_write(path, data):

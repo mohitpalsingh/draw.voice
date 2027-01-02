@@ -8,6 +8,7 @@ from dataclasses import dataclass
 import math
 
 from .geometry import DX, DY, FRAME, H, W, Rect, arrow_tip, bounds, union
+from .orthogonal_routes import GAP, visible_segments
 
 WORLD = 90.
 MIN_ZOOM, MAX_ZOOM = .4, 4.
@@ -48,6 +49,25 @@ def _dist_sq(p, a, b):
     length = dx*dx + dy*dy
     u = _bound(((p[0]-a[0])*dx + (p[1]-a[1])*dy)/length, 0., 1.) if length else 0.
     return (p[0]-a[0]-u*dx)**2 + (p[1]-a[1]-u*dy)**2
+
+
+def _edge_pairs(edge):
+    return [(a,b) for polyline in visible_segments(edge)
+            for a,b in zip(polyline,polyline[1:])]
+
+
+def _gap_projection(edge, q, tolerance):
+    # Hit slop on one shaft's visible end must not claim the absent segment
+    # inside a crossing. The uninterrupted crossing shaft remains selectable.
+    for x,y in edge.gaps:
+        for a,b in zip(edge.path,edge.path[1:]):
+            if a[1] == b[1] == y and min(a[0],b[0]) < x < max(a[0],b[0]):
+                if abs(q[0]-x) < GAP and abs(q[1]-y) <= tolerance:
+                    return True
+            elif a[0] == b[0] == x and min(a[1],b[1]) < y < max(a[1],b[1]):
+                if abs(q[1]-y) < GAP and abs(q[0]-x) <= tolerance:
+                    return True
+    return False
 
 
 def _inside(p, polygon):
@@ -102,14 +122,14 @@ class Viewport:
         y = _bound(y, t+30-s*box.y1, b-30-s*box.y0)
         return Viewport((s,x,y))
 
-    def pan(self,d,dx,dy):
-        if not d.nodes or not _finite((dx,dy)) or (dx==0 and dy==0):
+    def pan(self,d,dx,dy,*,allow_empty=False):
+        if not (d.nodes or allow_empty) or not _finite((dx,dy)) or (dx==0 and dy==0):
             return self
         s,x,y = self.transform(d)
         return self._manual(d,s,x+dx,y+dy)
 
-    def zoom_at(self,d,factor,p):
-        if not d.nodes or not on_canvas(p) or not math.isfinite(factor) or factor<=0:
+    def zoom_at(self,d,factor,p,*,allow_empty=False):
+        if not (d.nodes or allow_empty) or not on_canvas(p) or not math.isfinite(factor) or factor<=0:
             return self
         s,x,y = self.transform(d)
         new = _bound(s*factor, MIN_ZOOM, MAX_ZOOM)
@@ -138,12 +158,15 @@ class Viewport:
             if any(_inside(q,poly) for poly in n.outlines):
                 return ident
         for ident,e in reversed(d.edges.items()):
-            if e.label and e.label.box.contains(q):
+            if e.label and e.label.text_box.contains(q):
                 return ident
         hits = []
         s = self.transform(d)[0]
         for ident,e in d.edges.items():
-            dist = min(_dist_sq(q,a,b) for a,b in zip(e.path,e.path[1:]))
+            dist = (float("inf") if _gap_projection(e,q,9/s) else
+                    min(_dist_sq(q,a,b) for a,b in _edge_pairs(e)))
+            if e.label and e.label.leader:
+                dist=min(dist,_dist_sq(q,*e.label.leader))
             tips = []
             if e.heads in ("end","both"):
                 tips.append(arrow_tip(e.path[-1],e.path[-2]))
@@ -181,10 +204,10 @@ class Viewport:
             elif ident in d.edges:
                 e = d.edges[ident]
                 if e.label:
-                    box = e.label.box
+                    box = e.label.text_box
                     a,c = self.to_design(d,(box.x0,box.y0)),self.to_design(d,(box.x1,box.y1))
                 else:
-                    u,v = max(zip(e.path,e.path[1:]),key=lambda ab: math.dist(*ab))
+                    u,v = max(_edge_pairs(e),key=lambda ab: math.dist(*ab))
                     a=c=self.to_design(d,((u[0]+v[0])/2,(u[1]+v[1])/2))
             else:
                 continue

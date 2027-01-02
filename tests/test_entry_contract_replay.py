@@ -6,7 +6,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from drawvoice.app import _runtime_controller, options
-from drawvoice.board import Board
+from drawvoice.board import Board, LayoutRejected
 from drawvoice.controller import UNRECOGNIZED_REQUEST
 from drawvoice.model_authority import compile_plan
 from drawvoice.voice import VoiceEvent
@@ -110,13 +110,19 @@ class Replay(TestCase):
     c=setup('API Gateway','CPU','RAM','DNS Resolver','Event Bus','Object Storage','Database',describe=True)
     before=c.board.snapshot()
     q=request(c,'API Gateway sends requests to Cache.')
-    with patch.object(Board,'stage',side_effect=AssertionError('Must not stage before approval.')):
+    # Placement now wraps safely, so seven boxes no longer imply a full
+    # board. Inject the real geometry refusal at the preflight boundary to
+    # retain the no-stage/no-preview contract. Real overflow is tested in M6.
+    with patch.object(Board,'stage',side_effect=AssertionError('Must not stage before approval.')), \
+         patch.object(Board,'validate_transaction',side_effect=LayoutRejected('full')) as preflight:
      for _ in range(3):
       self.assertFalse(c.model_result(q,packet('BOX Cache','CONNECT API Gateway -> $1')))
       self.assertIsNone(c.reviewable_proposal());self.assertIsNone(c.staged)
       q=c.take_model_retry()
-      if q:self.assertIn('board-constraint',q.repair_data)
-    self.assertIsNone(q);self.assertEqual(c.status,UNRECOGNIZED_REQUEST)
+      if q:self.assertIn('layout-fit',q.repair_data)
+    self.assertEqual(preflight.call_count,3)
+    self.assertIsNone(q);self.assertTrue(c.status.startswith(UNRECOGNIZED_REQUEST))
+    self.assertIn('could not fit',c.status)
     self.assertEqual(before,c.board.snapshot())
  def test_existing_default_box_is_an_exact_handle_with_review(self):
     for op,text in (('CONNECT Box -> Box 1','Connect Box to Box 1.'),
@@ -141,7 +147,7 @@ class Replay(TestCase):
     for fixtures,text,wire in (
        (('Box','Box 1'),'Connect Box to Box 1.','CONNECT Box 1 -> Box'),
        (('Box','Box 1'),'Connect Box to Box 1.','CONNECT Box -> Box 1 : Memory'),
-       (('Boxx','Box 1'),'Connect Boxx to Box 1.','CONNECT Boxx -> Box 1'),
+       (('Boxx','Box 1'),'Connect Box to Box 1.','CONNECT Boxx -> Box 1'),
        (('Box','Box 1'),'Connect Box to Box one.','CONNECT Box -> Box 1'),
        (('Box','Box 1'),'Rename Box 1 to RAM.','RENAME Box : RAM')):
       c=setup(*fixtures);q=request(c,text)

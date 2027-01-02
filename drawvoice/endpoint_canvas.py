@@ -1,27 +1,12 @@
-"""Owned native Canvas glue. No window or inference starts on import."""
+"""Owned native Canvas evidence and endpoint controls."""
 import ctypes
 from dataclasses import dataclass
 import os
 
 from endpoint_entry import Frame, hit_at
 
-PUBLIC_PROFILE = "native-endpoint-public-v1"
-SYMBOLIC_PROFILE = "native-symbolic-edge-public-v1"
-SYMBOLIC_CONFIRMED_V2_PROFILE = "native-symbolic-confirmed-v2-public-v1"
-AUTHORED_SYMBOLIC_PROFILE = "native-authored-symbolic-connect-public-v1"
-EXACT_EXISTING_PROFILE = "native-exact-existing-connect-public-v1"
 # Dedicated left footer slot, ending before the unchanged Fit/Undo/Stop rail.
 LEFT, RIGHT, Y, HEIGHT, GAP = -6.70, 2.05, -3.25, .52, .14
-
-
-def require_public_profile(profile, *, voice, observer, hidden, fixture):
-    if profile is None:
-        return
-    if profile not in (PUBLIC_PROFILE,SYMBOLIC_PROFILE,SYMBOLIC_CONFIRMED_V2_PROFILE,AUTHORED_SYMBOLIC_PROFILE,EXACT_EXISTING_PROFILE) or not callable(observer) or hidden or fixture is not None:
-        raise ValueError("Endpoint profile requires a visible authorized public observer.")
-    from native_draw_fixtures import SyntheticMic
-    if type(voice) is not SyntheticMic:
-        raise ValueError("Endpoint profile requires the pinned synthetic microphone adapter.")
 
 
 def _ptr(obj):

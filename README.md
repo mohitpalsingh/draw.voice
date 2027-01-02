@@ -1,42 +1,94 @@
 # draw.voice
 
-A local voice whiteboard for explaining systems on a Mac. Build a diagram one statement at a time, then review each proposed connection before adding it.
+A local voice whiteboard for systems diagrams. One desktop app uses the pinned
+Gemma 4 E2B LiteRT NPU backend. There is no alternate drawing CLI, model
+selector, rule-based fallback, or experimental launch mode.
 
 ## Try it
 
-From the repository in Apple Terminal:
+On Apple silicon macOS 27 or later, provision the renderer and the one local
+worker explicitly. The worker installer needs a verified offline wheelhouse
+and a licensed copy of the pinned model, or a qualified installed environment
+for the same-machine import. See [M6 provenance and offline setup](docs/M6-PROVENANCE.md)
+for prerequisites, exact commands, ownership and rollback. It does not download
+or overwrite an existing runtime. Current evidence and open gates:
+[docs/M6-STATUS.md](docs/M6-STATUS.md) ·
+[docs/M6-OWNER-ACCEPTANCE.md](docs/M6-OWNER-ACCEPTANCE.md).
+If the worker is not provisioned the app still opens muted and shows the missing
+prerequisite; nothing is downloaded on launch.
 
 ```sh
-# Only if the pinned renderer and Swift helper have not been installed:
-./scripts/setup.sh
+# Fresh renderer only. This explicitly permits dependency downloads:
+./scripts/setup.sh --online
+# Separately, with the exact licensed model and nine pinned wheels:
+./scripts/setup-npu.sh --wheelhouse /absolute/worker-wheels --model-file /absolute/model-file
+```
 
+Skip renderer setup if this checkout already has its `.venv` and `build`.
+For an offline renderer or the optional explicit developer-machine import,
+use the commands in the M6 guide. The app does not use the former shared cache
+at runtime.
+
+The app never downloads a model on launch. Start it with:
+
+```sh
 .venv/bin/python -m drawvoice.app
 ```
 
-The app starts muted. It uses your installed local Gemma 4 E2B worker. If the worker or weights are missing or unavailable, the board stays unchanged; the app does not download a model or fall back to parsing your speech. For nonstandard installed locations, use `--model`, `--npu-python` and `--cache` to configure the same launch.
-
-Type a drawing instruction and press Return, or click **Mic** (Control-V) and grant the macOS microphone and speech permissions. The app listens until you stop it, even if a command is unclear. Partial transcripts do not edit the board. Press Escape or click **Stop** to stop capture; changing window focus also stops it. Command-V pastes text. Use `--review-voice` to confirm the recognized text yourself or `--ptt` to hold F8 if you prefer. Recognition is on-device US English; audio stays local, with no cloud fallback.
+It starts muted. Type a command and press Return, or click **Mic** and grant
+macOS microphone and speech permissions if prompted. Recognition stays on
+the Mac. Escape or **Stop** ends capture; changing window focus also stops it.
+The optional `--ptt`, `--review-voice`, `--reveal`, and `--size` options only
+change interaction or display, not the backend.
 
 ## Draw a connected diagram
 
-In **Commands**, say or type each request separately. Wait for each box to appear.
+In **Commands**, say or type each statement separately:
 
-1. “Draw a box labeled DNS Resolver.”
-2. “Draw a box labeled Event Bus.”
-3. “Draw a box labeled Object Storage.”
+1. Draw a box labeled DNS Resolver.
+2. Draw a box labeled Event Bus.
+3. Draw a box labeled Object Storage.
 
-Click **Describe**. Turn the mic back on if using speech. Say “DNS Resolver sends requests to Event Bus.” Check the direction and click **Approve**. Then say “Event Bus forwards requests to Object Storage.” Approve the second arrow.
+Switch to **Describe**. Say “DNS Resolver sends requests to Event Bus.”
+Review the direction and click **Approve**. Then say “Event Bus forwards
+requests to Object Storage” and approve that link. A new request replaces a
+pending proposal. Use Command-Z to undo, Command-S to save, Command-O to
+reopen, and Command-E to export SVG (the `docs/example.svg` file is a rendered
+illustration, not a reopenable board; reopenable fixtures live in
+`tests/fixtures/m6_legacy/`).
 
-To correct a proposal, start a fresh request before approving. To remove the last accepted arrow, use **Undo**. See [Commands](docs/COMMANDS.md) for limits.
+**What you will see**
 
-<a id="trying-the-m2-meeting-board"></a>
+- **Grid on** / **Grid off** toggles the dotted canvas. It is view-only and
+  never edits the board.
+- **About** shows the build identity and offers **Copy Build ID** and
+  **Copy Receipt** (a content-free diagnostic receipt: no commands, audio or
+  board content).
+- **Present** (⌘⇧P) switches between the presentation view and the editing
+  view; **Fit** (⌘0) fits the diagram in the window, and ⌘= / ⌘− zoom in and
+  out. Shift-⌘Z redoes an undone change.
+- When a link cannot fit, a **re-layout preview sheet** shows the moves it
+  proposes, only for automatically placed boxes. Manually placed boxes never
+  move, the board is retained until you release **Approve**, and one Undo
+  restores everything.
 
-## Editing and sharing the board
+See [Commands](docs/COMMANDS.md) for the supported workflow. The Python worker
+and Swift speech helper are internal processes of this app, not alternate
+products or launch modes. Historical milestone records remain in `docs/`;
+they do not describe additional runnable candidates.
 
-These controls work on the same board. Drag boxes to reposition them; arrows stay attached. Scroll to zoom, Command-0 to fit, and Command-Shift-P to toggle presentation mode. Command-Z undoes an edit; Command-Shift-Z redoes it. Command-S saves a local editable board, Command-O reopens it, and Command-E exports SVG.
+## Checks
 
-## Evidence and current status
+```sh
+.venv/bin/python -B -m unittest discover -s tests
+```
 
-The M3 checkpoint (`e647d3c`) ships one Gemma-first drawing path. At that checkpoint, **264 software tests** passed, and the [public native smoke check](docs/evidence/m3/runtime/single-launch-native-public.json) passed **16/16** with real Gemma. The [earlier sealed native evaluation](docs/evidence/m3/runtime/experiment-d-semantic-matrix-native-v3.json) still stands at **16/20** with no wrong edits; the public smoke did not rerun or replace it. Both runs used typed input and injected finalized English transcripts, not the physical microphone. The earlier microphone pilot was qualitative; [formal acoustic and meeting acceptance](docs/M2-ACCEPTANCE.md) remains separate.
+The default suite skips six opt-in tests. Enable them explicitly with
+`DRAWVOICE_TEST_M6_PUBLIC_MATRIX=1`, `DRAWVOICE_TEST_M6_NATIVE=1`,
+`DRAWVOICE_TEST_M6_NATIVE_MATRIX=1`, `DRAWVOICE_TEST_M6_GEOMETRY=1`,
+`DRAWVOICE_TEST_M6_PRIVATE_NATIVE=1`, `DRAWVOICE_TEST_GRID_GL=1`; none loads a
+model or opens a window unless its name says native.
 
-The local [M5 candidate](docs/MILESTONES.md#m5--draw-and-revise-a-system-from-connected-speech) builds on the [M4 technical box checkpoint](docs/M4-CHANGELOG.md). Native acceptance remains open. See the [build log](docs/BUILD-LOG.md) for results and limitations.
+Software tests use injected replies and transcripts. They do not establish
+physical microphone or meeting acceptance. See [the build log](docs/BUILD-LOG.md)
+and [physical acceptance record](docs/M2-ACCEPTANCE.md) for scope and evidence.

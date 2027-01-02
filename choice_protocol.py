@@ -1,19 +1,11 @@
-"""Inert proof of endpoint-choice custody. No application or inference integration.
-
-Only closed typed operands or one exact, bounded voice-stem sentence
-are in scope, never ASR quotes or arbitrary natural-name prefixes. This module never authors an operation,
-schedules a worker, applies a stage, or produces acceptance evidence.
-"""
+"""Owned exact-label choice and binding for the current Gemma operation."""
 from dataclasses import dataclass
 import re
 import json
-from drawvoice.endpoint_transport import AuthoredConnect, AuthoredWorkerFence, ExactExistingConnect
-from drawvoice.gemma_wire import ENDPOINT_VOICE_SENTENCE, exact_existing_literals, endpoint_id
-
+from drawvoice.endpoint_transport import AuthoredConnect,AuthoredWorkerFence,ExactExistingConnect
+from drawvoice.gemma_wire import ENDPOINT_VOICE_SENTENCE,exact_existing_literals,endpoint_id
 _OPERAND = r"([A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*)(\*)?"
-_CLOSED = re.compile(rf'"{_OPERAND}" sends requests to "{_OPERAND}"\.?')
-_VOICE = ENDPOINT_VOICE_SENTENCE
-_ROLES = ("source", "target")
+_ROLES = ("source","target")
 
 
 class Refuse(ValueError):
@@ -50,17 +42,6 @@ class Slot:
     unresolved: bool
 
 
-@dataclass(frozen=True)
-class FreshCall:
-    """Data-only callback ticket. The native owner would bind the real request ID."""
-    origin: str
-    scope: Scope
-    transcript: str
-    source: tuple[str, str]
-    target: tuple[str, str]
-    own_request: str
-
-
 @dataclass(frozen=True, slots=True, init=False)
 class BoundAuthoredConnect:
     """One immutable human binding of a previously model-authored opcode."""
@@ -95,52 +76,31 @@ class BoundAuthoredConnect:
                 and e["op"]=="connect" and (e["from"],e["to"],e["heads"])==(self.source[0],self.target[0],"end"))
 
 
-def witness_slots(original, scope, *, source, observed=None):
-    typed = _CLOSED.fullmatch(original) if source=="typed" else None
-    voice = _VOICE.fullmatch(original) if source=="voice" else None
-    need(typed is not None or voice is not None)
-    if typed:
-        a,aw,b,bw=typed.groups()
-        flags=(bool(aw),bool(bw))
-        literals=(a+(aw or ""),b+(bw or ""))
-        need(any(flags))
-    else:
-        a,b=voice.groups()
-        if observed is not None:
-            # The transcript comparison vetoes mismatched order/coverage.
-            # Actual lookup uses the two verbatim model operands, not their
-            # regex substitutes. No observed operation means no picker.
-            need(type(observed) is tuple and len(observed)==2 and observed==(a,b))
-            a,b=observed
-        # A stem is eligible only when no exact normalized visible name
-        # occupies that role. The other role must be a unique exact operand.
-        occupied={key(n) for _,n,_ in scope.names}
-        flags=(key(a) not in occupied,key(b) not in occupied)
-        literals=(a,b)
-        need(sum(flags)==1)
-    originals=(a,b)
-    need(all(0<len(n)<=24 for n in originals))
+def witness_slots(original,scope,*,source,observed=None):
+    need(source=="voice")
+    voice=ENDPOINT_VOICE_SENTENCE.fullmatch(original) if type(original) is str else None
+    need(voice is not None)
+    a,b=voice.groups()
+    if observed is not None:
+        need(type(observed) is tuple and len(observed)==2 and observed==(a,b))
+        a,b=observed
+    occupied={key(n) for _,n,_ in scope.names}
+    flags=(key(a) not in occupied,key(b) not in occupied)
+    need(sum(flags)==1)
+    need(all(0<len(n)<=24 for n in (a,b)))
     need(len({i for i,_,_ in scope.names})==len(scope.names))
     counts={}
     for _,name,_ in scope.names:
         counts[key(name)]=counts.get(key(name),0)+1
     slots=[]
-    for role,raw,use_prefix in zip(_ROLES,originals,flags):
-        hits=[]
-        for i,n,k in scope.names:
-            if typed:
-                match=n==raw or (use_prefix and n.startswith(raw+" "))
-            elif use_prefix:
-                match=key(n).startswith(key(raw)+" ")
-            else:
-                match=key(n)==key(raw)
-            if match:
-                hits.append((i,n,k))
+    for role,raw,prefix in zip(_ROLES,(a,b),flags):
+        hits=[(i,n,k) for i,n,k in scope.names if
+              (key(n).startswith(key(raw)+" ") if prefix else key(n)==key(raw))]
         need(all(k=="plain_box" and counts[key(n)]==1 and len(n)<=24
                  and re.fullmatch(_OPERAND,n) is not None and not n.endswith("*") for _,n,k in hits))
-        need(2<=len(hits)<=3 if use_prefix else len(hits)==1)
-        slots.append(Slot(role,tuple((i,n) for i,n,_ in hits),use_prefix))
-    return literals,tuple(slots)
+        need(2<=len(hits)<=3 if prefix else len(hits)==1)
+        slots.append(Slot(role,tuple((i,n) for i,n,_ in hits),prefix))
+    return (a,b),tuple(slots)
 
 
 def exact_existing_witness(original,scope,*,observed=None):
@@ -211,18 +171,7 @@ class ExactExistingBinding:
         return (type(e) is dict and set(e)=={"op","id","from","to","heads","label"}
                 and e["op"]=="connect" and (e["from"],e["to"],e["heads"])==(self.source[0],self.target[0],"end"))
 
-
 class EndpointReview:
-    def __init__(self, original, initial_id, observed_intent, scope, *, source):
-        need(type(observed_intent) is dict)
-        observed=(observed_intent.get("source"),observed_intent.get("target")) if source=="voice" else None
-        names,slots=witness_slots(original,scope,source=source,observed=observed)
-        # A captured model intent must cover the exact complete source text and
-        # both operands in the same direction, with no added operation.
-        need(type(initial_id) is str and initial_id and observed_intent=={
-             "intent":"one directed link","source":names[0],"target":names[1]})
-        self._initialize(original,initial_id,scope,slots)
-
     @classmethod
     def from_authored(cls,operation,scope):
         need(type(operation) is AuthoredConnect and operation.opcode=="CONNECT"
@@ -237,25 +186,12 @@ class EndpointReview:
         review.authored=operation
         return review
 
-    @classmethod
-    def from_voice_role(cls,original,initial_id,model_role,scope):
-        # This is UI display data derived from the original and exact ACKed
-        # board, not a fabricated model payload or any drawable operation.
-        _,slots=witness_slots(original,scope,source="voice")
-        need(type(initial_id) is str and initial_id and type(model_role) is dict and set(model_role)=={"v"})
-        ambiguous=tuple(slot.role for slot in slots if slot.unresolved)
-        need(len(ambiguous)==1 and model_role["v"]==f"choose_{ambiguous[0]}")
-        review=cls.__new__(cls)
-        review._initialize(original,initial_id,scope,slots)
-        return review
-
     def _initialize(self,original,initial_id,scope,slots):
         self.original, self.scope, self.initial_id = original,scope,initial_id
         self.slots = tuple(slots)
         self.painted = None
         self.closed = False
         self.selected = {s.role:s.candidates[0] for s in self.slots if not s.unresolved}
-        self.fresh = None
         self.authored=self._authored_click=None
 
     def rows(self):
@@ -280,7 +216,7 @@ class EndpointReview:
 
     def bind_authored(self,current):
         need(type(self.authored) is AuthoredConnect and not self.closed
-             and self.fresh is None and current==self.scope and self.painted is None
+             and current==self.scope and self.painted is None
              and self._authored_click is not None and set(self.selected)==set(_ROLES))
         op=self.authored
         need(type(op.worker) is AuthoredWorkerFence and op.worker.current())
@@ -303,33 +239,6 @@ class EndpointReview:
         self.cancel()  # one click disposition, no second inference or rebinding
         return bound
 
-    def begin_fresh(self, current, request):
-        need(self.authored is None and not self.closed and self.fresh is None and current==self.scope
-             and set(self.selected)==set(_ROLES) and type(request) is str
-             and request and request!=self.initial_id)
-        a,b = (self.selected[role] for role in _ROLES)
-        need(a[0]!=b[0])
-        self.fresh = FreshCall(self.initial_id,self.scope,self.original,a,b,request)
-        return self.fresh
-
     def cancel(self):
         self.closed=True
         self.painted=None
-
-    def accept_model_observation(self, ticket, current, replied_to, doc, canonical):
-        """Compare the captured fresh Gemma plan and compiled exact identities.
-
-        True could only be the prerequisite to a separately painted arrow
-        preview and approval; it is never a stage or edit.
-        """
-        need(not self.closed and self.fresh is not None and ticket is self.fresh
-             and current==self.scope and replied_to==ticket.own_request)
-        self.cancel()  # one disposition, even on an invalid plan
-        a,b=ticket.source,ticket.target
-        need(canonical==f"CONNECT {a[1]} -> {b[1]}" and type(doc) is dict
-             and set(doc)=={"revision","ops"} and doc["revision"]==current.revision
-             and type(doc["ops"]) is list and len(doc["ops"])==1)
-        e=doc["ops"][0]
-        need(type(e) is dict and set(e)=={"op","id","from","to","heads","label"}
-             and e["op"]=="connect" and (e["from"],e["to"],e["heads"])==(a[0],b[0],"end"))
-        return True

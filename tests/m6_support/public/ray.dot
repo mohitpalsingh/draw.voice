@@ -1,0 +1,25 @@
+// Original schematic: edges mean the labelled relationship, not necessarily an RPC.
+digraph "ray" {
+  rankdir=LR;
+  node [shape=box];
+  "client" [label="HTTP Client"];
+  "proxy" [label="Request Proxy"];
+  "queue" [label="Deployment Queue"];
+  "replica" [label="Model Replicas (stack)"];
+  "controller" [label="Serve Controller"];
+  "autoscale" [label="Autoscaler"];
+  "handle" [label="Deployment Handle"];
+  "gcs" [label="Global Control Store"];
+  "client" -> "proxy" [label="call: inference request"];
+  "proxy" -> "queue" [label="event: enqueue request"];
+  "queue" -> "replica" [label="data: routed request"];
+  "replica" -> "proxy" [label="data: inference result"];
+  "proxy" -> "client" [label="data: HTTP response"];
+  "controller" -> "replica" [label="control: replica lifecycle"];
+  "controller" -> "proxy" [label="control: proxy recovery"];
+  "controller" -> "autoscale" [label="contains: autoscaling logic"];
+  "handle" -> "autoscale" [label="data: queue metrics"];
+  "replica" -> "autoscale" [label="data: replica metrics"];
+  "handle" -> "controller" [label="read: replica discovery"];
+  "controller" -> "gcs" [label="write: control checkpoint"];
+}

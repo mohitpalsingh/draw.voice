@@ -42,7 +42,7 @@ def setup_probe(scene, group_factory=no_native):
                   if isinstance(n, ast.ClassDef) and n.name == 'Canvas')
     ns = source_unit(
         [select(canvas, 'setup')],
-        {'ctl': object(), 'VGroup': group_factory,
+        {'ctl': object(), 'identity': object(), 'VGroup': group_factory,
          'WeakValueDictionary': weakref.WeakValueDictionary},
         'Canvas.setup',
     )

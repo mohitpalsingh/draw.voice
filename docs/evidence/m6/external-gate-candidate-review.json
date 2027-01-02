@@ -1,0 +1,16 @@
+{
+  "schema": "drawvoice.m6.external-gate-candidate-review/v1",
+  "product_source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b",
+  "adapter_freeze_sha256": "3d66fa82c75b6aff2fd6117125249f0831ba461ba807c2c85452a0fcf8ba3ee7",
+  "qa_freeze_sha256": "cd5e4dc65d402ceec7dfe37aa308aa8f4ca8738f68ed760fac9ca48770158a0b",
+  "archive_manifest_sha256": "1e00e7e5b475dbb7aa238f94dc7a64d08d649c08e6e8ba3084d2f2d21c742230",
+  "offline": {
+    "adapter_inert_tests": 155,
+    "qa_inert_tests": 18,
+    "independent_narrow_reviews": "pass"
+  },
+  "native_public_qualification": false,
+  "private_acceptance": false,
+  "release_credit": false,
+  "limitation": "No genuine full public evidence bundle or independently anchored live reviews yet."
+}

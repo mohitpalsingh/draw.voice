@@ -1,0 +1,24 @@
+{
+  "actual_exit_status": 125,
+  "candidate_pin_sha256": "d676d81cd3bb5184c4f3da05bbf611825e6c3aebc88ad2dda830e163fe4d3c17",
+  "failure": "quarantined observation/lifecycle failure",
+  "max_swap_growth_bytes": 0,
+  "native_acceptance": false,
+  "ordinal": 0,
+  "peak_worker_rss_bytes": 3595649024,
+  "raw_evidence": "Local draw.voice m6-qualification/scout-r3-incomplete directory",
+  "raw_sha256": {
+    "initial-observation.json": "2459e5132b18c42ab82ba6e6ab9b1445dc1aa1349f77671ce597660428cb87a6",
+    "initial.png": "46651910b5dc16304d396867bf843a19064e6f9105821f8bfded7e99f463605f",
+    "supervisor.stderr": "97d7f65facbd678669361208820817ed4aa2ddcfd894a59cd95a63288cea95df",
+    "terminal-report.json": "a47045756af9ee8a1690f38cdbd9034bccd00004ca681a6f9d60d1a8dc034e9d"
+  },
+  "release_credit": false,
+  "schema": "drawvoice.m6.public-scout-incomplete/v1",
+  "scope": "One public native scout, not release acceptance. Initial frame accepted; no action receipt scored.",
+  "source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b",
+  "status": 125,
+  "structural_policy_sha256": "43e7d107b56468bea6c5e2ab18ead4365ef4fedb7ee55974f787c6f745b7de20",
+  "watchdog_cleanup_verified": true,
+  "worker_cleanup_verified": true
+}

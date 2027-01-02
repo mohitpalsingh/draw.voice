@@ -1,0 +1,90 @@
+{
+  "id": "netflix",
+  "title": "Open Connect steering versus segment delivery",
+  "source": {
+  "title": "Open Connect Overview",
+  "attribution": "Netflix, Inc.",
+  "location": "https://openconnect.netflix.com/Open-Connect-Overview.pdf",
+  "version": "PDF snapshot, Last-Modified 2026-04-21",
+  "retrieved_utc": "2027-01-01",
+  "raw_sha256": "dbfc6324fab196457ab0f7c5014d8f5e150f2269b6f02db521ecc7121062de3c",
+  "raw_bytes": 326342,
+  "anchors": {
+    "interaction": "Interaction with Client Devices and Netflix AWS Services, pp. 3–5",
+    "playback": "Playback process, numbered steps 1–5, pp. 4–5",
+    "fill": "Monitoring, Maintenance, and Updates, p. 5",
+    "placement": "Open Connect Appliances, pp. 2–3"
+  }
+},
+  "scope": "A peer appliance supplies a fill update; steering chooses an appliance from availability and health. Only the selected appliance delivers video to this client.",
+  "exclusions": "Unpublished service internals, exact origin placement, algorithm details and topology outside the scoped playback.",
+  "nodes": [
+    {"id":"client","label":"Playback Device","aliases":[],"kind":"box","instances":1,"source":"playback"},
+    {"id":"play","label":"Playback Service","aliases":[],"kind":"box","instances":1,"source":"playback"},
+    {"id":"steer","label":"Steering Service","aliases":[],"kind":"box","instances":1,"source":"playback"},
+    {"id":"control","label":"Cache Control","aliases":[],"kind":"box","instances":1,"source":"interaction"},
+    {"id":"oca","label":"Embedded Appliance","aliases":[],"kind":"box","instances":1,"source":"placement"},
+    {"id":"peer","label":"Peer Appliance","aliases":[],"kind":"box","instances":1,"source":"fill"},
+    {"id":"router","label":"BGP Peer","aliases":[],"kind":"box","instances":1,"source":"interaction"},
+    {"id":"isp","label":"ISP Network","aliases":[],"kind":"box","instances":1,"source":"placement"}
+  ],
+  "edges": [
+    {"id":"r1","from":"client","to":"play","relation":"call","source":"playback","caption":"playback request"},
+    {"id":"r2","from":"router","to":"oca","relation":"data","source":"interaction","caption":"routing updates"},
+    {"id":"r3","from":"oca","to":"control","relation":"data","source":"interaction","caption":"health and inventory"},
+    {"id":"r4","from":"control","to":"steer","relation":"data","source":"playback","caption":"cache status"},
+    {"id":"r5","from":"steer","to":"play","relation":"data","source":"playback","caption":"appliance URLs"},
+    {"id":"r6","from":"play","to":"client","relation":"data","source":"playback","caption":"playback URLs"},
+    {"id":"r7","from":"client","to":"oca","relation":"call","source":"interaction","caption":"segment request"},
+    {"id":"r8","from":"oca","to":"client","relation":"data","source":"playback","caption":"video bytes"},
+    {"id":"r9","from":"control","to":"oca","relation":"control","source":"interaction","caption":"fill policy"},
+    {"id":"r10","from":"peer","to":"oca","relation":"data","source":"fill","caption":"media fill"},
+    {"id":"r11","from":"isp","to":"oca","relation":"contains","source":"placement","caption":"embedded appliance"}
+  ],
+  "critical_paths": [["oca","control","steer","play","client"],["peer","oca","client"]],
+  "forbidden": [["steer","client"],["play","oca"]],
+  "scripts": {
+    "forward": [
+      {"op":"node","ref":"client","mode":"Commands","approval":false,"text":"Draw a box labelled Playback Device."},
+      {"op":"node","ref":"play","mode":"Commands","approval":false,"text":"Draw a box labelled Playback Service."},
+      {"op":"edge","ref":"r1","mode":"Commands","approval":true,"text":"Connect Playback Device to Playback Service with the caption \"call: playback request\"."},
+      {"op":"edge","ref":"r6","mode":"Commands","approval":true,"text":"Connect Playback Service to Playback Device with the caption \"data: playback URLs\"."},
+      {"op":"node","ref":"steer","mode":"Commands","approval":false,"text":"Draw a box labelled Steering Service."},
+      {"op":"edge","ref":"r5","mode":"Commands","approval":true,"text":"Connect Steering Service to Playback Service with the caption \"data: appliance URLs\"."},
+      {"op":"node","ref":"control","mode":"Commands","approval":false,"text":"Draw a box labelled Cache Control."},
+      {"op":"edge","ref":"r4","mode":"Commands","approval":true,"text":"Connect Cache Control to Steering Service with the caption \"data: cache status\"."},
+      {"op":"node","ref":"oca","mode":"Commands","approval":false,"text":"Draw a box labelled Embedded Appliance."},
+      {"op":"edge","ref":"r3","mode":"Commands","approval":true,"text":"Connect Embedded Appliance to Cache Control with the caption \"data: health and inventory\"."},
+      {"op":"edge","ref":"r7","mode":"Commands","approval":true,"text":"Connect Playback Device to Embedded Appliance with the caption \"call: segment request\"."},
+      {"op":"edge","ref":"r8","mode":"Commands","approval":true,"text":"Connect Embedded Appliance to Playback Device with the caption \"data: video bytes\"."},
+      {"op":"edge","ref":"r9","mode":"Commands","approval":true,"text":"Connect Cache Control to Embedded Appliance with the caption \"control: fill policy\"."},
+      {"op":"node","ref":"peer","mode":"Commands","approval":false,"text":"Draw a box labelled Peer Appliance."},
+      {"op":"edge","ref":"r10","mode":"Commands","approval":true,"text":"Connect Peer Appliance to Embedded Appliance with the caption \"data: media fill\"."},
+      {"op":"node","ref":"router","mode":"Commands","approval":false,"text":"Draw a box labelled BGP Peer."},
+      {"op":"edge","ref":"r2","mode":"Commands","approval":true,"text":"Connect BGP Peer to Embedded Appliance with the caption \"data: routing updates\"."},
+      {"op":"node","ref":"isp","mode":"Commands","approval":false,"text":"Draw a box labelled ISP Network."},
+      {"op":"edge","ref":"r11","mode":"Commands","approval":true,"text":"Connect ISP Network to Embedded Appliance with the caption \"contains: embedded appliance\"."}
+    ],
+    "alternate": [
+      {"op":"node","ref":"isp","mode":"Commands","approval":false,"text":"Add a box named ISP Network."},
+      {"op":"node","ref":"router","mode":"Commands","approval":false,"text":"Make a box called BGP Peer."},
+      {"op":"node","ref":"peer","mode":"Commands","approval":false,"text":"Add a box named Peer Appliance."},
+      {"op":"node","ref":"oca","mode":"Commands","approval":false,"text":"Make a box called Embedded Appliance."},
+      {"op":"edge","ref":"r11","mode":"Commands","approval":true,"text":"Draw an arrow into Embedded Appliance from ISP Network and caption it \"contains: embedded appliance\"."},
+      {"op":"edge","ref":"r10","mode":"Commands","approval":true,"text":"Draw an arrow into Embedded Appliance from Peer Appliance and caption it \"data: media fill\"."},
+      {"op":"edge","ref":"r2","mode":"Commands","approval":true,"text":"Draw an arrow into Embedded Appliance from BGP Peer and caption it \"data: routing updates\"."},
+      {"op":"node","ref":"control","mode":"Commands","approval":false,"text":"Add a box named Cache Control."},
+      {"op":"edge","ref":"r9","mode":"Commands","approval":true,"text":"Draw an arrow into Embedded Appliance from Cache Control and caption it \"control: fill policy\"."},
+      {"op":"edge","ref":"r3","mode":"Commands","approval":true,"text":"Draw an arrow into Cache Control from Embedded Appliance and caption it \"data: health and inventory\"."},
+      {"op":"node","ref":"steer","mode":"Commands","approval":false,"text":"Make a box called Steering Service."},
+      {"op":"edge","ref":"r4","mode":"Commands","approval":true,"text":"Draw an arrow into Steering Service from Cache Control and caption it \"data: cache status\"."},
+      {"op":"node","ref":"play","mode":"Commands","approval":false,"text":"Add a box named Playback Service."},
+      {"op":"edge","ref":"r5","mode":"Commands","approval":true,"text":"Draw an arrow into Playback Service from Steering Service and caption it \"data: appliance URLs\"."},
+      {"op":"node","ref":"client","mode":"Commands","approval":false,"text":"Make a box called Playback Device."},
+      {"op":"edge","ref":"r8","mode":"Commands","approval":true,"text":"Draw an arrow into Playback Device from Embedded Appliance and caption it \"data: video bytes\"."},
+      {"op":"edge","ref":"r7","mode":"Commands","approval":true,"text":"Draw an arrow into Embedded Appliance from Playback Device and caption it \"call: segment request\"."},
+      {"op":"edge","ref":"r6","mode":"Commands","approval":true,"text":"Draw an arrow into Playback Device from Playback Service and caption it \"data: playback URLs\"."},
+      {"op":"edge","ref":"r1","mode":"Commands","approval":true,"text":"Draw an arrow into Playback Service from Playback Device and caption it \"call: playback request\"."}
+    ]
+  }
+}

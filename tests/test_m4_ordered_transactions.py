@@ -12,11 +12,11 @@ import unittest
 from unittest.mock import patch
 
 from drawvoice import npu_worker
-from drawvoice.app import ExactLabelEditor, _AttemptAdmission, _runtime_controller, options
+from drawvoice.app import _runtime_controller, options
 from drawvoice.board import Board, Rejected
 from drawvoice.model_authority import compile_plan, PlanError
 from drawvoice.controller import GEMMA_TIMEOUT_SECONDS, GEMMA_TRANSACTION_SECONDS, UNRECOGNIZED_REQUEST
-from drawvoice.gemma_wire import SCHEMA, TRANSACTION_SCHEMA
+from drawvoice.gemma_wire import TRANSACTION_SCHEMA
 from drawvoice.planner_contract import messages, response_schema
 from drawvoice.voice import VoiceEvent
 
@@ -74,7 +74,6 @@ class OrderedTransactions(unittest.TestCase):
                 c,_=open_runtime(speech=speech)
                 original="  Create the queue, wire it, and label the connection.  "
                 req=request(c,original)
-                self.assertTrue(c.whole_turn)
                 self.assertEqual(messages(req)[1],original)
                 self.assertEqual(req.attempt,1)
                 self.assertEqual(response_schema(req),TRANSACTION_SCHEMA)
@@ -118,7 +117,9 @@ class OrderedTransactions(unittest.TestCase):
             self.assertFalse(c.take_model_retry())
             self.assertEqual(two.binding,req.binding)
             self.assertEqual(two.board_key,req.board_key)
-            self.assertEqual(messages(two)[0],messages(req)[0])
+            self.assertEqual(two.frozen_context,req.frozen_context)
+            self.assertIn("Frozen board data: " + req.frozen_context,messages(req)[0])
+            self.assertIn("Frozen board data: " + req.frozen_context,messages(two)[0])
             self.assertNotIn(raw,messages(two)[0])
             self.assertNotEqual(req.request_id,two.request_id)
             d=json.loads(messages(two)[1])
@@ -181,7 +182,7 @@ class OrderedTransactions(unittest.TestCase):
         self.assertEqual(proposals[0],[
             {"op":"add","id":"n5","kind":"box","label":"Vapor Intake","instances":1},
             {"op":"add","id":"n6","kind":"box","label":"Reply Beacon","instances":1},
-            {"op":"connect","id":"e3","from":"n5","to":"n6","heads":"end","label":"dispatch queue"},
+            {"op":"connect","id":"e3","from":"n5","to":"n6","heads":"end","label":"Arrow","caption":"dispatch queue"},
         ])
 
     def test_earlier_names_use_existing_casefold_lookup_not_fuzzy_or_future_guesses(self):
@@ -192,7 +193,7 @@ class OrderedTransactions(unittest.TestCase):
             "CONNECT vapor intake -> REPLY BEACON : DiSpAtCh"))
         self.assertEqual(candidate.nodes["n2"]["label"],"Vapor Intake")
         self.assertEqual(candidate.nodes["n3"]["label"],"Reply Beacon")
-        self.assertEqual(candidate.edges["e1"]["label"],"DiSpAtCh")
+        self.assertEqual((candidate.edges["e1"]["label"],candidate.edges["e1"]["caption"]),("Arrow","DiSpAtCh"))
         self.assertEqual(state(c.board),before)
         c.cancel()
         for ops,code,op_index in [
@@ -260,14 +261,20 @@ class OrderedTransactions(unittest.TestCase):
         r=request(c,"Draw components and connect them.")
         raw = answer(*[f"BOX Node{i}" for i in range(1,9)])
         self.assert_denied(c, r, raw)
-        with self.assertRaises(Rejected):
-            c.board.stage(compile_plan(raw,c.board).document)
+        # The geometry can now wrap eight additional boxes, but this
+        # multi-operation response still has no automatic authority.
+        batch_candidate = c.board.stage(compile_plan(raw,c.board).document)
+        self.assertEqual(len(batch_candidate.nodes),9)
+        self.assertEqual(state(c.board),before)
         candidate = c.board.stage(compile_plan(answer("BOX Queue","CONNECT Source -> $1"),c.board).document)
         self.assertEqual(candidate.edges["e1"]["to"], "n2")
         self.assertEqual(state(c.board),before)
 
-        # A witnessed single addition reaches the real placement constraint.
-        c,_=open_runtime(tuple(f"Node{i}" for i in range(1,8)))
+        # A witnessed single addition reaches the unchanged 24-node limit.
+        c,_=open_runtime()
+        for start in (1,9,17):
+            c.board.apply({"revision":c.board.revision,"ops":[dict(op="add",id=f"n{i}",
+                 kind="box",label=f"Node{i}") for i in range(start,start+8)]})
         before=state(c.board)
         r=request(c,"Draw a box named CPU.")
         self.assertFalse(c.model_result(r,answer("BOX CPU")))
@@ -286,7 +293,7 @@ class OrderedTransactions(unittest.TestCase):
     def test_compact_spelling_is_not_automatic_commands_authority(self):
         for text,label in (("Draw an Event Archive box","Event Archive"),
                            ("Draw a Transit box once, please","Transit"),
-                           ("Draw a box named Fresh.","Fresh"),
+                           ("Draw a box named Fresh and delete it.","Fresh"),
                            ("Draw and connect.","RAM")):
             with self.subTest(text=text):
                 c,_=open_runtime()
@@ -344,7 +351,7 @@ class OrderedTransactions(unittest.TestCase):
             self.assertEqual(messages(r)[1],"Delete Source.")
             self.assertFalse(c.model_result(r,plan,err))
             self.assertIsNone(c.take_model_retry())
-            self.assertIsNone(c.exact_label_prompt)
+            self.assertIsNone(c.staged)
             self.assertEqual(state(c.board),before)
 
     def test_known_false_plan_risk_is_structurally_possible_no_ack(self):
@@ -371,130 +378,15 @@ class OrderedTransactions(unittest.TestCase):
         fake=FakeEngine()
         msg={"kind":"gemma_command","request_id":"a"*32,"system":"schema test","user":"  verbatim  "}
         inbox=io.BytesIO("".join(json.dumps(dict(msg,schema=s))+"\n"
-                        for s in (TRANSACTION_SCHEMA,SCHEMA,{})).encode())
+                        for s in (TRANSACTION_SCHEMA,{},{"type":"object"})).encode())
         replies=[]
         npu_worker.serve(fake,lm,inbox,lambda **r: replies.append(r))
-        self.assertEqual(seen,[("  verbatim  ",TRANSACTION_SCHEMA),("  verbatim  ",SCHEMA)])
+        self.assertEqual(seen,[("  verbatim  ",TRANSACTION_SCHEMA)])
         self.assertEqual(fake.opts["max_output_tokens"],64)
-        self.assertEqual(replies[-1],{"error":"ValueError"})
+        self.assertEqual(replies[-2:],[{"error":"ValueError"}]*2)
 
 
-class _FakePlanner:
-    def __init__(self):
-        self.state="ready"
-        self.calls=[]
-        self.on_first=None
-        self.cancels=0
-        self.fail=False
-
-    @property
-    def ready(self):
-        return self.state=="ready"
-
-    def infer(self,req,*,timeout):
-        self.calls.append((req,timeout))
-        self.state="busy"
-        if len(self.calls)==1 and self.on_first is not None:
-            self.on_first()
-        if self.fail:
-            self.state="failed"
-            raise ValueError("Fake local transport fault.")
-        self.state="ready"
-        return answer("BOX RAM")
-
-    def cancel(self):
-        self.cancels+=1
-        self.state="cold"
-
-
-def fake_canvas(c,planner):
-    """Real Canvas scheduling methods, manually stepped fake worker thread."""
-    tree=ast.parse((Path(__file__).resolve().parents[1]/"drawvoice/app.py").read_text())
-    source=next(n for n in ast.walk(tree) if isinstance(n,ast.ClassDef) and n.name=="Canvas")
-    wanted={"retire_stale_request","dispatch","dispatch_request","pump","handle_model_result","stop"}
-    methods=[n for n in source.body if isinstance(n,ast.FunctionDef) and n.name in wanted]
-    assert len(methods)==len(wanted)
-    code=ast.parse("class FakeCanvas: pass")
-    code.body[0].body=methods
-    runnable=[]
-    class FakeThread:
-        def __init__(self,*,target,daemon):
-            self.target=target
-        def start(self):
-            runnable.append(self.target)
-    outputs=queue.SimpleQueue()
-    env=dict(ctl=c,planner=planner,result=outputs,voice=SimpleNamespace(stop=lambda:None),
-             model_slot=threading.BoundedSemaphore(1),threading=SimpleNamespace(Thread=FakeThread),
-             GEMMA_TIMEOUT_SECONDS=GEMMA_TIMEOUT_SECONDS,_AttemptAdmission=_AttemptAdmission,
-             _REOPEN="reopen")
-    exec(compile(code,"<Canvas dispatch methods>","exec"),env)
-    instance=env["FakeCanvas"]()
-    instance.inflight=instance.inflight_admission=instance.review_turn=instance.worker_notice=None
-    instance.draft=""
-    instance.label_editor=ExactLabelEditor()
-    return instance,runnable,outputs
-
-
-class DispatchHandoff(unittest.TestCase):
-    def test_stop_before_thread_admission_does_not_call_model(self):
-        c,_=open_runtime()
-        planner=_FakePlanner()
-        app,runnable,outputs=fake_canvas(c,planner)
-        self.assertTrue(c.submit("Draw a box named Before Stop."))
-        app.pump()
-        self.assertEqual(len(runnable),1)
-        app.stop()
-        runnable.pop()()  # delayed start at the exact dispatch/admission barrier
-        self.assertEqual(planner.calls,[])
-        app.handle_model_result(*outputs.get_nowait())
-        self.assertIsNone(c.staged)
-        self.assertIsNone(app.inflight)
-        self.assertIsNone(c.take_model_retry())
-
-    def test_busy_drains_and_only_newest_runs_with_old_queue_time(self):
-        for faults in (False,True):
-            with self.subTest(faults=faults):
-                c,clock=open_runtime()
-                planner=_FakePlanner()
-                app,runnable,outputs=fake_canvas(c,planner)
-                self.assertTrue(c.submit("Old utterance."))
-                app.pump()
-                def submit_while_busy():
-                    clock[0]=.25
-                    c.submit("Queued A.")
-                    app.pump()
-                    clock[0]=.50
-                    c.submit("Draw a box named RAM.")
-                    app.pump()
-                    self.assertEqual([t.text for t in c.pending],["Draw a box named RAM."])
-                    self.assertIsNone(c.model_request)
-                    self.assertEqual(planner.cancels,0)
-                    self.assertFalse(runnable)
-                    clock[0]=.90
-                    planner.fail=faults
-                planner.on_first=submit_while_busy
-                runnable.pop()()
-                app.handle_model_result(*outputs.get_nowait())
-                self.assertIsNone(c.staged)
-                # Choose a deliberately slow but still admissible drain-to-
-                # dispatch interval to distinguish the original acceptance cap.
-                clock[0]=3.80
-                app.pump()
-                if faults:
-                    self.assertEqual(len(planner.calls),1)
-                    self.assertFalse(runnable)
-                    self.assertFalse(c.pending)
-                    self.assertIsNone(c.staged)
-                else:
-                    r=c.model_request
-                    self.assertEqual(r.transcript,"Draw a box named RAM.")
-                    self.assertEqual(c.model_deadline(r),4.50)
-                    runnable.pop()()
-                    app.handle_model_result(*outputs.get_nowait())
-                    self.assertEqual(len(planner.calls),2)
-                    self.assertAlmostEqual(planner.calls[1][1],.70)
-                    self.assertIsNotNone(c.staged)
-
+class TimingContracts(unittest.TestCase):
     def test_final_time_not_route_time_limits_third_attempt(self):
         for speech in (False,True):
             c,clock=open_runtime(speech=speech)

@@ -223,18 +223,15 @@ class DeferredGLReclamation(unittest.TestCase):
         t.start(); t.join(); self.assertIsNone(f.ctx.gc_mode)
         self.assertIsNone(f.c._render_gc_binding)
 
-    def test_after_completed_tick_before_observer_and_exit_drain(self):
+    def test_completed_tick_is_reclaimed_before_exit(self):
         f=Fixture(); seen=[]
         def tick():
             f.trace.extend(('draw','swap','ack/rollback-done'))
-            f.ctx.objects.append(f.raw())
-        def observer(c):
-            f.trace.append('observer')
             f.ctx.objects.append(h:=f.raw()); seen.append(h)
-            c.quit_interaction = True
-        f.c.tick=tick; f.observer=observer
+            f.c.quit_interaction=True
+        f.c.tick=tick
         f.c.interact()
-        self.assertEqual(f.trace,['dispatch','draw','swap','ack/rollback-done','release','observer','release'])
+        self.assertEqual(f.trace,['dispatch','draw','swap','ack/rollback-done','release'])
         self.assertEqual(seen[0].released,1)
 
     def test_cancel_after_dispatch_does_not_run_a_new_tick(self):

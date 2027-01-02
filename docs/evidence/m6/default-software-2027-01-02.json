@@ -1,0 +1,17 @@
+{
+  "checkout_files_unchanged_after_run": true,
+  "command": "python -B -X pycache_prefix=/dev/null -m unittest discover -s tests -v",
+  "discovered": 396,
+  "elapsed_seconds": 15.731,
+  "environment": "Isolated snapshot, temporary HOME/TMP, native opt-ins disabled",
+  "errors": 0,
+  "exit_code": 0,
+  "failures": 0,
+  "log_sha256": "f7760d0de5d3f62b0f948b31fc1eab7a2c6d586f9ef351570fb584a307d2514a",
+  "passed": 390,
+  "scope": "Default software suite only; not native, model, microphone, or release acceptance",
+  "skipped": 6,
+  "snapshot_file_count": 136,
+  "snapshot_manifest_sha256": "922f8e092db85aefb801249c219652295d27f0dc93617b3e69147b0d3cb144d6",
+  "source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b"
+}

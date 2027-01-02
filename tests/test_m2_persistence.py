@@ -49,13 +49,14 @@ class PersistenceTests(unittest.TestCase):
         save_board(self.path, b)
         raw = self.path.read_text()
         doc = json.loads(raw)
-        self.assertEqual(set(doc), {"format","version","revision","last","next_ids","next_labels","nodes","edges"})
+        self.assertEqual(set(doc), {"format","version","revision","last","next_ids","next_labels","nodes","edges","auto_nodes"})
         self.assertNotIn("SECRET", raw)
         self.assertEqual(b.history, before_history)
         self.assertTrue(b.redo_history)
         self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
         restored = load_board(self.path)
         self.assertEqual(restored.snapshot(), before_snapshot)
+        self.assertEqual(restored.auto_nodes,b.auto_nodes)
         self.assertEqual(list(restored.nodes), ["n8", "n2"])
         self.assertEqual(restored.next_ids, {"n": 23, "e": 6})
         self.assertEqual((restored.history, restored.redo_history), ([], []))
@@ -115,7 +116,9 @@ class PersistenceTests(unittest.TestCase):
         save_board(self.path, b)
         original = json.loads(self.path.read_text())
         patches = [
-            ("unknown_version", lambda d: d.update(version=3)),
+            ("unknown_version", lambda d: d.update(version=5)),
+            ("missing_auto_provenance", lambda d: d.pop("auto_nodes")),
+            ("bad_auto_provenance", lambda d: d.update(auto_nodes=["missing"])),
             ("wrong_format", lambda d: d.update(format="other")),
             ("bool_version", lambda d: d.update(version=True)),
             ("nonint_rev", lambda d: d.update(revision=1.5)),

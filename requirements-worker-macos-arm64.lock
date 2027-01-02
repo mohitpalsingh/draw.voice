@@ -1,0 +1,12 @@
+# Offline wheelhouse, CPython 3.13, macOS 27+ arm64; see docs/M6-PROVENANCE.md.
+# Platform-specific expected wheel hashes; not hashes of expanded site-packages.
+# CoreAI SDK is the local source-built wheel. Do not silently rebuild or loosen.
+ai-edge-litert-sdk-apple-coreai-nightly==2.6.0.dev20261218 --hash=sha256:a6296bf6ef533a581d35509ca67b6f4c67986c21265d6d8df861e5db8ee1bfd3
+coreai-core==1.0.0 --hash=sha256:c195cad2a9017352023aef1904957a1aa3c47c02f91a95e0133af98b8b1ccc8e
+litert-lm-api-nightly==0.21.0.dev20261217 --hash=sha256:7f857609007c86bdaa64dbf00c51f046297a26746ef905ed0e8e3cde076ac575
+ml-dtypes==0.6.0 --hash=sha256:084dfe51a7ad58b171f05115f8226ed4233a454a1611371947e806e76f0c638d
+numpy==2.5.5 --hash=sha256:e0cf407a83118faf0463ade48a4533982f1737c7c58aac29e08855f7d9ad2977
+pillow==13.0.0 --hash=sha256:f11a3c1358bb3c68012a7b1f41b223c3db9f7bfde90b481df028cfe1c3363313
+psutil==7.2.2 --hash=sha256:1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979
+typing-extensions==4.16.0 --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+yuvio==1.6 --hash=sha256:ed31718a24ef3f4510fd0721262ccd7154d9e075302a001bc671ab64edb7bf55

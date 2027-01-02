@@ -8,11 +8,11 @@ The whole finalized instruction goes to Gemma as typed or transcribed. Gemma ret
 
 ### M5 sequential edits
 
-Start with the [five-step example](../README.md#draw-a-connected-diagram). **Commands** can automatically add one supported technical box at a time. **Describe** shows the connection Gemma proposed. Read the sender and receiver before clicking **Approve**. Starting another request, stopping capture or changing modes invalidates the previous proposal. Switching modes ends the current microphone session.
+Start with the [five-step example](../README.md#draw-a-connected-diagram). **Commands** can automatically add one supported technical box at a time. **Commands** also stages a fixed three-card stack when you ask for a stacked box. **Describe** shows the connection Gemma proposed. Read the sender and receiver before clicking **Approve**. Starting another request, stopping capture or changing modes invalidates the previous proposal. Switching modes ends the current microphone session. If a link cannot fit, the app may show a preview of moving only automatically placed boxes; manually placed boxes never move, the board is retained until you release **Approve**, and one Undo restores everything.
 
 Use exact visible names. If the request is unclear, repeat it as a single statement. A partial transcript cannot add a box or an arrow. Use Command-Z to undo the last accepted change, Command-S to save, Command-O to reopen and Command-E to export SVG.
 
-The local candidate retires the rules-based CLI. It exits without reading input or writing an SVG. Use the native app for drawing and export. Automatic batches, arbitrary labels, captions and general meeting speech remain unverified.
+The native app is the only interface. There is no drawing CLI: earlier experimental command-line drafts are archived, not shipped. Automatic batches, arbitrary labels, captions and general meeting speech remain unverified.
 
 ### Historical M4 development contract
 

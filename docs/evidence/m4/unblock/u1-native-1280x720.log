@@ -1,0 +1,22 @@
+$WORKSPACE/draw.voice/.venv/lib/python3.13/site-packages/manimlib/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[13:08:01] WARNING  ~/.matplotlib is not a      __init__.py:577
+                    writable directory                                          
+           WARNING  Matplotlib created a temporary cache         __init__.py:596
+                    directory at                                                
+                    /var/folders/cb/46rhhm2x1mg34b2ky4pdj4bc0000                
+                    gq/T/matplotlib-8y83cn5u because there was                  
+                    an issue with the default path                              
+                    (~/.matplotlib); it is                     
+                    highly recommended to set the MPLCONFIGDIR                  
+                    environment variable to a writable                          
+                    directory, in particular to speed up the                    
+                    import of Matplotlib and to better support                  
+                    multiprocessing.                                            
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	~/.cache/fontconfig
+	~/.fontconfig
+[13:08:06] WARNING  Matplotlib is building the font cache;  font_manager.py:1249
+                    this may take a moment.                                     

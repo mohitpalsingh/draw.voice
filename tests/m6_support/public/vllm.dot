@@ -1,0 +1,25 @@
+// Original schematic: edges mean the labelled relationship, not necessarily an RPC.
+digraph "vllm" {
+  rankdir=LR;
+  node [shape=box];
+  "client" [label="Inference Client"];
+  "api" [label="API Server"];
+  "core" [label="Engine Core"];
+  "schedule" [label="Scheduler"];
+  "cache" [label="KV Cache Manager"];
+  "worker" [label="GPU Worker"];
+  "runner" [label="Model Runner"];
+  "gpu" [label="GPU"];
+  "client" -> "api" [label="call: inference request"];
+  "api" -> "client" [label="data: token stream"];
+  "api" -> "core" [label="call: engine request"];
+  "core" -> "api" [label="data: inference result"];
+  "core" -> "schedule" [label="contains: scheduler module"];
+  "core" -> "cache" [label="contains: cache management"];
+  "schedule" -> "cache" [label="control: block allocation"];
+  "core" -> "worker" [label="control: execution dispatch"];
+  "worker" -> "core" [label="data: step result"];
+  "worker" -> "runner" [label="contains: model runner"];
+  "worker" -> "gpu" [label="control: device ownership"];
+  "runner" -> "gpu" [label="call: forward pass"];
+}

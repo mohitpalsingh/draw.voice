@@ -1,0 +1,99 @@
+{
+  "scope": "public model-injected controller/geometry/Undo/SVG/reopen; not live acceptance",
+  "source_sha256": "ce53e077f80f1908babdaab72fe3d527af41b54c011f4b9f5345ce8733d35234",
+  "scheduled_cells": 48,
+  "passed_cells": 40,
+  "failed_cells": [
+    {
+      "design": "stripe",
+      "order": "forward",
+      "channel": "typed",
+      "logical_size": [
+        800,
+        450
+      ],
+      "turn": 24,
+      "reason": "layout-fit"
+    },
+    {
+      "design": "stripe",
+      "order": "forward",
+      "channel": "typed",
+      "logical_size": [
+        1280,
+        720
+      ],
+      "turn": 24,
+      "reason": "layout-fit"
+    },
+    {
+      "design": "stripe",
+      "order": "forward",
+      "channel": "injected_final",
+      "logical_size": [
+        800,
+        450
+      ],
+      "turn": 24,
+      "reason": "layout-fit"
+    },
+    {
+      "design": "stripe",
+      "order": "forward",
+      "channel": "injected_final",
+      "logical_size": [
+        1280,
+        720
+      ],
+      "turn": 24,
+      "reason": "layout-fit"
+    },
+    {
+      "design": "stripe",
+      "order": "alternate",
+      "channel": "typed",
+      "logical_size": [
+        800,
+        450
+      ],
+      "turn": 23,
+      "reason": "layout-fit"
+    },
+    {
+      "design": "stripe",
+      "order": "alternate",
+      "channel": "typed",
+      "logical_size": [
+        1280,
+        720
+      ],
+      "turn": 23,
+      "reason": "layout-fit"
+    },
+    {
+      "design": "stripe",
+      "order": "alternate",
+      "channel": "injected_final",
+      "logical_size": [
+        800,
+        450
+      ],
+      "turn": 23,
+      "reason": "layout-fit"
+    },
+    {
+      "design": "stripe",
+      "order": "alternate",
+      "channel": "injected_final",
+      "logical_size": [
+        1280,
+        720
+      ],
+      "turn": 23,
+      "reason": "layout-fit"
+    }
+  ],
+  "test_exit_status": 1,
+  "elapsed_seconds": 35.076,
+  "log_sha256": "50a107b01a895b041bf22331d9efad706a2d8d2ecca88bc0d2a7705cb85f5974"
+}

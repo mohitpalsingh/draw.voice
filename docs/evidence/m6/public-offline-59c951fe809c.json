@@ -1,0 +1,26 @@
+{
+  "default": {
+    "failed": 0,
+    "log_sha256": "f5d1321da0ba325262df9ebbd816b185351b49cd1e661c030a5f90e9a8c2f10f",
+    "skipped": 6,
+    "tests": 388
+  },
+  "offscreen_grid": {
+    "log_sha256": "ac016476a3f074067f2f1da89636bc6e2a791990b7a481985d1699d3a98ebc4e",
+    "passed": 6,
+    "tests": 6
+  },
+  "prior_failed_injected_log_sha256": "ea2e490ca5fc706aefb560d9204caa2a731842eb39b53c619b289f46e83586fc",
+  "public_injected": {
+    "configurations": 48,
+    "elapsed_seconds": 47.884,
+    "failed": 0,
+    "fixture_manifest_sha256": "69f5f7cdb36be1ede29feb0971267f3c67eba4fbdc70a98dbcad090c4de9be41",
+    "log_sha256": "be11c5f579a5c86140d51712081c281f9beedab3c1d5026b9aeb81cbea45b7f2",
+    "passed": 48
+  },
+  "route_delta_sha256": "53fcf10879e6f1a1dc3d021298a899e143f7bcd5dbe690326e48de6be548bc78",
+  "schema": "drawvoice.m6.public-offline-checkpoint/v1",
+  "scope": "Offline software and injected graph/geometry checks only; no native or live-model acceptance.",
+  "source_sha256": "59c951fe809c5e2e2a8b5c873bfd5bd589b6aa895794c6867b9b50b4fb682e59"
+}

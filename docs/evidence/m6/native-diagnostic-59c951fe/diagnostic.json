@@ -1,0 +1,14 @@
+{
+  "artifact_inventory_sha256": "b572927e3aa8ed36d474fb16e4345c024264d22521908b14f94dc4aacf80dd75",
+  "cell": "youtube/forward/typed/800x450",
+  "diagnosis": "The renderer legitimately wrapped Transcoding Workers into two lines plus \u00d73. The test verifier incorrectly required one unwrapped text object.",
+  "failure": "frame-capture",
+  "frame_sha256": "47e64d1672621ffc7e80778972200e781a58696bba242442999fc3dcd31645fb",
+  "release_credit": false,
+  "report_sha256": "2d5a986e7f0c4763deb8b74e0b29a707e6f483e5c94d479fbb548845b441b4bb",
+  "schema": "drawvoice.m6.public-native-diagnostic/v1",
+  "scope": "Hash-identical disposable source snapshot, real local Gemma, typed public journey. No physical microphone.",
+  "source_sha256": "59c951fe809c5e2e2a8b5c873bfd5bd589b6aa895794c6867b9b50b4fb682e59",
+  "watchdog_cleanup_verified": true,
+  "worker_cleanup_verified": true
+}

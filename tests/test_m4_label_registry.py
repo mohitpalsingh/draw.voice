@@ -44,8 +44,11 @@ class RegistryTests(unittest.TestCase):
     def test_cross_type_collision_and_normalized_lookup(self):
         b = Board()
         publish(b, "BOX API  Gateway", "STACK Workers", "CONNECT api gateway -> workers : Jobs")
-        for ops in [("BOX jobs",), ("STACK API Gateway",), ("CONNECT Workers -> API Gateway : JOBS",),
-                    ("RENAME Workers : Jobs",), ("CONNECT Jobs -> Workers",)]:
+        self.assertEqual((b.edges["e1"]["label"], b.edges["e1"]["caption"]), ("Arrow", "Jobs"))
+        # Captions no longer participate in the object namespace; only the
+        # generated handle does. Still reject handle collisions and duplicate flow.
+        for ops in [("BOX Arrow",), ("STACK API Gateway",), ("CONNECT api gateway -> workers : JOBS",),
+                    ("RENAME Workers : Arrow",), ("CONNECT Jobs -> Workers",)]:
             with self.subTest(ops=ops), self.assertRaises(PlanError):
                 plan(b, *ops)
         self.assertEqual(b.nodes["n1"]["label"], "API  Gateway")
@@ -68,7 +71,7 @@ class RegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"board.json"
             save_board(path,b)
-            loaded=load_board(path)
+            loaded=load_board(path);self.assertEqual(loaded.auto_nodes,frozenset())
             self.assertEqual(loaded.next_labels,b.next_labels)
             dest=Board();dest.ack(dest.stage_open(loaded))
             publish(dest,"BOX @","BOX @","CONNECT $1 -> $2")
@@ -88,7 +91,7 @@ class RegistryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"legacy.json"
             save_board(path,b)
-            doc=json.loads(path.read_text());doc["version"]=1;doc.pop("next_labels")
+            doc=json.loads(path.read_text());doc["version"]=1;doc.pop("next_labels");doc.pop("auto_nodes")
             path.write_text(json.dumps(doc));before=path.read_bytes()
             loaded=load_board(path)
             self.assertEqual(loaded.snapshot(),b.snapshot())
@@ -106,7 +109,7 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(loaded.edges,b.edges)
 
     def test_typed_migration_requires_confirmation_and_new_command_revokes(self):
-        c=Controller(self.legacy(),whole_turn=True)
+        c=Controller(self.legacy())
         def propose(text="normalize labels"):
             self.assertTrue(c.submit(text))
             req=c.route(c.advance(),worker_ready=True)
@@ -120,7 +123,7 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(c.board.snapshot(),initial)
         b=self.legacy()
         b.apply({"revision":b.revision,"ops":[{"op":"label","id":"n2","value":"Cache"}]})
-        c=Controller(b,whole_turn=True)
+        c=Controller(b)
         initial=b.snapshot()
         shown=propose()
         self.assertIsNotNone(shown)

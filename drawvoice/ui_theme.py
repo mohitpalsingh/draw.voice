@@ -1,45 +1,90 @@
-"""Native diagram and chrome paint tokens."""
+"""Native diagram and chrome paint tokens plus deterministic Pango font resolution.
+
+All visual token values live in ``drawvoice.ui_tokens`` and are re-exported here
+so existing callers keep a stable facade.
+"""
 from functools import lru_cache
 
-PAPER = "#F8F6F0"
-INK = "#20241F"
-RUST = "#A13D2D"
-SLATE = "#315C82"
-FOREST = "#246047"
-CHROME_PAPER = "#F4F1E9"
-CHROME_INK = "#24212D"
-SECONDARY = "#69645E"
-PERIOD = "#7051DB"
-CONTROL_FILL = "#FFFFFF"
-PRIMARY_FILL = "#211E2B"
-MIC_WASH = "#E5EDE4"
-FIELD_WASH = "#F2EDF9"
-RULE = "#D4D0C5"
-CONTROL_RULE = "#84877B"
-
-# Only native chrome paint uses these scene units. Do not reuse them to infer
-# graph bounds, pointer targets or saved positions. One unit = 90 design px.
-CHROME_TEXT_LEFT = -6.70
-CONTROL_LABEL_PAD = .08     # per side; keeps the approved label fit
-FIELD_WIDTH = 6.68
-FIELD_TEXT_PAD = .14        # per side; the editable field has its own inset
-CONTROL_RADIUS = .10        # 9 design px
-
-# Manim stroke widths, not scene units or physical pixel promises. Boundaries
-# distinguish incidental separation, clickable actions and an active field.
-DIVIDER_STROKE = 1.15
-CONTROL_STROKE = 1.35
-FIELD_STROKE = 1.50
-
-# Keep every explicitly requested diagram color distinct, even with this quieter palette.
-OUTLINES = {"white": INK, "blue": SLATE, "green": FOREST, "red": RUST,
-            "gold": "#775719", "teal": "#2C6769", "gray": "#535B56"}
-FILLS = {"white": PAPER, "blue": "#E7EDF0", "green": "#E5EDE4", "red": "#F3E5DF",
-         "gold": "#F1E9D2", "teal": "#DDECE9", "gray": "#E8E8E2"}
-
-FAMILIES = {"headline": ("Helvetica Neue", "Arial", "Liberation Sans", "sans-serif"),
-            "body": ("Arial", "Helvetica Neue", "Liberation Sans", "sans-serif"),
-            "meta": ("Menlo", "Monaco", "DejaVu Sans Mono", "monospace")}
+from .ui_tokens import (
+    APPROVE_FILL,
+    APPROVE_HOVER,
+    APPROVE_PRESSED,
+    BUTTON_VARIANTS,
+    CHROME_INK,
+    CHROME_PAPER,
+    CHROME_TEXT_LEFT,
+    CONTROL_DISABLED,
+    CONTROL_FILL,
+    CONTROL_HOVER,
+    CONTROL_LABEL_PAD,
+    CONTROL_PRESSED,
+    CONTROL_RADIUS,
+    CONTROL_RULE,
+    CONTROL_RULE_HOVER,
+    CONTROL_STROKE,
+    ControlStyle,
+    DANGER_HOVER,
+    DANGER_WASH,
+    DIVIDER_STROKE,
+    FAMILIES,
+    FIELD_FILL,
+    FIELD_STROKE,
+    FIELD_TEXT_PAD,
+    FIELD_WASH,
+    FIELD_WIDTH,
+    FILLS,
+    FOCUS_OUTSET,
+    FOCUS_RING,
+    FOCUS_STROKE,
+    FOREST,
+    GRID_DOT,
+    INK,
+    MIC_HOVER,
+    MIC_PRESSED,
+    MIC_WASH,
+    MOTION_BASE,
+    MOTION_FAST,
+    MOTION_INSTANT,
+    MOTION_REVEAL,
+    MUTED,
+    OUTLINES,
+    PAPER,
+    PERIOD,
+    PRIMARY_FILL,
+    PRIMARY_HOVER,
+    PRIMARY_PRESSED,
+    PROPOSAL_WASH,
+    RADIUS_LG,
+    RADIUS_MD,
+    RADIUS_SM,
+    RADIUS_XL,
+    REVEAL_ACCENT,
+    RULE,
+    RUST,
+    SECONDARY,
+    SELECTION_HOVER,
+    SHADOW_OFFSET_Y,
+    SHADOW_TINT,
+    SLATE,
+    SPACE_1,
+    SPACE_2,
+    SPACE_3,
+    SPACE_4,
+    SPACE_6,
+    STATUS_TONES,
+    SURFACE_CARD,
+    SURFACE_SUBTLE,
+    TOAST_DURATION,
+    TOOLTIP_DELAY,
+    TOOLTIP_FILL,
+    TOOLTIP_INK,
+    TRAY_STROKE,
+    TYPE_SCALE,
+    TypeRole,
+    UNIT_PX,
+    contrast_ratio,
+    relative_luminance,
+)
 
 
 def choose_font(role, installed):
@@ -60,3 +105,24 @@ def _installed():
 
 def face(role):
     return choose_font(role, _installed())
+
+
+__all__ = [
+    "APPROVE_FILL", "APPROVE_HOVER", "APPROVE_PRESSED", "BUTTON_VARIANTS",
+    "CHROME_INK", "CHROME_PAPER", "CHROME_TEXT_LEFT", "CONTROL_DISABLED",
+    "CONTROL_FILL", "CONTROL_HOVER", "CONTROL_LABEL_PAD", "CONTROL_PRESSED",
+    "CONTROL_RADIUS", "CONTROL_RULE", "CONTROL_RULE_HOVER", "CONTROL_STROKE",
+    "ControlStyle", "DANGER_HOVER", "DANGER_WASH", "DIVIDER_STROKE", "FAMILIES",
+    "FIELD_FILL", "FIELD_STROKE", "FIELD_TEXT_PAD", "FIELD_WASH", "FIELD_WIDTH",
+    "FILLS", "FOCUS_OUTSET", "FOCUS_RING", "FOCUS_STROKE", "FOREST", "GRID_DOT",
+    "INK", "MIC_HOVER", "MIC_PRESSED", "MIC_WASH", "MOTION_BASE", "MOTION_FAST",
+    "MOTION_INSTANT", "MOTION_REVEAL", "MUTED", "OUTLINES", "PAPER", "PERIOD",
+    "PRIMARY_FILL", "PRIMARY_HOVER", "PRIMARY_PRESSED", "PROPOSAL_WASH",
+    "RADIUS_LG", "RADIUS_MD", "RADIUS_SM", "RADIUS_XL", "REVEAL_ACCENT", "RULE",
+    "RUST", "SECONDARY", "SELECTION_HOVER", "SHADOW_OFFSET_Y", "SHADOW_TINT",
+    "SLATE", "SPACE_1", "SPACE_2", "SPACE_3", "SPACE_4", "SPACE_6",
+    "STATUS_TONES", "SURFACE_CARD", "SURFACE_SUBTLE", "TOAST_DURATION",
+    "TOOLTIP_DELAY", "TOOLTIP_FILL", "TOOLTIP_INK", "TRAY_STROKE",
+    "TYPE_SCALE", "TypeRole", "UNIT_PX", "choose_font", "contrast_ratio",
+    "face", "relative_luminance",
+]

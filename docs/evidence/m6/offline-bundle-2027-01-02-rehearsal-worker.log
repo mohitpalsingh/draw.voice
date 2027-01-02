@@ -1,0 +1,20 @@
+/private/tmp/river-pilot-5c42e156/b31610af-32c8/dv-rehearsal.eUHt4f/home/Library/Application Support/draw.voice/runtime-v1/models/gemma-4-E2B-it_coreai_4k_32k.litertlm: OK
+Using CPython 3.13.16 interpreter at: .venv/bin/python
+Creating virtual environment at: /private/tmp/river-pilot-5c42e156/b31610af-32c8/dv-rehearsal.eUHt4f/home/Library/Application Support/draw.voice/runtime-v1/litert-venv
+Using Python 3.13.16 environment at: /private/tmp/river-pilot-5c42e156/b31610af-32c8/dv-rehearsal.eUHt4f/home/Library/Application Support/draw.voice/runtime-v1/litert-venv
+Resolved 9 packages in 0.68ms
+Prepared 9 packages in 152ms
+Installed 9 packages in 583ms
+ + ai-edge-litert-sdk-apple-coreai-nightly==2.6.0.dev20261218
+ + coreai-core==1.0.0
+ + litert-lm-api-nightly==0.21.0.dev20261217
+ + ml-dtypes==0.6.0
+ + numpy==2.5.5
+ + pillow==13.0.0
+ + psutil==7.2.2
+ + typing-extensions==4.16.0
+ + yuvio==1.6
+Using Python 3.13.16 environment at: /private/tmp/river-pilot-5c42e156/b31610af-32c8/dv-rehearsal.eUHt4f/home/Library/Application Support/draw.voice/runtime-v1/litert-venv
+Checked 9 packages in 0.88ms
+All installed packages are compatible
+Installed. Start muted with: .venv/bin/python -m drawvoice.app

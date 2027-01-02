@@ -1,0 +1,22 @@
+{
+  "failed": 1,
+  "failed_cell": "uber/alternate/typed/800x450",
+  "failure": "first-attempt:proposal-unwitnessed",
+  "matrix_sha256": "8142f305c1c6b53d175b986e4499817d4cd669fec6ae9566e29d8f202c3ea006",
+  "observed_exact": 12,
+  "release_credit": false,
+  "report_sha256": "3d7d51e5db1e0bb73cb2ef6ac37389af3316ec09556abf753d53664e6b91d7e0",
+  "schema": "drawvoice.m6.public-native-failure/v1",
+  "scope": "Real Gemma on a byte-matched isolated source snapshot. This run is incomplete and uncredited.",
+  "separate_diagnostic": {
+    "board_unchanged": true,
+    "controller_reason": "proposal-unwitnessed",
+    "public_raw_response": "{\"v\":\"plan\",\"ops\":[\"CONNECT Rider App -> Matching Service : event: offer accepted\"]}",
+    "public_transcript": "Draw an arrow into Matching Service from Driver App and caption it \"event: offer accepted\".",
+    "receipt_sha256": "5ce0e700d07229e2da7e54586ad4d1ee8de1b8a4f25dad56a34472bd88a16e64",
+    "remaining_workers": 0,
+    "worker_reaped": true
+  },
+  "source_sha256": "59c951fe809c5e2e2a8b5c873bfd5bd589b6aa895794c6867b9b50b4fb682e59",
+  "unrun": 35
+}

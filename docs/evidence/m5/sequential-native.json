@@ -1,0 +1,814 @@
+{
+  "schedule": {
+    "profile": "sequential-m5-v1",
+    "scope": "public four-journey matrix",
+    "fixture_sha": "67f0870af9f5789f1782899129e40a4dfb8bcb4d31670cb944ec474e2960879e",
+    "stock_python_aggregate_sha256": "79efa500f7d5e1bb934869fda1acb471eff01d0901b51f4b1380ff37cd690706",
+    "scheduled": 4,
+    "rows": [
+      {
+        "id": "800x450/typed",
+        "size": [
+          800,
+          450
+        ],
+        "channel": "typed"
+      },
+      {
+        "id": "800x450/injected_final",
+        "size": [
+          800,
+          450
+        ],
+        "channel": "injected_final"
+      },
+      {
+        "id": "1280x720/typed",
+        "size": [
+          1280,
+          720
+        ],
+        "channel": "typed"
+      },
+      {
+        "id": "1280x720/injected_final",
+        "size": [
+          1280,
+          720
+        ],
+        "channel": "injected_final"
+      }
+    ],
+    "finals_per_journey": 5,
+    "physical_mic": false,
+    "heldout": false,
+    "release_acceptance": false
+  },
+  "physical_mic": false,
+  "sealed_opened": false,
+  "status": "sequential_structural_pending_independent_optics",
+  "owner_cleanup": {
+    "group": 43834,
+    "terminated": false,
+    "forced": false,
+    "live_group_drained": true,
+    "leader_reaped": true,
+    "exit_code": 0,
+    "phase": "public rows",
+    "error": null,
+    "cleanup_verified": true,
+    "scratch_sdk_cache": "emptied_after_owned_cleanup",
+    "custody_error": false
+  },
+  "memory": {
+    "samples": 112,
+    "reason": null,
+    "peak_worker_rss_bytes": 4354424832,
+    "peak_host_nonfile_proxy_bytes": 31843385344,
+    "peak_file_backed_bytes": 19298418688,
+    "memory_policy": "measured-host-45gb-v1",
+    "memory_metric": "vm_stat_nonfile_bytes_v1",
+    "host_used_limit_bytes": 45000000000,
+    "peak_app_renderer_process_maxrss_bytes": 482246656,
+    "peak_os_pressure_level": 1,
+    "peak_used_plus_startup_reservation_telemetry_only_bytes": 39338017424,
+    "startup_reservation_estimate_bytes": 7494632080,
+    "max_swap_growth_bytes": 0,
+    "min_host_headroom_proxy_bytes": 19696222208,
+    "final_sample": {
+      "physical_bytes": 51539607552,
+      "host_nonfile_proxy_bytes": 28510535680,
+      "host_headroom_proxy_bytes": 23029071872,
+      "file_backed_bytes": 18403950592,
+      "cache_inclusive_proxy_bytes": 46914486272,
+      "pressure_level": 1,
+      "swap_used_bytes": 988083651
+    },
+    "sample_interval_s": 0.25,
+    "max_sample_gap_s": 2.0,
+    "own_worker_reaped": true
+  },
+  "receipt_sha256": "b2e18292f5c3611580727fa8b0cc1e0e5bb0c93ff050429c41b14cbd37f2f3e9",
+  "adapter_sha256": "abb40d0bff124ca2c9407673ffcc687e37ea96dbeffe8257093b71c70c75f314",
+  "scope": "Pre-restyle native run. Static Friday theme renders are separate.",
+  "previous_optical_reference": "76dc6328e6792704b5f6415e0df5c574e3ef22bf2d26eaa7996b858f7a121e7f",
+  "verified_identical_crops": 44,
+  "journeys": [
+    {
+      "id": "800x450/typed",
+      "graph": {
+        "revision": 5,
+        "last": "n3",
+        "nodes": {
+          "n1": {
+            "instances": 1,
+            "kind": "box",
+            "label": "DNS Resolver",
+            "x": 0,
+            "y": 0,
+            "color": "blue"
+          },
+          "n2": {
+            "instances": 1,
+            "kind": "box",
+            "label": "Event Bus",
+            "x": 1,
+            "y": 0,
+            "color": "blue"
+          },
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "Object Storage",
+            "x": 2,
+            "y": 0,
+            "color": "blue"
+          }
+        },
+        "edges": {
+          "e1": {
+            "from": "n1",
+            "to": "n2",
+            "label": "Arrow",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          },
+          "e2": {
+            "from": "n2",
+            "to": "n3",
+            "label": "Arrow 1",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          }
+        }
+      },
+      "undo": [
+        {
+          "token": [
+            2,
+            11
+          ],
+          "ok": true,
+          "before": 5,
+          "after": 6,
+          "swap": 528,
+          "clock": 463032.123718666
+        }
+      ],
+      "turns": [
+        {
+          "id": "T1",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                0,
+                2
+              ],
+              "ok": true,
+              "before": 0,
+              "after": 1,
+              "swap": 274,
+              "clock": 463025.6793085
+            }
+          ],
+          "dispatch": 463024.256063541,
+          "reply": 463025.597467875,
+          "stage": 463025.610435416,
+          "preview": null
+        },
+        {
+          "id": "T2",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                0,
+                4
+              ],
+              "ok": true,
+              "before": 1,
+              "after": 2,
+              "swap": 334,
+              "clock": 463027.107731708
+            }
+          ],
+          "dispatch": 463025.751254125,
+          "reply": 463027.053035833,
+          "stage": 463027.067476625,
+          "preview": null
+        },
+        {
+          "id": "T3",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                0,
+                6
+              ],
+              "ok": true,
+              "before": 2,
+              "after": 3,
+              "swap": 395,
+              "clock": 463028.506304041
+            }
+          ],
+          "dispatch": 463027.1477565,
+          "reply": 463028.4541495,
+          "stage": 463028.455756625,
+          "preview": null
+        },
+        {
+          "id": "T4",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                2,
+                8
+              ],
+              "ok": true,
+              "before": 3,
+              "after": 4,
+              "swap": 460,
+              "clock": 463030.353199583
+            }
+          ],
+          "dispatch": 463028.640087333,
+          "reply": 463030.038622708,
+          "stage": 463030.248461,
+          "preview": [
+            "Existing box: DNS Resolver",
+            "Existing box: Event Bus",
+            "Arrow: DNS Resolver \u2192 Event Bus"
+          ]
+        },
+        {
+          "id": "T5",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                2,
+                10
+              ],
+              "ok": true,
+              "before": 4,
+              "after": 5,
+              "swap": 526,
+              "clock": 463032.020166541
+            }
+          ],
+          "dispatch": 463030.415199,
+          "reply": 463031.814348375,
+          "stage": 463031.96626575,
+          "preview": [
+            "Existing box: Event Bus",
+            "Existing box: Object Storage",
+            "Arrow 1: Event Bus \u2192 Object Storage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "800x450/injected_final",
+      "graph": {
+        "revision": 12,
+        "last": "n3",
+        "nodes": {
+          "n1": {
+            "instances": 1,
+            "kind": "box",
+            "label": "DNS Resolver",
+            "x": 0,
+            "y": 0,
+            "color": "blue"
+          },
+          "n2": {
+            "instances": 1,
+            "kind": "box",
+            "label": "Event Bus",
+            "x": 1,
+            "y": 0,
+            "color": "blue"
+          },
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "Object Storage",
+            "x": 2,
+            "y": 0,
+            "color": "blue"
+          }
+        },
+        "edges": {
+          "e1": {
+            "from": "n1",
+            "to": "n2",
+            "label": "Arrow",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          },
+          "e2": {
+            "from": "n2",
+            "to": "n3",
+            "label": "Arrow 1",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          }
+        }
+      },
+      "undo": [
+        {
+          "token": [
+            8,
+            23
+          ],
+          "ok": true,
+          "before": 12,
+          "after": 13,
+          "swap": 850,
+          "clock": 463040.5519545
+        }
+      ],
+      "turns": [
+        {
+          "id": "T1",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                5,
+                14
+              ],
+              "ok": true,
+              "before": 7,
+              "after": 8,
+              "swap": 596,
+              "clock": 463033.972431666
+            }
+          ],
+          "dispatch": 463032.558945958,
+          "reply": 463033.935025416,
+          "stage": 463033.935715416,
+          "preview": null
+        },
+        {
+          "id": "T2",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                5,
+                16
+              ],
+              "ok": true,
+              "before": 8,
+              "after": 9,
+              "swap": 656,
+              "clock": 463035.429118541
+            }
+          ],
+          "dispatch": 463034.038382791,
+          "reply": 463035.394509791,
+          "stage": 463035.398220083,
+          "preview": null
+        },
+        {
+          "id": "T3",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                5,
+                18
+              ],
+              "ok": true,
+              "before": 9,
+              "after": 10,
+              "swap": 717,
+              "clock": 463036.946147041
+            }
+          ],
+          "dispatch": 463035.503182916,
+          "reply": 463036.889405333,
+          "stage": 463036.911575083,
+          "preview": null
+        },
+        {
+          "id": "T4",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                8,
+                20
+              ],
+              "ok": true,
+              "before": 10,
+              "after": 11,
+              "swap": 783,
+              "clock": 463038.729985333
+            }
+          ],
+          "dispatch": 463037.124106541,
+          "reply": 463038.56521375,
+          "stage": 463038.675800708,
+          "preview": [
+            "Existing box: DNS Resolver",
+            "Existing box: Event Bus",
+            "Arrow: DNS Resolver \u2192 Event Bus"
+          ]
+        },
+        {
+          "id": "T5",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                8,
+                22
+              ],
+              "ok": true,
+              "before": 11,
+              "after": 12,
+              "swap": 848,
+              "clock": 463040.449188416
+            }
+          ],
+          "dispatch": 463038.797452083,
+          "reply": 463040.256585166,
+          "stage": 463040.377291083,
+          "preview": [
+            "Existing box: Event Bus",
+            "Existing box: Object Storage",
+            "Arrow 1: Event Bus \u2192 Object Storage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1280x720/typed",
+      "graph": {
+        "revision": 19,
+        "last": "n3",
+        "nodes": {
+          "n1": {
+            "instances": 1,
+            "kind": "box",
+            "label": "DNS Resolver",
+            "x": 0,
+            "y": 0,
+            "color": "blue"
+          },
+          "n2": {
+            "instances": 1,
+            "kind": "box",
+            "label": "Event Bus",
+            "x": 1,
+            "y": 0,
+            "color": "blue"
+          },
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "Object Storage",
+            "x": 2,
+            "y": 0,
+            "color": "blue"
+          }
+        },
+        "edges": {
+          "e1": {
+            "from": "n1",
+            "to": "n2",
+            "label": "Arrow",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          },
+          "e2": {
+            "from": "n2",
+            "to": "n3",
+            "label": "Arrow 1",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          }
+        }
+      },
+      "undo": [
+        {
+          "token": [
+            11,
+            35
+          ],
+          "ok": true,
+          "before": 19,
+          "after": 20,
+          "swap": 1170,
+          "clock": 463048.508795083
+        }
+      ],
+      "turns": [
+        {
+          "id": "T1",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                9,
+                26
+              ],
+              "ok": true,
+              "before": 14,
+              "after": 15,
+              "swap": 918,
+              "clock": 463042.195163458
+            }
+          ],
+          "dispatch": 463040.821744625,
+          "reply": 463042.151589833,
+          "stage": 463042.163190916,
+          "preview": null
+        },
+        {
+          "id": "T2",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                9,
+                28
+              ],
+              "ok": true,
+              "before": 15,
+              "after": 16,
+              "swap": 978,
+              "clock": 463043.638034791
+            }
+          ],
+          "dispatch": 463042.26934875,
+          "reply": 463043.586192916,
+          "stage": 463043.604947541,
+          "preview": null
+        },
+        {
+          "id": "T3",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                9,
+                30
+              ],
+              "ok": true,
+              "before": 16,
+              "after": 17,
+              "swap": 1039,
+              "clock": 463045.074427916
+            }
+          ],
+          "dispatch": 463043.706683208,
+          "reply": 463045.026258708,
+          "stage": 463045.045205333,
+          "preview": null
+        },
+        {
+          "id": "T4",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                11,
+                32
+              ],
+              "ok": true,
+              "before": 17,
+              "after": 18,
+              "swap": 1103,
+              "clock": 463046.771133625
+            }
+          ],
+          "dispatch": 463045.194547791,
+          "reply": 463046.57298475,
+          "stage": 463046.718554541,
+          "preview": [
+            "Existing box: DNS Resolver",
+            "Existing box: Event Bus",
+            "Arrow: DNS Resolver \u2192 Event Bus"
+          ]
+        },
+        {
+          "id": "T5",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                11,
+                34
+              ],
+              "ok": true,
+              "before": 18,
+              "after": 19,
+              "swap": 1168,
+              "clock": 463048.41147075
+            }
+          ],
+          "dispatch": 463046.863797416,
+          "reply": 463048.227927916,
+          "stage": 463048.359606833,
+          "preview": [
+            "Existing box: Event Bus",
+            "Existing box: Object Storage",
+            "Arrow 1: Event Bus \u2192 Object Storage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1280x720/injected_final",
+      "graph": {
+        "revision": 26,
+        "last": "n3",
+        "nodes": {
+          "n1": {
+            "instances": 1,
+            "kind": "box",
+            "label": "DNS Resolver",
+            "x": 0,
+            "y": 0,
+            "color": "blue"
+          },
+          "n2": {
+            "instances": 1,
+            "kind": "box",
+            "label": "Event Bus",
+            "x": 1,
+            "y": 0,
+            "color": "blue"
+          },
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "Object Storage",
+            "x": 2,
+            "y": 0,
+            "color": "blue"
+          }
+        },
+        "edges": {
+          "e1": {
+            "from": "n1",
+            "to": "n2",
+            "label": "Arrow",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          },
+          "e2": {
+            "from": "n2",
+            "to": "n3",
+            "label": "Arrow 1",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          }
+        }
+      },
+      "undo": [
+        {
+          "token": [
+            17,
+            47
+          ],
+          "ok": true,
+          "before": 26,
+          "after": 27,
+          "swap": 1497,
+          "clock": 463056.676989416
+        }
+      ],
+      "turns": [
+        {
+          "id": "T1",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                14,
+                38
+              ],
+              "ok": true,
+              "before": 21,
+              "after": 22,
+              "swap": 1238,
+              "clock": 463050.159411458
+            }
+          ],
+          "dispatch": 463048.817116291,
+          "reply": 463050.131739458,
+          "stage": 463050.132979958,
+          "preview": null
+        },
+        {
+          "id": "T2",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                14,
+                40
+              ],
+              "ok": true,
+              "before": 22,
+              "after": 23,
+              "swap": 1299,
+              "clock": 463051.637862125
+            }
+          ],
+          "dispatch": 463050.268366583,
+          "reply": 463051.591763208,
+          "stage": 463051.610107166,
+          "preview": null
+        },
+        {
+          "id": "T3",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                14,
+                42
+              ],
+              "ok": true,
+              "before": 23,
+              "after": 24,
+              "swap": 1360,
+              "clock": 463053.120468291
+            }
+          ],
+          "dispatch": 463051.763476958,
+          "reply": 463053.077121708,
+          "stage": 463053.0905865,
+          "preview": null
+        },
+        {
+          "id": "T4",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                17,
+                44
+              ],
+              "ok": true,
+              "before": 24,
+              "after": 25,
+              "swap": 1428,
+              "clock": 463054.870958166
+            }
+          ],
+          "dispatch": 463053.315735583,
+          "reply": 463054.677585041,
+          "stage": 463054.817753,
+          "preview": [
+            "Existing box: DNS Resolver",
+            "Existing box: Event Bus",
+            "Arrow: DNS Resolver \u2192 Event Bus"
+          ]
+        },
+        {
+          "id": "T5",
+          "attempts": 1,
+          "ack": [
+            {
+              "token": [
+                17,
+                46
+              ],
+              "ok": true,
+              "before": 25,
+              "after": 26,
+              "swap": 1495,
+              "clock": 463056.555313208
+            }
+          ],
+          "dispatch": 463054.96633275,
+          "reply": 463056.356472708,
+          "stage": 463056.488163625,
+          "preview": [
+            "Existing box: Event Bus",
+            "Existing box: Object Storage",
+            "Arrow 1: Event Bus \u2192 Object Storage"
+          ]
+        }
+      ]
+    }
+  ]
+}

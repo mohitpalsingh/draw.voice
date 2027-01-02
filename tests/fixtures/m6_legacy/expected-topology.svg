@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Independent legacy relationship schematic, not a renderer pixel reference">
+  <rect width="800" height="450" fill="#F8F6F0"/>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#315C82"/></marker></defs>
+  <text x="40" y="54" font-family="serif" font-size="28" fill="#20241F">Legacy fixture topology</text>
+  <g fill="none" stroke="#315C82" stroke-width="2" marker-end="url(#tip)">
+    <path data-edge="e3" data-from="n2" data-to="n5" d="M180 198L310 198"/>
+    <path data-edge="e6" data-from="n5" data-to="n2" d="M310 228L180 228"/>
+    <path data-edge="e9" data-from="n5" data-to="n7" d="M450 198L580 198"/>
+  </g>
+  <g fill="#E5EDF1" stroke="#315C82" stroke-width="2">
+    <rect data-node="n2" x="40" y="166" width="140" height="90" rx="4"/>
+    <rect data-node="n5" x="310" y="166" width="140" height="90" rx="4"/>
+    <rect data-node="n7" x="580" y="166" width="140" height="90" rx="4"/>
+  </g>
+  <g font-family="sans-serif" font-size="18" fill="#20241F" text-anchor="middle">
+    <text data-object="n2" x="110" y="218">Client</text>
+    <text data-object="n5" x="380" y="218">Store</text>
+    <text data-object="n7" x="650" y="218">client</text>
+    <text data-object="e6" x="245" y="257">data: return</text>
+    <text data-object="e9" x="515" y="177">Arrow 8</text>
+  </g>
+  <text x="40" y="350" font-size="15" font-family="sans-serif" fill="#20241F">Blank first edge label; reverse arrow retains its literal label.</text>
+  <text x="40" y="376" font-size="15" font-family="sans-serif" fill="#20241F">Duplicate voice names: Client and client. No automatic migration.</text>
+</svg>

@@ -32,7 +32,7 @@ class Repeat(unittest.TestCase):
     for v in ('none','clarify'):
      with self.subTest(mode=mode,voice=voice,v=v):
       c=make(mode,voice);base=snap(c.board)
-      with patch('drawvoice.controller.interpret',side_effect=AssertionError),patch('drawvoice.controller.classify',side_effect=AssertionError),patch.object(Board,'stage',side_effect=AssertionError):
+      with patch.object(Board,'stage',side_effect=AssertionError):
        r=send(c,SOURCE);self.clean(c,base)
        self.assertFalse(c.model_result(r,json.dumps({'v':v,'ops':[]})));self.clean(c,base)
        self.assertEqual(c.status,NOTICE);self.assertIsNone(c.take_model_retry())
@@ -83,8 +83,8 @@ class Repeat(unittest.TestCase):
  def test_no_label_question_legacy_edit_on_whole_turn(self):
   from drawvoice.planner_contract import PlannerDecision
   c=make(False);r=send(c,'Draw a box');base=snap(c.board)
-  with patch('drawvoice.planner_contract.resolve_response',return_value=PlannerDecision('clarify',None,'old dialog',missing_label_kind='box')):
+  with patch('drawvoice.planner_contract.resolve_response',return_value=PlannerDecision('clarify',None,'repeat')):
    self.assertFalse(c.model_result(r,'{}'))
-  self.assertIsNone(c.exact_label_prompt);self.assertEqual(c.status,NOTICE)
-  self.assertIsNone(c.open_exact_label_field(object()));self.assertFalse(c.submit_exact_label(object(),'Cache'));self.clean(c,base)
+  self.assertEqual(c.status,NOTICE)
+  self.assertFalse(hasattr(c,'open_exact_label_field'));self.clean(c,base)
 if __name__=='__main__':unittest.main()

@@ -1,7 +1,9 @@
 """Standalone accessible SVG. No scripts, remote fonts or external assets."""
 from html import escape
-from .geometry import build_geometry, PAPER, FILL, STROKE, HEAD_LENGTH, HEAD_HALF, arrow_tip, visible_outlines
+from .geometry import (build_geometry, PAPER, FILL, STROKE, HEAD_LENGTH, HEAD_HALF,
+                       arrow_tip, visible_outlines, CALLOUT_INK)
 from .metrics import SVG_FONTS, ink_baseline
+from .orthogonal_routes import visible_segments
 
 
 def svg(board, width=1280, height=720):
@@ -25,9 +27,12 @@ def svg(board, width=1280, height=720):
     for k,e in drawing.edges.items():
         start=f' marker-start="url(#tip-{e.color})"' if e.heads=="both" else ""
         end=f' marker-end="url(#tip-{e.color})"' if e.heads in ("both","end") else ""
-        parts.append(f'<polyline data-edge="{escape(k,quote=True)}" points="{points(e.path)}" '
-                     f'fill="none" stroke="{STROKE[e.color]}" stroke-width="2.6" stroke-linecap="round" '
-                     f'stroke-linejoin="round"{start}{end}/>')
+        shafts=visible_segments(e)
+        for i,shaft in enumerate(shafts):
+            markers=(start if i==0 else "")+(end if i==len(shafts)-1 else "")
+            parts.append(f'<polyline data-edge="{escape(k,quote=True)}" points="{points(shaft)}" '
+                         f'fill="none" stroke="{STROKE[e.color]}" stroke-width="2.6" stroke-linecap="round" '
+                         f'stroke-linejoin="round"{markers}/>')
         # Apple CoreSVG (including macOS Quick Look) can omit SVG markers.
         # Identical explicit geometry keeps direction visible there, in browsers
         # with markers, and in the ManimGL scene without a duplicate offset.
@@ -36,6 +41,10 @@ def svg(board, width=1280, height=720):
         if e.heads in ("end","both"):tips.append(arrow_tip(e.path[-1],e.path[-2]))
         for tip in tips:
             parts.append(f'<polygon data-tip="{escape(k,quote=True)}" points="{points(tip)}" fill="{STROKE[e.color]}"/>')
+        if e.label and e.label.leader:
+            parts.append(f'<polyline data-callout="{escape(k,quote=True)}" points="{points(e.label.leader)}" '
+                         f'fill="none" stroke="{CALLOUT_INK}" stroke-width="1.25" '
+                         'stroke-dasharray="4 4" stroke-linecap="round"/>')
     for k,n in drawing.nodes.items():
         parts.append(f'<g data-node="{escape(k,quote=True)}">')
         for outline,front in visible_outlines(n):

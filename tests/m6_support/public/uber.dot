@@ -1,0 +1,24 @@
+// Original schematic: edges mean the labelled relationship, not necessarily an RPC.
+digraph "uber" {
+  rankdir=LR;
+  node [shape=box];
+  "driver" [label="Driver App"];
+  "location" [label="Location Service"];
+  "geo" [label="Driver Index"];
+  "rider" [label="Rider App"];
+  "api" [label="Rider API"];
+  "trips" [label="Trip Store"];
+  "match" [label="Matching Service"];
+  "notify" [label="Notification Service"];
+  "driver" -> "location" [label="data: location ping"];
+  "location" -> "geo" [label="write: position update"];
+  "rider" -> "api" [label="call: ride request"];
+  "api" -> "trips" [label="write: requested trip"];
+  "api" -> "match" [label="call: match request"];
+  "match" -> "geo" [label="read: nearby search"];
+  "geo" -> "match" [label="data: driver candidates"];
+  "match" -> "notify" [label="event: driver offer"];
+  "notify" -> "driver" [label="data: offer delivery"];
+  "driver" -> "match" [label="event: offer accepted"];
+  "match" -> "geo" [label="write: driver assigned"];
+}

@@ -1,0 +1,56 @@
+{
+  "artifact_inventory_sha256": "20db33e9d1d8cc6fb24e99e90a01bffba109f230dc6646ab84458aa109d6f3e0",
+  "default_pre_rgb_harness": {
+    "failed": 0,
+    "log_sha256": "7af2d9080e8cb7d0da17b257f00283aeae02a07e49f94762baf66b9bb455a5f2",
+    "skipped": 6,
+    "tests": 389
+  },
+  "final_default": {
+    "failed": 0,
+    "log_sha256": "ecb7bdc0879fc8cc6e87ba70c85b7472f88edf50dccab571781b7743cfc3fa5b",
+    "skipped": 6,
+    "tests": 390
+  },
+  "final_offscreen_grid": {
+    "log_sha256": "ab6cadaa23b8ed5101382a0afbdd95f3f83873110b7f30fa845a87fc37642717",
+    "passed": 6,
+    "tests": 6
+  },
+  "final_public_injected": {
+    "configurations": 48,
+    "elapsed_seconds": 39.656,
+    "failed": 0,
+    "log_sha256": "ee03682a703c3f4d2803be9ff9e1605b6f6b28c16dad66a991c9447d75626c7d",
+    "passed": 48
+  },
+  "focused_post_rgb_harness": {
+    "log_sha256": "6760de31e641e4a29bfb245323393a31101a865abd73face282dd09fa9cce039",
+    "passed": 31,
+    "skipped": 1,
+    "tests": 32
+  },
+  "native_matrix_sha256": "151a29742962606028c85a328acced43d87df070063c22d8d5b7bcc0380c4d72",
+  "public_injected_pre_rgb_harness": {
+    "configurations": 48,
+    "elapsed_seconds": 39.535,
+    "log_sha256": "9497933e82a1bdad6badd747039b5de822c95401873afbe0c62b1fe14fa15422",
+    "passed": 48
+  },
+  "rgb_verifier_delta_sha256": "033e3787e9ec48ecdd15172b0a94ef8666004fa55e5518bcb3ac876f4314014b",
+  "routing_delta_sha256": "c3ed50e29b93fb86d34eddfe7e53cee2df68e8023ba2445d1fe8ba7b4075c1f1",
+  "schema": "drawvoice.m6.public-checkpoint/v1",
+  "scope": "Public offline and one native diagnostic journey; no full or private release acceptance.",
+  "source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b",
+  "targeted_native": {
+    "cell": "stripe/forward/typed/800x450",
+    "complete": true,
+    "reflow_move_counts": [
+      10,
+      9
+    ],
+    "report_sha256": "4130c6240d83dd4777364137c991c8b4657a0888c06bd5370ea6d57ed0a4b165",
+    "watchdog_cleanup_verified": true,
+    "worker_cleanup_verified": true
+  }
+}

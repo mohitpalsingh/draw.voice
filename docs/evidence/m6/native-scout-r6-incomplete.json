@@ -1,0 +1,18 @@
+{
+  "accepted_actions": 43,
+  "candidate_pin_sha256": "86ce548a11b5b8091404a532aaf1669f5c6376c9604b6f912bff6629c27fe931",
+  "failed_action": 44,
+  "failure": "special stock action refused: TypeError",
+  "local_raw_files": 151,
+  "local_raw_inventory_sha256": "161f502f6d1d0e283c7137ad96c9b01720291cf299c6e76a86a353afccd80156",
+  "max_swap_growth_bytes": 0,
+  "native_acceptance": false,
+  "release_credit": false,
+  "schema": "drawvoice.m6.public-scout-incomplete/v1",
+  "scope": "Public native scout; partial observations are not release acceptance.",
+  "source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b",
+  "structural_policy_sha256": "845e775ff5ec12e903aeaa89e9dec478252c189f614a5ab629978a8f223a3bc6",
+  "unrun_actions": 5,
+  "watchdog_cleanup_verified": true,
+  "worker_cleanup_verified": true
+}

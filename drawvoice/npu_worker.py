@@ -1,15 +1,19 @@
 """One local LiteRT E2B worker, constrained text and one fresh conversation per request."""
-import dataclasses
 import hashlib
 import json
-import math
 import os
 import sys
-from pathlib import Path
+import stat
 
 if __package__:
+    from .runtime_paths import model_paths
     from .gemma_wire import check_worker_message, check_endpoint_response, endpoint_json, endpoint_id, endpoint_literal, ENDPOINT_KINDS, ENDPOINT_PROMPT_BYTES
 else:
+    # The app launches this file with Python -I. Add only the trusted source
+    # directory for its two local imports; never inherit PYTHONPATH or the cwd.
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from runtime_paths import model_paths
     from gemma_wire import check_worker_message, check_endpoint_response, endpoint_json, endpoint_id, endpoint_literal, ENDPOINT_KINDS, ENDPOINT_PROMPT_BYTES
 
 MAX_LINE = 32768
@@ -87,7 +91,7 @@ def returned_reply_reason(request,answer,exc):
     return 'validation_other'
 
 
-def serve(engine, lm, source, reply, *, benchmark=False, endpoint_error_stages=False):
+def serve(engine, lm, source, reply):
     """Validated loop, testable with an inert SDK; this never starts a model."""
     reply(ready=True)
     while True:
@@ -113,23 +117,10 @@ def serve(engine, lm, source, reply, *, benchmark=False, endpoint_error_stages=F
                 check_endpoint_response(request,answer)
                 stage='post_validation_io'
                 metrics={}
-                if benchmark:
-                    try:
-                        observed=dataclasses.asdict(conversation.get_benchmark_info())
-                        metrics={k:(v if type(v) in (float,int) and math.isfinite(v) and v>0 else None)
-                                 for k,v in observed.items() if k in {
-                                    "init_time_in_second","time_to_first_token_in_second",
-                                    "last_prefill_token_count","last_prefill_tokens_per_second",
-                                    "last_decode_token_count","last_decode_tokens_per_second"}}
-                    except (TypeError,AttributeError,RuntimeError):
-                        pass
                 reply(text=answer,metrics=metrics,request_id=request["request_id"])
         except Exception as exc:
-            # Only this detached endpoint profile may opt in. Ordinary stock
-            # packets retain exactly the historical response, with no raw
-            # content, new exception text, extra SDK call, or error recovery.
             error=type(exc).__name__
-            if endpoint_error_stages is True and endpoint:
+            if endpoint:
                 fields=dict(error=error,endpoint_error_stage=stage)
                 if stage=='returned_reply_validation':
                     fields['endpoint_reply_reason']=returned_reply_reason(request,answer,exc)
@@ -138,21 +129,26 @@ def serve(engine, lm, source, reply, *, benchmark=False, endpoint_error_stages=F
                 reply(error=error)
 
 
-def main(argv):
-    # Test custodian synchronization only. No admission or model access.
-    ready = os.environ.pop("DRAWVOICE_READY_FD", None)
-    if ready is not None:
-        import stat
-        fd = int(ready)
-        if fd < 3 or not stat.S_ISFIFO(os.fstat(fd).st_mode):
-            raise RuntimeError("Invalid worker handshake pipe")
-        try:
-            if os.write(fd,b"W") != 1:
-                raise RuntimeError("Worker handshake failed")
-        finally:
-            os.close(fd)
-    model,cache=Path(argv[1]),Path(argv[2])
-    benchmark=argv[3]=="1"
+def require_parent():
+    """Reject direct worker launches; the app supplies an inherited startup pipe."""
+    raw=os.environ.pop("DRAWVOICE_WORKER_FD",None)
+    if raw is None:
+        raise RuntimeError("Start draw.voice through its desktop app.")
+    fd=int(raw)
+    if fd<3 or not stat.S_ISFIFO(os.fstat(fd).st_mode):
+        raise RuntimeError("Invalid worker startup pipe.")
+    try:
+        if os.read(fd,1)!=b"W":
+            raise RuntimeError("Invalid worker startup handshake.")
+    finally:
+        os.close(fd)
+
+
+def main():
+    if len(sys.argv)!=1:
+        raise RuntimeError("The local worker accepts no command-line options.")
+    require_parent()
+    _,model,cache=model_paths()
     # Third-party diagnostics must never enter the host's bounded JSON pipe.
     with os.fdopen(os.dup(1),"w",encoding="utf-8") as out:
         os.dup2(2,1)
@@ -165,11 +161,9 @@ def main(argv):
         import litert_lm as lm
         with lm.Engine(selected_signatures=["prefill_128_cache_4096","decode_cache_4096"],
             model_path=str(model),backend=lm.Backend.NPU(),max_num_tokens=4096,cache_dir=str(cache),
-            enable_benchmark=benchmark) as engine:
-            # The detached native test uses endpoint kinds to opt in. Stock
-            # command successes and failures are byte-for-byte unaffected.
-            serve(engine,lm,sys.stdin.buffer,reply,benchmark=benchmark,endpoint_error_stages=True)
+            enable_benchmark=False) as engine:
+            serve(engine,lm,sys.stdin.buffer,reply)
 
 
 if __name__=="__main__":
-    main(sys.argv)
+    main()

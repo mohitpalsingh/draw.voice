@@ -1,0 +1,20 @@
+{
+  "schema": "drawvoice.m6.strict-public-qualifier/v1",
+  "source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b",
+  "pin_sha256": "00772d81bccc8415a93da09c37455345a52884e9503381ddfe70f07bc401e92b",
+  "planned_actions": 49,
+  "accepted_actions": 43,
+  "failed_ordinal": 44,
+  "unrun_actions": 5,
+  "failure": "Save: actual native dialog selection not witnessed",
+  "terminal_report_sha256": "a406db39c96cc02e2ee5edfe816a095e007960393dff7e3e40c4327ee5d57cf8",
+  "failed_wire_sha256": "6be55b2dc35f9f4397b81254197c436ddc31da3f1ef85ddd0a0a948df652849b",
+  "archive_manifest_sha256": "6e2f300a53d93bdf1eabdfe26de435c56a613c6f2211d33c90e80f9708d43f21",
+  "worker_and_watchdog_cleanup_verified": true,
+  "swap_growth_bytes": 0,
+  "saved": false,
+  "stale_owned_claim_reconciled": true,
+  "public_qualification": false,
+  "private_evaluation_started": false,
+  "release_credit": false
+}

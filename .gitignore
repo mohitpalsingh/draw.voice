@@ -10,3 +10,18 @@ build/
 .local/
 
 /posts/
+
+# Stray backup/patch droppings and evidence logs (owner global ignore has *.log)
+*.orig
+*.rej
+!docs/evidence/**/*.log
+
+# Common tool droppings
+.coverage
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+*.swp
+/*.whl
+.idea/
+.vscode/

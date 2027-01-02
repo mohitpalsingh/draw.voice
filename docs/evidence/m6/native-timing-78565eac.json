@@ -1,0 +1,56 @@
+{
+  "groups": {
+    "typed/1280x720/first_request": {
+      "count": 12,
+      "max_ms": 1545.38,
+      "median_ms": 1472.35,
+      "p95_ms": 1545.38
+    },
+    "typed/1280x720/warm": {
+      "count": 236,
+      "max_ms": 3397.76,
+      "median_ms": 1544.49,
+      "p95_ms": 1714.28
+    },
+    "typed/800x450/first_request": {
+      "count": 12,
+      "max_ms": 1566.97,
+      "median_ms": 1485.04,
+      "p95_ms": 1566.97
+    },
+    "typed/800x450/warm": {
+      "count": 236,
+      "max_ms": 3376.82,
+      "median_ms": 1536.73,
+      "p95_ms": 1727.04
+    },
+    "voice/1280x720/first_request": {
+      "count": 12,
+      "max_ms": 1535.04,
+      "median_ms": 1498.01,
+      "p95_ms": 1535.04
+    },
+    "voice/1280x720/warm": {
+      "count": 236,
+      "max_ms": 3505.41,
+      "median_ms": 1571.55,
+      "p95_ms": 1759.85
+    },
+    "voice/800x450/first_request": {
+      "count": 12,
+      "max_ms": 1541.29,
+      "median_ms": 1491.38,
+      "p95_ms": 1541.29
+    },
+    "voice/800x450/warm": {
+      "count": 236,
+      "max_ms": 3509.45,
+      "median_ms": 1566.04,
+      "p95_ms": 1731.82
+    }
+  },
+  "inventory_sha256": "35d5e685fc6f4f75cc9e95e6f3e59637c1250ae3f4ab1ec2cab389fb2cb80a88",
+  "schema": "drawvoice.m6.public-timing/v1",
+  "scope": "Issued test input to observed native preview or committed frame. First request in each cell separated. No acoustic latency or click-to-frame measurement.",
+  "source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b"
+}

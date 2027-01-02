@@ -1,0 +1,873 @@
+{
+  "schema": "drawvoice.permission-free-e2e/v1",
+  "timestamp_utc": "2027-01-02T19:08:57+00:00",
+  "scope": "Permission-free in-process E2E of real draw.voice (ManimGL + pyglet + Cocoa window); synthetic InjectedVoice (no mic), model-free (no Gemma worker), scripted in-process AppKit modal seam",
+  "permissions_required": [],
+  "model_free": true,
+  "worker_spawn_attempts": 0,
+  "audio_device_opened": false,
+  "hooked_stock_scene": true,
+  "manim_private_cache_verified": true,
+  "coretext_order_guard": {
+    "ready": true,
+    "release_count": 1
+  },
+  "build_id": "dv:b5adc45268f5:824518fdfa1296f9",
+  "source_sha256": "c229070749c04d7619697b6ea11b16dd6952a00fd551714f6f6541a05c37ec20",
+  "git_commit": "b5adc45268f5c89eab3c9db80cb3bb567c24664d",
+  "source_dirty": true,
+  "requested_size": "1280x720",
+  "window_backing_size": "2560x1440",
+  "os_window_evidence": {
+    "startup": {
+      "window_number": 33479,
+      "owner_pid": 49503,
+      "owner_name": "Python",
+      "bounds": {
+        "x": 224.0,
+        "y": 166.0,
+        "width": 1280.0,
+        "height": 752.0
+      },
+      "layer": 0,
+      "on_screen": true,
+      "nswindow_key": true,
+      "nswindow_visible": true,
+      "nswindow_miniaturized": false,
+      "nswindow_occlusion_state": 8194,
+      "matches_process_pid": true,
+      "matches_nswindow_number": true,
+      "title_redacted_not_used": true
+    },
+    "final": {
+      "window_number": 33479,
+      "owner_pid": 49503,
+      "owner_name": "Python",
+      "bounds": {
+        "x": 224.0,
+        "y": 166.0,
+        "width": 1280.0,
+        "height": 752.0
+      },
+      "layer": 0,
+      "on_screen": true,
+      "nswindow_key": true,
+      "nswindow_visible": true,
+      "nswindow_miniaturized": false,
+      "nswindow_occlusion_state": 8194,
+      "matches_process_pid": true,
+      "matches_nswindow_number": true,
+      "title_redacted_not_used": true
+    }
+  },
+  "steps_passed": 16,
+  "steps_total": 16,
+  "steps": [
+    {
+      "step": "startup_window_bound",
+      "status": "passed",
+      "ctl_status": "Ready. Type a command or enable the microphone.",
+      "toast": null,
+      "board_revision": 0,
+      "saved_revision": 0,
+      "node_count": 0,
+      "edge_count": 0,
+      "frame_sequence": 1,
+      "appkit_requests": [],
+      "frame": "01-startup-empty",
+      "frame_sha256": "521148c7fd3274f086ff6f4c9adae2e548fddf6c58fe09a298a25723e20c2757",
+      "details": {
+        "os_window": {
+          "window_number": 33479,
+          "owner_pid": 49503,
+          "owner_name": "Python",
+          "bounds": {
+            "x": 224.0,
+            "y": 166.0,
+            "width": 1280.0,
+            "height": 752.0
+          },
+          "layer": 0,
+          "on_screen": true,
+          "nswindow_key": true,
+          "nswindow_visible": true,
+          "nswindow_miniaturized": false,
+          "nswindow_occlusion_state": 8194,
+          "matches_process_pid": true,
+          "matches_nswindow_number": true,
+          "title_redacted_not_used": true
+        },
+        "controls": [
+          "about",
+          "describe",
+          "fit",
+          "grid",
+          "mic",
+          "present",
+          "stop",
+          "undo"
+        ]
+      }
+    },
+    {
+      "step": "open_fixture_a",
+      "status": "passed",
+      "ctl_status": "Opened the local diagram.",
+      "toast": "Opened the local diagram.",
+      "board_revision": 1,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 3,
+      "appkit_requests": [
+        {
+          "class": "NSOpenPanel",
+          "name_field": null,
+          "allowed_file_types": [
+            "json"
+          ],
+          "allows_multiple_selection": false,
+          "can_choose_directories": false,
+          "modal_response": 1,
+          "modal_ok": true,
+          "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/fixture_a.drawvoice.json"
+        }
+      ],
+      "frame": "02-open-fixture-a",
+      "frame_sha256": "530703d81da50eb8453db497521be622486fdc2a13807d2eeae588cd391f9d19",
+      "details": {
+        "snapshot_equal": true,
+        "pixels_changed_from_empty": true
+      }
+    },
+    {
+      "step": "save_cancel",
+      "status": "passed",
+      "ctl_status": "File selection cancelled; board unchanged.",
+      "toast": null,
+      "board_revision": 1,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 4,
+      "appkit_requests": [
+        {
+          "class": "NSSavePanel",
+          "name_field": "diagram.drawvoice.json",
+          "allowed_file_types": null,
+          "allows_multiple_selection": null,
+          "can_choose_directories": null,
+          "modal_response": 0,
+          "modal_ok": false,
+          "selected_path": null
+        }
+      ],
+      "frame": null,
+      "frame_sha256": null,
+      "details": {
+        "file_absent": true
+      }
+    },
+    {
+      "step": "save_ok",
+      "status": "passed",
+      "ctl_status": "Saved this diagram locally.",
+      "toast": "Saved this diagram locally.",
+      "board_revision": 1,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 5,
+      "appkit_requests": [
+        {
+          "class": "NSSavePanel",
+          "name_field": "diagram.drawvoice.json",
+          "allowed_file_types": null,
+          "allows_multiple_selection": null,
+          "can_choose_directories": null,
+          "modal_response": 1,
+          "modal_ok": true,
+          "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/saved_diagram.drawvoice.json"
+        }
+      ],
+      "frame": "03-saved-local",
+      "frame_sha256": "c8fd5714fe7f27514a47f2e4112e6518948dd96b16afa0580b633bd7b36c3a3d",
+      "details": {
+        "saved_bytes": 1107,
+        "saved_sha256": "6b4e6512493a7bd074c01baf5d9f3ad747055d8601603d8243ff5dbe5ab8741a",
+        "reload_equal": true
+      }
+    },
+    {
+      "step": "export_cancel",
+      "status": "passed",
+      "ctl_status": "File selection cancelled; board unchanged.",
+      "toast": null,
+      "board_revision": 1,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 6,
+      "appkit_requests": [
+        {
+          "class": "NSSavePanel",
+          "name_field": "diagram.svg",
+          "allowed_file_types": null,
+          "allows_multiple_selection": null,
+          "can_choose_directories": null,
+          "modal_response": 0,
+          "modal_ok": false,
+          "selected_path": null
+        }
+      ],
+      "frame": null,
+      "frame_sha256": null,
+      "details": {
+        "file_absent": true
+      }
+    },
+    {
+      "step": "export_svg_ok",
+      "status": "passed",
+      "ctl_status": "Exported the diagram as SVG.",
+      "toast": "Exported the diagram as SVG.",
+      "board_revision": 1,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 7,
+      "appkit_requests": [
+        {
+          "class": "NSSavePanel",
+          "name_field": "diagram.svg",
+          "allowed_file_types": null,
+          "allows_multiple_selection": null,
+          "can_choose_directories": null,
+          "modal_response": 1,
+          "modal_ok": true,
+          "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/exported_diagram.svg"
+        }
+      ],
+      "frame": "04-exported-svg",
+      "frame_sha256": "4fc0f400df97d8cab58ad34d80a6a78172b7a94924489d248cea8b8feab604dc",
+      "details": {
+        "svg_bytes": 8096,
+        "svg_sha256": "c5623d0e54908703309ebfa70f04d4d40663719348e8e0409efd7e13de71b9b5",
+        "svg_nodes": [
+          "api",
+          "workers",
+          "cache"
+        ],
+        "canonical_exact": true
+      }
+    },
+    {
+      "step": "painted_controls_grid_and_present",
+      "status": "passed",
+      "ctl_status": "Exported the diagram as SVG.",
+      "toast": "Editing view.",
+      "board_revision": 1,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 8,
+      "appkit_requests": [],
+      "frame": "05-presenting-mode",
+      "frame_sha256": "67968d3fa49617992dc18222215050fcbdccc82d5a46c0bac6b27579c356728c",
+      "details": {
+        "grid_toggled_roundtrip": true,
+        "present_entered_and_exited": true
+      }
+    },
+    {
+      "step": "controls_modals_and_injected_voice",
+      "status": "passed",
+      "ctl_status": "Cancelled; listening stopped.",
+      "toast": null,
+      "board_revision": 1,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 12,
+      "appkit_requests": [
+        {
+          "class": "NSAlert",
+          "message_text": "About draw.voice",
+          "informative_text": "Build\n  Build ID: dv:b5adc45268f5:824518fdfa1296f9\n  Commit: b5adc45268f5c89eab3c9db80cb3bb567c24664d\n  Source SHA-256: c229070749c04d7619697b6ea11b16dd6952a00fd551714f6f6541a05c37ec20\n  Artifact inventory: complete\n\nRuntime\n  Gemma: cold\n  Mode: commands\n\nCopy Receipt includes local build and diagnostic metadata, not commands or diagrams.",
+          "buttons": [
+            "Done",
+            "Copy Build ID",
+            "Copy Receipt"
+          ],
+          "modal_response": 1001,
+          "selected_button": "Copy Build ID"
+        },
+        {
+          "class": "NSAlert",
+          "message_text": "Keyboard Shortcuts",
+          "informative_text": "Navigation & View\n  \u23180        Fit diagram to canvas\n  \u23181        Reset zoom to 100%\n  \u2318= / \u2318\u2212   Zoom in / out\n  Alt+Drag  Pan canvas (or right-drag)\n  \u2318G        Toggle dot grid\n  \u2318\u21e7P       Toggle Present / Edit view\n\nVoice, Commands & History\n  \u2303V        Toggle microphone\n  F8        Hold for push-to-talk (--ptt)\n  Return    Submit typed command\n  Esc       Stop listening or cancel\n  Tab       Cycle toolbar keyboard focus\n  \u2318Z / \u21e7\u2318Z  Undo / Redo\n\nFiles & App\n  \u2318S / \u2318O   Save / Open local diagram\n  \u2318E        Export SVG\n  \u2318/        Show keyboard shortcuts\n  \u2318Q        Quit draw.voice",
+          "buttons": [
+            "Done"
+          ],
+          "modal_response": 1000,
+          "selected_button": "Done"
+        }
+      ],
+      "frame": null,
+      "frame_sha256": null,
+      "details": {
+        "describe_roundtrip": true,
+        "copied_build_id": "dv:b5adc45268f5:824518fdfa1296f9",
+        "cmd_v_paste_and_escape": true,
+        "injected_voice_ready_and_stop": true,
+        "model_free_voice_board_unchanged": true
+      }
+    },
+    {
+      "step": "real_drag_edit_unsaved",
+      "status": "passed",
+      "ctl_status": "Moved. Connections retained.",
+      "toast": null,
+      "board_revision": 2,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 14,
+      "appkit_requests": [],
+      "frame": "06-after-drag-unsaved",
+      "frame_sha256": "7122f3d578dffb1bd7a66bbd710780b14d79be2678456a9f2e34edd7f36ce3fd",
+      "details": {
+        "node": "cache",
+        "pos_before": [
+          1,
+          -1
+        ],
+        "pos_after": [
+          1.183333,
+          -1.137931
+        ],
+        "dirty": true
+      }
+    },
+    {
+      "step": "open_unsaved_alert_cancel",
+      "status": "passed",
+      "ctl_status": "Open cancelled; your edits are still here.",
+      "toast": null,
+      "board_revision": 2,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 15,
+      "appkit_requests": [
+        {
+          "class": "NSOpenPanel",
+          "name_field": null,
+          "allowed_file_types": [
+            "json"
+          ],
+          "allows_multiple_selection": false,
+          "can_choose_directories": false,
+          "modal_response": 1,
+          "modal_ok": true,
+          "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/fixture_b.drawvoice.json"
+        },
+        {
+          "class": "NSAlert",
+          "message_text": "Replace the current unsaved diagram?",
+          "informative_text": "Opening a diagram replaces this board and its undo history. Cancel to save it first.",
+          "buttons": [
+            "Cancel",
+            "Replace"
+          ],
+          "modal_response": 1000,
+          "selected_button": "Cancel"
+        }
+      ],
+      "frame": null,
+      "frame_sha256": null,
+      "details": {
+        "unsaved_board_retained": true
+      }
+    },
+    {
+      "step": "open_panel_cancel",
+      "status": "passed",
+      "ctl_status": "File selection cancelled; board unchanged.",
+      "toast": null,
+      "board_revision": 2,
+      "saved_revision": 1,
+      "node_count": 3,
+      "edge_count": 2,
+      "frame_sequence": 16,
+      "appkit_requests": [
+        {
+          "class": "NSOpenPanel",
+          "name_field": null,
+          "allowed_file_types": [
+            "json"
+          ],
+          "allows_multiple_selection": false,
+          "can_choose_directories": false,
+          "modal_response": 0,
+          "modal_ok": false,
+          "selected_path": null
+        }
+      ],
+      "frame": null,
+      "frame_sha256": null,
+      "details": {
+        "alert_not_shown": true,
+        "board_unchanged": true
+      }
+    },
+    {
+      "step": "open_unsaved_alert_replace",
+      "status": "passed",
+      "ctl_status": "Opened the local diagram.",
+      "toast": "Opened the local diagram.",
+      "board_revision": 3,
+      "saved_revision": 3,
+      "node_count": 2,
+      "edge_count": 1,
+      "frame_sequence": 18,
+      "appkit_requests": [
+        {
+          "class": "NSOpenPanel",
+          "name_field": null,
+          "allowed_file_types": [
+            "json"
+          ],
+          "allows_multiple_selection": false,
+          "can_choose_directories": false,
+          "modal_response": 1,
+          "modal_ok": true,
+          "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/fixture_b.drawvoice.json"
+        },
+        {
+          "class": "NSAlert",
+          "message_text": "Replace the current unsaved diagram?",
+          "informative_text": "Opening a diagram replaces this board and its undo history. Cancel to save it first.",
+          "buttons": [
+            "Cancel",
+            "Replace"
+          ],
+          "modal_response": 1001,
+          "selected_button": "Replace"
+        }
+      ],
+      "frame": "07-opened-fixture-b",
+      "frame_sha256": "cb29257bff63d763586da07f5423394078ebfd67962ab79778c962e4af512ad5",
+      "details": {
+        "replaced_with_fixture_b": true,
+        "pixels_changed": true
+      }
+    },
+    {
+      "step": "open_invalid_file_rejected",
+      "status": "passed",
+      "ctl_status": "File operation failed; board unchanged. Invalid UTF-8 JSON diagram.",
+      "toast": "File operation failed; board unchanged.",
+      "board_revision": 3,
+      "saved_revision": 3,
+      "node_count": 2,
+      "edge_count": 1,
+      "frame_sequence": 19,
+      "appkit_requests": [
+        {
+          "class": "NSOpenPanel",
+          "name_field": null,
+          "allowed_file_types": [
+            "json"
+          ],
+          "allows_multiple_selection": false,
+          "can_choose_directories": false,
+          "modal_response": 1,
+          "modal_ok": true,
+          "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/corrupt.drawvoice.json"
+        }
+      ],
+      "frame": null,
+      "frame_sha256": null,
+      "details": {
+        "board_unchanged": true
+      }
+    },
+    {
+      "step": "drag_undo_redo_fit_roundtrip",
+      "status": "passed",
+      "ctl_status": "Redone.",
+      "toast": null,
+      "board_revision": 6,
+      "saved_revision": 3,
+      "node_count": 2,
+      "edge_count": 1,
+      "frame_sequence": 25,
+      "appkit_requests": [],
+      "frame": null,
+      "frame_sha256": null,
+      "details": {
+        "undo_restored_exact_nodes": true,
+        "redo_restored_exact_nodes": true,
+        "fit_clicked": true
+      }
+    },
+    {
+      "step": "close_unsaved_cancel",
+      "status": "passed",
+      "ctl_status": "Close cancelled; diagram retained.",
+      "toast": null,
+      "board_revision": 6,
+      "saved_revision": 3,
+      "node_count": 2,
+      "edge_count": 1,
+      "frame_sequence": 25,
+      "appkit_requests": [
+        {
+          "class": "NSAlert",
+          "message_text": "Save this diagram before closing?",
+          "informative_text": "This window has unsaved edits.",
+          "buttons": [
+            "Cancel",
+            "Save\u2026",
+            "Discard"
+          ],
+          "modal_response": 1000,
+          "selected_button": "Cancel"
+        }
+      ],
+      "frame": null,
+      "frame_sha256": null,
+      "details": {
+        "quit_interaction": false
+      }
+    },
+    {
+      "step": "close_unsaved_save_and_exit",
+      "status": "passed",
+      "ctl_status": "Saved this diagram locally.",
+      "toast": "Saved this diagram locally.",
+      "board_revision": 6,
+      "saved_revision": 6,
+      "node_count": 2,
+      "edge_count": 1,
+      "frame_sequence": 25,
+      "appkit_requests": [
+        {
+          "class": "NSAlert",
+          "message_text": "Save this diagram before closing?",
+          "informative_text": "This window has unsaved edits.",
+          "buttons": [
+            "Cancel",
+            "Save\u2026",
+            "Discard"
+          ],
+          "modal_response": 1001,
+          "selected_button": "Save\u2026"
+        },
+        {
+          "class": "NSSavePanel",
+          "name_field": "diagram.drawvoice.json",
+          "allowed_file_types": null,
+          "allows_multiple_selection": null,
+          "can_choose_directories": null,
+          "modal_response": 1,
+          "modal_ok": true,
+          "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/saved_on_close.drawvoice.json"
+        }
+      ],
+      "frame": "08-final-before-close-save",
+      "frame_sha256": "221606e08a823addcfed27cee789df039a1f6b61e248b182d3a5ba03235a3788",
+      "details": {
+        "quit_interaction": true,
+        "saved_bytes": 755,
+        "reload_equal": true,
+        "os_window_final": {
+          "window_number": 33479,
+          "owner_pid": 49503,
+          "owner_name": "Python",
+          "bounds": {
+            "x": 224.0,
+            "y": 166.0,
+            "width": 1280.0,
+            "height": 752.0
+          },
+          "layer": 0,
+          "on_screen": true,
+          "nswindow_key": true,
+          "nswindow_visible": true,
+          "nswindow_miniaturized": false,
+          "nswindow_occlusion_state": 8194,
+          "matches_process_pid": true,
+          "matches_nswindow_number": true,
+          "title_redacted_not_used": true
+        }
+      }
+    }
+  ],
+  "appkit_requests_count": 16,
+  "appkit_requests": [
+    {
+      "class": "NSOpenPanel",
+      "name_field": null,
+      "allowed_file_types": [
+        "json"
+      ],
+      "allows_multiple_selection": false,
+      "can_choose_directories": false,
+      "modal_response": 1,
+      "modal_ok": true,
+      "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/fixture_a.drawvoice.json"
+    },
+    {
+      "class": "NSSavePanel",
+      "name_field": "diagram.drawvoice.json",
+      "allowed_file_types": null,
+      "allows_multiple_selection": null,
+      "can_choose_directories": null,
+      "modal_response": 0,
+      "modal_ok": false,
+      "selected_path": null
+    },
+    {
+      "class": "NSSavePanel",
+      "name_field": "diagram.drawvoice.json",
+      "allowed_file_types": null,
+      "allows_multiple_selection": null,
+      "can_choose_directories": null,
+      "modal_response": 1,
+      "modal_ok": true,
+      "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/saved_diagram.drawvoice.json"
+    },
+    {
+      "class": "NSSavePanel",
+      "name_field": "diagram.svg",
+      "allowed_file_types": null,
+      "allows_multiple_selection": null,
+      "can_choose_directories": null,
+      "modal_response": 0,
+      "modal_ok": false,
+      "selected_path": null
+    },
+    {
+      "class": "NSSavePanel",
+      "name_field": "diagram.svg",
+      "allowed_file_types": null,
+      "allows_multiple_selection": null,
+      "can_choose_directories": null,
+      "modal_response": 1,
+      "modal_ok": true,
+      "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/exported_diagram.svg"
+    },
+    {
+      "class": "NSAlert",
+      "message_text": "About draw.voice",
+      "informative_text": "Build\n  Build ID: dv:b5adc45268f5:824518fdfa1296f9\n  Commit: b5adc45268f5c89eab3c9db80cb3bb567c24664d\n  Source SHA-256: c229070749c04d7619697b6ea11b16dd6952a00fd551714f6f6541a05c37ec20\n  Artifact inventory: complete\n\nRuntime\n  Gemma: cold\n  Mode: commands\n\nCopy Receipt includes local build and diagnostic metadata, not commands or diagrams.",
+      "buttons": [
+        "Done",
+        "Copy Build ID",
+        "Copy Receipt"
+      ],
+      "modal_response": 1001,
+      "selected_button": "Copy Build ID"
+    },
+    {
+      "class": "NSAlert",
+      "message_text": "Keyboard Shortcuts",
+      "informative_text": "Navigation & View\n  \u23180        Fit diagram to canvas\n  \u23181        Reset zoom to 100%\n  \u2318= / \u2318\u2212   Zoom in / out\n  Alt+Drag  Pan canvas (or right-drag)\n  \u2318G        Toggle dot grid\n  \u2318\u21e7P       Toggle Present / Edit view\n\nVoice, Commands & History\n  \u2303V        Toggle microphone\n  F8        Hold for push-to-talk (--ptt)\n  Return    Submit typed command\n  Esc       Stop listening or cancel\n  Tab       Cycle toolbar keyboard focus\n  \u2318Z / \u21e7\u2318Z  Undo / Redo\n\nFiles & App\n  \u2318S / \u2318O   Save / Open local diagram\n  \u2318E        Export SVG\n  \u2318/        Show keyboard shortcuts\n  \u2318Q        Quit draw.voice",
+      "buttons": [
+        "Done"
+      ],
+      "modal_response": 1000,
+      "selected_button": "Done"
+    },
+    {
+      "class": "NSOpenPanel",
+      "name_field": null,
+      "allowed_file_types": [
+        "json"
+      ],
+      "allows_multiple_selection": false,
+      "can_choose_directories": false,
+      "modal_response": 1,
+      "modal_ok": true,
+      "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/fixture_b.drawvoice.json"
+    },
+    {
+      "class": "NSAlert",
+      "message_text": "Replace the current unsaved diagram?",
+      "informative_text": "Opening a diagram replaces this board and its undo history. Cancel to save it first.",
+      "buttons": [
+        "Cancel",
+        "Replace"
+      ],
+      "modal_response": 1000,
+      "selected_button": "Cancel"
+    },
+    {
+      "class": "NSOpenPanel",
+      "name_field": null,
+      "allowed_file_types": [
+        "json"
+      ],
+      "allows_multiple_selection": false,
+      "can_choose_directories": false,
+      "modal_response": 0,
+      "modal_ok": false,
+      "selected_path": null
+    },
+    {
+      "class": "NSOpenPanel",
+      "name_field": null,
+      "allowed_file_types": [
+        "json"
+      ],
+      "allows_multiple_selection": false,
+      "can_choose_directories": false,
+      "modal_response": 1,
+      "modal_ok": true,
+      "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/fixture_b.drawvoice.json"
+    },
+    {
+      "class": "NSAlert",
+      "message_text": "Replace the current unsaved diagram?",
+      "informative_text": "Opening a diagram replaces this board and its undo history. Cancel to save it first.",
+      "buttons": [
+        "Cancel",
+        "Replace"
+      ],
+      "modal_response": 1001,
+      "selected_button": "Replace"
+    },
+    {
+      "class": "NSOpenPanel",
+      "name_field": null,
+      "allowed_file_types": [
+        "json"
+      ],
+      "allows_multiple_selection": false,
+      "can_choose_directories": false,
+      "modal_response": 1,
+      "modal_ok": true,
+      "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/corrupt.drawvoice.json"
+    },
+    {
+      "class": "NSAlert",
+      "message_text": "Save this diagram before closing?",
+      "informative_text": "This window has unsaved edits.",
+      "buttons": [
+        "Cancel",
+        "Save\u2026",
+        "Discard"
+      ],
+      "modal_response": 1000,
+      "selected_button": "Cancel"
+    },
+    {
+      "class": "NSAlert",
+      "message_text": "Save this diagram before closing?",
+      "informative_text": "This window has unsaved edits.",
+      "buttons": [
+        "Cancel",
+        "Save\u2026",
+        "Discard"
+      ],
+      "modal_response": 1001,
+      "selected_button": "Save\u2026"
+    },
+    {
+      "class": "NSSavePanel",
+      "name_field": "diagram.drawvoice.json",
+      "allowed_file_types": null,
+      "allows_multiple_selection": null,
+      "can_choose_directories": null,
+      "modal_response": 1,
+      "modal_ok": true,
+      "selected_path": "/tmp/river-pilot-5c42e156/4eec2306-40bc/dv-pfe2e-dk7j46ez/saved_on_close.drawvoice.json"
+    }
+  ],
+  "frames": [
+    {
+      "name": "01-startup-empty",
+      "file": "01-startup-empty.png",
+      "sha256": "521148c7fd3274f086ff6f4c9adae2e548fddf6c58fe09a298a25723e20c2757",
+      "size": [
+        2560,
+        1440
+      ],
+      "frame_sequence": 1
+    },
+    {
+      "name": "02-open-fixture-a",
+      "file": "02-open-fixture-a.png",
+      "sha256": "530703d81da50eb8453db497521be622486fdc2a13807d2eeae588cd391f9d19",
+      "size": [
+        2560,
+        1440
+      ],
+      "frame_sequence": 3
+    },
+    {
+      "name": "03-saved-local",
+      "file": "03-saved-local.png",
+      "sha256": "c8fd5714fe7f27514a47f2e4112e6518948dd96b16afa0580b633bd7b36c3a3d",
+      "size": [
+        2560,
+        1440
+      ],
+      "frame_sequence": 5
+    },
+    {
+      "name": "04-exported-svg",
+      "file": "04-exported-svg.png",
+      "sha256": "4fc0f400df97d8cab58ad34d80a6a78172b7a94924489d248cea8b8feab604dc",
+      "size": [
+        2560,
+        1440
+      ],
+      "frame_sequence": 7
+    },
+    {
+      "name": "05-presenting-mode",
+      "file": "05-presenting-mode.png",
+      "sha256": "67968d3fa49617992dc18222215050fcbdccc82d5a46c0bac6b27579c356728c",
+      "size": [
+        2560,
+        1440
+      ],
+      "frame_sequence": 8
+    },
+    {
+      "name": "06-after-drag-unsaved",
+      "file": "06-after-drag-unsaved.png",
+      "sha256": "7122f3d578dffb1bd7a66bbd710780b14d79be2678456a9f2e34edd7f36ce3fd",
+      "size": [
+        2560,
+        1440
+      ],
+      "frame_sequence": 14
+    },
+    {
+      "name": "07-opened-fixture-b",
+      "file": "07-opened-fixture-b.png",
+      "sha256": "cb29257bff63d763586da07f5423394078ebfd67962ab79778c962e4af512ad5",
+      "size": [
+        2560,
+        1440
+      ],
+      "frame_sequence": 18
+    },
+    {
+      "name": "08-final-before-close-save",
+      "file": "08-final-before-close-save.png",
+      "sha256": "221606e08a823addcfed27cee789df039a1f6b61e248b182d3a5ba03235a3788",
+      "size": [
+        2560,
+        1440
+      ],
+      "frame_sequence": 25
+    }
+  ],
+  "failure": null,
+  "passed": true
+}

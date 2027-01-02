@@ -1,0 +1,320 @@
+{
+  "scope": "native public structural smoke; synthetic speech, no physical mic",
+  "build_id": "dv:b5adc45268f5:75fa77a90c6c7253",
+  "source_sha256": "14873b30bea2f9f631e7782f52a9fed6c1980736edb6a709bbf458209c97620d",
+  "git_commit": "b5adc45268f5c89eab3c9db80cb3bb567c24664d",
+  "model_expected_sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+  "artifact_inventory_sha256": "75fa77a90c6c72537b5c33c4ba3c74a7098de91e1ae4d9d5cae8cdd247bf5f09",
+  "worker_lock_sha256": "a60937c6d29bfa82f9d71fde9237c59c57aa2afcf8ff3f06421338493048221d",
+  "renderer_lock_sha256": "516aeb5908fd39c9f1f8e3398ef36e8d3379d105825d268bf690ad861fe734a0",
+  "requested_size": "(1600, 900)",
+  "worker_pid": 45523,
+  "startup_status": {},
+  "failure": "step-timeout",
+  "records": [
+    {
+      "channel": "typed",
+      "step": 1,
+      "text": "draw a box labelled ram",
+      "action": "text",
+      "revision": 1,
+      "frame": 182,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 1,
+        "last": "n1",
+        "nodes": {
+          "n1": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 2,
+      "text": null,
+      "action": "undo",
+      "revision": 2,
+      "frame": 185,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 2,
+        "last": null,
+        "nodes": {},
+        "edges": {}
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "c0-s0-frame.png",
+      "sha256": "3f81d72f45ac556f31219945c1cc6b857779cc110e5b58754dec59206b1be07d",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 182
+    },
+    {
+      "file": "c0-s1-frame.png",
+      "sha256": "f0a71800911b0389c4239919bca11b17896edf9e14ffba43fc598e64119cdbc4",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 185
+    }
+  ],
+  "visual_review": "pending",
+  "smoke_passed": false,
+  "worker_cleanup_verified": true,
+  "complete": false,
+  "memory_watchdog": {
+    "samples": 59,
+    "reason": null,
+    "peak_worker_rss_bytes": 3919413248,
+    "min_host_headroom_proxy_bytes": 16394027008,
+    "max_swap_growth_bytes": 0,
+    "recent_samples": [
+      {
+        "elapsed_ms": 7965,
+        "host_headroom_proxy_bytes": 16487694336,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919413248
+      },
+      {
+        "elapsed_ms": 8264,
+        "host_headroom_proxy_bytes": 16457826304,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919413248
+      },
+      {
+        "elapsed_ms": 8565,
+        "host_headroom_proxy_bytes": 16513499136,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 8866,
+        "host_headroom_proxy_bytes": 16761847808,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 9167,
+        "host_headroom_proxy_bytes": 16762978304,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 9467,
+        "host_headroom_proxy_bytes": 16714268672,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 9769,
+        "host_headroom_proxy_bytes": 16555229184,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 10072,
+        "host_headroom_proxy_bytes": 16564256768,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 10369,
+        "host_headroom_proxy_bytes": 16624140288,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 10681,
+        "host_headroom_proxy_bytes": 16618995712,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 10986,
+        "host_headroom_proxy_bytes": 16657399808,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 11281,
+        "host_headroom_proxy_bytes": 16656318464,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 11579,
+        "host_headroom_proxy_bytes": 16612524032,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 11880,
+        "host_headroom_proxy_bytes": 16601464832,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919347712
+      },
+      {
+        "elapsed_ms": 12182,
+        "host_headroom_proxy_bytes": 16616849408,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 12472,
+        "host_headroom_proxy_bytes": 16625205248,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 12762,
+        "host_headroom_proxy_bytes": 16638377984,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 13064,
+        "host_headroom_proxy_bytes": 16653910016,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 13368,
+        "host_headroom_proxy_bytes": 16678125568,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 13663,
+        "host_headroom_proxy_bytes": 16650387456,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 13964,
+        "host_headroom_proxy_bytes": 16668442624,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 14265,
+        "host_headroom_proxy_bytes": 16701882368,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 14578,
+        "host_headroom_proxy_bytes": 16700850176,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 14876,
+        "host_headroom_proxy_bytes": 16711778304,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 15176,
+        "host_headroom_proxy_bytes": 16713826304,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 15491,
+        "host_headroom_proxy_bytes": 16683827200,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 15793,
+        "host_headroom_proxy_bytes": 16677519360,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 16091,
+        "host_headroom_proxy_bytes": 16668246016,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 16396,
+        "host_headroom_proxy_bytes": 16669736960,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 16701,
+        "host_headroom_proxy_bytes": 16813867008,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 17011,
+        "host_headroom_proxy_bytes": 17744953344,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 3919282176
+      },
+      {
+        "elapsed_ms": 17187,
+        "host_headroom_proxy_bytes": 18021859328,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": null
+      }
+    ],
+    "released": true,
+    "retiring": true,
+    "finished": true,
+    "cleanup_unconfirmed": false
+  }
+}

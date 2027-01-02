@@ -1,0 +1,28 @@
+{
+  "artifact_inventory_sha256": "0a6e78b76454baa03d8d9ecc765b562b2af66192f13268715cbcb9acff9098b2",
+  "default": {
+    "failed": 0,
+    "log_sha256": "271f79b8961159c91533f4d329c68136c69e852511aed6694342381818614058",
+    "skipped": 6,
+    "tests": 389
+  },
+  "prompt_delta_sha256": "ddf397fccc30fed5dcfdae037e3e9d4023d30660a3d60d9ad684a769280cd419",
+  "public_injected": {
+    "configurations": 48,
+    "elapsed_seconds": 45.877,
+    "failed": 0,
+    "log_sha256": "121371c9adc08ff0b605a1293fa7b235f23a409ef655acdee0b8b6c133abd156",
+    "passed": 48
+  },
+  "schema": "drawvoice.m6.public-checkpoint/v1",
+  "scope": "Offline tests and one isolated public model diagnostic; not native or release acceptance.",
+  "source_sha256": "066d13413ce2f9ab9d868aad504b69c62361c8b503b3bc721da8253878c042de",
+  "targeted_model_diagnostic": {
+    "board_unchanged": true,
+    "controller_reason": "preview-offered",
+    "model_elapsed_ms": 1487.034,
+    "public_response": "{\"v\":\"plan\",\"ops\":[\"CONNECT Driver App -> Matching Service : event: offer accepted\"]}",
+    "receipt_sha256": "ee68dacf5b23a98af491907aac8de122ed8a3a3088f962af69705b5bf3e8af51",
+    "worker_reaped": true
+  }
+}

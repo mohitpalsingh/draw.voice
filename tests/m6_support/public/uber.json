@@ -1,0 +1,90 @@
+{
+  "id": "uber",
+  "title": "Ride request meets the driver location index",
+  "source": {
+  "title": "Chunk H07: Uber / Ride Sharing",
+  "attribution": "Mohit’s engineering interview-prep workspace (design exercise; not Uber production documentation)",
+  "location": "interview-prep/chunks/h07-uber.md",
+  "version": "Local file snapshot",
+  "retrieved_utc": "2027-01-01",
+  "raw_sha256": "4af09cfccb823ef360113e297c61df3fc60051f87919f19716c14ab28b6299d6",
+  "raw_bytes": 10978,
+  "anchors": {
+    "loc": "High-Level Design / Driver location update flow",
+    "match": "High-Level Design / Ride request flow",
+    "components": "High-Level Design / Components",
+    "lock": "Deep Dive / Geospatial Driver Search & Matching Algorithm"
+  }
+},
+  "scope": "The driver update path populates the same geographic index the matching path queries. One driver receives an offer; acceptance changes availability.",
+  "exclusions": "Payments, ETA, surge, routing geometry and production topology.",
+  "nodes": [
+    {"id":"driver","label":"Driver App","aliases":[],"kind":"box","instances":1,"source":"loc"},
+    {"id":"location","label":"Location Service","aliases":[],"kind":"box","instances":1,"source":"loc"},
+    {"id":"geo","label":"Driver Index","aliases":[],"kind":"box","instances":1,"source":"loc"},
+    {"id":"rider","label":"Rider App","aliases":[],"kind":"box","instances":1,"source":"match"},
+    {"id":"api","label":"Rider API","aliases":[],"kind":"box","instances":1,"source":"match"},
+    {"id":"trips","label":"Trip Store","aliases":[],"kind":"box","instances":1,"source":"match"},
+    {"id":"match","label":"Matching Service","aliases":[],"kind":"box","instances":1,"source":"match"},
+    {"id":"notify","label":"Notification Service","aliases":[],"kind":"box","instances":1,"source":"components"}
+  ],
+  "edges": [
+    {"id":"r1","from":"driver","to":"location","relation":"data","source":"loc","caption":"location ping"},
+    {"id":"r2","from":"location","to":"geo","relation":"write","source":"loc","caption":"position update"},
+    {"id":"r3","from":"rider","to":"api","relation":"call","source":"match","caption":"ride request"},
+    {"id":"r4","from":"api","to":"trips","relation":"write","source":"match","caption":"requested trip"},
+    {"id":"r5","from":"api","to":"match","relation":"call","source":"match","caption":"match request"},
+    {"id":"r6","from":"match","to":"geo","relation":"read","source":"match","caption":"nearby search"},
+    {"id":"r7","from":"geo","to":"match","relation":"data","source":"match","caption":"driver candidates"},
+    {"id":"r8","from":"match","to":"notify","relation":"event","source":"match","caption":"driver offer"},
+    {"id":"r9","from":"notify","to":"driver","relation":"data","source":"components","caption":"offer delivery"},
+    {"id":"r10","from":"driver","to":"match","relation":"event","source":"match","caption":"offer accepted"},
+    {"id":"r11","from":"match","to":"geo","relation":"write","source":"lock","caption":"driver assigned"}
+  ],
+  "critical_paths": [["driver","location","geo","match"],["rider","api","match","notify","driver"]],
+  "forbidden": [["rider","geo"],["location","trips"]],
+  "scripts": {
+    "forward": [
+      {"op":"node","ref":"driver","mode":"Commands","approval":false,"text":"Draw a box labelled Driver App."},
+      {"op":"node","ref":"location","mode":"Commands","approval":false,"text":"Draw a box labelled Location Service."},
+      {"op":"edge","ref":"r1","mode":"Commands","approval":true,"text":"Connect Driver App to Location Service with the caption \"data: location ping\"."},
+      {"op":"node","ref":"geo","mode":"Commands","approval":false,"text":"Draw a box labelled Driver Index."},
+      {"op":"edge","ref":"r2","mode":"Commands","approval":true,"text":"Connect Location Service to Driver Index with the caption \"write: position update\"."},
+      {"op":"node","ref":"rider","mode":"Commands","approval":false,"text":"Draw a box labelled Rider App."},
+      {"op":"node","ref":"api","mode":"Commands","approval":false,"text":"Draw a box labelled Rider API."},
+      {"op":"edge","ref":"r3","mode":"Commands","approval":true,"text":"Connect Rider App to Rider API with the caption \"call: ride request\"."},
+      {"op":"node","ref":"trips","mode":"Commands","approval":false,"text":"Draw a box labelled Trip Store."},
+      {"op":"edge","ref":"r4","mode":"Commands","approval":true,"text":"Connect Rider API to Trip Store with the caption \"write: requested trip\"."},
+      {"op":"node","ref":"match","mode":"Commands","approval":false,"text":"Draw a box labelled Matching Service."},
+      {"op":"edge","ref":"r5","mode":"Commands","approval":true,"text":"Connect Rider API to Matching Service with the caption \"call: match request\"."},
+      {"op":"edge","ref":"r6","mode":"Commands","approval":true,"text":"Connect Matching Service to Driver Index with the caption \"read: nearby search\"."},
+      {"op":"edge","ref":"r7","mode":"Commands","approval":true,"text":"Connect Driver Index to Matching Service with the caption \"data: driver candidates\"."},
+      {"op":"edge","ref":"r10","mode":"Commands","approval":true,"text":"Connect Driver App to Matching Service with the caption \"event: offer accepted\"."},
+      {"op":"edge","ref":"r11","mode":"Commands","approval":true,"text":"Connect Matching Service to Driver Index with the caption \"write: driver assigned\"."},
+      {"op":"node","ref":"notify","mode":"Commands","approval":false,"text":"Draw a box labelled Notification Service."},
+      {"op":"edge","ref":"r8","mode":"Commands","approval":true,"text":"Connect Matching Service to Notification Service with the caption \"event: driver offer\"."},
+      {"op":"edge","ref":"r9","mode":"Commands","approval":true,"text":"Connect Notification Service to Driver App with the caption \"data: offer delivery\"."}
+    ],
+    "alternate": [
+      {"op":"node","ref":"notify","mode":"Commands","approval":false,"text":"Add a box named Notification Service."},
+      {"op":"node","ref":"match","mode":"Commands","approval":false,"text":"Make a box called Matching Service."},
+      {"op":"edge","ref":"r8","mode":"Commands","approval":true,"text":"Draw an arrow into Notification Service from Matching Service and caption it \"event: driver offer\"."},
+      {"op":"node","ref":"trips","mode":"Commands","approval":false,"text":"Add a box named Trip Store."},
+      {"op":"node","ref":"api","mode":"Commands","approval":false,"text":"Make a box called Rider API."},
+      {"op":"edge","ref":"r5","mode":"Commands","approval":true,"text":"Draw an arrow into Matching Service from Rider API and caption it \"call: match request\"."},
+      {"op":"edge","ref":"r4","mode":"Commands","approval":true,"text":"Draw an arrow into Trip Store from Rider API and caption it \"write: requested trip\"."},
+      {"op":"node","ref":"rider","mode":"Commands","approval":false,"text":"Add a box named Rider App."},
+      {"op":"edge","ref":"r3","mode":"Commands","approval":true,"text":"Draw an arrow into Rider API from Rider App and caption it \"call: ride request\"."},
+      {"op":"node","ref":"geo","mode":"Commands","approval":false,"text":"Make a box called Driver Index."},
+      {"op":"edge","ref":"r11","mode":"Commands","approval":true,"text":"Draw an arrow into Driver Index from Matching Service and caption it \"write: driver assigned\"."},
+      {"op":"edge","ref":"r7","mode":"Commands","approval":true,"text":"Draw an arrow into Matching Service from Driver Index and caption it \"data: driver candidates\"."},
+      {"op":"edge","ref":"r6","mode":"Commands","approval":true,"text":"Draw an arrow into Driver Index from Matching Service and caption it \"read: nearby search\"."},
+      {"op":"node","ref":"location","mode":"Commands","approval":false,"text":"Add a box named Location Service."},
+      {"op":"edge","ref":"r2","mode":"Commands","approval":true,"text":"Draw an arrow into Driver Index from Location Service and caption it \"write: position update\"."},
+      {"op":"node","ref":"driver","mode":"Commands","approval":false,"text":"Make a box called Driver App."},
+      {"op":"edge","ref":"r10","mode":"Commands","approval":true,"text":"Draw an arrow into Matching Service from Driver App and caption it \"event: offer accepted\"."},
+      {"op":"edge","ref":"r9","mode":"Commands","approval":true,"text":"Draw an arrow into Driver App from Notification Service and caption it \"data: offer delivery\"."},
+      {"op":"edge","ref":"r1","mode":"Commands","approval":true,"text":"Draw an arrow into Location Service from Driver App and caption it \"data: location ping\"."}
+    ]
+  }
+}

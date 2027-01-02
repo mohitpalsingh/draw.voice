@@ -220,18 +220,18 @@ In the separate [public live cancellation test](evidence/m3/runtime/cancel-recov
 
 The reported failure was repeatable: a rejected utterance could leave capture enabled but block later speech until the user said “resume listening.” A refusal now drops that turn, not the session. A later, explicitly named instruction can edit the board. The app does not treat a partial transcript as a command or let an ambiguous “it” operate on a target from a missed instruction. Deliberate Stop and device or permission failures still close capture. No model is needed; Space and the optional F8 push-to-talk mode have not changed.
 
-**Verification:** At the full-suite checkpoint, 239 tests passed. The rebuilt Swift helper passed its no-device endpoint and error-classification checks. The [native regression](evidence/m3/archive/legacy-mode-native/native_m3_continuous.py) then exercised the real rules-only ManimGL window with injected speech: one Start, draw RAM, reject unrelated speech, pause, drop an incomplete turn, ignore stale transcripts, draw CPU, connect RAM to CPU, and Stop. The board and frame stayed unchanged for dropped turns; Stop rejected later speech. Both window sizes passed, each in 16 frames with one Start (800×450: 3.450 s; 1280×720: 2.434 s). These are rehearsal runtimes, not microphone latency. No mic, acoustic recognition, or model was used in the native run; the earlier model and meeting-readiness verdicts stand.
+**Verification:** At the full-suite checkpoint, 239 tests passed. The rebuilt Swift helper passed its no-device endpoint and error-classification checks. The native regression (`evidence/m3/archive/legacy-mode-native/native_m3_continuous.py`, archived; removed from the tree) then exercised the real rules-only ManimGL window with injected speech: one Start, draw RAM, reject unrelated speech, pause, drop an incomplete turn, ignore stale transcripts, draw CPU, connect RAM to CPU, and Stop. The board and frame stayed unchanged for dropped turns; Stop rejected later speech. Both window sizes passed, each in 16 frames with one Start (800×450: 3.450 s; 1280×720: 2.434 s). These are rehearsal runtimes, not microphone latency. No mic, acoustic recognition, or model was used in the native run; the earlier model and meeting-readiness verdicts stand.
 
 **Reproduce:** In Apple’s Terminal from the repo, run `./scripts/build-voice.sh && .venv/bin/python -m drawvoice.app --baseline`. Click Mic once and try the [three spoken turns](../README.md#try-it). No “resume listening” between turns. For a no-microphone run, use `.venv/bin/python -B tests/native_m3_continuous.py --size 800x450`.
 
-**Label-first follow-up:** The transcript `Draw a RAM labeled box` previously needed the label after the shape. The rules now accept the singular label-first phrase without a model, including hyphenated and British spelling variants. This is deliberately one bare name or a quoted literal with no trailing placement; negation, conditions, retractions and unsupported compounds still make no edit. Three [targeted tests](../tests/test_m3_label_first.py) passed: exact box-only plans, no changes from unsafe variants, and one acknowledged edit from a simulated final after an ignored phrase. No model or physical microphone was used.
+**Label-first follow-up:** The transcript `Draw a RAM labeled box` previously needed the label after the shape. The rules now accept the singular label-first phrase without a model, including hyphenated and British spelling variants. This is deliberately one bare name or a quoted literal with no trailing placement; negation, conditions, retractions and unsupported compounds still make no edit. Three targeted tests (`tests/test_m3_label_first.py`, archived; removed from the tree) passed: exact box-only plans, no changes from unsafe variants, and one acknowledged edit from a simulated final after an ignored phrase. No model or physical microphone was used.
 
 
 ### 26 December 2026 | Compact stack preview: test the boundary, not the model at large
 
 The first two versions of the separate opt-in `--stack-preview` pilot narrowed Gemma 4 E2B to extracting a new stack's label and count. In both versions Python witnessed the label and count in the original final transcript or the user's bare count reply. Missing counts are still asked by the app without calling the model. No board contents or object IDs go to the model in this compact request. The host compiles one ordinary stack command, revalidates it against the current board, and waits for a click on **Apply** and a frame acknowledgement. Direct commands still bypass the worker. The pilot's 2-second request cap does not change the original hybrid mode's 1-second deadline.
 
-**Application checks:** At this checkpoint, 252 software tests passed. An independent 28-check harness covered accepted phrases, wrong model output, stale and repeated replies, cancellation, and keeping the mic session armed after a dropped turn. Real ManimGL windows at 800×450 and 1280×720 passed the [four grouped UI checks](evidence/m3/archive/legacy-mode-tests/native_m3_stack_preview.py) using simulated speech and a test worker. Both sizes showed the question before accepting a count, left the board unchanged before Apply, and rejected spoken Apply and late responses.
+**Application checks:** At this checkpoint, 252 software tests passed. An independent 28-check harness covered accepted phrases, wrong model output, stale and repeated replies, cancellation, and keeping the mic session armed after a dropped turn. Real ManimGL windows at 800×450 and 1280×720 passed the four grouped UI checks (`evidence/m3/archive/legacy-mode-tests/native_m3_stack_preview.py`, archived; removed from the tree) using simulated speech and a test worker. Both sizes showed the question before accepting a count, left the board unchanged before Apply, and rejected spoken Apply and late responses.
 
 **[First local-model run](evidence/m3/runtime/stack-compact-native.json):** Real Gemma plus native ManimGL completed 2 of 3 scenarios. It proposed DB×3 and, after the host asked for the missing count and received “Four,” DB×4. The third request asked for Gateway×2; Gemma returned DB×2 and the host rejected it without changing the board. The three worker calls took 1.277, 1.297 and 1.231 s, so 3/3 fit the pilot cap and 0/3 fit the original 1-second deadline. The simulated final-to-preview or refusal times were 1.493, 1.384 and 1.347 s. Peak worker RSS was 3.68 GiB; sampled swap did not grow. These are development timings, not acoustic recognition or microphone latency. This run did not qualify the pilot.
 
@@ -248,7 +248,7 @@ The product decision supersedes V3's count-and-preview interaction. “Draw a st
 
 The opted-in Gemma 4 E2B pilot, still launched with `--stack-preview` and labeled **Stack assist**, now returns only whether the request is a stack. The host independently verifies the single non-destructive add, exact label and fixed size, and applies it only with a successful frame acknowledgement. There is no intermediate question or Apply panel. This does not authorize other model edits or change the default rules, destructive confirmations or the older hybrid modes.
 
-**Native UI checks with simulated input:** All five grouped checks passed in the [real ManimGL test](evidence/m3/archive/legacy-mode-tests/native_m3_stack_preview.py) at 800×450 and 1280×720 (4.600 s and 4.621 s per run). A common stack request drew three without the fake worker, a four-card request left the board unchanged, an injected eligible reply drew without an Apply dialog, and forced render failure retained the prior frame and history. Clear still required confirmation. Worker expiry did not stop capture, and the next direct command succeeded. This test did not open the microphone or load the model.
+**Native UI checks with simulated input:** All five grouped checks passed in the real ManimGL test (`evidence/m3/archive/legacy-mode-tests/native_m3_stack_preview.py`, archived; removed from the tree) at 800×450 and 1280×720 (4.600 s and 4.621 s per run). A common stack request drew three without the fake worker, a four-card request left the board unchanged, an injected eligible reply drew without an Apply dialog, and forced render failure retained the prior frame and history. Clear still required confirmation. Worker expiry did not stop capture, and the next direct command succeeded. This test did not open the microphone or load the model.
 
 **[Source-stable V4 live run](evidence/m3/runtime/stack-fixed-three-native-v4.json) ([sources](evidence/m3/runtime/stack-fixed-three-native-v4-sources.json)):** 10/10 checks passed at 800×450. The held request “Make a pile of boxes called Hemlock” used one real E2B call and drew one three-card group on the native frame, without asking for a count or showing Apply. The call took 1.176 s and injected-final-to-visible was 1.339 s: inside the 2-second pilot cap, not the original 1-second target. “Draw a stacked box with name DB” (150 ms) and “Make a connection from CPU to RAM” (110 ms) used zero model calls. The five-card request and the undirected connection were rejected, the previous five-card diagram was preserved, and the one simulated session stayed on. Sampled swap did not grow, and peak worker RSS was 3.50 GiB. The final software suite was 266 passing tests; the independent 84-check review covered non-three sizes, exact directed edges, stale and malformed replies, and legacy stack round trips. No real microphone was used. This qualifies the narrow optional stack assist and the direct commands, not general M3 model promotion or meeting readiness.
 
@@ -590,3 +590,124 @@ The local checkout now contains the sequential candidate. All 26 product modules
 Friday reproduced 15 failures and six errors. The repair updates obsolete CLI, approval and batch expectations, preserves the original 481 test IDs, and separates compiler coverage from mutation authority. Friday's last repair review caught implicit finish modifiers and capitalized label markers. Both reproduced and passed after local fixes. The UI review requested native proof. [Compact](evidence/m5/friday-800x450.png) and [large](evidence/m5/friday-1280x720.png) static native renders show the new masthead and controls. The paper is solid to keep the drawing surface clear. Integrated discovery passed 488/488 and historical discovery 20/20. Neither managed run issued a final CHECKED verdict.
 
 Still open on the combined revision are live correction, save/export/reopen, M4 native regression, independent held-out evaluation and acoustic timing. No release or promotion.
+
+## 1 January 2027: M6 development, not release
+
+- Implemented build/diagnostic identity, explicit app-owned offline provisioning,
+  literal box/stack handling, separate arrow captions, reviewed renames, and a
+  view-only dotted grid.
+- Independent offline review found stale queued corrections and misleading
+  legacy rename previews. Added fences and regression tests, including Stop
+  receipts and exact existing numeric handles.
+- The public injected dense-design replay completed only 3 of 12 statement
+  orders. Caption/route congestion remains; no real Gemma or microphone pass
+  was claimed. See [M6 status](M6-STATUS.md) for the evidence and open gates.
+
+### M6 | Local runtime, routing and native smoke
+
+- Imported the owner-approved, fingerprinted local E2B artifact and worker
+  packages into the app-owned runtime. The source cache was unchanged.
+- Restored continuous host/worker memory supervision with atomic write and
+  ACK fences. Independent probes found and then verified fixes for retirement
+  races, including a positive RSS/identity sample immediately before exit.
+- Reproduced the public stacked-DB miss: Gemma returned `BOX DB`. The host
+  rejected it without a write. A generic plain-versus-stack example in the
+  initial prompt then passed the focused native smoke at both sizes:
+  40/40 steps, 44 captured frames, four independent visual reviews, clean
+  worker shutdown and no swap growth. This used injected speech finals, not
+  the physical microphone.
+- Bounded routing, caption leaders and an immutable prefix memo improved the
+  ideal public replay to 10/12 complete orders (243/248 statements). Two
+  Stripe orders remain unresolved; no partial result is release acceptance.
+- Native matrix evidence/launch verification, fresh independent acceptance,
+  physical speech and a second-Mac distribution check remain open. No release,
+  commit or push was made.
+
+### M6 | Dense layout and isolated native qualification
+
+- The approved re-layout preserves manual anchors, presents all automatic
+  moves with the link, and restores the whole change in one Undo. A dense
+  Stripe replay exposed a marginal 0.9-second placement search. Bounded
+  geometry hot-path optimization preserved eight paired geometry/SVG outputs
+  and brought that case below the unchanged deadline.
+- The full public injected matrix passed 48/48; the default suite passed 388
+  tests with six opt-in skips, and the offscreen grid suite passed 6/6.
+  [Offline checkpoint](evidence/m6/public-offline-59c951fe809c.json).
+- A real isolated same-Mac worker import verified 1,247 files and the model,
+  refused overwrite, and preserved sentinels. It is not a portable install or
+  a second-Mac qualification. [Receipt](evidence/m6/real-import-rehearsal.json).
+- The original checkout path triggered a stalled native bootstrap. A
+  byte-matched, self-contained temporary snapshot avoided a new Documents
+  permission grant. Real Gemma reached turn 10; the rendered three-card
+  stack was correct, but the test verifier rejected its two-line label. The
+  run remains failed and uncredited; worker cleanup was verified.
+  [Diagnostic](evidence/m6/native-diagnostic-59c951fe/diagnostic.json) ·
+  [Frame](evidence/m6/native-diagnostic-59c951fe/turn-10-ack.png).
+
+### M6 | Public native matrix and offline packaging gap
+
+- Source `78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b`
+  passed all 48 public native journeys (1,040 turns, 1,672 frames, 12 layout
+  previews). Both independent visual reviews passed with the compact thumbnail
+  readability caveat. Every worker and watchdog cleaned up without swap growth.
+  [Native summary](evidence/m6/native-public-78565eac.json) ·
+  [Visual review](evidence/m6/native-visual-review-78565eac.md).
+- Warm input-to-visible p95 ranged from 1.71 to 1.76 s on the public harness.
+  This excludes acoustic and click-to-frame timing. [Timing](evidence/m6/native-timing-78565eac.json).
+- Independent local archive inventory found 20/65 exact renderer and 6/9
+  exact worker wheels. The existing-Mac worker import succeeded, but the
+  portable offline bundle is incomplete. [Missing archives](evidence/m6/offline-wheel-gap.txt)
+  and [hash sets](evidence/m6/offline-wheel-gap.json). No network download,
+  reconstructed wheel or second-Mac install was used.
+- Fresh independent source-backed acceptance, consented physical speech and
+  independent portable distribution checks remain open. Nothing was staged,
+  committed, pushed or released.
+
+## 2 January 2027 (UTC): M6 polish, wheelhouse and eval baseline
+
+- Working tree on `b5adc45268f5c89eab3c9db80cb3bb567c24664d`, dirty. Qualified
+  source `e0a1c9ebc553882d62c4fd3a40ff00f29c97d184582c358099d5aac5321cbf46`.
+- Item 1 shutdown drain: focused planner-close and watchdog suite 12/12, no
+  skips; independent read-only review passed. No native credit.
+  [Queue](../learning.md).
+- Item 2 software recheck: default suite 400 ran, 394 passed, 6 opt-in skips;
+  public structural replay 48/48 cells, 992 turns, 0 failures.
+  [Software](evidence/m6/software-e0a1c9eb.md). After restoring
+  `tests/test_m3_continuous_wire.py` from `HEAD` (3 tests) the tree runs 403
+  tests: 397 passed, 6 skips.
+- Wheelhouse: 48/48 missing originals fetched and hash-verified (45 renderer,
+  3 worker), 62,967,805 bytes staged in the ignored `.local/wheelhouse-staging/`,
+  0 SHA-256 mismatches. A verified original now exists for 65/65 renderer and
+  9/9 worker pins. [Availability](evidence/m6/wheelhouse-availability.md) ·
+  [Fetch](evidence/m6/wheelhouse-fetch.md).
+- Notices draft: 74 package rows, 71/74 ship licence text, 3 flagged. No legal
+  review. [Draft](evidence/m6/third-party-notices-draft.md).
+- Offline bundle and disposable rehearsal: 74 wheels assembled in the ignored,
+  uncommitted `.local/offline-bundle/` — renderer 65 wheels (81,830,636 B),
+  worker 9 wheels (46,834,243 B), 128,664,879 B total; 74/74 SHA-256 match the
+  lock digests; `SHA256SUMS-renderer.txt` / `SHA256SUMS-worker.txt` at the
+  bundle root (bare filenames, verify from inside each wheel directory);
+  `BUNDLE.md` and `NOTICE.md` (827 KB, 74 rows: 71 verbatim, 3 missing text,
+  17 flagged verify-before-redistribution). PyPI `coreai-core==1.0.0` accepted
+  by the owner as this pin's source. A `mktemp` HOME/TMP clean-install
+  rehearsal of a working-tree copy (dir deleted) passed: `setup.sh --wheelhouse`
+  exit 0 (CPython 3.13.16, 65 packages, `pip check` compatible, Swift helper
+  built and ad-hoc signed); `setup-npu.sh --wheelhouse --model-file` exit 0 once
+  the manifests sat at the bundle root (model SHA-256 OK, 3,199,664,784 B,
+  9 packages, READY written). [Bundle](evidence/m6/offline-bundle-2027-01-02.md) ·
+  [JSON](evidence/m6/offline-bundle-2027-01-02.json) ·
+  [Renderer log](evidence/m6/offline-bundle-2027-01-02-rehearsal-renderer.log) ·
+  [Worker log](evidence/m6/offline-bundle-2027-01-02-rehearsal-worker.log).
+  Not run: app launch, GUI, inference, READY handshake, microphone, offline
+  functional smoke, the M6.1 independent clean-install gate and a second
+  physical Mac.
+- Evolving eval harness baseline on `e0a1c9eb`: default 394/400, replay 48/48,
+  runner checks 233/233, 3/3 adversarial cases E001-E003; no fingerprint change.
+  The final-tree entry (`2027-01-02T13:56:29Z`, after `tests/test_m3_continuous_wire.py`
+  was restored) records default 397/403, replay 48/48, 233/233, 3/3, fingerprint
+  unchanged. [Latest](../../codex-workflow/drawvoice-m6/evals/latest.md) ·
+  [Ledger](../../codex-workflow/drawvoice-m6/evals/eval-ledger.jsonl).
+- Not run: native Computer Use qualification, live model, physical microphone,
+  and any install into a real environment or runtime (the bundle rehearsal ran
+  only in a deleted `mktemp` directory). Nothing was staged, committed, pushed
+  or released.

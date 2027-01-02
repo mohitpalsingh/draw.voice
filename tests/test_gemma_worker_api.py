@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 
 from drawvoice.board import Board
-from drawvoice.gemma_wire import GEMMA_COMMAND_KIND, SCHEMA
+from drawvoice.gemma_wire import GEMMA_COMMAND_KIND, TRANSACTION_SCHEMA
 from drawvoice.npu_worker import MAX_LINE, serve
 from drawvoice.planner_contract import Binding, make_gemma_request, messages
 
@@ -26,14 +26,14 @@ class WorkerProtocol(unittest.TestCase):
         self.request=make_gemma_request(transcript,Board(),Binding("d",1,1,0,0))
         system,user=messages(self.request)
         self.row=dict(kind=GEMMA_COMMAND_KIND,request_id=self.request.request_id,
-                      system=system,user=user,schema=SCHEMA)
+                      system=system,user=user,schema=TRANSACTION_SCHEMA)
 
     @contextmanager
     def conversation(self, **kwargs):
         self.calls.append(("open",kwargs))
         def answer(text, **options):
             self.calls.append(("send",text,options))
-            return '{"command":"BOX CPU"}'
+            return '{"v":"plan","ops":["BOX CPU"]}'
         try:
             yield SimpleNamespace(send_message=answer)
         finally:
@@ -46,14 +46,14 @@ class WorkerProtocol(unittest.TestCase):
     def test_one_live_format_pinned_budget_correlation_and_verbatim(self):
         self.run_rows(self.row)
         self.assertEqual(self.replies,[{"ready":True},
-                         {"text":'{"command":"BOX CPU"}',"metrics":{},"request_id":self.request.request_id}])
+                         {"text":'{"v":"plan","ops":["BOX CPU"]}',"metrics":{},"request_id":self.request.request_id}])
         self.assertEqual([c[0] for c in self.calls],["open","send","close"])
         self.assertEqual(self.calls[0][1]["max_output_tokens"],64)
         self.assertEqual(self.calls[0][1]["sampler_config"],{"temperature":0.0})
         self.assertEqual(self.calls[0][1]["constrained_decoding_config"],
                          {"enable":True,"provider":"checked-provider"})
-        self.assertEqual(json.loads(self.calls[1][1])["transcript"],self.request.transcript)
-        self.assertEqual(self.calls[1][2],{"response_format":("structured",SCHEMA)})
+        self.assertEqual(self.calls[1][1],self.request.transcript)
+        self.assertEqual(self.calls[1][2],{"response_format":("structured",TRANSACTION_SCHEMA)})
 
     def test_legacy_unknown_missing_or_mismatched_wire_never_infers(self):
         rows=[

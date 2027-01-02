@@ -1,0 +1,21 @@
+{
+  "accepted_actions": 38,
+  "candidate_pin_sha256": "a8fdcc9daaf60d58adb5e70200eed9dd63611d3da7d8756aeffcf09be5cd631b",
+  "evidence_settlement_latency_ms": 4122.318,
+  "failed_action": 39,
+  "first_frame_latency_ms": 3893.715,
+  "local_raw_files": 134,
+  "local_raw_inventory_sha256": "ca0686f6d66a97f524234fc36219133568750a5b7bf6c08b09b3f222dd72337b",
+  "max_swap_growth_bytes": 0,
+  "native_acceptance": false,
+  "observed_preview_before_turn_deadline": true,
+  "original_turn_deadline_ns": 658479432027208,
+  "release_credit": false,
+  "schema": "drawvoice.m6.public-scout-incomplete/v1",
+  "scope": "Public native scout; partial observations are not release acceptance.",
+  "source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b",
+  "structural_policy_sha256": "04665f7ecade0ea480d77b29964e8f6c91c5a4073695ca3e21ff03f7ad4420d7",
+  "unrun_actions": 10,
+  "watchdog_cleanup_verified": true,
+  "worker_cleanup_verified": true
+}

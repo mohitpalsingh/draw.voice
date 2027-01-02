@@ -1,0 +1,74 @@
+{
+  "schema": "drawvoice.frontend-phase1-evidence/v1",
+  "date": "2027-01-02",
+  "owner_decisions_applied": {
+    "Q1_dependencies": "DECIDED — Option A (ManimGL + pyglet + AppKit, 0 new wheels)",
+    "Q2_scope": "DECIDED — polish-only, voice-first authority preserved",
+    "Q3_typography": "DECIDED — system fonts only (Charter / Avenir Next / Menlo)"
+  },
+  "source_fingerprint": {
+    "pre_frontend": "e0a1c9ebc553882d62c4fd3a40ff00f29c97d184582c358099d5aac5321cbf46",
+    "phase1": "d5aa3c3dafd648a14339abc68d950e80633852a17886963c33832fe10bedbc78",
+    "phase1b_final": "c229070749c04d7619697b6ea11b16dd6952a00fd551714f6f6541a05c37ec20",
+    "files": 42,
+    "product_source_final": true,
+    "pinned_test_and_harness_files_touched": 0
+  },
+  "files_changed_this_pass": {
+    "added": [
+      "drawvoice/ui_tokens.py",
+      "drawvoice/ui_state.py",
+      "drawvoice/ui_chrome.py",
+      "tests/test_m6_frontend_ui.py",
+      "tests/test_m6_ui_visual_regression.py",
+      "docs/evidence/m6/frontend-rearchitecture-2027-01-02.md",
+      "docs/evidence/m6/frontend-phase1-2027-01-02.md",
+      "docs/evidence/m6/frontend-phase1-2027-01-02.json"
+    ],
+    "modified": [
+      "drawvoice/ui_theme.py",
+      "drawvoice/render.py",
+      "drawvoice/app.py",
+      "tests/test_m5_editorial_theme.py",
+      "tests/test_m5_chrome_spacing.py"
+    ]
+  },
+  "phase1b_additions": [
+    "Hover/focus tooltip pills with shortcut chips (0.35s dwell, immediate on focus, 15.24:1 contrast, never blocks Approve)",
+    "Read-only Keyboard Shortcuts native sheet (Cmd+/, same safety guard as About)",
+    "Non-blocking auto-dismissing floating confirmation toast (3.0s, Save/Export/Open/Copy/Grid/Present, suppressed during proposal/endpoint review)",
+    "Avenir Next medium bottom-right zoom & shortcut telemetry fixing thin Menlo glyphs at 800x450 + real 125% zoomed visual regression fixture"
+  ],
+  "phase1b_skipped": {
+    "clickable_zoom_popover": "Below 28px tap-target floor at 800x450 and widens pinned 8-control self.buttons contract",
+    "minimap": "Occludes FRAME _board_pixels crop and duplicates diagram VGroup in GPU memory"
+  },
+  "typography": {
+    "headline": ["Charter", "Georgia", "Baskerville", "Palatino", "serif"],
+    "body": ["Avenir Next", "Helvetica Neue", "Arial", "Liberation Sans", "sans-serif"],
+    "meta": ["Menlo", "Monaco", "DejaVu Sans Mono", "monospace"]
+  },
+  "contrast_floors_wcag21": {
+    "min_text_ratio": 4.65,
+    "tooltip_ratio": 15.24,
+    "min_ui_border_ratio": 3.27,
+    "focus_ring_ratio": 6.24
+  },
+  "visual_regression_offscreen_gl": {
+    "command": "cd draw.voice && DRAWVOICE_TEST_UI_GL=1 .venv/bin/python -B -m unittest tests.test_m6_ui_visual_regression",
+    "manifest": ".local/ui-visual-regression/manifest.json",
+    "frames_rendered": 14,
+    "sizes": ["800x450", "1280x720"],
+    "states": [
+      "empty_idle",
+      "populated_selected_hover",
+      "typing_draft_focus",
+      "mic_listening",
+      "proposal_review",
+      "toast_confirmation",
+      "presenting_mode"
+    ],
+    "warm_1280x720_build_ms_range": [13.71, 31.28],
+    "warm_1280x720_paint_ms_range": [11.72, 31.50]
+  }
+}

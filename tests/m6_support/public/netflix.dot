@@ -1,0 +1,24 @@
+// Original schematic: edges mean the labelled relationship, not necessarily an RPC.
+digraph "netflix" {
+  rankdir=LR;
+  node [shape=box];
+  "client" [label="Playback Device"];
+  "play" [label="Playback Service"];
+  "steer" [label="Steering Service"];
+  "control" [label="Cache Control"];
+  "oca" [label="Embedded Appliance"];
+  "peer" [label="Peer Appliance"];
+  "router" [label="BGP Peer"];
+  "isp" [label="ISP Network"];
+  "client" -> "play" [label="call: playback request"];
+  "router" -> "oca" [label="data: routing updates"];
+  "oca" -> "control" [label="data: health and inventory"];
+  "control" -> "steer" [label="data: cache status"];
+  "steer" -> "play" [label="data: appliance URLs"];
+  "play" -> "client" [label="data: playback URLs"];
+  "client" -> "oca" [label="call: segment request"];
+  "oca" -> "client" [label="data: video bytes"];
+  "control" -> "oca" [label="control: fill policy"];
+  "peer" -> "oca" [label="data: media fill"];
+  "isp" -> "oca" [label="contains: embedded appliance"];
+}

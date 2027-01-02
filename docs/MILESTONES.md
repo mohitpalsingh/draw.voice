@@ -26,7 +26,7 @@ The first release earns trust by drawing exactly what was requested, making unce
 | M3 | Varied English drawing requests go to Gemma first | Committed; limited action vocabulary and unseen misses remain |
 | M4 | Reliable explicit edits and label-addressed identity | Held at U2. Native registry fixtures passed. Unsafe label boundaries remain. |
 | M5 | Build and revise a small systems diagram from connected speech | After M4; reuse label namespace and whole-plan contract, review conversational proposals |
-| M6 | Reproduce the complete offline experience outside the development checkout | Release engineering and independent installation, not an automatic public release |
+| M6 | Draw six source-backed systems one turn at a time on a dotted canvas | [In development](M6-STATUS.md): native Save/Open qualification, held-out acceptance, speech and distribution remain open |
 
 M4–M6 below govern new work. M1–M3 sections preserve historical proposals and results; their earlier CLI flags, configurable stack counts, and default parsers are not current launcher instructions. [Research roadmap](ROADMAP.md) describes alternatives, not an additional release dependency. The [build log](BUILD-LOG.md) records gate results; the [decision log](DECISION-LOG.md) explains why the plan changed.
 
@@ -101,7 +101,7 @@ python3 -B -m unittest discover -s tests -v
 
 ### M1.1 | Freeze the command language and independent tests
 
-- Start in [baseline.py](../drawvoice/baseline.py), [board.py](../drawvoice/board.py) and [the CLI](../scripts/draw-cli.py). Define accepted phrasing and unsupported cases in a small public command reference before expanding the grammar.
+- Start in [board.py](../drawvoice/board.py). The earlier rules-based `drawvoice/baseline.py` and `scripts/draw-cli.py` are archived; removed from the tree. Define accepted phrasing and unsupported cases in a small public command reference before expanding the grammar.
 - Support draw/create/add, title/label/called, arrows to new targets, connections between existing objects, relative placement, one-way and double-headed connectors, stack counts spoken as numbers or words, edge labels, rename and undo. Parse from a bounded grammar with full input consumption. Never absorb an unparsed second command into a label.
 - Freeze at least 40 supported transcript cases and 15 negative controls with expected graph changes. Include punctuation, alternate phrasing, prior references, quoted labels, duplicate names, contradictory directions, ambiguous pronouns, malformed counts, stale edits, background conversation and one valid clause followed by an invalid one. Compare graph meaning and edit targets, not string equality of generated IDs.
 - Add a dry-run trace containing intent, resolved IDs, validation outcome and rejection reason for synthetic commands only. Keep real meeting transcripts out of logs by default.
@@ -320,11 +320,11 @@ Mohit accepted the unchanged app for single-box technical drawing after [268/268
 
 **M5 gate.** Score exact completed user journeys as well as node and directed-edge precision/recall **before human repair** (targets ≥90% precision and ≥80% recall on unambiguous facts). Report denominators and clarify-vs-reject misses; require no unauthorized mutations, speculative commits or duplicate entities. Confirm one Undo restores the entire prior graph after accepting a proposal. Check screen-share-sized native frames and exported SVG for detached leads, unreadable labels and misleading crossings. Use the app from a blank board through edit, correction, export and reopen with real local Gemma; run M4 regressions again. Do not claim arbitrary English or meeting readiness from a finite benchmark.
 
-## M6 | Reproducible local release
+## M6 | Everyday commands and real system designs
 
-See the [offline installation acceptance plan](M6-OFFLINE-ACCEPTANCE.md) for prerequisites, clean-machine gates, and what can be prepared before M5 acceptance.
+**In development; not release-ready.** Start with “draw a box labelled ram” and “draw a stacked box with label DB” on identified builds. Then build YouTube, Uber, an inference engine, an inference provider, Netflix and Stripe reference flows one instruction at a time with local Gemma. Compare component identity, directed relationships and critical paths against each frozen source. Require a readable dotted canvas, safe correction, Undo and export/reopen.
 
-**Recalibrated dependency (28 December).** Start the packaging acceptance plan with the verified single-box flow from a clean, muted local launch. Keep the following broader workflow distinct from that smoke. Packaging design can be reviewed without changing product behavior. Full release validation depends on the accepted M5 scope; do not advertise conversational understanding if M5 fails. A smaller explicit-command release would need Mohit's separate decision. Include the versioned label namespace and numbering policy in the published format/migration contract. Test old boards with blank or duplicate labels and confirm safe repair, stable IDs, SVG labels, and numbering after restart. Installation smoke must include an unnamed node, unnamed arrow, rename by label, correction, undo, reopen and export using actual local inference. Retain M1/M2 physical acceptance as a separate gate and document the actual verified macOS/runtime and hardware requirements.
+The [M6 design and acceptance plan](M6-OFFLINE-ACCEPTANCE.md) defines the 48-journey matrix, independent scoring, voice trials, grid behavior and implementation handoff. It supersedes earlier M6 sequencing notes below. See [current evidence and blockers](M6-STATUS.md).
 
 **Deliverable.** A new user on supported macOS can inspect the first-run prerequisites, install intentionally, start muted, confirm local model readiness, draw, correct, save, reopen and export. Before weights are installed, the app may open a saved example and report the missing prerequisite; it must not secretly parse new requests without Gemma or download weights on launch.
 

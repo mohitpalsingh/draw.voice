@@ -1,0 +1,26 @@
+// Original schematic: edges mean the labelled relationship, not necessarily an RPC.
+digraph "youtube" {
+  rankdir=LR;
+  node [shape=box];
+  "player" [label="Client"];
+  "ingest" [label="Upload Service"];
+  "coordinator" [label="Upload Coordinator"];
+  "store" [label="Media Store"];
+  "queue" [label="Job Queue"];
+  "worker" [label="Transcoding Workers (stack)"];
+  "metadata" [label="Video Records"];
+  "edge" [label="CDN Edge"];
+  "stream" [label="Streaming Service"];
+  "player" -> "ingest" [label="data: video upload"];
+  "ingest" -> "store" [label="write: raw chunks"];
+  "ingest" -> "coordinator" [label="event: upload complete"];
+  "coordinator" -> "queue" [label="event: transcode job"];
+  "queue" -> "worker" [label="event: queued job"];
+  "store" -> "worker" [label="data: raw video"];
+  "worker" -> "store" [label="write: encoded segments"];
+  "worker" -> "metadata" [label="write: output records"];
+  "player" -> "edge" [label="call: playback request"];
+  "edge" -> "stream" [label="call: origin miss"];
+  "stream" -> "store" [label="read: playlist lookup"];
+  "edge" -> "player" [label="data: video segments"];
+}

@@ -1,0 +1,30 @@
+// Original schematic: edges mean the labelled relationship, not necessarily an RPC.
+digraph "stripe" {
+  rankdir=LR;
+  node [shape=box];
+  "browser" [label="Customer Browser"];
+  "backend" [label="Merchant Server"];
+  "api" [label="Checkout Sessions API"];
+  "checkout" [label="Hosted Checkout"];
+  "landing" [label="Landing Page"];
+  "webhook" [label="Webhook Endpoint"];
+  "fulfill" [label="Fulfillment Function"];
+  "ledger" [label="Order Records"];
+  "delivery" [label="Order Delivery"];
+  "events" [label="Stripe Events"];
+  "browser" -> "backend" [label="call: start checkout"];
+  "backend" -> "api" [label="call: create session"];
+  "backend" -> "browser" [label="data: checkout redirect"];
+  "browser" -> "checkout" [label="call: hosted payment"];
+  "checkout" -> "browser" [label="control: return redirect"];
+  "browser" -> "landing" [label="call: success return"];
+  "checkout" -> "events" [label="event: completed session"];
+  "events" -> "webhook" [label="event: signed session event"];
+  "webhook" -> "fulfill" [label="call: session notification"];
+  "landing" -> "fulfill" [label="call: session lookup trigger"];
+  "fulfill" -> "api" [label="read: payment verification"];
+  "api" -> "fulfill" [label="data: verified payment status"];
+  "fulfill" -> "ledger" [label="read: prior delivery"];
+  "fulfill" -> "delivery" [label="control: eligible delivery"];
+  "fulfill" -> "ledger" [label="write: fulfillment status"];
+}

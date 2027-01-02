@@ -46,7 +46,10 @@ class BoardTests(unittest.TestCase):
         self.apply(self.add("same"))
         with self.assertRaises(Rejected):self.apply(self.add("same"))
     def test_bounds(self):
-        with self.assertRaises(Rejected):self.apply(*(self.add("n"+str(i)) for i in range(8)))
+        # Explicit rightward placement is still bounded; only ordinary
+        # unanchored additions may wrap into another row.
+        with self.assertRaises(Rejected):self.apply(self.add("n0"), *(self.add("n"+str(i),
+                        anchor="n"+str(i-1),direction="right") for i in range(1,8)))
         self.assertFalse(self.b.nodes)
     def test_move_reconnect(self):
         self.apply(self.add("a"),self.add("b"),{"op":"connect","id":"link","from":"a","to":"b"})

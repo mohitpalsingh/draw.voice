@@ -7,7 +7,7 @@ import math
 
 from choice_protocol import EndpointReview, Refuse, Scope, BoundAuthoredConnect, ExactExistingBinding, exact_existing_witness, need, witness_slots
 from drawvoice.board import decode
-from drawvoice.endpoint_transport import MentionLink, ConfirmedEdge, AuthoredConnect, ExactExistingConnect
+from drawvoice.endpoint_transport import AuthoredConnect, ExactExistingConnect
 from drawvoice.controller import CONFIRM_SECONDS, UNRECOGNIZED_REQUEST
 from drawvoice.model_authority import MAX_REPLY_BYTES
 from drawvoice.planner_contract import resolve_response
@@ -66,14 +66,10 @@ def overlap(first,second):
 
 class EndpointEntry:
     """Dedicated one-plan authority, distinct from ordinary stock requests."""
-    def __init__(self, ctl, *, delivery_authority=None,symbolic_voice=False,confirmed_edge=False,single_authored=False,exact_existing=False):
-        self._exact_existing=exact_existing
-        self._single_authored=single_authored
-        self._confirmed_edge=confirmed_edge
-        self._symbolic_voice=symbolic_voice
+    def __init__(self,ctl,*,delivery_authority):
         self.c=ctl
         self._delivery_authority=delivery_authority
-        self.initial=self.fresh=self.ticket=self.choice=self.paint=None
+        self.initial=self.ticket=self.choice=self.paint=None
         self.item=self.origin=self.home=None
         self.expiry=None
         self.source=self.session=self.voice_turn=None
@@ -105,8 +101,7 @@ class EndpointEntry:
     def _refuse(self):
         c=self.c
         item=self.item
-        authored_wait=bool(self._single_authored and self.choice is not None
-                           and type(self.choice.authored) is AuthoredConnect)
+        authored_wait=bool(self.choice is not None and type(self.choice.authored) is AuthoredConnect)
         if self.choice:
             self.choice.cancel()
         self.paint=None
@@ -121,124 +116,71 @@ class EndpointEntry:
                 c._notice(UNRECOGNIZED_REQUEST)
             else:
                 c._notice_unrecognized(item)
-        self.initial=self.fresh=self.item=None
+        self.initial=self.item=None
         return False
 
-    @staticmethod
-    def _bounded(value):
-        raw=json.dumps(value,ensure_ascii=False,separators=(",",":"),allow_nan=False)
-        need(len(raw.encode())<=2048)
-        return raw
 
-    def _dispatch(self,text,lane,data=None,*,already_submitted=False):
+    def _dispatch(self,text,lane):
         c=self.c
-        if lane=="confirmed_endpoint_plan":
-            r=c._route_endpoint_confirmation(self.item,worker_ready=True)
-        else:
-            if already_submitted:
-                need(self.source=="voice" and c.last_final==self.voice_turn and len(c.pending)==1)
-            else:
-                need(c.submit(text))
-            r=c.route(c.advance(),worker_ready=True)
+        r=c.route(c.advance(),worker_ready=True)
         need(r is not None and r.transcript==text and r.architecture and r.whole_turn)
         self.item=c._inference
-        need(self.item is not None and self.item.request is r and self.item.turn.source==self.source)
-        content=dict(original_utterance=r.transcript)
-        if lane in ("qualified_endpoint_intent","exact_existing_connect") and self.source=="voice" and self._symbolic_voice:
-            pass  # actual first wire is original-only
-        elif lane=="qualified_endpoint_intent":
-            k=self._scope()
-            content['acknowledged_objects']=[dict(id=i,label=n,eligible=(role=='plain_box'))
-                                             for i,n,role in k.names]
-        else:
-            content['confirmed_endpoints']=data
-        return ModelCall(r,lane,self._bounded(content))
+        need(self.item is not None and self.item.request is r and self.item.turn.source=="voice")
+        return ModelCall(r,lane,json.dumps({"original_utterance":r.transcript},ensure_ascii=False,
+                                          separators=(",",":")))
 
-    def start(self, text, frame, *, source, captured=None):
+    def start(self,text,frame,*,source,captured=None):
         c=self.c
-        forwarded=False
-        if source=="voice":
-            # Supersession precedes ALL dedicated filtering. This is the
-            # central entry: an ordinary/unsupported new final stays queued for
-            # the stock dispatcher, rather than vanishing or counting twice.
-            if (type(captured) is not VoiceEvent or captured.kind!="final"
-                    or c.session is None or captured.session!=c.session
-                    or type(captured.turn) is not int or captured.turn<=c.last_final):
-                return False
-            in_order=captured.turn==c.last_final+1
-            self._refuse()
-            c.receive(captured)
-            forwarded=True
-            if not in_order or captured.text!=text or c.last_final!=captured.turn:
-                return False
-        else:
-            if source!="typed" or captured is not None:
-                return False
-            self._refuse()
+        if source!="voice" or type(captured) is not VoiceEvent or captured.kind!="final":
+            return False
+        if c.session is None or captured.session!=c.session or type(captured.turn) is not int or captured.turn<=c.last_final:
+            return False
+        in_order=captured.turn==c.last_final+1
+        self._refuse()
+        c.receive(captured)
+        if not in_order or captured.text!=text or c.last_final!=captured.turn:
+            return False
         try:
             need(type(text) is str and len(text)<=160 and c.architecture and frame.same_owned_focus(frame))
-            if forwarded:
-                need(c._ptt is False and c._released_session is None and c.session==captured.session
-                     and len(c.pending)==1 and c.pending[0].original==text
-                     and c.pending[0].turn==captured.turn and c.pending[0].source=="voice")
-            else:
-                need(c.session is None and not c.pending)
+            need(c._ptt is False and c._released_session is None and c.session==captured.session
+                 and len(c.pending)==1 and c.pending[0].original==text
+                 and c.pending[0].turn==captured.turn and c.pending[0].source=="voice")
             need(not (c.active or c.staged or c.review or c.proposal or c._inference))
             self.home=frame
             self.last_swap=frame.sequence
-            self.source=source
+            self.source="voice"
             self.session=c.session
-            self.voice_turn=captured.turn if forwarded else None
-            # Deny exact/unknown/no-complete-root syntax instead of taking it
-            # from the stock clear workflow. This is only the dedicated lane.
+            self.voice_turn=captured.turn
             lane="qualified_endpoint_intent"
-            if self._exact_existing and source=="voice":
-                try:
-                    exact_existing_witness(text,self._scope())
-                    lane="exact_existing_connect"
-                except (Refuse,ValueError,TypeError,AttributeError):
-                    witness_slots(text,self._scope(),source=source)
-            else:
-                witness_slots(text,self._scope(),source=source)
-            self.initial=self._dispatch(text,lane,already_submitted=forwarded)
+            try:
+                exact_existing_witness(text,self._scope())
+                lane="exact_existing_connect"
+            except (Refuse,ValueError,TypeError,AttributeError):
+                witness_slots(text,self._scope(),source="voice")
+            self.initial=self._dispatch(text,lane)
             self.origin=self.initial.request.binding.turn
             return self.initial
         except (Refuse,ValueError,TypeError,AttributeError):
             return self._refuse()
 
-    def receive_initial(self, call, raw, frame, *, authority=None,link=None,authored=None,exact=None):
+    def receive_initial(self,call,raw,frame,*,authority=None,authored=None,exact=None):
         if call is not self.initial or self.initial is None or authority is not self._delivery_authority:
             return False
         try:
             need(self._owned(frame) and type(raw) is str and len(raw.encode())<=MAX_REPLY_BYTES)
             e=decode(raw)
-            t=self.initial.request.transcript
+            t=call.request.transcript
             if call.lane=="exact_existing_connect":
-                need(self.source=="voice" and self._exact_existing and type(exact) is ExactExistingConnect
+                need(self.source=="voice" and type(exact) is ExactExistingConnect
                      and exact.request_id==call.request.request_id and exact.original==t and raw==exact.raw
                      and e=={"CONNECT":[exact.source,exact.target]})
                 binding=ExactExistingBinding.from_observed(exact,self._scope())
                 return self._preview_exact(binding,frame)
-            if self.source=="voice" and self._single_authored:
-                need(type(authored) is AuthoredConnect and authored.request_id==call.request.request_id
-                     and authored.original==t and raw==authored.raw and authored.opcode=="CONNECT"
-                     and e=={"CONNECT":[authored.source,authored.target]})
-                candidate=EndpointReview.from_authored(authored,self._scope())
-            elif self.source=="voice" and self._symbolic_voice:
-                need(type(link) is MentionLink and link.request_id==call.request.request_id
-                     and raw==link.raw and e=={"edge":[link.source,link.target]})
-                intent={"intent":"one directed link","source":link.source,"target":link.target}
-                candidate=EndpointReview(t,call.request.request_id,intent,self._scope(),source="voice")
-            elif self.source=="voice":
-                candidate=EndpointReview.from_voice_role(t,call.request.request_id,e,self._scope())
-            else:
-                need(set(e)=={"v","a","s","t"} and e["v"]=="choice" and e["a"] is True)
-                parts=e["s"],e["t"]
-                need(all(type(x) is list and 2<=len(x)<=4 and all(type(y) is str for y in x) for x in parts))
-                intent=dict(intent="one directed link",source=parts[0][0],target=parts[1][0])
-                candidate=EndpointReview(t,call.request.request_id,intent,self._scope(),source=self.source)
-                for part,slot in zip(parts,candidate.slots):
-                    need(part[1:]==[i for i,_ in slot.candidates])
+            need(call.lane=="qualified_endpoint_intent" and self.source=="voice"
+                 and type(authored) is AuthoredConnect and authored.request_id==call.request.request_id
+                 and authored.original==t and raw==authored.raw and authored.opcode=="CONNECT"
+                 and e=={"CONNECT":[authored.source,authored.target]})
+            candidate=EndpointReview.from_authored(authored,self._scope())
             self.choice=candidate
             self.last_swap=max(self.last_swap,frame.sequence)
             self.c._inference=None
@@ -265,7 +207,7 @@ class EndpointEntry:
         except (Refuse,ValueError,TypeError,AttributeError):
             return self._refuse()
 
-    def choose(self, ticket, frame, role, ident, label, *, point):
+    def choose(self,ticket,frame,role,ident,label,*,point):
         if ticket is not self.paint or not isinstance(ticket,PaintedOptions):
             return False
         try:
@@ -279,15 +221,7 @@ class EndpointEntry:
             self.paint=None
             if old.rows():
                 return old.rows()
-            if self.source=="voice" and self._single_authored:
-                return self._preview_bound(old,before,frame)
-            # Use the full verbatim utterance again. Never transmit a host-built
-            # CONNECT or a substituted transcript as if the user had spoken it.
-            choices={r:dict(id=old.selected[r][0],label=old.selected[r][1]) for r in ('source','target')}
-            self.fresh=self._dispatch(old.original,'confirmed_endpoint_plan',data=choices)
-            self.ticket=old.begin_fresh(before,self.fresh.request.request_id)
-            self.dispatch_frame=frame
-            return self.fresh
+            return self._preview_bound(old,before,frame)
         except (Refuse,ValueError,TypeError,AttributeError,KeyError):
             return self._refuse()
 
@@ -314,7 +248,7 @@ class EndpointEntry:
         self.bound_arrow=binding
         self.arrow,self.reply_frame=prop,frame
         self.arrow_paint=None
-        self.initial=self.choice=self.ticket=self.fresh=self.paint=self.item=None
+        self.initial=self.choice=self.ticket=self.paint=self.item=None
         return prop
 
     def _preview_bound(self, review, before, frame):
@@ -342,49 +276,9 @@ class EndpointEntry:
         self.bound_arrow=bound
         self.arrow,self.reply_frame=prop,frame
         self.arrow_paint=None
-        self.choice=self.ticket=self.fresh=self.paint=self.item=None
+        self.choice=self.ticket=self.paint=self.item=None
         return prop
 
-    def receive_fresh(self, call, raw, frame, *, authority=None,confirmed=None):
-        if call is not self.fresh or self.fresh is None or authority is not self._delivery_authority:
-            return False
-        c=self.c
-        try:
-            need(self.choice is not None and self.ticket is not None and self._owned(frame)
-                 and self._scope()==self.ticket.scope and self.dispatch_frame.same_owned_focus(frame))
-            need(type(raw) is str and len(raw.encode())<=MAX_REPLY_BYTES)
-            canonical_input=raw
-            if self._confirmed_edge and self.source=="voice":
-                need(type(confirmed) is ConfirmedEdge and confirmed.request_id==call.request.request_id
-                     and raw==confirmed.raw)
-                # A second exact, owned model observation supplies BOTH
-                # operands and opcode. The ACKed selection ticket only
-                # vetoes mismatches; never supplies replacement labels.
-                pair=decode(raw)
-                need(pair=={"CONNECT":[confirmed.source,confirmed.target]}
-                    and (confirmed.source,confirmed.target)==(self.ticket.source[1],self.ticket.target[1]))
-                # Lossless deterministic serialization of this model-owned
-                # directed opcode, not a plan formed from the host witness.
-                # Both literal labels are already bounded/validated by the
-                # fresh RPC; the stock compiler revalidates and binds IDs.
-                canonical_input=json.dumps({"v":"plan","ops":[f"CONNECT {pair['CONNECT'][0]} -> {pair['CONNECT'][1]}"]},
-                                          ensure_ascii=False,separators=(",",":"))
-            d=resolve_response(call.request,canonical_input,c.board,c._binding(self.item.turn,self.item.serial))
-            need(d.status=="proposal" and self.choice.accept_model_observation(
-                self.ticket,self._scope(),call.request.request_id,d.document,d.canonical_text))
-            source,target=self.ticket.source[1],self.ticket.target[1]
-            edge,=d.document['ops']
-            rows=(f'Existing box: {source}',f'Existing box: {target}',f"{edge['label']}: {source} → {target}")
-            need(all(len(r)<=65 for r in rows))
-            c._inference=None
-            item=self.item
-            c._offer_checked_drawing(item,(json.dumps(d.document,ensure_ascii=False,separators=(",",":")),rows),d.document)
-            p=c.reviewable_proposal()
-            self.arrow,self.reply_frame=p,frame
-            self.choice=self.ticket=self.fresh=self.paint=self.item=None
-            return p
-        except (Refuse,ValueError,TypeError,IndexError,AttributeError,KeyError):
-            return self._refuse()
 
     def present_arrow(self, proposal, frame):
         c=self.c

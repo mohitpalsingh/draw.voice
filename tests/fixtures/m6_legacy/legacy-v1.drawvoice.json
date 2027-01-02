@@ -1,0 +1,68 @@
+{
+  "format": "draw.voice",
+  "version": 1,
+  "revision": 19,
+  "last": "n7",
+  "next_ids": {
+    "n": 31,
+    "e": 40
+  },
+  "nodes": [
+    {
+      "id": "n2",
+      "kind": "box",
+      "label": "Client",
+      "x": 0,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+    },
+    {
+      "id": "n5",
+      "kind": "box",
+      "label": "Store",
+      "x": 1,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+    },
+    {
+      "id": "n7",
+      "kind": "box",
+      "label": "client",
+      "x": 2,
+      "y": 0,
+      "instances": 1,
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n5",
+      "heads": "end",
+      "direction": "auto",
+      "color": "white",
+      "label": ""
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "n2",
+      "heads": "end",
+      "direction": "auto",
+      "color": "white",
+      "label": "data: return"
+    },
+    {
+      "id": "e9",
+      "from": "n5",
+      "to": "n7",
+      "heads": "end",
+      "direction": "auto",
+      "color": "white",
+      "label": "Arrow 8"
+    }
+  ]
+}

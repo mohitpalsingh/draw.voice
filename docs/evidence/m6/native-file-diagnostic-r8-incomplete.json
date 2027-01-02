@@ -1,0 +1,18 @@
+{
+  "accepted_actions": 2,
+  "candidate_pin_sha256": "94c42f9aee35f1cec1865b2c35632776dc2d3bd0e069957e98d3d69552886af0",
+  "failed_action": 3,
+  "failure": "stock file refused [phase=file-modal; reason=native panel occlusion state is not visible]",
+  "local_raw_files": 11,
+  "local_raw_inventory_sha256": "7f0a4c8ce8be0d6cf0b97f334f97016b745bed056e004ca1ec8539bf2313be22",
+  "max_swap_growth_bytes": 0,
+  "native_acceptance": false,
+  "release_credit": false,
+  "schema": "drawvoice.m6.public-file-diagnostic-incomplete/v1",
+  "scope": "Short public file diagnostic only, not full scout or release acceptance.",
+  "source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b",
+  "structural_policy_sha256": "28f59cc997d54156c03f1ea41c29c5932c25150c94d61c1bb8e03d18f6583348",
+  "unrun_actions": 5,
+  "watchdog_cleanup_verified": true,
+  "worker_cleanup_verified": true
+}

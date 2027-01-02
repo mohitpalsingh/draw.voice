@@ -1,0 +1,30 @@
+{
+  "schema": "drawvoice.m6.public-external-ui-diagnostic/v1",
+  "product_source_sha256": "78565eac1b6db5e6e9fa59dbf0955b41936640c53493c0f66c0e8b7aaff4994b",
+  "diagnostic_pin_sha256": "870b75db548279ae77f41c70dac5cfb31e5aa2578b30ddf94e364e3dfc8ccec8",
+  "focused_software_tests": {
+    "persistence": 11,
+    "svg_export": 1,
+    "identity": 8,
+    "offline_install_audit": 6,
+    "passed": 26
+  },
+  "attempts": [
+    {
+      "result": "incomplete",
+      "reason": "temporary_app_not_listed_and_no_external_confirmation",
+      "report_sha256": "5de28985dc925ac0ef709497c9883fb9de87c95a12532da611e934a1db082b52",
+      "cleanup_verified": true,
+      "saved": false
+    },
+    {
+      "result": "incomplete",
+      "reason": "computer_use_app_access_request_timed_out",
+      "report_sha256": "bf84a15017bc93d8d3886d2d1c69040c4e257e2871cfc90f9373d8ab6be844e3",
+      "cleanup_verified": true,
+      "saved": false
+    }
+  ],
+  "native_acceptance": false,
+  "release_credit": false
+}

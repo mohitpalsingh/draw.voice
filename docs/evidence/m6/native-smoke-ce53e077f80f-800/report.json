@@ -1,0 +1,1033 @@
+{
+  "scope": "native public structural smoke; synthetic speech, no physical mic",
+  "build_id": "dv:b5adc45268f5:3714a66ed6c59f93",
+  "source_sha256": "ce53e077f80f1908babdaab72fe3d527af41b54c011f4b9f5345ce8733d35234",
+  "git_commit": "b5adc45268f5c89eab3c9db80cb3bb567c24664d",
+  "model_expected_sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+  "artifact_inventory_sha256": "3714a66ed6c59f93cbc1f7ef78dba167d8d3ea6a3100b29caa4aa894a9f1af1e",
+  "worker_lock_sha256": "a60937c6d29bfa82f9d71fde9237c59c57aa2afcf8ff3f06421338493048221d",
+  "renderer_lock_sha256": "516aeb5908fd39c9f1f8e3398ef36e8d3379d105825d268bf690ad861fe734a0",
+  "requested_size": "(1600, 900)",
+  "worker_pid": 53726,
+  "startup_status": {},
+  "failure_detail": {},
+  "failed_public_replies": [],
+  "failure": null,
+  "records": [
+    {
+      "channel": "typed",
+      "step": 1,
+      "text": "draw a box labelled ram",
+      "action": "text",
+      "revision": 1,
+      "frame": 175,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 1,
+        "last": "n1",
+        "nodes": {
+          "n1": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 2,
+      "text": null,
+      "action": "undo",
+      "revision": 2,
+      "frame": 178,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 2,
+        "last": null,
+        "nodes": {},
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 3,
+      "text": "draw a stacked box with label DB",
+      "action": "text",
+      "revision": 3,
+      "frame": 236,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 3,
+        "last": "n2",
+        "nodes": {
+          "n2": {
+            "instances": 3,
+            "kind": "box",
+            "label": "DB",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 4,
+      "text": null,
+      "action": "undo",
+      "revision": 4,
+      "frame": 239,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 4,
+        "last": null,
+        "nodes": {},
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 5,
+      "text": "draw a box labelled ram",
+      "action": "text",
+      "revision": 5,
+      "frame": 295,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 5,
+        "last": "n3",
+        "nodes": {
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 6,
+      "text": "draw a stacked box with label DB",
+      "action": "text",
+      "revision": 6,
+      "frame": 348,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 6,
+        "last": "n4",
+        "nodes": {
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          },
+          "n4": {
+            "instances": 3,
+            "kind": "box",
+            "label": "DB",
+            "color": "blue",
+            "x": 1,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 7,
+      "text": "Connect ram to DB.",
+      "action": "link",
+      "revision": 7,
+      "frame": 407,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": {
+        "document": {
+          "revision": 6,
+          "ops": [
+            {
+              "op": "connect",
+              "id": "e1",
+              "from": "n3",
+              "to": "n4",
+              "heads": "end",
+              "label": "Arrow"
+            }
+          ]
+        },
+        "rows": [
+          "Existing box: ram",
+          "Existing box: DB",
+          "Arrow: ram \u2192 DB"
+        ],
+        "frame": 405,
+        "approved": true
+      },
+      "graph": {
+        "revision": 7,
+        "last": "n4",
+        "nodes": {
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          },
+          "n4": {
+            "instances": 3,
+            "kind": "box",
+            "label": "DB",
+            "color": "blue",
+            "x": 1,
+            "y": 0
+          }
+        },
+        "edges": {
+          "e1": {
+            "from": "n3",
+            "to": "n4",
+            "label": "Arrow",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          }
+        }
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 8,
+      "text": null,
+      "action": "undo",
+      "revision": 8,
+      "frame": 410,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 8,
+        "last": "n4",
+        "nodes": {
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          },
+          "n4": {
+            "instances": 3,
+            "kind": "box",
+            "label": "DB",
+            "color": "blue",
+            "x": 1,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 9,
+      "text": null,
+      "action": "undo",
+      "revision": 9,
+      "frame": 413,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 9,
+        "last": "n3",
+        "nodes": {
+          "n3": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "typed",
+      "step": 10,
+      "text": null,
+      "action": "undo",
+      "revision": 10,
+      "frame": 416,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 10,
+        "last": null,
+        "nodes": {},
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 1,
+      "text": "draw a box labelled ram",
+      "action": "text",
+      "revision": 11,
+      "frame": 473,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 11,
+        "last": "n5",
+        "nodes": {
+          "n5": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 2,
+      "text": null,
+      "action": "undo",
+      "revision": 12,
+      "frame": 476,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 12,
+        "last": null,
+        "nodes": {},
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 3,
+      "text": "draw a stacked box with label DB",
+      "action": "text",
+      "revision": 13,
+      "frame": 532,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 13,
+        "last": "n6",
+        "nodes": {
+          "n6": {
+            "instances": 3,
+            "kind": "box",
+            "label": "DB",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 4,
+      "text": null,
+      "action": "undo",
+      "revision": 14,
+      "frame": 535,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 14,
+        "last": null,
+        "nodes": {},
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 5,
+      "text": "draw a box labelled ram",
+      "action": "text",
+      "revision": 15,
+      "frame": 593,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 15,
+        "last": "n7",
+        "nodes": {
+          "n7": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 6,
+      "text": "draw a stacked box with label DB",
+      "action": "text",
+      "revision": 16,
+      "frame": 651,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": null,
+      "graph": {
+        "revision": 16,
+        "last": "n8",
+        "nodes": {
+          "n7": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          },
+          "n8": {
+            "instances": 3,
+            "kind": "box",
+            "label": "DB",
+            "color": "blue",
+            "x": 1,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 7,
+      "text": "Connect ram to DB.",
+      "action": "link",
+      "revision": 17,
+      "frame": 707,
+      "attempt": 1,
+      "outcome": "frame-acknowledged",
+      "preview": {
+        "document": {
+          "revision": 16,
+          "ops": [
+            {
+              "op": "connect",
+              "id": "e2",
+              "from": "n7",
+              "to": "n8",
+              "heads": "end",
+              "label": "Arrow 1"
+            }
+          ]
+        },
+        "rows": [
+          "Existing box: ram",
+          "Existing box: DB",
+          "Arrow 1: ram \u2192 DB"
+        ],
+        "frame": 705,
+        "approved": true
+      },
+      "graph": {
+        "revision": 17,
+        "last": "n8",
+        "nodes": {
+          "n7": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          },
+          "n8": {
+            "instances": 3,
+            "kind": "box",
+            "label": "DB",
+            "color": "blue",
+            "x": 1,
+            "y": 0
+          }
+        },
+        "edges": {
+          "e2": {
+            "from": "n7",
+            "to": "n8",
+            "label": "Arrow 1",
+            "heads": "end",
+            "color": "white",
+            "direction": "auto"
+          }
+        }
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 8,
+      "text": null,
+      "action": "undo",
+      "revision": 18,
+      "frame": 710,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 18,
+        "last": "n8",
+        "nodes": {
+          "n7": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          },
+          "n8": {
+            "instances": 3,
+            "kind": "box",
+            "label": "DB",
+            "color": "blue",
+            "x": 1,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 9,
+      "text": null,
+      "action": "undo",
+      "revision": 19,
+      "frame": 713,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 19,
+        "last": "n7",
+        "nodes": {
+          "n7": {
+            "instances": 1,
+            "kind": "box",
+            "label": "ram",
+            "color": "blue",
+            "x": 0,
+            "y": 0
+          }
+        },
+        "edges": {}
+      }
+    },
+    {
+      "channel": "injected_final",
+      "step": 10,
+      "text": null,
+      "action": "undo",
+      "revision": 20,
+      "frame": 716,
+      "attempt": null,
+      "outcome": null,
+      "preview": null,
+      "graph": {
+        "revision": 20,
+        "last": null,
+        "nodes": {},
+        "edges": {}
+      }
+    }
+  ],
+  "images": [
+    {
+      "file": "c0-s0-frame.png",
+      "sha256": "3f81d72f45ac556f31219945c1cc6b857779cc110e5b58754dec59206b1be07d",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 175
+    },
+    {
+      "file": "c0-s1-frame.png",
+      "sha256": "f0a71800911b0389c4239919bca11b17896edf9e14ffba43fc598e64119cdbc4",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 178
+    },
+    {
+      "file": "c0-s2-frame.png",
+      "sha256": "a2866baa02b59d6784d8255c1f3ef0b7b477094ca775219dfd8278288c1deecd",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 236
+    },
+    {
+      "file": "c0-s3-frame.png",
+      "sha256": "f0a71800911b0389c4239919bca11b17896edf9e14ffba43fc598e64119cdbc4",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 239
+    },
+    {
+      "file": "c0-s4-frame.png",
+      "sha256": "d5ff92917b10816ad7ecf179a41c999ab1bcd71c108ab007d068f60aacc77e40",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 295
+    },
+    {
+      "file": "c0-s5-frame.png",
+      "sha256": "f36361631c939be53cdf97db56a914a849ecde8cfab17c7840118b3523e15555",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 348
+    },
+    {
+      "file": "c0-s6-preview.png",
+      "sha256": "7e4107e842c87f647f64d485d822a1786dcab54c2d80536cd31a4a71b2694224",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 405
+    },
+    {
+      "file": "c0-s6-frame.png",
+      "sha256": "9314ce0f467c53f8f96efc64b59b5e1f81de622cc8a78bd331b741fcda3dabcf",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 407
+    },
+    {
+      "file": "c0-s7-frame.png",
+      "sha256": "1316aee34dd9bd2d9ad13eac7fb31efac8607bad9517e715f0d976609d879640",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 410
+    },
+    {
+      "file": "c0-s8-frame.png",
+      "sha256": "a8dabacbcb32ca7c3dc0baced4d94f8bdfac378209c43ea12533e3a9b9fa7396",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 413
+    },
+    {
+      "file": "c0-s9-frame.png",
+      "sha256": "f0a71800911b0389c4239919bca11b17896edf9e14ffba43fc598e64119cdbc4",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 416
+    },
+    {
+      "file": "c1-s0-frame.png",
+      "sha256": "55068d5269bea9415d608f42f5ef1f0398e77b17b6e925d49e07ea70fec77491",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 473
+    },
+    {
+      "file": "c1-s1-frame.png",
+      "sha256": "05e08e82367db064c204a1eca7329d7bce06943486ef5d8fefcca9ff7ffcfd46",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 476
+    },
+    {
+      "file": "c1-s2-frame.png",
+      "sha256": "704dc36f7657401f46692c614cd26edb3bee9e84c4fedf1c088a00be598dd535",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 532
+    },
+    {
+      "file": "c1-s3-frame.png",
+      "sha256": "32372eb656251fd4a255b74318bc9d831a5c753b4f41c3f89c3966df11a7e22a",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 535
+    },
+    {
+      "file": "c1-s4-frame.png",
+      "sha256": "fa0d6ae9589885f69f78ba8d69a782284f9edb93707cdfbfa7d249fa3b3bc2a2",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 593
+    },
+    {
+      "file": "c1-s5-frame.png",
+      "sha256": "a3bb61886772d93fecb2c3c6315d5aa50138ae1afdc7e0ef4c557ed08d0224a8",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 651
+    },
+    {
+      "file": "c1-s6-preview.png",
+      "sha256": "3b0e50f4c4c8de171bddf4fda14f3c71b18fecd316bd9cfe34c8ca6e3d9c74d0",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 705
+    },
+    {
+      "file": "c1-s6-frame.png",
+      "sha256": "0c86c96ff93f18e39bc50131a096519e8ad1ab7c5e5f22f3e1657c98974490df",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 707
+    },
+    {
+      "file": "c1-s7-frame.png",
+      "sha256": "fd11cd1189c9500b1a588beddd0cf167f6d12883993df0e5a36e0336938931d2",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 710
+    },
+    {
+      "file": "c1-s8-frame.png",
+      "sha256": "3227ccc3b07502fa80f115e7f22172e0cea8041224c5437a5181ed9b653c4b14",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 713
+    },
+    {
+      "file": "c1-s9-frame.png",
+      "sha256": "afdbdd7036de307a12b48ac125f4e6b9aba45541d151bbc97bd1e7c33244a3a4",
+      "size": [
+        1600,
+        900
+      ],
+      "frame": 716
+    }
+  ],
+  "visual_review": "pending",
+  "smoke_passed": true,
+  "worker_cleanup_verified": true,
+  "complete": true,
+  "memory_watchdog": {
+    "samples": 64,
+    "reason": null,
+    "peak_worker_rss_bytes": 4325261312,
+    "min_host_headroom_proxy_bytes": 16046637056,
+    "max_swap_growth_bytes": 0,
+    "recent_samples": [
+      {
+        "elapsed_ms": 9359,
+        "host_headroom_proxy_bytes": 16339812352,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4177821696
+      },
+      {
+        "elapsed_ms": 9650,
+        "host_headroom_proxy_bytes": 16325148672,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4199972864
+      },
+      {
+        "elapsed_ms": 9941,
+        "host_headroom_proxy_bytes": 16332668928,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4219830272
+      },
+      {
+        "elapsed_ms": 10249,
+        "host_headroom_proxy_bytes": 16331325440,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4219830272
+      },
+      {
+        "elapsed_ms": 10557,
+        "host_headroom_proxy_bytes": 16330063872,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4219830272
+      },
+      {
+        "elapsed_ms": 10869,
+        "host_headroom_proxy_bytes": 16346628096,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4219830272
+      },
+      {
+        "elapsed_ms": 11163,
+        "host_headroom_proxy_bytes": 16372629504,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4222681088
+      },
+      {
+        "elapsed_ms": 11459,
+        "host_headroom_proxy_bytes": 16362029056,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4231528448
+      },
+      {
+        "elapsed_ms": 11755,
+        "host_headroom_proxy_bytes": 16327180288,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4254187520
+      },
+      {
+        "elapsed_ms": 12055,
+        "host_headroom_proxy_bytes": 16316366848,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4274601984
+      },
+      {
+        "elapsed_ms": 12357,
+        "host_headroom_proxy_bytes": 16328687616,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4259971072
+      },
+      {
+        "elapsed_ms": 12655,
+        "host_headroom_proxy_bytes": 16323395584,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4262821888
+      },
+      {
+        "elapsed_ms": 12954,
+        "host_headroom_proxy_bytes": 16316727296,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4277338112
+      },
+      {
+        "elapsed_ms": 13251,
+        "host_headroom_proxy_bytes": 16326410240,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4298440704
+      },
+      {
+        "elapsed_ms": 13549,
+        "host_headroom_proxy_bytes": 16328605696,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4319887360
+      },
+      {
+        "elapsed_ms": 13847,
+        "host_headroom_proxy_bytes": 16356950016,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4270669824
+      },
+      {
+        "elapsed_ms": 14144,
+        "host_headroom_proxy_bytes": 16353771520,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4273520640
+      },
+      {
+        "elapsed_ms": 14436,
+        "host_headroom_proxy_bytes": 16349560832,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4287954944
+      },
+      {
+        "elapsed_ms": 14733,
+        "host_headroom_proxy_bytes": 16324689920,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4308680704
+      },
+      {
+        "elapsed_ms": 15033,
+        "host_headroom_proxy_bytes": 16308043776,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4324917248
+      },
+      {
+        "elapsed_ms": 15332,
+        "host_headroom_proxy_bytes": 16379281408,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4275683328
+      },
+      {
+        "elapsed_ms": 15649,
+        "host_headroom_proxy_bytes": 16345333760,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4278419456
+      },
+      {
+        "elapsed_ms": 15942,
+        "host_headroom_proxy_bytes": 16333307904,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4297768960
+      },
+      {
+        "elapsed_ms": 16241,
+        "host_headroom_proxy_bytes": 16311205888,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4321427456
+      },
+      {
+        "elapsed_ms": 16542,
+        "host_headroom_proxy_bytes": 16305422336,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4325261312
+      },
+      {
+        "elapsed_ms": 16846,
+        "host_headroom_proxy_bytes": 16072392704,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4278829056
+      },
+      {
+        "elapsed_ms": 17146,
+        "host_headroom_proxy_bytes": 16082944000,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4287643648
+      },
+      {
+        "elapsed_ms": 17441,
+        "host_headroom_proxy_bytes": 16096067584,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4307697664
+      },
+      {
+        "elapsed_ms": 17747,
+        "host_headroom_proxy_bytes": 16046637056,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4325261312
+      },
+      {
+        "elapsed_ms": 18064,
+        "host_headroom_proxy_bytes": 16103784448,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4275978240
+      },
+      {
+        "elapsed_ms": 18366,
+        "host_headroom_proxy_bytes": 16139894784,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": 4275978240
+      },
+      {
+        "elapsed_ms": 18622,
+        "host_headroom_proxy_bytes": 17419321344,
+        "swap_growth_bytes": 0,
+        "pressure_level": 1,
+        "worker_rss_bytes": null
+      }
+    ],
+    "released": true,
+    "retiring": true,
+    "finished": true,
+    "cleanup_unconfirmed": false
+  }
+}

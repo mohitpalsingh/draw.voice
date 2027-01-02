@@ -1,0 +1,96 @@
+======================================================================
+ERROR: test_equivalent_natural_wordings (test_experiment_d_contract.DContract.test_equivalent_natural_wordings) (text='Can you put a neat CPU rectangle on the canvas?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$WORKSPACE/draw.voice/tests/test_experiment_d_contract.py", line 45, in test_equivalent_natural_wordings
+    r=self.run_turn(text,"BOX CPU")
+  File "$WORKSPACE/draw.voice/tests/test_experiment_d_contract.py", line 23, in run_turn
+    return resolve_response(r,json.dumps({"command":command}),self.board,r.binding)
+  File "$WORKSPACE/draw.voice/drawvoice/planner_contract.py", line 145, in resolve_response
+    canonical, doc=experiment_d.compile_reply(request.transcript, raw, board,
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                             missing_label_kind=request.missing_label_kind)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/experiment_d.py", line 924, in compile_reply
+    require(_node_frame(text,match,stack=verb=="STACK",proposed=args) and _creating(masked),
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/experiment_d.py", line 462, in _node_frame
+    require(quoted or inline["bind"] or (not stack and _fixed_component_box(text,match[0],proposed)),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'No edit: name the label explicitly, e.g. "Draw a box named CPU".')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/board.py", line 22, in require
+    raise Rejected(msg)
+drawvoice.board.Rejected: No edit: name the label explicitly, e.g. "Draw a box named CPU".
+
+======================================================================
+ERROR: test_plain_shape_witness_does_not_turn_quoted_names_into_actions (test_experiment_d_contract.DContract.test_plain_shape_witness_does_not_turn_quoted_names_into_actions) (text='Draw a Transit box once, please')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$WORKSPACE/draw.voice/tests/test_experiment_d_contract.py", line 153, in test_plain_shape_witness_does_not_turn_quoted_names_into_actions
+    d=self.run_turn(text,"BOX "+value)
+  File "$WORKSPACE/draw.voice/tests/test_experiment_d_contract.py", line 23, in run_turn
+    return resolve_response(r,json.dumps({"command":command}),self.board,r.binding)
+  File "$WORKSPACE/draw.voice/drawvoice/planner_contract.py", line 145, in resolve_response
+    canonical, doc=experiment_d.compile_reply(request.transcript, raw, board,
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                             missing_label_kind=request.missing_label_kind)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/experiment_d.py", line 924, in compile_reply
+    require(_node_frame(text,match,stack=verb=="STACK",proposed=args) and _creating(masked),
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/experiment_d.py", line 462, in _node_frame
+    require(quoted or inline["bind"] or (not stack and _fixed_component_box(text,match[0],proposed)),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'No edit: name the label explicitly, e.g. "Draw a box named CPU".')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/board.py", line 22, in require
+    raise Rejected(msg)
+drawvoice.board.Rejected: No edit: name the label explicitly, e.g. "Draw a box named CPU".
+
+======================================================================
+ERROR: test_complete_names_and_residual_clauses (test_m4_edit_authority.EditAuthority.test_complete_names_and_residual_clauses) (text='Draw an Event Archive box')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$WORKSPACE/draw.voice/tests/test_m4_edit_authority.py", line 27, in single
+    _,doc=self.propose(text,command)
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/tests/test_m4_edit_authority.py", line 17, in propose
+    return compile_reply(text,json.dumps({"command":command}),self.board)
+  File "$WORKSPACE/draw.voice/drawvoice/experiment_d.py", line 924, in compile_reply
+    require(_node_frame(text,match,stack=verb=="STACK",proposed=args) and _creating(masked),
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/experiment_d.py", line 462, in _node_frame
+    require(quoted or inline["bind"] or (not stack and _fixed_component_box(text,match[0],proposed)),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'No edit: name the label explicitly, e.g. "Draw a box named CPU".')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/board.py", line 22, in require
+    raise Rejected(msg)
+drawvoice.board.Rejected: No edit: name the label explicitly, e.g. "Draw a box named CPU".
+
+======================================================================
+ERROR: test_request_not_presence_opinion_or_exclusion (test_m4_edit_authority.EditAuthority.test_request_not_presence_opinion_or_exclusion) (text="I'd love a little CPU rectangle.")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$WORKSPACE/draw.voice/tests/test_m4_edit_authority.py", line 27, in single
+    _,doc=self.propose(text,command)
+          ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/tests/test_m4_edit_authority.py", line 17, in propose
+    return compile_reply(text,json.dumps({"command":command}),self.board)
+  File "$WORKSPACE/draw.voice/drawvoice/experiment_d.py", line 924, in compile_reply
+    require(_node_frame(text,match,stack=verb=="STACK",proposed=args) and _creating(masked),
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/experiment_d.py", line 462, in _node_frame
+    require(quoted or inline["bind"] or (not stack and _fixed_component_box(text,match[0],proposed)),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'No edit: name the label explicitly, e.g. "Draw a box named CPU".')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$WORKSPACE/draw.voice/drawvoice/board.py", line 22, in require
+    raise Rejected(msg)
+drawvoice.board.Rejected: No edit: name the label explicitly, e.g. "Draw a box named CPU".
+
+----------------------------------------------------------------------
+Ran 360 tests in 8.467s
+
+FAILED (errors=4)
